@@ -1,5 +1,5 @@
 #include "main/code_020da9a4.h"
-#include "main/code_020aef18.h"
+#include "main/code_020a9470.h"
 #include "main/code_020b20b0.h"
 #include "main/code_020daa78.h"
 #include "code_020d2b04.h"

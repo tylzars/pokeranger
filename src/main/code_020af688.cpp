@@ -43,7 +43,7 @@
 #include "main/code_02006fb8.h"
 #include "main/code_02047210.h"
 #include "main/code_02096248.h"
-#include "main/code_020aef18.h"
+#include "main/code_020a9470.h"
 #include "main/code_020147d4.h"
 #include "main/code_020b0820.h"
 #include "main/code_02002398.h"
@@ -677,4 +677,71 @@ void UpdateEffectOrbit(Unk020af558A *orbit) {
         frame -= 10;
     }
     orbit->mOrbitFrames = orbit->mOrbitFrames + 1;
+}
+
+void StartEffectOrbit(Unk020af558A *orbit, Unk02003260A *character, u32 count) {
+    u32 i;
+    s32 spawnArg;
+    Unk0206a318C effect;
+    EffectEmitter *spawned;
+    EffectOrbitSlot *slot;
+    s32 viewCull;
+    s32 alphaMax;
+    s32 viewCullAgain;
+    if (count > 20) {
+        count = 20;
+    }
+    StopEffectOrbit(orbit);
+    orbit->mCount = count;
+    orbit->mAngleSpacing = 0x10000 / count;
+    SetCharacterHandle(&orbit->mCharacter, character);
+    i = 0;
+    orbit->mOrbitFrames = i;
+    orbit->mSpiralEndFrame = i;
+    spawnArg = 0;
+    viewCull = 0;
+    alphaMax = 0;
+    viewCullAgain = 0;
+    for (; i < count; i++) {
+        spawned = SpawnEffect(&GetCharacterHandleMap(&orbit->mCharacter)->mUnk_19b0, 0x132, NULL, NULL, NULL, NULL,
+                              0xffff, spawnArg, spawnArg, 6);
+        SetEffectHandle(&effect, spawned);
+        slot = &orbit->mSlots[i];
+        slot->mEffect = effect;
+        SetEffectViewCull(&slot->mUnk_00_b, viewCull);
+        SetEffectAlphaMax(&slot->mUnk_00_b, alphaMax);
+        SetEffectViewCull(&slot->mUnk_00_b, viewCullAgain);
+    }
+}
+
+BOOL IsEffectOrbitFinished(Unk020af558A *orbit) {
+    s16 count = orbit->mCount;
+    if (count == 0) {
+        return TRUE;
+    }
+    if (orbit->mOrbitFrames >= orbit->mSpiralEndFrame + 100 + (count - 1) * 10) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL IsEffectOrbitPast60Frames(Unk020af558A *orbit) {
+    if (IsEffectOrbitFinished(orbit)) {
+        return TRUE;
+    }
+    if (orbit->mOrbitFrames >= 60) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void StopEffectOrbit(Unk020af558A *orbit) {
+    u32 i;
+    EffectOrbitSlot *slot;
+    for (i = 0; i < 20; i++) {
+        slot = &orbit->mSlots[i];
+        if (IsEffectAlive(&slot->mUnk_00_b)) {
+            StopEffect(&slot->mEffect);
+        }
+    }
 }

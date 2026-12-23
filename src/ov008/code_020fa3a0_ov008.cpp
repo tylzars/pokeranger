@@ -36,7 +36,7 @@
 #include "main/code_020b7ce0.h"
 #include "main/code_020a410c.h"
 #include "main/code_020a5584.h"
-#include "main/code_020aef18.h"
+#include "main/code_020a9470.h"
 #include "code_020c1734.h"
 #include "code_020c5094.h"
 
@@ -138,7 +138,7 @@ static inline void PrintStaffrollChar(TextPrinter *printer, u32 character) {
     PrintChar(printer, (u16) character);
 }
 
-ModeStaffroll::ModeStaffroll() {
+ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     Unk020fc4f4G m[3];
     u32 *data;
     void *nameData;
@@ -159,12 +159,6 @@ ModeStaffroll::ModeStaffroll() {
     s16 y;
     s16 z;
     u16 charCode;
-    mStaffrollFrames = 0;
-    mStaffrollEnd = 0;
-    mBacks.mUnk_00 = 0;
-    Unk020a9b4cA *backs = &mBacks;
-    backs->mUnk_04 = 0;
-    backs->mUnk_08 = 0;
     mBottomOam = (Unk020fa8b0A *) AllocBlock(0x400);
     mTopOam = (Unk020fa8b0A *) AllocBlock(0x400);
     gModeStaffroll = this;
@@ -403,7 +397,7 @@ ModeStaffroll::ModeStaffroll() {
             q = InitStaffrollEnd(q);
         }
         Unk020fb0c0B h(q);
-        SetStaffrollEndPointer(&mStaffrollEnd, h.func_release());
+        SetStaffrollEndPointer(&mStaffrollEnd.mUnk_00, h.func_release());
     }
     FadeInMainScreen(this, 60);
     FadeInSubScreen(this, 60);
@@ -435,10 +429,6 @@ ModeStaffroll::~ModeStaffroll() {
     StopSoundSeq(gSound, 0);
     SetIntrHandler(1, 0);
     gModeStaffroll = 0;
-    mBacks.func_t0();
-    if (mStaffrollEnd != 0) {
-        ::operator delete(mStaffrollEnd);
-    }
 }
 
 FactoryBase *ModeStaffroll::func_v118() {
@@ -536,7 +526,7 @@ void ModeStaffroll::func_v119() {
     if (mStaffrollFrames >= STAFFROLL_END_FRAME && mStaffrollFrames < STAFFROLL_EXIT_FRAME) {
         reg_G2_BLDCNT = 0;
         QueueCallOneArg(gCallQueue, 40, 1);
-        DrawStaffrollEnd(mStaffrollEnd, mStaffrollFrames - STAFFROLL_END_FRAME);
+        DrawStaffrollEnd(mStaffrollEnd.mUnk_00, mStaffrollFrames - STAFFROLL_END_FRAME);
     }
 }
 
@@ -640,7 +630,7 @@ void ModeStaffrollVBlank() {
         GXS_LoadOAM(gModeStaffroll->mTopOam, 0, 0x400);
     }
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
-    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd, frames - STAFFROLL_END_FRAME);
+    UploadStaffrollEndPalette(gModeStaffroll->mStaffrollEnd.mUnk_00, frames - STAFFROLL_END_FRAME);
 }
 
 #pragma thumb on

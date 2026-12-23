@@ -1,6 +1,6 @@
 #include "main/code_02001650.h"
 #include "main/code_02001af4.h"
-#include "main/code_020aea9c.h"
+#include "main/code_020a9470.h"
 #include "main/code_02001afc.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b20e8.h"
@@ -123,15 +123,11 @@ void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
     input->mDemoPenInput[2] = empty[2];
     if (enabled != 0) {
         if (input->mDemoPenPlayer == NULL) {
-            Unk020aef18C *player = input->mDemoPenBlock;
-            if (player != NULL) {
-                player = ConstructDemoPenHandle(player);
-            }
-            input->mDemoPenPlayer = player;
+            input->mDemoPenPlayer = new (input->mDemoPenBlock) Unk020aef18C;
         }
     } else {
         if (input->mDemoPenPlayer != NULL) {
-            DestructDemoPenHandle(input->mDemoPenPlayer);
+            input->mDemoPenPlayer->~Unk020aef18C();
             input->mDemoPenPlayer = NULL;
         }
     }
@@ -139,13 +135,13 @@ void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
 
 void StartDemoPen(InputMgr *input, s32 pathSet) {
     if (input->mUseDemoPen != 0) {
-        StartDemoPenHandle(input->mDemoPenPlayer, pathSet);
+        input->mDemoPenPlayer->StartDemoPenHandle(pathSet);
     }
 }
 
 BOOL IsDemoPenFinished(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
-        return IsDemoPenHandleFinished(input->mDemoPenPlayer);
+        return input->mDemoPenPlayer->IsDemoPenHandleFinished();
     }
     return TRUE;
 }
@@ -153,7 +149,7 @@ BOOL IsDemoPenFinished(InputMgr *input) {
 void UpdateDemoPen(InputMgr *input) {
     if (input->mUseDemoPen != 0) {
         if (input->mDemoPenPaused == 0) {
-            UpdateDemoPenHandle(input->mDemoPenPlayer);
+            input->mDemoPenPlayer->UpdateDemoPenHandle();
         }
     }
 }

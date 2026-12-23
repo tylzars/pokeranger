@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020a9b4c.h"
+#include "main/code_020a9470.h"
 
 struct StaffrollGlyph;
 struct StaffrollBack;

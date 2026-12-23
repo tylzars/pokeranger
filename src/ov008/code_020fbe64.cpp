@@ -6,7 +6,7 @@
 #include "main/code_020b46fc.h"
 #include "code_020c52ec.h"
 #include "file_archive_access_7.h"
-#include "main/code_020aef18.h"
+#include "main/code_020a9470.h"
 #include "main/code_020b6508.h"
 #include "main/code_020b1064.h"
 #include "main/code_0209b2f0.h"

@@ -4,6 +4,8 @@
 #include "main/code_020b2624.h"
 #include "main/code_02000d88.h"
 #include "main/code_02000b88.h"
+#include "main/code_020b20e8.h"
+#include <memory>
 
 s32 func_02000ec0();
 
@@ -65,5 +67,11 @@ inline HeapExp::HeapExp(u32 *buffer, s32 size) : HeapExpBase(buffer, size) {
     mStart = (s32) buffer;
     mSize = size;
 }
+
+class HeapExpBuf : private std::auto_ptr<u8>, public HeapExp {
+public:
+    HeapExpBuf(u32 a);
+    virtual ~HeapExpBuf();
+};
 
 } // namespace HSN

@@ -7,21 +7,12 @@ template <bool B> void Unk020af4c8<B>::func_t9() {
 }
 
 template <class T> void Unk020af304B<T>::func_t5(u32 n, Unk020a9b4cG c) {
-    if (n > 0xffffffff / sizeof(T)) {
+    if (n > func_020af418_inline()) {
         Unk020af4c8<true>::func_t9();
     }
     T *d = Unk020af48c<T>::func_t8_inline(n);
     this->mUnk_00 = d;
     this->mUnk_08 = n;
-}
-
-template <class T> Unk020af304B<T>::~Unk020af304B() {
-    u32 n = this->mUnk_04;
-    Unk020a9b4cG();
-    this->mUnk_04 -= n;
-    if (this->mUnk_00 != 0) {
-        ::operator delete(this->mUnk_00);
-    }
 }
 
 template <class T> void Unk020af304B<T>::func_t6(u32 n) {
@@ -33,13 +24,13 @@ template <class T> void Unk020af304B<T>::func_t6(u32 n) {
     }
 }
 
-template <class T> void Unk020af4f4<T>::func_t7(u32 n, Unk020a9b4cG c) {
-    if (n > 0xffffffff / sizeof(T)) {
-        Unk020af4c8<true>::func_t9();
+template <class T> Unk020af304B<T>::~Unk020af304B() {
+    u32 n = mUnk_04;
+    Unk020a9b4cG();
+    mUnk_04 -= n;
+    if (mUnk_00 != 0) {
+        ::operator delete(mUnk_00);
     }
-    T *d = Unk020af48c<T>::func_t8_inline(n);
-    this->mUnk_00 = d;
-    this->mUnk_08 = n;
 }
 
 template <class T> Unk020af4f4<T>::~Unk020af4f4() {
@@ -51,24 +42,28 @@ template <class T> Unk020af4f4<T>::~Unk020af4f4() {
     }
 }
 
+template <class T> void Unk020af4f4<T>::func_t7(u32 n, Unk020a9b4cG c) {
+    if (n > func_020af418_inline()) {
+        Unk020af4c8<true>::func_t9();
+    }
+    T *d = Unk020af48c<T>::func_t8_inline(n);
+    this->mUnk_00 = d;
+    this->mUnk_08 = n;
+}
+
 template <class T> Unk020af4e4<T>::~Unk020af4e4() {
     this->mUnk_04 = 0;
 }
 
-template <class T> Unk020af21c<T> *Unk020af21c<T>::func_t0() {
-    u32 n = mUnk_04;
-    Unk020a9b4cG();
-    mUnk_04 -= n;
+template <class T> Unk020af21c<T>::~Unk020af21c() {
+    func_020aef80_inline();
     if (mUnk_00 != 0) {
-        ::operator delete(mUnk_00);
+        Unk020af48c<T>::func_020af21c_inline(mUnk_00);
     }
-    return this;
 }
 
-template <class T> void Unk020af21c<T>::func_t1(T *a, Unk020a9b4cG c) {
-    Unk020a9b4cG();
-    func_t4(1);
-    func_t3(1, a);
+template <class T> void Unk020af21c<T>::func_t1(const T &a, Unk020a9b4cG c) {
+    func_020af244_inline(1, a);
 }
 
 template <class T> void Unk020af21c<T>::func_t2(u32 n) {
@@ -103,7 +98,7 @@ template <class T> void Unk020af21c<T>::func_t2(u32 n) {
     }
 }
 
-template <class T> void Unk020af21c<T>::func_t3(u32 b, T *c) {
+template <class T> void Unk020af21c<T>::func_t3(u32 b, const T &c) {
     Unk020af4e4<T> z(&mUnk_08);
     u32 h;
     u32 j;
@@ -118,7 +113,7 @@ template <class T> void Unk020af21c<T>::func_t3(u32 b, T *c) {
     i = b;
     d = z.mUnk_00 + z.mUnk_10 + z.mUnk_04;
     for (; i != 0; i--) {
-        *d++ = *c;
+        *d++ = c;
     }
     z.mUnk_04 += b;
     k = mUnk_00;
@@ -150,21 +145,14 @@ template <class T> void Unk020af21c<T>::func_t3(u32 b, T *c) {
 
 template <class T> u32 Unk020af21c<T>::func_t4(u32 b) {
     u32 c = mUnk_08;
-    u32 d;
-    u32 f;
-    u32 *e;
-    if (b > 0xffffffff / sizeof(T) - c) {
+    if (b > func_020af418_inline() - c) {
         Unk020af4c8<true>::func_t9();
     }
-    if (c < 0xffffffff / sizeof(T) / 3) {
-        d = (c + 1) * 3 / 5;
-        e = d < b ? &b : &d;
-        return c + *e;
+    if (c < func_020af418_inline() / 3) {
+        return c + func_020af418_inline2((c + 1) * 3 / 5, b);
     }
-    if (c < 0xffffffff / sizeof(T) / 3 * 2) {
-        f = (c + 1) >> 1;
-        e = f < b ? &b : &f;
-        return c + *e;
+    if (c < func_020af418_inline() / 3 * 2) {
+        return c + func_020af418_inline2((c + 1) >> 1, b);
     }
-    return 0xffffffff / sizeof(T);
+    return func_020af418_inline();
 }

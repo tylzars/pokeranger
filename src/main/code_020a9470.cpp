@@ -1,63 +1,608 @@
 #include "main/code_020a9470.h"
-#include "main/code_020aea9c.h"
-#include "main/code_020ac32c.h"
+#include "main/code_020af4c8.h"
+#include "main/code_020621c0.h"
+#include "main/code_020b20b0.h"
 #include "main/code_020d93b4.h"
-#include "main/code_020aef18.h"
+#include "main/code_0200140c.h"
+#include "main/code_02001af4.h"
+#include "main/code_02029f5c.h"
+#include "main/code_0202a088.h"
+#include "main/code_02029ee4.h"
+#include "main/code_020b132c.h"
+#include "main/code_020e89dc.h"
 #include "main/code_02096248.h"
+#include "main/code_0206efd8.h"
+#include "main/code_0206e858.h"
+#include "main/code_0206e888.h"
+#include "main/code_0206a390.h"
+#include "main/code_020077e0.h"
+#include "main/code_02040018.h"
+#include "main/code_02007818.h"
+#include "code_020d2b04.h"
+#include "code_020d339c.h"
+#include "code_020d3544.h"
+#include "main/code_02047210.h"
+#include "main/code_02000dd8.h"
+#include "main/code_020621d8.h"
+#include "main/code_02006e80.h"
+#include "main/code_020a2fb4.h"
+#include "code_020c1504.h"
+#include "code_020c1734.h"
+#include "fixed_arctangent.h"
+
+static s32 gDemoPenDebugFrames;
+static s32 gDemoPenScriptFrames;
+
+#pragma thumb off
+
+inline HSN::HeapExpBuf::HeapExpBuf(u32 size)
+    : std::auto_ptr<u8>(static_cast<u8 *>(AllocBlock(size))), HeapExp((u32 *) get(), size) {}
 
 #pragma thumb on
 
-inline ComArc::ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
-    : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
+inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
+    func_v8();
+}
+
+inline HSN::HeapBase::~HeapBase() {}
+
+inline HSN::HeapExpBase::~HeapExpBase() {}
+
+inline HSN::HeapExp::~HeapExp() {}
+
+inline HSN::HeapExpBuf::~HeapExpBuf() {}
+
+template <class T> T ComputeLinearBlend(T startValue, T endValue, s32 ratio) {
+    T delta = endValue - startValue;
+    return startValue + MUL_FIXED12_ROUNDED(delta, ratio);
+}
+
+class DemoPen : public ObjBase {
+public:
+    DemoPen() : ObjBase(0, 0) {
+        Vec3 v;
+        LoadDataFile("demo/pen.dat");
+        mStandDesc = FindDesc("standObjDesc");
+        SetObjDesc(this, mStandDesc, 0, 1);
+        SetVec(&v, 64, 64, 0x800);
+        SetObjPositionVec(this, &v);
+    }
+
+    /* 50 */ u8 *mStandDesc;
+};
+
+class Com {
+public:
+    Com(s32 a) : mUnk_04(a) {}
+    virtual s32 func_v0(u32 step, Vec3 *point) = 0;
+
+    /* 04 */ s32 mUnk_04;
+};
+
+class ComDebug : public Com {
+public:
+    ComDebug(s32 a, const char *const &b) : Com(a), mLabel(b) {}
+    virtual s32 func_v0(u32 step, Vec3 *point) {
+        gDemoPenDebugFrames = gDemoPenScriptFrames;
+        return 1;
+    }
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
+    /* 08 */ const char *mLabel;
+};
+
+class ComWait : public Com {
+public:
+    ComWait(s32 a, s32 b) : Com(a), mPenState(b) {}
+    virtual s32 func_v0(u32 step, Vec3 *point) {
+        point->z = mPenState;
+        if (step >= mUnk_04) {
+            return 1;
+        }
+        return 0;
+    }
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
+    /* 08 */ s32 mPenState;
+};
+
+class ComLinear : public Com {
+public:
+    ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mPenState(b), mEndX(c), mEndY(d) {}
+    virtual s32 func_v0(u32 step, Vec3 *point);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
+    /* 08 */ s32 mPenState;
+    /* 0c */ s32 mStartX;
+    /* 10 */ s32 mStartY;
+    /* 14 */ s32 mEndX;
+    /* 18 */ s32 mEndY;
+};
+
+class ComArc : public Com {
+public:
+    ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
+        : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
+    virtual s32 func_v0(u32 step, Vec3 *point);
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
+    /* 08 */ s32 mPenState;
+    /* 0c */ s32 mCenterX;
+    /* 10 */ s32 mCenterY;
+    /* 14 */ s32 mInnerRadius;
+    /* 18 */ s32 mStartDistance;
+    /* 1c */ s32 mStartAngle;
+    /* 20 */ s32 mInnerSweep;
+    /* 24 */ s32 mOuterSweep;
+};
+
+struct DemoPenPoint : public Vec3 {
+    DemoPenPoint() {
+        x = 0;
+        y = 0;
+        z = DEMO_PEN_HIDDEN;
+    }
+};
+
+struct Unk020aef18G {
+    void operator()(Com *a) const {
+        delete a;
+    }
+
+    /* 00 */ s8 mUnk_00;
+};
+
+template <class T, class F> inline F func_020aecec(T a, T b, F c) {
+    for (; a != b; ++a) {
+        c(*a);
+    }
+    return c;
+}
+
+// Plays a demonstration of pen input: runs its commands in order and moves the pen.
+class DemoPenScript {
+public:
+    DemoPenScript() : mScriptFrames(0), mCommandFrames(0), mHeap(0x800) {
+        mCommands.func_020aee68(0x80);
+        mCurrentCommand = mCommands.func_020aed14();
+        SetObjParked(&mPen, 1);
+    }
+    ~DemoPenScript() {
+        func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), Unk020aef18G());
+    }
+    void StartDemoPenScript(s32 demoId);
+    void UpdateDemoPenScript();
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
+    /* 00 */ DemoPen mPen;
+    /* 54 */ s32 mScriptFrames;
+    /* 58 */ s32 mCommandFrames;
+    /* 5c */ DemoPenPoint mPoint;
+    /* 68 */ HSN::HeapExpBuf mHeap;
+    /* a0 */ Unk020a9b4cA mCommands;
+    /* ac */ Unk020aef18D mCurrentCommand;
+};
+
+void DemoPenScript::UpdateDemoPenScript() {
+    Unk020aef18D *current;
+    Com **command;
+    Com **end;
+    InputMgr *inputMgr;
+    s32 keys;
+    s32 penDown;
+    s32 posY;
+    if (mCurrentCommand.mUnk_00 == mCommands.mUnk_00 + mCommands.mUnk_04) {
+        return;
+    }
+    gDemoPenScriptFrames = mScriptFrames;
+    current = &mCurrentCommand;
+    for (;;) {
+        command = mCurrentCommand.mUnk_00;
+        if ((*command)->func_v0(mCommandFrames++, &mPoint) == 0) {
+            break;
+        }
+        end = mCommands.mUnk_00 + mCommands.mUnk_04;
+        current->mUnk_00++;
+        if (mCurrentCommand.mUnk_00 == end) {
+            return;
+        }
+        mCommandFrames = 0;
+    }
+    mScriptFrames++;
+    keys = mPoint.z == DEMO_PEN_DOWN ? 0x4000 : 0;
+    posY = mPoint.y;
+    inputMgr = gInputMgr;
+    inputMgr->mDemoPenInput[0] = mPoint.x;
+    inputMgr->mDemoPenInput[1] = posY;
+    inputMgr->mDemoPenInput[2] = keys;
+    SetObjPosition(&mPen, gInputMgr->mUnk_54.mTouchX, gInputMgr->mUnk_54.mTouchY);
+    penDown = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) != 0 ? 1 : 0;
+    SetObjAnim(&mPen, penDown);
+    SetObjParked(&mPen, mPoint.z == DEMO_PEN_HIDDEN ? 1 : 0);
+}
+
+void DemoPenScript::StartDemoPenScript(s32 demoId) {
+    func_020aecec(mCommands.func_020aed20(), mCommands.func_020aed14(), Unk020aef18G());
+    mCommands.func_020aef80_inline();
+    Unk020aef18E heapScope(&mHeap);
+    mCommandFrames = 0;
+    mScriptFrames = mCommandFrames;
+    mCurrentCommand.mUnk_00 = mCommands.mUnk_00;
+    switch (demoId) {
+        case 0:
+            AddHayateDemo(&mPen, &mCommands);
+            break;
+        case 1:
+            AddHeroineDemo(&mPen, &mCommands);
+            break;
+        case 10:
+            AddDoctor20Demo(&mPen, &mCommands);
+            break;
+        case 11:
+            AddDoctor48Demo(&mPen, &mCommands);
+            break;
+        case 21:
+            AddTapDemo(&mPen, &mCommands);
+            break;
+        case 22:
+            AddArcDemo(&mPen, &mCommands);
+            break;
+        case 23:
+            AddHoldDemo(&mPen, &mCommands);
+            break;
+        case 24:
+            AddTapAndLiftDemo(&mPen, &mCommands);
+            break;
+        case 25:
+            AddGlideDemo(&mPen, &mCommands);
+            break;
+    }
+}
+
+Unk020aef18C::Unk020aef18C() {
+    HeapSettingsScope s;
+    mUnk_00 = new DemoPenScript;
+}
+
+Unk020aef18C::~Unk020aef18C() {
+    delete mUnk_00;
+}
+
+void Unk020aef18C::UpdateDemoPenHandle() {
+    mUnk_00->UpdateDemoPenScript();
+}
+
+void Unk020aef18C::StartDemoPenHandle(s32 demoId) {
+    mUnk_00->StartDemoPenScript(demoId);
+}
+
+BOOL Unk020aef18C::IsDemoPenHandleFinished() {
+    if (mUnk_00->mCurrentCommand.mUnk_00 == mUnk_00->mCommands.mUnk_00 + mUnk_00->mCommands.mUnk_04) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+s32 ComLinear::func_v0(u32 step, Vec3 *point) {
+    s32 ratio;
+    if (step == 0) {
+        mStartX = point->x;
+        mStartY = point->y;
+    } else {
+        ratio = DivideFixed(step << 12, mUnk_04 << 12);
+        point->x = ComputeLinearBlend(mStartX, mEndX, ratio);
+        point->y = ComputeLinearBlend(mStartY, mEndY, ratio);
+    }
+    point->z = mPenState;
+    if (step >= mUnk_04) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 ComArc::func_v0(u32 step, Vec3 *point) {
+    s32 offsetX;
+    s32 offsetY;
+    s64 ratio;
+    s32 angle;
+    s32 tableAngle;
+    s32 cosine;
+    s32 sine;
+    if (step == 0) {
+        offsetX = TO_FIXED12(point->x - mCenterX);
+        offsetY = TO_FIXED12(point->y - mCenterY);
+        mStartDistance =
+            FROM_FIXED12(FX_Sqrt(MUL_FIXED12_ROUNDED(offsetX, offsetX) + MUL_FIXED12_ROUNDED(offsetY, offsetY)));
+        mStartAngle = FX_Atan2Idx(offsetY, offsetX) >> 4;
+    } else {
+        ratio = DivideFixed(step << 12, mUnk_04 << 12);
+        angle = mStartAngle + MUL_FIXED12_ROUNDED(mInnerSweep, ratio);
+        tableAngle = ((angle << 4) & 0xffff) >> 4;
+        cosine = gSinCosTable[tableAngle * 2 + 1];
+        sine = gSinCosTable[tableAngle * 2];
+        point->x = mCenterX + MUL_FIXED12_ROUNDED(cosine, mInnerRadius);
+        point->y = mCenterY + MUL_FIXED12_ROUNDED(sine, mInnerRadius);
+        angle = mStartAngle + MUL_FIXED12_ROUNDED(mOuterSweep, ratio);
+        tableAngle = ((angle << 4) & 0xffff) >> 4;
+        cosine = gSinCosTable[tableAngle * 2 + 1];
+        sine = gSinCosTable[tableAngle * 2];
+        point->x += MUL_FIXED12_ROUNDED(cosine, mStartDistance - mInnerRadius);
+        point->y += MUL_FIXED12_ROUNDED(sine, mStartDistance - mInnerRadius);
+    }
+    point->z = mPenState;
+    if (step >= mUnk_04) {
+        return 1;
+    }
+    return 0;
+}
+
+void AddHayateDemo(void *pen, Unk020a9b4cA *list) {
+    HeapSettingsScope s;
+    list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HAYATE_30"));
+    list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 40, 112));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "HAYATE_31"));
+    list->AddCom(new ComLinear(20, DEMO_PEN_DOWN, 64, 64));
+    list->AddCom(new ComArc(60, DEMO_PEN_DOWN, 128, 96, 0, 0, 2000));
+    list->AddCom(new ComDebug(0, "HAYATE_32"));
+    list->AddCom(new ComArc(64, DEMO_PEN_DOWN, 128, 96, 0, 0, 2500));
+    list->AddCom(new ComDebug(0, "HAYATE_33"));
+    list->AddCom(new ComArc(116, DEMO_PEN_DOWN, 128, 96, 10, 1000, 9500));
+    list->AddCom(new ComDebug(0, "HAYATE_34"));
+    list->AddCom(new ComArc(10, DEMO_PEN_DOWN, 128, 96, 0, 0, 100));
+    list->AddCom(new ComWait(120, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(180, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HAYATE_35"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 64, 96));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(60, DEMO_PEN_DOWN, 128, 96, 0, 0, 1024));
+    list->AddCom(new ComDebug(0, "HAYATE_36"));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 128, 64));
+    list->AddCom(new ComArc(60, DEMO_PEN_DOWN, 64, 64, 0, 0, 1024));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HAYATE_37"));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 128, 160));
+    list->AddCom(new ComArc(60, DEMO_PEN_DOWN, 128, 96, 0, 0, 1024));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(10, DEMO_PEN_UP));
+    list->AddCom(new ComDebug(0, "HAYATE_38"));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 192, 96));
+    list->AddCom(new ComArc(60, DEMO_PEN_DOWN, 128, 96, 0, 0, 1024));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HAYATE_39"));
+    list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 120));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(15, DEMO_PEN_DOWN, 64, 96));
+    list->AddCom(new ComArc(225, DEMO_PEN_DOWN, 128, 96, 10, 1000, 26800));
+    list->AddCom(new ComDebug(0, "HAYATE_41"));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(90, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HAYATE_42"));
+}
+
+void AddHeroineDemo(void *pen, Unk020a9b4cA *list) {
+    list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HIROINE_HIRO_04"));
+    list->AddCom(new ComWait(90, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HIROINE_HIRO_05"));
+    list->AddCom(new ComLinear(10, DEMO_PEN_HIDDEN, 140, 140));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(300, DEMO_PEN_DOWN, 128, 76, 10, 1000, 32000));
+    list->AddCom(new ComDebug(0, "HIROINE_HIRO_06"));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "HIRONE_HIRO_09"));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 245, 180));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HEROINE_HERO_07"));
+    list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 64));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 96, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "HEROINE_HERO_08"));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 128, 32));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+}
+
+void AddDoctor20Demo(void *pen, Unk020a9b4cA *list) {
+    list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_20"));
+    list->AddCom(new ComLinear(120, DEMO_PEN_HIDDEN, 64, 180));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 245, 180));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComDebug(0, "DOCTOR_21"));
+    list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 64));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 96, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 160, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 128, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_22"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 128, 88));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 160, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(60, DEMO_PEN_UP));
+    list->AddCom(new ComDebug(0, "DOCTOR_23"));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 128, 32));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 192, 96));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(20, DEMO_PEN_DOWN, 128, 96, 0, 0, 1024));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 64, 96));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComLinear(10, DEMO_PEN_DOWN, 128, 125));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComDebug(0, "DOCTOR_24"));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 192, 96));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComWait(20, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(30, DEMO_PEN_DOWN, 128, 0, 0, 0, 512));
+    list->AddCom(new ComDebug(0, "DOCTOR_25"));
+    list->AddCom(new ComArc(30, DEMO_PEN_DOWN, 128, 0, 0, 0, 512));
+    list->AddCom(new ComWait(90, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_26"));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 64, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(120, DEMO_PEN_DOWN, 128, 96, 10, 100, 10000));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(120, DEMO_PEN_HIDDEN));
+}
+
+void AddDoctor48Demo(void *pen, Unk020a9b4cA *list) {
+    list->AddCom(new ComLinear(60, DEMO_PEN_HIDDEN, 64, 180));
+    list->AddCom(new ComDebug(0, "DOCTOR_48"));
+    list->AddCom(new ComWait(10, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComWait(50, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 245, 180));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_49"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 128, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(60, DEMO_PEN_UP, 160, 88));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(40, DEMO_PEN_UP, 128, 32));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_50"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 64, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(10, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_51"));
+    list->AddCom(new ComWait(50, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_52"));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(90, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_53"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 32, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComArc(100, DEMO_PEN_DOWN, 96, 96, 20, -200, 10000));
+    list->AddCom(new ComDebug(0, "DOCTOR_54"));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(120, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_55"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 28, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_56"));
+    list->AddCom(new ComLinear(90, DEMO_PEN_DOWN, 60, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_57"));
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 192, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_58"));
+    list->AddCom(new ComWait(180, DEMO_PEN_DOWN));
+    list->AddCom(new ComDebug(0, "DOCTOR_59"));
+    list->AddCom(new ComWait(40, DEMO_PEN_DOWN));
+    list->AddCom(new ComLinear(2, DEMO_PEN_DOWN, 172, 76));
+    list->AddCom(new ComLinear(2, DEMO_PEN_UP, 172, 76));
+    list->AddCom(new ComWait(20, DEMO_PEN_UP));
+    list->AddCom(new ComLinear(30, DEMO_PEN_UP, 192, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComLinear(2, DEMO_PEN_DOWN, 172, 96));
+    list->AddCom(new ComLinear(2, DEMO_PEN_UP, 172, 96));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(240, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_61"));
+    list->AddCom(new ComWait(60, DEMO_PEN_HIDDEN));
+    list->AddCom(new ComDebug(0, "DOCTOR_62"));
+}
 
 void AddTapDemo(void *pen, Unk020a9b4cA *list) {
-    Com *coms[3];
-    coms[0] = new ComLinear(1, DEMO_PEN_HIDDEN, 107, 116);
-    AddComInline(list, &coms[0]);
-    coms[1] = new ComWait(59, DEMO_PEN_UP);
-    AddComInline(list, &coms[1]);
-    coms[2] = new ComWait(60, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[2]);
+    list->AddCom(new ComLinear(1, DEMO_PEN_HIDDEN, 107, 116));
+    list->AddCom(new ComWait(59, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
 }
 
 void AddArcDemo(void *pen, Unk020a9b4cA *list) {
-    Com *coms[3];
-    coms[0] = new ComWait(30, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[0]);
-    coms[1] = new ComArc(40, DEMO_PEN_DOWN, 50, 70, 0, 0, -850);
-    AddComInline(list, &coms[1]);
-    coms[2] = new ComWait(30, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[2]);
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComArc(40, DEMO_PEN_DOWN, 50, 70, 0, 0, -850));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
 }
 
 void AddHoldDemo(void *pen, Unk020a9b4cA *list) {
-    Com *coms[2];
-    coms[0] = new ComLinear(1, DEMO_PEN_DOWN, 104, 25);
-    AddComInline(list, &coms[0]);
-    coms[1] = new ComWait(119, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[1]);
+    list->AddCom(new ComLinear(1, DEMO_PEN_DOWN, 104, 25));
+    list->AddCom(new ComWait(119, DEMO_PEN_DOWN));
 }
 
 void AddTapAndLiftDemo(void *pen, Unk020a9b4cA *list) {
-    Com *coms[4];
-    coms[0] = new ComLinear(30, DEMO_PEN_HIDDEN, 104, 25);
-    AddComInline(list, &coms[0]);
-    coms[1] = new ComWait(30, DEMO_PEN_UP);
-    AddComInline(list, &coms[1]);
-    coms[2] = new ComWait(60, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[2]);
-    coms[3] = new ComWait(30, DEMO_PEN_UP);
-    AddComInline(list, &coms[3]);
+    list->AddCom(new ComLinear(30, DEMO_PEN_HIDDEN, 104, 25));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
+    list->AddCom(new ComWait(60, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
 }
 
 void AddGlideDemo(void *pen, Unk020a9b4cA *list) {
-    Com *coms[4];
-    coms[0] = new ComLinear(1, DEMO_PEN_UP, 104, 25);
-    AddComInline(list, &coms[0]);
-    coms[1] = new ComLinear(59, DEMO_PEN_UP, 54, 100);
-    AddComInline(list, &coms[1]);
-    coms[2] = new ComWait(30, DEMO_PEN_DOWN);
-    AddComInline(list, &coms[2]);
-    coms[3] = new ComWait(30, DEMO_PEN_UP);
-    AddComInline(list, &coms[3]);
+    list->AddCom(new ComLinear(1, DEMO_PEN_UP, 104, 25));
+    list->AddCom(new ComLinear(59, DEMO_PEN_UP, 54, 100));
+    list->AddCom(new ComWait(30, DEMO_PEN_DOWN));
+    list->AddCom(new ComWait(30, DEMO_PEN_UP));
 }

@@ -259,7 +259,7 @@ typedef struct Unk020ea2ec {
 
 s32 func_0208cc4c(void *p, s32 q);
 
-#include "main/code_020aee8c.h"
+#include "main/code_02000dd8.h"
 #include "main/code_020b2624.h"
 #include "main/code_020b7ac8.h"
 
