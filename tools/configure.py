@@ -32,7 +32,6 @@ os.chdir(ROOT)
 # tools/build_wibo.sh builds this upstream commit (53-bit x87 precision for the guest, as on Windows).
 WIBO_VERSION = "g420a75b"
 OBJDIFF_TAG = "v3.8.2"
-DSD_TAG = "v0.12.1"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("version", nargs="?", default=VERSION, choices=VERSIONS)
@@ -64,9 +63,7 @@ have_bios = args.arm7_bios.is_file()
 bios_flag = f"--arm7-bios {args.arm7_bios}" if have_bios else ""
 
 if not args.dsd.is_file():
-    if args.dsd != Path("tools/bin/dsd"):
-        sys.exit(f"{args.dsd} not found")
-    subprocess.run([sys.executable, "tools/download_tool.py", "dsd", DSD_TAG, "--path", str(args.dsd)], check=True)
+    sys.exit(f"{args.dsd} not found; run tools/build_dsd.sh first")
 if WINE == "tools/bin/wibo":
     version = subprocess.run([WINE, "--version"], capture_output=True, text=True).stdout if Path(WINE).is_file() else ""
     if WIBO_VERSION not in version:
