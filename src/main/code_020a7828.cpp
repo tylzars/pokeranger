@@ -24,7 +24,7 @@ void SetupTrialMap(Trial *trial) {
     TrialCommand *command;
     Pokemon *character;
     TrialCommand *next;
-    Unk02001af4 *input;
+    InputState *input;
     InputMgr *inputMgr;
     s32 lineParam;
     s32 i;
@@ -32,7 +32,7 @@ void SetupTrialMap(Trial *trial) {
     s32 j;
     s32 k;
     u32 extraGroupId;
-    Unk02001af4 *otherInput;
+    InputState *otherInput;
     trial->mHasMap = TRUE;
     lineParam = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[trial->mPlayerIndex]].mLineLengthLimit;
     for (i = 0; i < 8; i++) {

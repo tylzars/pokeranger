@@ -1219,7 +1219,7 @@ void UpdatePartyAndPlayFrames(Party *party) {
 }
 
 void SetupStartAtMission1010(GameData *game) {
-    Unk0201800cD nextMission;
+    NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], FALSE);
@@ -1240,7 +1240,7 @@ void SetupStartAtMission1010(GameData *game) {
 }
 
 void SetupStartAtMission1011(GameData *game) {
-    Unk0201800cD nextMission;
+    NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
@@ -1256,7 +1256,7 @@ void SetupStartAtMission1011(GameData *game) {
 }
 
 void SetupStartAtMission1012(GameData *game) {
-    Unk0201800cD nextMission;
+    NewMissionRequest nextMission;
     ClearItemObtained(game->mPlayerRecords + game->mLocalPlayerIndex, 12);
     InitParty(&game->mParties[0], 0);
     SetupStartMembers(&game->mParties[game->mLocalPlayerIndex], TRUE);
@@ -1365,13 +1365,13 @@ void SaveMemberState(PartyMember *member) {
         if (character != NULL) {
             if (member->mKind == 2) {
                 Vec3 *position = character->GetPosition();
-                Unk020175a8B copy;
+                StoredStatusValues copy;
                 member->mData.mRecord.mPlayer.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mPlayer.mPosition.mVec.y = position->y;
                 member->mData.mRecord.mPlayer.mPosition.mVec.z = position->z;
                 member->mData.mRecord.mPlayer.mHeading = character->GetHeading();
                 member->mData.mRecord.mPlayer.mRideKind = character->mRideKind;
-                copy = *(Unk020175a8B *) &character->mStatusValues;
+                copy = *(StoredStatusValues *) &character->mStatusValues;
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[0] = copy.mValues[0];
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[1] = copy.mValues[1];
                 member->mData.mRecord.mPlayer.mStatusValues.mValues[2] = copy.mValues[2];
@@ -3290,7 +3290,7 @@ BOOL IsStampStateSet(GameData *gameData) {
 
 // Resets the game data to begin a mission: progress is kept, the party and mission start over.
 void GameData::SetupForMission(s32 missionId) {
-    Unk02014de0A blank;
+    BlankMemberState blank;
     SaveData *save = new SaveData;
     SaveData *current = GetSaveData(gGameData);
     s32 i;

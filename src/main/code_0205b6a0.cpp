@@ -1405,8 +1405,7 @@ void MapSpecialSeaTide::Update() {
             Party *party = &gGameData->mParties[i];
             s32 point = FindTidePoint(&party->mPosition);
             if (point != -1) {
-                enum SeaTidePoint { Unk0205c1fcA_0 };
-                SeaTidePoint mapId = (SeaTidePoint) mMap->mMapId;
+                EnumInt mapId = (EnumInt) mMap->mMapId;
                 gModeMgr->RequestMapChangeByName(i, mapId,
                                                  gSeaTidePointTable[mTidePoints[point].mRowIndex].mDestPointName, 0x68);
                 break;

@@ -4872,7 +4872,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
         }
         // Cleared, an end requested, or neither.
         case 5: {
-            Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
+            TrialResult *result = gModeMgr->GetTrialResult(mPartyIndex);
             if (result->mCleared != 0) {
                 mStack[++mStackTop] = 1;
             } else if (result->mEndRequested != 0) {
@@ -4897,7 +4897,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 9: {
-            Unk020346f0F *result = gModeMgr->GetTrialResult(mPartyIndex);
+            TrialResult *result = gModeMgr->GetTrialResult(mPartyIndex);
             switch (mStack[mStackTop--]) {
                 case 0:
                     if (result->mKeepsBestResults == 0) {

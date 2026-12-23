@@ -17,15 +17,15 @@ InputMgr *gInputMgr;
 
 #pragma thumb on
 
-u32 GetReleasedKeys(Unk02001af4 *state) {
+u32 GetReleasedKeys(InputState *state) {
     return state->mReleasedKeys;
 }
 
-u16 GetRepeatKeys(Unk02001af4 *state) {
+u16 GetRepeatKeys(InputState *state) {
     return state->mRepeatKeys;
 }
 
-Unk02001af4::Unk02001af4() {
+InputState::InputState() {
     mDisabled = FALSE;
     mKeysDisabled = FALSE;
     mTouchX = 0;
@@ -37,9 +37,9 @@ Unk02001af4::Unk02001af4() {
     mRepeatTimer = 0;
 }
 
-Unk02001af4::~Unk02001af4() {}
+InputState::~InputState() {}
 
-void UpdateInputStateEmpty(Unk02001af4 *state) {
+void UpdateInputStateEmpty(InputState *state) {
     u16 empty[3];
     empty[0] = 0;
     empty[1] = 0;
@@ -47,7 +47,7 @@ void UpdateInputStateEmpty(Unk02001af4 *state) {
     UpdateInputState(state, empty);
 }
 
-void UpdateInputState(Unk02001af4 *state, u16 *input) {
+void UpdateInputState(InputState *state, u16 *input) {
     if (state->mDisabled == 0) {
         state->mTouchX = input[0];
         state->mTouchY = input[1];
@@ -82,7 +82,7 @@ void UpdateInputState(Unk02001af4 *state, u16 *input) {
     }
 }
 
-BOOL IsBit3KeyPressed(Unk02001af4 *state) {
+BOOL IsBit3KeyPressed(InputState *state) {
     u32 hit = GetPressedKeys(state) & GetBit3KeyMask(state);
     if (hit != 0) {
         return TRUE;

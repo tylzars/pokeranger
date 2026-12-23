@@ -3,14 +3,14 @@
 
 #pragma thumb on
 
-struct Unk02004f14A {
+struct UnusedWord {
     u32 v;
-    Unk02004f14A() {}
-    ~Unk02004f14A() {}
+    UnusedWord() {}
+    ~UnusedWord() {}
 };
 
 void SetCondition4Effect(Character *character, int enabled) {
-    Unk02004f14A unused;
+    UnusedWord unused;
     if (enabled) {
         if ((*(const u16 *) &character->mConditionFlags & CONDITION_FLAGS_CONDITION4) <= 0) {
             character->mConditionFlags |= CONDITION_FLAG_CONDITION4_EFFECT;

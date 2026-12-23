@@ -691,12 +691,12 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enab
     ReadFileData(&file, &mFile, 0);
     DC_FlushRange(&mFile, GetFileDataSize(&file));
     LoadDataFileData(&data, &mFile, GetFileDataSize(&file));
-    mStandObjDesc = (Unk020295fcE *) FindDataFileEntry(&data, "standObjDesc");
+    mStandObjDesc = (ObjDescEntry *) FindDataFileEntry(&data, "standObjDesc");
     SetObjDesc(&mObj, (u8 *) mStandObjDesc, 1, 0);
     if ((mObjFlags & 0x20) != 0) {
-        QueueSubObjChars(&mObj, mStandObjDesc->mChars->mData, mStandObjDesc->mChars->mSize);
+        QueueSubObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
     } else {
-        QueueMainObjChars(&mObj, mStandObjDesc->mChars->mData, mStandObjDesc->mChars->mSize);
+        QueueMainObjChars(&mObj, mStandObjDesc->mTextures->mPieces, mStandObjDesc->mTextures->mSize);
     }
     SetObjAnim(&mObj, 0);
     FreeObjMatrix(&mObj);
@@ -705,7 +705,7 @@ void MenuIcon::LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enab
     priorityCopy = priority;
     SetObjPriority(&mObj, priorityCopy);
     SetObjReverseParts(&mObj, 1);
-    MIi_CpuCopy16(mStandObjDesc->mPalette->mData, &mDimPalette, 0x20);
+    MIi_CpuCopy16(mStandObjDesc->mPalette->mColors, &mDimPalette, 0x20);
     // A dimmed copy of the palette, each colour channel at half strength, is used while the icon is turned off.
     for (i = 0; i < 16; i++) {
         u16 color = mDimPalette[i];
@@ -833,13 +833,13 @@ void SetMenuIconEnabled(MenuIcon *icon, u8 enabled) {
             if (enabled == 0) {
                 QueueSubObjPalette(&icon->mObj, icon->mDimPalette, 0x20);
             } else {
-                QueueSubObjPalette(&icon->mObj, icon->mStandObjDesc->mPalette->mData, 0x20);
+                QueueSubObjPalette(&icon->mObj, icon->mStandObjDesc->mPalette->mColors, 0x20);
             }
         } else {
             if (enabled == 0) {
                 QueueMainObjPalette(&icon->mObj, icon->mDimPalette, 0x20);
             } else {
-                QueueMainObjPalette(&icon->mObj, icon->mStandObjDesc->mPalette->mData, 0x20);
+                QueueMainObjPalette(&icon->mObj, icon->mStandObjDesc->mPalette->mColors, 0x20);
             }
         }
     }
@@ -1074,12 +1074,12 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
             mShadowPalette[i] = 0x2529;
         }
         if ((objFlags & 0x20) != 0) {
-            mShadowPaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, (signed char *) this, 16, 32);
+            mShadowPaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, this, 16, 32);
             DC_FlushRange(this, 32);
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) this,
                                mShadowPaletteRef->mEntry->mBlock->mStart, 32);
         } else {
-            mShadowPaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, (signed char *) this, 16, 32);
+            mShadowPaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, this, 16, 32);
             DC_FlushRange(this, 32);
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) this,
                                mShadowPaletteRef->mEntry->mBlock->mStart, 32);
@@ -1090,12 +1090,12 @@ MenuIconGroup::MenuIconGroup(u16 objFlags, s32 iconCount) {
             mWhitePalette[i] = 0x7fff;
         }
         if ((objFlags & 0x20) != 0) {
-            mWhitePaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, (signed char *) mWhitePalette, 16, 32);
+            mWhitePaletteRef = AllocPaletteVram(&gObjSubMgr->mPlttVramMgr, mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) mWhitePalette,
                                mWhitePaletteRef->mEntry->mBlock->mStart, 32);
         } else {
-            mWhitePaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, (signed char *) mWhitePalette, 16, 32);
+            mWhitePaletteRef = AllocPaletteVram(&gObjMainMgr->mPlttVramMgr, mWhitePalette, 16, 32);
             DC_FlushRange(mWhitePalette, 32);
             QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) mWhitePalette,
                                mWhitePaletteRef->mEntry->mBlock->mStart, 32);
@@ -6967,7 +6967,6 @@ void MenuPokemon::PrintDescription() {
 }
 
 void MenuPokemon::UpdateObjPositions() {
-    Unk02082178A entry;
     s32 entryIndex;
     u8 j;
     for (j = 0; j < 3; j++) {
@@ -6978,8 +6977,9 @@ void MenuPokemon::UpdateObjPositions() {
     if (mSpeciesNo != 0) {
         entryIndex = FindZukanPokemonEntry(&mZukanList, mSpeciesNo);
         if (entryIndex != -1) {
-            entry = ((Unk02082178A *) mZukanList.mPokemonEntries)[entryIndex];
-            SetMenuPicturePosition(gMenuMgr, (entry.mUnk_00[5] + 67 - mScrollX) & 0x1ff, entry.mUnk_00[6] + 114);
+            PokemonZukanEntry entry = mZukanList.mPokemonEntries[entryIndex];
+            SetMenuPicturePosition(gMenuMgr, (entry.mPictureOffsetX + 67 - mScrollX) & 0x1ff,
+                                   entry.mPictureOffsetY + 114);
         } else {
             SetMenuPicturePosition(gMenuMgr, (67 - mScrollX) & 0x1ff, 114);
         }
@@ -7594,7 +7594,6 @@ inline void *operator new(unsigned long size, FontData *place) {
 void MenuPokemonTap::UpdateObjPositions() {
     u8 i;
     s32 entryIndex;
-    Unk0207fe9cA entry;
     for (i = 0; i < 3; i++) {
         if (mWazaIconObjs[i] != 0) {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
@@ -7602,8 +7601,8 @@ void MenuPokemonTap::UpdateObjPositions() {
     }
     entryIndex = FindZukanPokemonEntry(&mZukanList, mParams.mNoInKind);
     if (entryIndex != -1) {
-        entry = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[entryIndex];
-        SetMenuPicturePosition(gMenuMgr, (entry.mUnk_00[5] + 67) & 0x1ff, entry.mUnk_00[6] + 114);
+        PokemonZukanEntry entry = mZukanList.mPokemonEntries[entryIndex];
+        SetMenuPicturePosition(gMenuMgr, (entry.mPictureOffsetX + 67) & 0x1ff, entry.mPictureOffsetY + 114);
     } else {
         SetMenuPicturePosition(gMenuMgr, 67, 114);
     }
@@ -7852,7 +7851,6 @@ void MenuPokemonNewEntry::PrintDescription() {
 void MenuPokemonNewEntry::UpdateObjPositions() {
     u8 i;
     s32 entryIndex;
-    Unk0207fe9cA entry;
     for (i = 0; i < 3; i++) {
         if (mWazaIconObjs[i] != 0) {
             SetObjPosition(mWazaIconObjs[i], i * 16 + 194, 88);
@@ -7860,8 +7858,8 @@ void MenuPokemonNewEntry::UpdateObjPositions() {
     }
     entryIndex = FindZukanPokemonEntry(&mZukanList, mParams.mNoInKind);
     if (entryIndex != -1) {
-        entry = ((Unk0207fe9cA *) mZukanList.mPokemonEntries)[entryIndex];
-        SetMenuPicturePosition(gMenuMgr, (entry.mUnk_00[5] + 67) & 0x1ff, entry.mUnk_00[6] + 114);
+        PokemonZukanEntry entry = mZukanList.mPokemonEntries[entryIndex];
+        SetMenuPicturePosition(gMenuMgr, (entry.mPictureOffsetX + 67) & 0x1ff, entry.mPictureOffsetY + 114);
     } else {
         SetMenuPicturePosition(gMenuMgr, 67, 114);
     }
@@ -8096,7 +8094,6 @@ void MenuYakumono::PrintDescription() {
 void MenuYakumono::UpdateObjPositions() {
     s32 i;
     s32 entryIndex;
-    Unk0207e270A entry;
     for (i = 0; i < 3; i++) {
         if (mWazaIconObjs[i] != 0) {
             SetObjPosition(mWazaIconObjs[i], i * 30 + 154, 95);
@@ -8104,8 +8101,8 @@ void MenuYakumono::UpdateObjPositions() {
     }
     entryIndex = FindZukanYakumonoEntry(&mZukanList, mParams.mNoInKind);
     if (entryIndex != -1) {
-        entry = ((Unk0207e270A *) mZukanList.mYakumonoEntries)[entryIndex];
-        SetMenuPicturePosition(gMenuMgr, (entry.mUnk_00[2] + 63) & 0x1ff, entry.mUnk_00[3] + 106);
+        YakumonoZukanEntry entry = mZukanList.mYakumonoEntries[entryIndex];
+        SetMenuPicturePosition(gMenuMgr, (entry.mPictureOffsetX + 63) & 0x1ff, entry.mPictureOffsetY + 106);
     } else {
         SetMenuPicturePosition(gMenuMgr, 63, 106);
     }

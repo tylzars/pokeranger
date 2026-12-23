@@ -213,9 +213,9 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     s32 precision;
     u8 conversion;
     u8 alternate;
-    Unk020d4738 request;
+    DigitOptions request;
     FmtSpec expSpec;
-    Unk020d4618 number;
+    FormattedDigits number;
     u8 *text;
     u8 *bytes;
     u8 swapped;
@@ -347,7 +347,7 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
 }
 
 // Rounds the digits to the given count, halves to even
-void RoundDecimal(Unk020d4618 *number, s32 keep) {
+void RoundDecimal(FormattedDigits *number, s32 keep) {
     u8 *cursor;
     u8 *first;
     u8 *tail;
@@ -412,8 +412,8 @@ void RoundDecimal(Unk020d4618 *number, s32 keep) {
 
 // Writes a double for the e, f and g conversions, backwards from the end of the buffer.
 u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
-    Unk020d4738 request;
-    Unk020d4618 number;
+    DigitOptions request;
+    FormattedDigits number;
     u8 *text;
     s32 conversion;
     s32 precision;

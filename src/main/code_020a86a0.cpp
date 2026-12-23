@@ -20,10 +20,10 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     s32 slot;
     Map *map;
     InputMgr *input;
-    Unk02001af4 *keys;
-    Unk02001af4 *onKeys;
-    Unk02001af4 *offKeys;
-    Unk02001af4 *enabledKeys;
+    InputState *keys;
+    InputState *onKeys;
+    InputState *offKeys;
+    InputState *enabledKeys;
     switch (command->mKind) {
         case 3:
             trial->mStartPending = TRUE;

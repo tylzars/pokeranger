@@ -47,8 +47,9 @@ BOOL GetLineHeadScreenPos(CaptureLine *line, s32 *screenPos);
 
 struct HitArea;
 
-struct Unk02022808D {
-    /* 0x0 */ s32 mUnk_00[4];
+// Left x, left y, right x and right y of the line at one point.
+struct LineEdge {
+    /* 0x0 */ s32 mCoords[4];
 };
 
 struct QueuedLineType {
@@ -68,7 +69,7 @@ struct LinePoint {
             /* 0x02 */ s16 mSignedY;
         };
     };
-    /* 0x04 */ Unk02022808D mEdge;
+    /* 0x04 */ LineEdge mEdge;
     /* 0x14 */ s32 mLength;
 };
 
@@ -178,8 +179,8 @@ public:
     /* 0x2bc */ ObjDescEntry *mHideDesc;
 };
 
-struct Unk02022808O : Vec3 {
-    Unk02022808O(s32 a, s32 b, s32 c) {
+struct InitializedVec3 : Vec3 {
+    InitializedVec3(s32 a, s32 b, s32 c) {
         SetVec(this, a, b, c);
     }
 };
@@ -198,7 +199,7 @@ struct CaptureLine {
     /* 0x0004 */ HSN::CameraStd mCamera;
     /* 0x0048 */ void *mLineDat;
     /* 0x004c */ ObjDescEntry *mTypeDescs[18];
-    /* 0x0094 */ Unk020b63a0C mTextures[19];
+    /* 0x0094 */ FadeTexture mTextures[19];
     /* 0x0178 */ MapFgmHandle mFgmHandles[4];
     /* 0x01f8 */ FlyingEffectSet mFlyingEffects;
     /* 0x0400 */ LinePoint mPoints[128];
@@ -223,8 +224,8 @@ struct CaptureLine {
     /* 0x4c94 */ s32 mHitStrength;
     /* 0x4c98 */ s32 mFlashTimer;
     /* 0x4c9c */ s32 mNoHitTimer;
-    /* 0x4ca0 */ Unk02022808O mHitScreenPos;
-    /* 0x4cac */ Unk02022808O mHitMapPos;
+    /* 0x4ca0 */ InitializedVec3 mHitScreenPos;
+    /* 0x4cac */ InitializedVec3 mHitMapPos;
     /* 0x4cb8 */ LineCharacter mLoopedCharacters[10];
     /* 0x4d30 */ LineCharacter mRepeatLoopCharacters[10];
     /* 0x4da8 */ u8 mNeedsAllAtOnce;
@@ -234,13 +235,13 @@ struct CaptureLine {
     /* 0x4db4 */ s64 mTotalLength;
     /* 0x4dbc */ s32 mParticleSearchStartIndex;
     /* 0x4dc0 */ LineParticle mParticles[128];
-    /* 0x55c0 */ Unk02022808O mTailPos;
+    /* 0x55c0 */ InitializedVec3 mTailPos;
     /* 0x55cc */ Anchor mAnchor;
     /* 0x5888 */ LineFlash mLineFlash;
     /* 0x5b48 */ CaptureNumberMgr mNumberMgr;
     /* 0xdd48 */ s32 mUnk_dd48;
     /* 0xdd4c */ s32 mUnk_dd4c;
-    /* 0xdd50 */ Unk02022808O mLastEffectPos;
+    /* 0xdd50 */ InitializedVec3 mLastEffectPos;
     /* 0xdd5c */ s32 mUnk_dd5c;
     /* 0xdd60 */ GhostEffect mGhostEffects[4];
 // Members named after a line type: kusa grass, jimen ground, doku poison, hikou flying, musi bug, iwa rock, honoo

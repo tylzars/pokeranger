@@ -27,14 +27,14 @@ void SetMessageHighlightColor(MessageScript *runner) {
     SetMsgWindowTextColors(runner->mWindow, textColor, textColor + 1, 15);
 }
 
-static inline BOOL IsTouchOrKeyHeld(Unk02001af4 *input) {
+static inline BOOL IsTouchOrKeyHeld(InputState *input) {
     if ((GetHeldKeys(input) & GetTouchOrKeyMask(input)) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsTouchOrKeyPressed(Unk02001af4 *input) {
+static inline BOOL IsTouchOrKeyPressed(InputState *input) {
     if ((GetPressedKeys(input) & GetTouchOrKeyMask(input)) != 0) {
         return TRUE;
     }

@@ -104,7 +104,7 @@ PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr) {
 #pragma thumb off
 
 // Returns a new reference to a palette in video memory, reusing one with the same colours if loaded.
-PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size) {
+PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, void *data, s32 colorCount, u32 size) {
     PaletteVramEntry *entry;
     BOOL isExt = FALSE;
     HeapBlock *node;
@@ -122,12 +122,12 @@ PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32
     if (data != NULL) {
         entry = (isExt != 0) ? (mgr->mFirstExtEntry) : (mgr->mFirstEntry);
         for (; entry != NULL; entry = entry->mNext) {
-            other = entry->mData;
+            other = (signed char *) entry->mData;
             if (other == data) {
                 break;
             }
             if (other != NULL && entry->mSize == size) {
-                wanted = data;
+                wanted = (signed char *) data;
                 for (i = 0; i < size; i++) {
                     if (*(other++) != *(wanted++)) {
                         break;

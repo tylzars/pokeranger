@@ -2,6 +2,7 @@
 #include "main/code_020295fc.h"
 #include "main/code_020b20e8.h"
 #include "types.h"
+#include "main/screen_point.h"
 #include "main/code_02095940.h"
 #include "main/code_0201f8d4.h"
 #include "main/code_02095d48.h"
@@ -81,7 +82,7 @@ class MenuMiniMapFirst;
 class MenuMiniMapBase;
 class MenuMiniMapNormal;
 struct MenuIconSet;
-struct Unk020295fcE;
+struct ObjDescEntry;
 class MenuMissionQuestBase;
 class MenuMission;
 struct FontTableRow;
@@ -104,21 +105,18 @@ class MenuPokemonBase;
 class MenuSetUp;
 struct ZukanSortRow;
 class MenuFile;
-struct Unk0207e270A;
 struct MenuYakumonoWazaKinds;
-struct Unk0207fe9cA;
 class MenuYakumono;
 class MenuPokemonNewEntry;
-struct Unk02082178A;
 struct MapIconPosition;
 class MenuPlayerNoMenu;
 struct MenuCaptureColor;
 struct ClearCheckerRow;
-struct Unk02001af4;
+struct InputState;
 struct InputMgr;
 class HeapReuseFreedScope;
 
-typedef TouchObj UnkStruct_0208fffc;
+typedef TouchObj TouchObj;
 
 #define TOUCH_AREA_AT_OBJ 1
 #define TOUCH_AREA_ON_SCREEN 2
@@ -278,7 +276,7 @@ extern s32 gMenuKeysEnabled;
 
 class TouchShadowObj : public Obj {
 public:
-    TouchShadowObj(UnkStruct_0208fffc &a) : Obj(a) {
+    TouchShadowObj(TouchObj &a) : Obj(a) {
         mTouchObj = NULL;
         mOffsetX = 2;
         mOffsetY = 2;
@@ -299,7 +297,7 @@ public:
         return ::operator new(a);
     }
 
-    /* 4c */ UnkStruct_0208fffc *mTouchObj;
+    /* 4c */ TouchObj *mTouchObj;
     /* 50 */ s16 mOffsetX;
     /* 52 */ s16 mOffsetY;
 };
@@ -953,7 +951,7 @@ public:
     void ReleaseIcon();
     void LoadIcon(s32 kind, signed char paletteRow, s32 hasShadow, u8 enabled, u8 priority);
 
-    /* 000 */ Unk020295fcE *mStandObjDesc;
+    /* 000 */ ObjDescEntry *mStandObjDesc;
     /* 004 */ u8 mFile[0xc00];
     /* c04 */ u16 mDimPalette[16];
     /* c24 */ TouchObj mObj;
@@ -1754,16 +1752,8 @@ public:
 
 s32 GetPokemonBaseIconInput(MenuPokemonBase *menu, u16 x, u16 y);
 
-struct Unk0207e270A {
-    /* 00 */ s16 mUnk_00[4];
-};
-
 struct MenuYakumonoWazaKinds {
     /* 00 */ u8 mWazaKinds[4];
-};
-
-struct Unk0207fe9cA {
-    /* 00 */ s16 mUnk_00[7];
 };
 
 s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y);
@@ -1844,10 +1834,6 @@ public:
     /* 1c */ void *mFile;
     /* 20 */ Obj *mDigitObjs[5];
     /* 34 */ u32 mShownTime;
-};
-
-struct Unk02082178A {
-    /* 00 */ s16 mUnk_00[7];
 };
 
 class CaptureExpWinObj : public CaptureWinObj {
@@ -2072,9 +2058,9 @@ void PrintClearCheckerTitle(MenuClearChecker *menu);
 void LoadClearCheckerBg(MenuClearChecker *menu);
 void LoadClearCheckerIcons(MenuClearChecker *owner);
 
-struct Unk02001af4 {
-    Unk02001af4();
-    ~Unk02001af4();
+struct InputState {
+    InputState();
+    ~InputState();
 
     /* 0x0 */ u8 mDisabled;
     /* 0x1 */ u8 mKeysDisabled;
@@ -2086,19 +2072,19 @@ struct Unk02001af4 {
     /* 0xc */ u16 mRepeatKeys;
     /* 0xe */ u8 pad_0e[0x2];
     /* 0x10 */ s32 mRepeatTimer;
-    /* 0x14 */ Unk020346f0D mTouchPos;
+    /* 0x14 */ ScreenPoint mTouchPos;
 };
 
 struct InputMgr {
     InputMgr();
     ~InputMgr();
 
-    /* 00 */ Unk02001af4 mUnk_00;
-    /* 1c */ Unk02001af4 mInput;
-    /* 38 */ Unk02001af4 mDirectInput;
-    /* 54 */ Unk02001af4 mCaptureLineInput;
-    /* 70 */ Unk02001af4 mPlayerTouchInputs[1];
-    /* 8c */ Unk02001af4 mPlayerPadInputs[1];
+    /* 00 */ InputState mUnk_00;
+    /* 1c */ InputState mInput;
+    /* 38 */ InputState mDirectInput;
+    /* 54 */ InputState mCaptureLineInput;
+    /* 70 */ InputState mPlayerTouchInputs[1];
+    /* 8c */ InputState mPlayerPadInputs[1];
     /* a8 */ s32 mRepeatDelayFrameCount;
     /* ac */ s32 mRepeatIntervalFrameCount;
     /* b0 */ u8 mUseDemoPen;

@@ -354,7 +354,7 @@ EffectMgr::EffectMgr(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAr
     } else {
         mRandom = new SeededRandomState();
     }
-    data_020f46b8.mUnk_00 = 0;
+    gEffectMgrState.mUnk_00 = 0;
 }
 
 EffectMgr::~EffectMgr() {
@@ -423,4 +423,4 @@ void DrawParticleEffects(EffectMgr *mgr, s32 tint) {
     DrawParticlePolygonEffects(gPolygonEffectMgr);
 }
 
-Unk020f46b8 data_020f46b8;
+EffectMgrState gEffectMgrState;

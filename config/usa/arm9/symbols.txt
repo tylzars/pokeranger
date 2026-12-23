@@ -90,23 +90,23 @@ _Z12StartDemoPenP8InputMgri kind:function(thumb,size=0x1a) addr:0x02001870
 _Z17SetDemoPenEnabledP8InputMgri kind:function(thumb,size=0x68) addr:0x0200188c
 _ZN8InputMgrD1Ev kind:function(thumb,size=0x6c) addr:0x020018f4
 _ZN8InputMgrC1Ev kind:function(thumb,size=0xa4) addr:0x02001960
-_Z16IsBit3KeyPressedP11Unk02001af4 kind:function(thumb,size=0x22) addr:0x02001a04
-_Z16UpdateInputStateP11Unk02001af4Pt kind:function(thumb,size=0x90) addr:0x02001a28
-_Z21UpdateInputStateEmptyP11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001ab8
-_ZN11Unk02001af4D1Ev kind:function(thumb,size=0x2) addr:0x02001ad0
-_ZN11Unk02001af4C1Ev kind:function(thumb,size=0x16) addr:0x02001ad4
-_Z13GetRepeatKeysP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001aec
-_Z15GetReleasedKeysP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001af0
-_Z14GetPressedKeysP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001af4
-_Z11GetHeldKeysP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001af8
-_Z21GetCyanOutlineKeyMaskP11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001afc
-_Z14GetBit3KeyMaskP11Unk02001af4 kind:function(thumb,size=0x4) addr:0x02001b18
-_Z15GetRightKeyMaskP11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001b1c
-_Z14GetLeftKeyMaskP11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001b34
-_Z14GetDownKeyMaskP11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001b50
-_Z12GetUpKeyMaskP11Unk02001af4 kind:function(thumb,size=0x1c) addr:0x02001b68
-_Z17GetTouchOrKeyMaskP11Unk02001af4 kind:function(thumb,size=0x20) addr:0x02001b84
-_Z25GetTouchSubstituteKeyMaskP11Unk02001af4 kind:function(thumb,size=0x18) addr:0x02001ba4
+_Z16IsBit3KeyPressedP10InputState kind:function(thumb,size=0x22) addr:0x02001a04
+_Z16UpdateInputStateP10InputStatePt kind:function(thumb,size=0x90) addr:0x02001a28
+_Z21UpdateInputStateEmptyP10InputState kind:function(thumb,size=0x18) addr:0x02001ab8
+_ZN10InputStateD1Ev kind:function(thumb,size=0x2) addr:0x02001ad0
+_ZN10InputStateC1Ev kind:function(thumb,size=0x16) addr:0x02001ad4
+_Z13GetRepeatKeysP10InputState kind:function(thumb,size=0x4) addr:0x02001aec
+_Z15GetReleasedKeysP10InputState kind:function(thumb,size=0x4) addr:0x02001af0
+_Z14GetPressedKeysP10InputState kind:function(thumb,size=0x4) addr:0x02001af4
+_Z11GetHeldKeysP10InputState kind:function(thumb,size=0x4) addr:0x02001af8
+_Z21GetCyanOutlineKeyMaskP10InputState kind:function(thumb,size=0x1c) addr:0x02001afc
+_Z14GetBit3KeyMaskP10InputState kind:function(thumb,size=0x4) addr:0x02001b18
+_Z15GetRightKeyMaskP10InputState kind:function(thumb,size=0x18) addr:0x02001b1c
+_Z14GetLeftKeyMaskP10InputState kind:function(thumb,size=0x1c) addr:0x02001b34
+_Z14GetDownKeyMaskP10InputState kind:function(thumb,size=0x18) addr:0x02001b50
+_Z12GetUpKeyMaskP10InputState kind:function(thumb,size=0x1c) addr:0x02001b68
+_Z17GetTouchOrKeyMaskP10InputState kind:function(thumb,size=0x20) addr:0x02001b84
+_Z25GetTouchSubstituteKeyMaskP10InputState kind:function(thumb,size=0x18) addr:0x02001ba4
 _ZN11SaveFileMgr15FindSaveRequestEv kind:function(thumb,size=0x2e) addr:0x02001bbc
 _ZN11SaveFileMgr14AddSaveRequestEPvjPKci kind:function(thumb,size=0x48) addr:0x02001bec
 _ZN11SaveFileMgr17ClearSaveRequestsEv kind:function(thumb,size=0x1c) addr:0x02001c34
@@ -273,7 +273,7 @@ _ZN14WhiteColorFadeD1Ev kind:function(thumb,size=0x2) addr:0x02003a78
 _ZN12CharacterMgrD0Ev kind:function(thumb,size=0x5c) addr:0x02003a7c
 _ZN12CharacterMgrD1Ev kind:function(thumb,size=0x58) addr:0x02003ad8
 _ZN12CharacterMgrC1Ej kind:function(thumb,size=0x158) addr:0x02003b30
-_Z18DeleteControlClearP12Unk02003260B kind:function(thumb,size=0x18) addr:0x02003c88
+_Z18DeleteControlClearP11ControlSlot kind:function(thumb,size=0x18) addr:0x02003c88
 _ZN22ClearedCharacterHandleC1Ev kind:function(thumb,size=0x6) addr:0x02003ca0
 _Z20DeleteCharacterClearP9Character kind:function(thumb,size=0x38) addr:0x02003ca8
 _Z27GetCharacterControlScriptIdP9Character kind:function(thumb,size=0x20) addr:0x02003ce0
@@ -947,7 +947,7 @@ _ZN8ModeBase17StartScriptThreadEiiP9Character kind:function(thumb,size=0x2) addr
 _Z16DirectionToAnglei kind:function(thumb,size=0x30) addr:0x0201c66c
 _Z16SaveMissionStateP12MissionStateP8SaveData kind:function(thumb,size=0xc4) addr:0x0201c69c
 _Z19ReleaseMissionStateP12MissionState kind:function(thumb,size=0x2c) addr:0x0201c760
-_Z16InitMissionStateP12MissionStateP12Unk0201800cDP8SaveData kind:function(thumb,size=0x1dc) addr:0x0201c78c
+_Z16InitMissionStateP12MissionStateP14MissionRequestP8SaveData kind:function(thumb,size=0x1dc) addr:0x0201c78c
 _Z18FreeSubRegionBlockP15RegionAllocatorPP9HeapBlock kind:function(thumb,size=0x8) addr:0x0201c968
 _Z19FreeMainRegionBlockP15RegionAllocatorPP9HeapBlock kind:function(thumb,size=0x8) addr:0x0201c970
 _Z15FreeRegionBlockP15RegionAllocatorPP9HeapBlock kind:function(thumb,size=0x30) addr:0x0201c978
@@ -2158,7 +2158,7 @@ _ZN11TPTargetMgr15SetDragEndPointEiP4Vec3 kind:function(arm,size=0x4) addr:0x020
 _ZN11TPTargetMgr8DrawDragEi kind:function(arm,size=0x4) addr:0x02045a20
 _ZN11TPTargetMgr19NopAfterPlayerTouchEi kind:function(arm,size=0x4) addr:0x02045a24
 _ZN11TPTargetMgr13SetDragHiddenEih kind:function(arm,size=0x4) addr:0x02045a28
-_ZN11TPTargetMgr14OnTouchPressedEiP12Unk020346f0DP8TPTarget kind:function(arm,size=0x8) addr:0x02045a2c
+_ZN11TPTargetMgr14OnTouchPressedEiP11ScreenPointP8TPTarget kind:function(arm,size=0x8) addr:0x02045a2c
 _ZN11TPTargetMgr15OnTouchReleasedEiP8TPTarget kind:function(arm,size=0x8) addr:0x02045a34
 _ZN11TPTargetMgr11OnTouchDownEiP8TPTarget kind:function(arm,size=0x8) addr:0x02045a3c
 _Z14UnlinkTPTargetP11TPTargetMgrP8TPTarget kind:function(arm,size=0x34) addr:0x02045a44
@@ -2173,11 +2173,11 @@ _Z14SetDragEnabledR11TPTargetMgrih kind:function(arm,size=0x34) addr:0x02045b18
 _Z13DrawTouchDragR11TPTargetMgr kind:function(arm,size=0x30) addr:0x02045b4c
 _Z11UpdateTouchR11TPTargetMgr kind:function(arm,size=0x44) addr:0x02045b7c
 _ZN11TPTargetMgr17UpdatePlayerTouchEi kind:function(arm,size=0x524) addr:0x02045bc0
-_Z13DispatchTouchP11TPTargetMgriP12Unk020346f0Djjjhh kind:function(arm,size=0x434) addr:0x020460e4
+_Z13DispatchTouchP11TPTargetMgriP11ScreenPointjjjhh kind:function(arm,size=0x434) addr:0x020460e4
 _Z20IsPlayerTouchAllowedP11TPTargetMgri kind:function(arm,size=0x9c) addr:0x02046518
 _Z23IsPlayerMenuOpenAllowedP11TPTargetMgri kind:function(arm,size=0x84) addr:0x020465b4
-_Z19GetScreenPointAheadiP12Unk020346f0Di kind:function(arm,size=0x2b8) addr:0x02046638
-_Z17FindTouchedObjectP11TPTargetMgrP12Unk020346f0Diihh kind:function(arm,size=0x268) addr:0x020468f0
+_Z19GetScreenPointAheadiP11ScreenPointi kind:function(arm,size=0x2b8) addr:0x02046638
+_Z17FindTouchedObjectP11TPTargetMgrP11ScreenPointiihh kind:function(arm,size=0x268) addr:0x020468f0
 _ZN11TPTargetMgrD2Ev kind:function(arm,size=0x44) addr:0x02046b58
 _ZN16PlayerTouchStateD1Ev kind:function(arm,size=0x4) addr:0x02046b9c weak
 _ZN11TPTargetMgrD0Ev kind:function(arm,size=0x4c) addr:0x02046ba0
@@ -4186,7 +4186,7 @@ _Z23LinkExtPaletteVramEntryP18ObjPlttVramMgrBaseP16PaletteVramEntry kind:functio
 _Z22UnlinkPaletteVramEntryP18ObjPlttVramMgrBaseP16PaletteVramEntry kind:function(arm,size=0x34) addr:0x02095da0
 _Z20LinkPaletteVramEntryP18ObjPlttVramMgrBaseP16PaletteVramEntry kind:function(arm,size=0x24) addr:0x02095dd4
 _Z20FreePaletteVramEntryP18ObjPlttVramMgrBaseP16PaletteVramEntry kind:function(arm,size=0x44) addr:0x02095df8
-_Z16AllocPaletteVramP18ObjPlttVramMgrBasePaij kind:function(arm,size=0x1b8) addr:0x02095e3c
+_Z16AllocPaletteVramP18ObjPlttVramMgrBasePvij kind:function(arm,size=0x1b8) addr:0x02095e3c
 _Z22FindFreePaletteVramRefP18ObjPlttVramMgrBase kind:function(arm,size=0x38) addr:0x02095ff4
 _Z24FindFreePaletteVramEntryP18ObjPlttVramMgrBase kind:function(arm,size=0x38) addr:0x0209602c
 _ZN18ObjPlttVramMgrBaseC2Ev kind:function(arm,size=0x158) addr:0x02096064
@@ -6050,7 +6050,7 @@ FormatPutBuffer kind:function(arm,size=0x4c) addr:0x020d36c0
 FormatPutFwrite kind:function(arm,size=0x34) addr:0x020d370c
 _Z14FormatToWriterPFiPvPhiES_S0_S0_ kind:function(arm,size=0x880) addr:0x020d3740
 _Z12FormatDoubledPh7FmtSpec kind:function(arm,size=0x658) addr:0x020d3fc0
-_Z12RoundDecimalP11Unk020d4618i kind:function(arm,size=0x120) addr:0x020d4618
+_Z12RoundDecimalP15FormattedDigitsi kind:function(arm,size=0x120) addr:0x020d4618
 _Z15FormatHexDoubledPh7FmtSpec kind:function(arm,size=0x3c0) addr:0x020d4738
 _Z14FormatLongLongxPh7FmtSpec kind:function(arm,size=0x2e8) addr:0x020d4af8
 _Z13FormatIntegeriPh7FmtSpec kind:function(arm,size=0x264) addr:0x020d4de0
@@ -8677,7 +8677,7 @@ gLineScrollLayers kind:bss addr:0x020f4590
 data_020f4598 kind:bss addr:0x020f4598
 gPolygonEffectMgr kind:bss addr:0x020f46b0
 gEffectCsvTables kind:bss addr:0x020f46b4
-data_020f46b8 kind:bss addr:0x020f46b8
+gEffectMgrState kind:bss addr:0x020f46b8
 data_020f470c kind:bss addr:0x020f470c
 gEffectColorAnimPool kind:bss addr:0x020f4718
 gEffectSequencePool kind:bss addr:0x020f471c
@@ -8717,7 +8717,7 @@ gCompressionHeader kind:bss addr:0x020f4fec
 gMicrophone kind:bss addr:0x020f4ff0
 gMicBufferFullCount kind:bss addr:0x020f4ff4
 gExceptionCallback kind:bss addr:0x020f4ff8 local
-data_020f4ffc kind:bss addr:0x020f4ffc local
+gExceptionContextWord kind:bss addr:0x020f4ffc local
 gExceptionHandler kind:bss addr:0x020f5000 local
 gTextureVramMgr kind:bss addr:0x020f5004
 gCallQueue kind:bss addr:0x020f5008

@@ -26,9 +26,9 @@ void InitVramRef(VramRef *ref, HeapBlock *block);
 
 BOOL AllocTextureVram(TextureVram *handle, u32 textureSize, u32 paletteSize);
 
-struct Unk020b63a0C : TextureVram {
-    Unk020b63a0C();
-    ~Unk020b63a0C();
+struct FadeTexture : TextureVram {
+    FadeTexture();
+    ~FadeTexture();
 };
 
 u32 GetVramPaletteOffset(TextureVram *handle);

@@ -644,7 +644,7 @@ static inline void SetStaffrollEndPointer(void **slot, StaffrollEndRef ref) {
     }
 }
 
-static inline void EnableStaffrollInput(Unk02001af4 *input) {
+static inline void EnableStaffrollInput(InputState *input) {
     input->mDisabled = 0;
     input->mKeysDisabled = input->mDisabled;
 }
@@ -959,7 +959,7 @@ ModeStaffroll::~ModeStaffroll() {
 
 // Runs the staff roll: music, scroll, the letters' answer to input, then the fade out.
 FactoryBase *ModeStaffroll::UpdateMode() {
-    Unk02001af4 *input;
+    InputState *input;
     s32 scrollY;
     s32 loudness;
     s32 touchX;

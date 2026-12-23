@@ -23,7 +23,7 @@ typedef struct PaletteVramEntry {
     /* 06 */ u8 pad_06[0x2];
     /* 08 */ s32 mSize;
     /* 0c */ u32 mRefCount;
-    /* 10 */ signed char *mData;
+    /* 10 */ void *mData;
     /* 14 */ ObjPlttVramMgrBase *mMgr;
     /* 18 */ struct PaletteVramEntry *mPrev;
     /* 1c */ struct PaletteVramEntry *mNext;
@@ -43,7 +43,7 @@ PaletteVramRef *FindFreePaletteVramRef(ObjPlttVramMgrBase *mgr);
 PaletteVramEntry *FindFreePaletteVramEntry(ObjPlttVramMgrBase *mgr);
 
 void FreePaletteVramEntry(ObjPlttVramMgrBase *mgr, PaletteVramEntry *entry);
-PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, signed char *data, s32 colorCount, u32 size);
+PaletteVramRef *AllocPaletteVram(ObjPlttVramMgrBase *mgr, void *data, s32 colorCount, u32 size);
 
 class ObjPlttVramMgrBase {
 public:

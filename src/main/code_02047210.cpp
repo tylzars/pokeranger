@@ -452,20 +452,20 @@ Map::Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 
     indexOrCount = gMapMgr->mEventCount;
     if (indexOrCount > 0) {
         s32 mapEventCount = 0;
-        Unk02003260Q *allEvents = gMapMgr->mEvents;
+        MapEvent *allEvents = gMapMgr->mEvents;
         for (s32 j = 0; j < indexOrCount; j++) {
-            Unk02003260Q *event = &allEvents[j];
+            MapEvent *event = &allEvents[j];
             if (event->mMapId == mMapId) {
                 mapEventCount++;
             }
         }
         if (mapEventCount > 0) {
             s32 eventIndex = 0;
-            Unk02003260Q *mapEvents = (Unk02003260Q *) AllocBlock(mapEventCount * 0x58);
+            MapEvent *mapEvents = (MapEvent *) AllocBlock(mapEventCount * 0x58);
             for (s32 j = 0; j < indexOrCount; j++) {
-                Unk02003260Q *sourceEvent = &allEvents[j];
+                MapEvent *sourceEvent = &allEvents[j];
                 if (sourceEvent->mMapId == mMapId) {
-                    Unk02003260Q *destEvent = &mapEvents[eventIndex];
+                    MapEvent *destEvent = &mapEvents[eventIndex];
                     destEvent->mEventId = sourceEvent->mEventId;
                     destEvent->mMapId = sourceEvent->mMapId;
                     destEvent->mKind = sourceEvent->mKind;
@@ -1579,9 +1579,9 @@ MapSnatch::MapSnatch(MapCreateParams *params)
 
 MapSnatch::~MapSnatch() {
     reg_G2_BG3CNT &= ~0x40;
-    Unk02001af4 *captureLineInput = &gInputMgr->mCaptureLineInput;
+    InputState *captureLineInput = &gInputMgr->mCaptureLineInput;
     captureLineInput->mKeysDisabled = captureLineInput->mDisabled = 0;
-    Unk02001af4 *input = &gInputMgr->mInput;
+    InputState *input = &gInputMgr->mInput;
     input->mKeysDisabled = input->mDisabled = 0;
     CaptureLine *captureLine = mCaptureLine;
     if (captureLine != 0) {
@@ -2244,7 +2244,7 @@ void DismissUnlinedPokemon(MapSnatch *mapSnatch) {
 void FinishShakeEvent(MapSnatch *mapSnatch) {
     mapSnatch->mStep = 0;
     InputMgr *inputMgr = gInputMgr;
-    Unk02001af4 *input;
+    InputState *input;
     inputMgr->mCaptureLineInput.mDisabled = 0;
     input = &inputMgr->mCaptureLineInput;
     input->mKeysDisabled = input->mDisabled;
@@ -4388,7 +4388,7 @@ void MapMgr::LoadMapCsv() {
     u8 *sectionStart = FindDataFileEntry(&dataFile, "mapeventlist");
     u8 *sectionEnd = FindDataFileEntry(&dataFile, "mapeventlistend");
     if (sectionStart != NULL && sectionEnd != NULL) {
-        mEvents = (Unk02003260Q *) sectionStart;
+        mEvents = (MapEvent *) sectionStart;
         mEventCount = (sectionEnd - sectionStart) / 0x58;
     } else {
         mEvents = NULL;

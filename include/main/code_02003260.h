@@ -546,7 +546,7 @@ public:
     /* 7fd */ u8 mUnk_7fd[0x123];
 };
 
-struct Unk02003260B {
+struct ControlSlot {
     virtual void vfunc_00();
     virtual void vfunc_04();
     virtual void vfunc_08();
@@ -564,7 +564,7 @@ struct CharacterMgr {
 
     /* 0x0004 */ u32 mCharacterCount;
     /* 0x0008 */ Player *mCharacters;
-    /* 0x000c */ Unk02003260B *mControls;
+    /* 0x000c */ ControlSlot *mControls;
     /* 0x0010 */ ClearedCharacterHandle *mCharacterHandles;
     /* 0x0014 */ ClearedCharacterHandle *mIdCacheHandles;
     /* 0x0018 */ s32 mIdCacheIndex;
@@ -654,7 +654,7 @@ struct TwelveWords {
     /* 0x00 */ s32 mWords[12];
 };
 
-struct Unk02003260Q {
+struct MapEvent {
     /* 0x00 */ s32 mEventId;
     /* 0x04 */ u16 mMapId;
     /* 0x06 */ u16 mKind;
@@ -691,7 +691,7 @@ s32 FindKind2Character(CharacterMgr *mgr, u32 characterId);
 s32 SpawnKind2Character(CharacterMgr *mgr, u32 characterId, Vec3 *position);
 Character *FindCharacter(CharacterMgr *mgr, u32 characterId);
 s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character);
-Unk02003260B *FindFreeControl(CharacterMgr *mgr);
+ControlSlot *FindFreeControl(CharacterMgr *mgr);
 inline void *operator new(unsigned long a, CharacterMgr *b) {
     return FindFreeControl(b);
 }
@@ -701,7 +701,7 @@ void UpdateCharacters(CharacterMgr *mgr, MapCamera *views, s32 viewCount);
 void UnlinkCharacter(CharacterMgr *mgr, Character *character);
 void AddFreeCharacter(CharacterMgr *mgr, Character *character);
 void AddActiveCharacter(CharacterMgr *mgr, Character *character);
-void DeleteControlClear(Unk02003260B *control);
+void DeleteControlClear(ControlSlot *control);
 
 Character *DeleteCharacterClear(Character *character);
 s32 GetCharacterControlScriptId(Character *character);

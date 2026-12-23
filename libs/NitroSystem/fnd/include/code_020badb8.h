@@ -7,14 +7,6 @@
 extern "C" {
 #endif
 
-typedef struct Unk020bbe90 {
-    s32 mUnk_00;
-    BigNumber mUnk_04[12];
-    u8 mUnk_f4[20];
-    s32 mUnk_108;
-    s32 mUnk_10c;
-} Unk020bbe90;
-
 s32 BigNumberSubWord(BigNumber *number, u32 value);
 s32 BigNumberAddWord(BigNumber *number, u32 value);
 s32 BigNumberShiftRight(BigNumber *dest, BigNumber *source, s32 shift);
@@ -33,9 +25,9 @@ s32 BigNumberSetWord(BigNumber *number, u32 value);
 void BigNumberWipe(BigNumber *number);
 BigNumber *BigNumberCopy(BigNumber *dest, BigNumber *source);
 BigNumber *BigNumberReserve(BigNumber *number, s32 wordTotal);
-void BigNumberPoolFree(Unk020bbe90 *pool);
-void BigNumberPoolInit(Unk020bbe90 *pool);
-Unk020bbe90 *BigNumberPoolCreate(void);
+void BigNumberPoolFree(BigNumberPool *pool);
+void BigNumberPoolInit(BigNumberPool *pool);
+BigNumberPool *BigNumberPoolCreate(void);
 BigNumber *BigNumberCreate(void);
 void BigNumberInit(BigNumber *number);
 void BigNumberTrim(BigNumber *number);

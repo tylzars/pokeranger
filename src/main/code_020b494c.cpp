@@ -11,7 +11,7 @@
 static const Vec3 gCameraDefaultTarget = {0, 0, 0x1000};
 static const Vec3 gCameraDefaultUp = {0, 0x1000, 0};
 static s32 *gExceptionHandler;
-static s32 data_020f4ffc;
+static s32 gExceptionContextWord;
 static void (*gExceptionCallback)(ExceptionContext *a);
 
 void HSN::Camera::ReleaseView() {
@@ -138,8 +138,8 @@ void SetCameraPosition(HSN::CameraStd *camera, Vec3 *position) {
 }
 
 void OnUserException(ExceptionContext *context) {
-    if (data_020f4ffc != 0) {
-        context->mUnk_80 = data_020f4ffc;
+    if (gExceptionContextWord != 0) {
+        context->mUnk_80 = gExceptionContextWord;
     } else {
         context->mUnk_80 = 0;
     }

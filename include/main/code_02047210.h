@@ -128,30 +128,6 @@ struct MissionSpawnEntry {
     /* 04 */ u8 *mSpawnList;
 };
 
-class Unk020519ccL {
-public:
-    virtual ~Unk020519ccL();
-    virtual void vfunc_2(u8 *a);
-    virtual void vfunc_3();
-    virtual void vfunc_4();
-    virtual void vfunc_5();
-    virtual void vfunc_6();
-    virtual void vfunc_7();
-    virtual void vfunc_8();
-    virtual s32 vfunc_9(s32 a, s32 b);
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(s32 a, s32 b);
-
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ void *mUnk_14;
-};
-
 struct MapCollHeader;
 struct MapCellOverride;
 struct MapCaptureRecord;
@@ -445,7 +421,7 @@ public:
     /* 1a64 */ s32 mUpdateMode;
     /* 1a68 */ MapParams *mParams;
     /* 1a6c */ s32 mEventCount;
-    /* 1a70 */ Unk02003260Q *mEvents;
+    /* 1a70 */ MapEvent *mEvents;
     /* 1a74 */ s32 mYakumonoMessageCount;
     /* 1a78 */ YakumonoMessage *mYakumonoMessages;
     /* 1a7c */ ColorFade mColorFades[5];
@@ -959,7 +935,7 @@ public:
     /* 0x6f3c */ MapTerrainRecord mAttrParams[32];
     /* 0x73bc */ MapEnvEntry *mMapEnvs;
     /* 0x73c0 */ s32 mEventCount;
-    /* 0x73c4 */ Unk02003260Q *mEvents;
+    /* 0x73c4 */ MapEvent *mEvents;
     /* 0x73c8 */ s32 mYakumonoMessageCount;
     /* 0x73cc */ YakumonoMessage *mYakumonoMessages;
 };

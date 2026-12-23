@@ -633,7 +633,7 @@ void ModeBase::StopCurrentSoundSeq(s32 fadeFrames) {
 }
 
 void ModeBase::RequestMission(s32 missionId, s32 missionInfoIndex) {
-    volatile Unk0201e330 request;
+    volatile MissionRequest request;
     GameData *game;
     PlayerRecord *record;
     s32 player;
@@ -1008,7 +1008,7 @@ CompeResult *ModeMgr::GetCompeResult(s32 player) {
     return NULL;
 }
 
-Unk020346f0F *ModeMgr::GetTrialResult(s32 player) {
+TrialResult *ModeMgr::GetTrialResult(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->GetTrialResult(player);
     }
@@ -1484,7 +1484,7 @@ CompeResult *ModeBase::GetCompeResult(s32 player) {
     return NULL;
 }
 
-Unk020346f0F *ModeBase::GetTrialResult(s32 player) {
+TrialResult *ModeBase::GetTrialResult(s32 player) {
     return NULL;
 }
 

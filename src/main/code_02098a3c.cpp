@@ -672,7 +672,7 @@ struct MessageColorsView {
 };
 
 static inline s32 GetAllowedPressedKeys(InputMgr *inputMgr) {
-    Unk02001af4 *input = &inputMgr->mDirectInput;
+    InputState *input = &inputMgr->mDirectInput;
     return GetPressedKeys(input) & GetTouchOrKeyMask(input);
 }
 
@@ -686,7 +686,7 @@ void MessageWindow::ExecCodes() {
     s32 code;
     s32 x;
     s32 y;
-    Unk02001af4 *keys;
+    InputState *keys;
     // Holding a key or the screen speeds printing up, but only while text is at the normal speed.
     if (mCharDelay == (u16) (3 - gGameData->mTextSpeed) &&
         (keys = &gInputMgr->mDirectInput, (GetHeldKeys(keys) & GetTouchOrKeyMask(keys)) != 0)) {

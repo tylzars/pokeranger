@@ -3,7 +3,7 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-extern "C" void __end__catch(Unk020d93dc *record) {
+extern "C" void __end__catch(CatchRecord *record) {
     void *object;
     void (*destructor)(void *, s32);
 

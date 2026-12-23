@@ -64,7 +64,7 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
     s32 previousRightX;
     s32 previousRightY;
     s32 point;
-    Unk02022808D *edge;
+    LineEdge *edge;
     // A scrolling line shifts its texture every frame, though two line types keep it still.
     if (scrolls != 0) {
         if (line->mType != 3 && line->mType != 6) {
@@ -72,10 +72,10 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
         }
         line->mTextureScroll = line->mTextureScroll - 0x1000;
     }
-    previousLeftX = ((points->mEdge.mUnk_00[0] - 0x80000) << 9) >> 16;
-    previousLeftY = (s16) (points->mEdge.mUnk_00[1] - 0x60000 >> 7);
-    previousRightX = (s16) (points->mEdge.mUnk_00[2] - 0x80000 >> 7);
-    previousRightY = ((points->mEdge.mUnk_00[3] - 0x60000) << 9) >> 16;
+    previousLeftX = ((points->mEdge.mCoords[0] - 0x80000) << 9) >> 16;
+    previousLeftY = (s16) (points->mEdge.mCoords[1] - 0x60000 >> 7);
+    previousRightX = (s16) (points->mEdge.mCoords[2] - 0x80000 >> 7);
+    previousRightY = ((points->mEdge.mCoords[3] - 0x60000) << 9) >> 16;
     polygonId = 4;
     for (point = 1; point <= segmentCount; point++) {
         s32 leftX;
@@ -89,11 +89,11 @@ void DrawLineStrip(CaptureLine *line, LinePoint *points, s32 segmentCount, s16 d
             texturePosition -= 0x20000;
         }
         edge = &points[point].mEdge;
-        leftX = edge->mUnk_00[0] - 0x80000 >> 7;
+        leftX = edge->mCoords[0] - 0x80000 >> 7;
         leftX = (s16) leftX;
-        leftY = points[point].mEdge.mUnk_00[1] - 0x60000 << 9 >> 16;
-        rightX = (s16) (points[point].mEdge.mUnk_00[2] - 0x80000 >> 7);
-        rightY = points[point].mEdge.mUnk_00[3] - 0x60000 << 9 >> 16;
+        leftY = points[point].mEdge.mCoords[1] - 0x60000 << 9 >> 16;
+        rightX = (s16) (points[point].mEdge.mCoords[2] - 0x80000 >> 7);
+        rightY = points[point].mEdge.mCoords[3] - 0x60000 << 9 >> 16;
         textureCoord = texturePosition;
         texturePosition += points[point].mLength;
         startCoord = (u16) ((textureCoord << 8) >> 16);

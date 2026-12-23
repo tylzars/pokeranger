@@ -29,6 +29,11 @@ s32 GetPokemonMemberLimit(Party *party);
 
 struct PokemonRecord;
 
+// The six status values of a member as the save data keeps them, in the order of StatusValues.
+struct StoredStatusValues {
+    /* 0x00 */ u16 mValues[6];
+};
+
 typedef struct PokemonDataTable {
     PokemonDataTable();
     ~PokemonDataTable();
@@ -103,10 +108,6 @@ struct PokemonMemberRecord {
     /* 0x2c */ s32 mUnk_2c;
 };
 
-struct Unk020175a8B {
-    /* 0x00 */ u16 mValues[6];
-};
-
 struct PlayerMemberIds {
     union {
         /* 0x00 */ s32 mPlayerType;
@@ -123,7 +124,7 @@ struct PlayerMemberRecord {
     /* 0x02 */ u8 pad_02[0x2];
     /* 0x04 */ s32 mPlayerKind;
     /* 0x08 */ s32 mRideKind;
-    /* 0x0c */ Unk020175a8B mStatusValues;
+    /* 0x0c */ StoredStatusValues mStatusValues;
     /* 0x18 */ MemberPosition mPosition;
     /* 0x24 */ s32 mHeading;
     /* 0x28 */ PlayerMemberIds mIds;
@@ -251,14 +252,17 @@ struct TuningValues {
     /* 0x28 */ s32 mSpeedRate;
 };
 
-struct Unk0201800cD {
-    Unk0201800cD() {}
-    ~Unk0201800cD() {}
+struct MissionRequest {
     /* 0x00 */ s32 mMissionId;
     /* 0x04 */ s32 mMissionInfoIndex;
     /* 0x08 */ s32 mMapId;
     /* 0x0c */ u8 mIsFreeMode;
     /* 0x0d */ u8 mUnk_0d;
+};
+
+struct NewMissionRequest : MissionRequest {
+    NewMissionRequest() {}
+    ~NewMissionRequest() {}
 };
 
 void SetLocalRecordIndex(GameData *game);
@@ -407,7 +411,7 @@ struct StoredMapStats {
     /* 0x00 */ u32 mValues[0x1d];
 };
 
-struct Unk02014c24L {
+struct PlayStatBytes {
     /* 0x00 */ u8 mUnk_00[0x31];
 };
 
@@ -421,7 +425,7 @@ struct StoredPlayStats {
             /* 0x0b0 */ StoredAssistStats mAssistStats;
             /* 0x0fc */ StoredZukanStats mZukanStats;
             /* 0x454 */ StoredMapStats mMapStats;
-            /* 0x4c8 */ Unk02014c24L mUnk_4c8;
+            /* 0x4c8 */ PlayStatBytes mUnk_4c8;
             /* 0x4f9 */ u8 pad_4f9[0x3];
         };
     };
@@ -452,7 +456,7 @@ struct StoredPartyMember {
         u32 mPokemonFlags;
     };
     /* 0x10 */ union {
-        Unk020175a8B mStatusValues;
+        StoredStatusValues mStatusValues;
         MemberPosition mPokemonPosition;
     };
     /* 0x1c */ union {
@@ -689,7 +693,7 @@ struct SaveData {
     /* 0x1e48 */ StoredMapState mMapState;
 };
 
-struct Unk02014de0A {
+struct BlankMemberState {
     /* 0x00 */ u32 mPositionX;
     /* 0x04 */ u32 mPositionY;
     /* 0x08 */ u32 mPositionZ;
@@ -855,6 +859,14 @@ struct MissionProgressRow {
     /* 0x0 */ u32 mProgress;
     /* 0x4 */ s32 mMissionId;
 };
+
+struct MissionRequestWords {
+    /* 00 */ s32 mWords[4];
+};
+
+static inline void CopyNextMission(MissionRequest *request, GameData *gameData) {
+    *(MissionRequestWords *) request = *(MissionRequestWords *) &gameData->mNextMissionId;
+}
 
 struct DeliveryMissionPaths {
     /* 0x00 */ const char *mPaths[8];

@@ -24,7 +24,7 @@ MissionState *gMissionState;
 #pragma thumb on
 
 // Sets up the state of a starting mission: its script manager and its variables.
-MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveData *save) {
+MissionState *InitMissionState(MissionState *state, MissionRequest *request, SaveData *save) {
     state->mScriptMgr = NULL;
     state->mUnk_18 = 0;
     state->mUnk_1c = 0;

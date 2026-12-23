@@ -3,6 +3,7 @@
 #include "main/code_02067cf4.h"
 
 #include "types.h"
+#include "main/screen_point.h"
 #include "main/code_02058450.h"
 #include "main/code_0201e754.h"
 #include "main/code_0206549c.h"
@@ -39,11 +40,6 @@ class Pokemon;
 struct Yakumono;
 struct SegmentChain;
 
-struct Unk020346f0D {
-    /* 0x00 */ s32 mX;
-    /* 0x04 */ s32 mY;
-};
-
 struct PokemonList {
     PokemonList(Pokemon *a)
         : mFirst(a), mUnk_04(0), mUpdateCount(0), mDiscLatch(0), mDiscHoldTimer(0), mPrevMemberCount(0),
@@ -64,7 +60,7 @@ struct PokemonList {
     /* 0x20 */ s32 mEvenStaggerCount;
 };
 
-struct Unk020346f0F {
+struct TrialResult {
     /* 00 */ u8 mCleared;
     /* 01 */ u8 mEndRequested;
     /* 02 */ u8 mKeepsBestResults;

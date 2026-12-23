@@ -21,13 +21,13 @@ void AdvanceAllEffectsAtPlayRate(EffectMgr *mgr);
 void DrawAllEffects(EffectMgr *mgr, s32 tint);
 void DrawParticleEffects(EffectMgr *mgr, s32 tint);
 
-typedef struct Unk020f46b8 {
-    Unk020f46b8() {
+typedef struct EffectMgrState {
+    EffectMgrState() {
         mUnk_50 = 0;
     }
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x4e];
     /* 50 */ s32 mUnk_50;
-} Unk020f46b8;
+} EffectMgrState;
 
-extern Unk020f46b8 data_020f46b8;
+extern EffectMgrState gEffectMgrState;

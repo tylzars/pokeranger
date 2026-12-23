@@ -118,7 +118,7 @@ ClearedCharacterHandle::ClearedCharacterHandle() {
 }
 
 // Destroys a ControlClear in place and marks its slot unused.
-void DeleteControlClear(Unk02003260B *control) {
+void DeleteControlClear(ControlSlot *control) {
     *(const void **) control = gControlClearVtable;
     *(const void **) control = gControlVtable;
     control->mInUse = 0;
@@ -130,8 +130,8 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     u32 j;
     Player *character;
     Player *characters;
-    Unk02003260B *control;
-    Unk02003260B *controls;
+    ControlSlot *control;
+    ControlSlot *controls;
     s32 k;
     Map *map;
 
@@ -149,7 +149,7 @@ CharacterMgr::CharacterMgr(u32 characterCount)
     mCharacterHandles = new ClearedCharacterHandle[mCharacterCount];
     mIdCacheHandles = new ClearedCharacterHandle[8];
     mIdCacheIndex = 0;
-    mControls = (Unk02003260B *) AllocBlock(mCharacterCount * 0x74);
+    mControls = (ControlSlot *) AllocBlock(mCharacterCount * 0x74);
     controls = mControls;
     for (j = 0; j < mCharacterCount; j++) {
         control = controls + j;
@@ -284,10 +284,10 @@ u8 Control::IsInUse() {
     return mInUse;
 }
 
-Unk02003260B *FindFreeControl(CharacterMgr *mgr) {
-    Unk02003260B *controls;
+ControlSlot *FindFreeControl(CharacterMgr *mgr) {
+    ControlSlot *controls;
     u32 i;
-    Unk02003260B *control;
+    ControlSlot *control;
 
     controls = mgr->mControls;
     for (i = 0; i < mgr->mCharacterCount; i++) {

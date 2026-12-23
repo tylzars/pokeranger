@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/screen_point.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_020b62ac.h"
 #include "main/code_0200298c.h"
@@ -13,11 +14,6 @@
 struct ScrollPathSet;
 class MapWeatherSet;
 class Map;
-
-struct ScreenPoint {
-    /* 00 */ s32 mX;
-    /* 04 */ s32 mY;
-};
 
 // One beam: its frame count, texture shift and current alpha (12 fraction bits).
 struct KomorebiBeamState {

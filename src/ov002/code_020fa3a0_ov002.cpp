@@ -653,10 +653,10 @@ void ModeField::FillSaveData(SaveData *saveData) {
 }
 
 void ModeField::RequestMission(s32 missionId, s32 missionInfoIndex) {
-    Unk0201800cD request;
+    NewMissionRequest request;
     GameData *gameData;
     gMissionData->mRequestedId = missionId;
-    new (&request) Unk0201800cD;
+    new (&request) NewMissionRequest;
     request.mMapId = 0;
     request.mUnk_0d = 0;
     request.mIsFreeMode = 0;
@@ -1007,7 +1007,7 @@ FactoryBase *ModeField::UpdateMode() {
     // Entering the field: drop the old data, then build players and the mission from the save.
     if (mState == MODE_FIELD_STATE_LOAD) {
         GameData *gameData = gGameData;
-        Unk0210a8c0B request;
+        MissionRequest request;
         MissionState *fieldMissionState;
         saveData = GetSaveData(gGameData);
         gameData = gGameData;
@@ -1041,16 +1041,16 @@ FactoryBase *ModeField::UpdateMode() {
             mState = MODE_FIELD_STATE_LOAD_ERROR;
             goto L5;
         } else {
-            request = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
+            CopyNextMission(&request, gGameData);
             {
                 MissionData *missionData = gMissionData;
                 if (!IsNonFreeModeMission(missionData)) {
-                    *OFFSET_PTR(u8, &request, 12) = 1;
+                    request.mIsFreeMode = 1;
                 }
             }
             fieldMissionState = new MissionState;
             if (fieldMissionState != NULL) {
-                fieldMissionState = InitMissionState(fieldMissionState, (Unk0201800cD *) &request, saveData);
+                fieldMissionState = InitMissionState(fieldMissionState, &request, saveData);
             }
             mMissionState = fieldMissionState;
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
@@ -1078,7 +1078,7 @@ FactoryBase *ModeField::UpdateMode() {
                         soundSeqId = missionSoundSeqId;
                     }
                 }
-                if (request.mWords[0] != 0x1012) {
+                if (request.mMissionId != 0x1012) {
                     SetBaseSoundSeq(soundSeqId, 0);
                 }
             }
@@ -1098,7 +1098,7 @@ FactoryBase *ModeField::UpdateMode() {
     // A mission reload keeps a few values from the old mission state.
     if (mState == MODE_FIELD_STATE_RELOAD) {
         MissionState *missionState = gMissionState;
-        Unk0210a8c0B request;
+        MissionRequest request;
         MissionState *fieldMissionState;
         s32 keptFirstValue = missionState->mUnk_18;
         s32 keptSecondValue = missionState->mUnk_1c;
@@ -1117,18 +1117,18 @@ FactoryBase *ModeField::UpdateMode() {
             }
         }
         LoadMapMission(gMissionData, mReloadPlayer, mReloadMapId);
-        request = *OFFSET_PTR(Unk0210a8c0B, gGameData, 0x741c);
+        CopyNextMission(&request, gGameData);
         {
             const MissionData *missionData = gMissionData;
             s32 isNonFree = IsNonFreeByIdOrFirstFlag(gMissionData);
             if (!isNonFree) {
                 isNonFree = IsNonFreeBySecondFlag(missionData);
             }
-            *OFFSET_PTR(u8, &request, 12) = !isNonFree;
+            request.mIsFreeMode = !isNonFree;
         }
         fieldMissionState = new MissionState;
         if (fieldMissionState != NULL) {
-            fieldMissionState = InitMissionState(fieldMissionState, (Unk0201800cD *) &request, 0);
+            fieldMissionState = InitMissionState(fieldMissionState, &request, 0);
         }
         mMissionState = fieldMissionState;
         missionState = gMissionState;
@@ -1320,7 +1320,7 @@ static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
 }
 
 // TRUE when a wall lies between the player and the touched point or character.
-BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character) {
+BOOL IsTouchPathBlocked(s32 playerIndex, ScreenPoint *touchPos, Character *character) {
     MapMgr *mapMgr = gMapMgr;
     Map *map;
     Vec3 targetPos;
@@ -1474,7 +1474,7 @@ static inline BOOL IsYakumonoWazaKind(s32 wazaKind) {
     return FALSE;
 }
 
-static inline Vec3 GetMapTouchPosition(Map *map, Unk020346f0D *touchPos) {
+static inline Vec3 GetMapTouchPosition(Map *map, ScreenPoint *touchPos) {
     Vec3 mapPos;
     mapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 128) << 9));
     mapPos.y = 0;
@@ -1507,7 +1507,7 @@ static inline s32 StartCharacterSoloAction(Character *character) {
 }
 
 // Handles a new touch: selects and outlines what was touched; the result says drag or handled.
-s32 ModeField::StartTouchWhileIdle(s32 playerIndex, Unk020346f0D *touchPos, TPTarget *touched) {
+s32 ModeField::StartTouchWhileIdle(s32 playerIndex, ScreenPoint *touchPos, TPTarget *touched) {
     FieldPlayer *player;
     s32 startsDrag;
     s32 showsInMenu;
@@ -1595,7 +1595,8 @@ s32 ModeField::StartTouchWhileIdle(s32 playerIndex, Unk020346f0D *touchPos, TPTa
                     } else {
                         if (IsSoloWazaKind(touchedCharacter->GetWazaKind()) != FALSE &&
                             playerIndex == touchedCharacter->GetCharacterPartyIndex() &&
-                            (IsAllowedCharacter(touchedCharacter) != FALSE || GetVariable(gMissionState, 0x10007b) != 0) &&
+                            (IsAllowedCharacter(touchedCharacter) != FALSE ||
+                             GetVariable(gMissionState, 0x10007b) != 0) &&
                             StartCharacterSoloAction(touchedCharacter) != 0) {
                             nextPressedCharacter = NULL;
                             nextActionObject = NULL;
@@ -2130,7 +2131,7 @@ s32 ModeField::StartTouchWhileOnPartyMap(s32 playerIndex, TPTarget *touched) {
 }
 
 // Routes a new touch to its player, once the menu and the HP gauge have had their claim on it.
-s32 ModeField::OnTouchPressed(s32 inputIndex, Unk020346f0D *touchPos, TPTarget *touched) {
+s32 ModeField::OnTouchPressed(s32 inputIndex, ScreenPoint *touchPos, TPTarget *touched) {
     s32 result;
     s32 playerIndex;
     GameData *gameData;
@@ -4179,13 +4180,11 @@ StreamSound *GetStreamSound() {
 }
 
 #pragma thumb on
-enum FieldIdValue { Unk021001a4A_0 };
-
 inline Party *GetFieldParty(GameData *gameData, s32 playerIndex) {
     return &gameData->mParties[playerIndex];
 }
 
-inline void SetKeysDisabled(Unk02001af4 *keyState, s32 disabled) {
+inline void SetKeysDisabled(InputState *keyState, s32 disabled) {
     keyState->mKeysDisabled = disabled;
 }
 
@@ -4236,12 +4235,12 @@ inline void CloseMgrMenuIconSet(MenuMgr *menuMgr, s32 iconSet) {
     }
 }
 
-inline FieldIdValue GetFieldMapId(Map *map) {
-    return (FieldIdValue) map->mMapId;
+inline EnumInt GetFieldMapId(Map *map) {
+    return (EnumInt) map->mMapId;
 }
 
-inline FieldIdValue GetRecordSpeciesNo(PokemonRecord *record) {
-    return (FieldIdValue) record->mSpeciesNo;
+inline EnumInt GetRecordSpeciesNo(PokemonRecord *record) {
+    return (EnumInt) record->mSpeciesNo;
 }
 
 inline void SetMapMosaicShake(Map *map, s32 active) {
@@ -4249,7 +4248,7 @@ inline void SetMapMosaicShake(Map *map, s32 active) {
     map->mMosaicShakeFrames = 0;
 }
 
-inline void EnableKeyInput(Unk02001af4 *keyState) {
+inline void EnableKeyInput(InputState *keyState) {
     keyState->mKeysDisabled = keyState->mDisabled = 0;
 }
 
@@ -4257,7 +4256,7 @@ inline void AddTrialMapStat(PlayStats *playStats, Map *trialMap) {
     AddSignedStat64(playStats, 0x14000003, trialMap->GetTotalLineLength());
 }
 
-inline s32 GetMaskedHeldKeys(Unk02001af4 *keyState) {
+inline s32 GetMaskedHeldKeys(InputState *keyState) {
     return GetHeldKeys(keyState) & GetCyanOutlineKeyMask(keyState);
 }
 
@@ -6674,7 +6673,8 @@ s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer) {
                 mapFrozen = 1;
                 break;
             }
-            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0 && CanOpenQuitPrompt(fieldPlayer->mTrial) != FALSE) {
+            if ((GetPressedKeys(&gInputMgr->mInput) & KEY_START) != 0 &&
+                CanOpenQuitPrompt(fieldPlayer->mTrial) != FALSE) {
                 fieldPlayer->mTrial->mQuitState = QUIT_STATE_REQUESTED;
             }
             value = UpdateTrial(fieldPlayer->mTrial);
@@ -9990,8 +9990,8 @@ void FieldPlayer::SetOtherCharactersHidden(s32 set, Character *keptObject, Chara
     }
 }
 
-struct Unk020fbf24A : Vec3 {
-    Unk020fbf24A(s32 a, s32 b, s32 c) {
+struct OriginVec3 : Vec3 {
+    OriginVec3(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
         z = c;
@@ -10025,7 +10025,7 @@ Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
             s32 x;
             s32 z;
             offset = *object->GetPosition();
-            SubtractFromVec(&offset, Unk020fbf24A(originX, originY, originZ));
+            SubtractFromVec(&offset, OriginVec3(originX, originY, originZ));
             x = offset.x;
             if (x < 0) {
                 x = -x;
@@ -10836,7 +10836,7 @@ void EncountWipe::Update() {
     }
     if (IsDone() == FALSE) {
         if (mWipeFrames >= 30 && mWipeFrames <= 155) {
-            Unk02001af4 *touch = &gInputMgr->mDirectInput;
+            InputState *touch = &gInputMgr->mDirectInput;
             s32 pressedKeys = GetPressedKeys(touch);
             if (pressedKeys & GetTouchOrKeyMask(touch)) {
                 mConfirmPressed = 1;
@@ -11116,7 +11116,7 @@ BOOL ModeField::IsTrialRequested(s32 playerIndex) {
     return mPlayers[playerIndex]->mTrialRequested;
 }
 
-Unk020346f0F *ModeField::GetTrialResult(s32 playerIndex) {
+TrialResult *ModeField::GetTrialResult(s32 playerIndex) {
     return &mPlayers[playerIndex]->mTrialResult;
 }
 

@@ -3,18 +3,18 @@
 #include "types.h"
 #include "main/code_020b2c1c.h"
 
-struct Unk02001af4;
+struct InputState;
 struct GameData;
 
 extern "C" void DC_FlushRange(const void *a, u32 b);
-s32 GetCyanOutlineKeyMask(Unk02001af4 *a);
-u32 GetBit3KeyMask(Unk02001af4 *a);
-s32 GetRightKeyMask(Unk02001af4 *a);
-s32 GetLeftKeyMask(Unk02001af4 *a);
-s32 GetDownKeyMask(Unk02001af4 *a);
-s32 GetUpKeyMask(Unk02001af4 *a);
-s32 GetTouchOrKeyMask(Unk02001af4 *a);
-u32 GetTouchSubstituteKeyMask(Unk02001af4 *a);
+s32 GetCyanOutlineKeyMask(InputState *a);
+u32 GetBit3KeyMask(InputState *a);
+s32 GetRightKeyMask(InputState *a);
+s32 GetLeftKeyMask(InputState *a);
+s32 GetDownKeyMask(InputState *a);
+s32 GetUpKeyMask(InputState *a);
+s32 GetTouchOrKeyMask(InputState *a);
+u32 GetTouchSubstituteKeyMask(InputState *a);
 
 #define SAVE_REQUEST_COUNT 3
 typedef struct SaveRequest {

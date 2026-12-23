@@ -326,53 +326,53 @@ SaveRequest *SaveFileMgr::FindSaveRequest() {
     return NULL;
 }
 
-u32 GetTouchSubstituteKeyMask(Unk02001af4 *a) {
+u32 GetTouchSubstituteKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return KEY_A;
     }
     return 0;
 }
 
-s32 GetTouchOrKeyMask(Unk02001af4 *a) {
+s32 GetTouchOrKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return (KEY_A | KEY_TOUCH);
     }
     return KEY_TOUCH;
 }
 
-s32 GetUpKeyMask(Unk02001af4 *a) {
+s32 GetUpKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return KEY_UP;
     }
     return KEY_X;
 }
 
-s32 GetDownKeyMask(Unk02001af4 *a) {
+s32 GetDownKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return KEY_DOWN;
     }
     return KEY_B;
 }
 
-s32 GetLeftKeyMask(Unk02001af4 *a) {
+s32 GetLeftKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return KEY_LEFT;
     }
     return KEY_Y;
 }
 
-s32 GetRightKeyMask(Unk02001af4 *a) {
+s32 GetRightKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return KEY_RIGHT;
     }
     return KEY_A;
 }
 
-u32 GetBit3KeyMask(Unk02001af4 *a) {
+u32 GetBit3KeyMask(InputState *a) {
     return KEY_START;
 }
 
-s32 GetCyanOutlineKeyMask(Unk02001af4 *a) {
+s32 GetCyanOutlineKeyMask(InputState *a) {
     if (gGameData->mKeyLayout == 1) {
         return (KEY_X | KEY_Y);
     }

@@ -90,7 +90,7 @@ static inline s32 FindInputPartyIndex(GameData *gameData, s32 player) {
 }
 
 // Finds the target that takes a touch, trying those it lands on by priority and depth; one mode skips that test.
-TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, u8 ignorePoint,
                             u8 aheadSearch) {
     TPTarget *candidates[16];
     TPTarget *candidate;
@@ -177,15 +177,15 @@ TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32
     return NULL;
 }
 
-static inline Unk020346f0D MakeScreenPoint(s32 x, EnumInt y) {
-    Unk020346f0D point;
+static inline ScreenPoint MakeScreenPoint(s32 x, EnumInt y) {
+    ScreenPoint point;
     point.mX = x;
     point.mY = y;
     return point;
 }
 
 // The screen point some way in front of the party leader, for touching without the stylus.
-BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
+BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance) {
     s32 heading;
     s32 snapped;
     Player *character = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
@@ -232,7 +232,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     sine = -LookupSin(snapped);
     aheadPos.x += distance * sine >> 12;
     aheadPos.z += distance * -LookupCos(snapped) >> 12;
-    Unk020346f0D screenPoint =
+    ScreenPoint screenPoint =
         MakeScreenPoint((aheadPos.x - map->mLookAtInMap.x - map->mOrigin.x >> 9) + 128,
                         (EnumInt) ((aheadPos.z - map->mLookAtInMap.z - map->mOrigin.z >> 9) -
                                    (aheadPos.y - map->mLookAtInMap.y - map->mOrigin.y >> 9) + 96));
@@ -272,18 +272,18 @@ BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player) {
     }
     return FALSE;
 }
-struct Unk020460e4W : Unk020346f0D {
-    Unk020460e4W() {}
-    ~Unk020460e4W() {}
+struct TempScreenPoint : ScreenPoint {
+    TempScreenPoint() {}
+    ~TempScreenPoint() {}
 };
 
-int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed, u32 down, u32 released,
-                  u8 ignorePoint, u8 aheadSearch) {
+int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
+                  u8 aheadSearch) {
     s32 handled = 0;
-    Unk020460e4W originCopy;
-    Unk020460e4W pointCopy;
-    Unk020460e4W originPoint;
-    Unk020460e4W objectPoint;
+    TempScreenPoint originCopy;
+    TempScreenPoint pointCopy;
+    TempScreenPoint originPoint;
+    TempScreenPoint objectPoint;
     GameData *gameData = gGameData;
     s32 i = 0;
     s32 playerCount = gameData->mPlayerCount;
@@ -385,8 +385,8 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
         released =
             GetReleasedKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
         down = GetHeldKeys(&gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]]) & KEY_TOUCH;
-        Unk020346f0D touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
-        Unk020346f0D aheadPos;
+        ScreenPoint touchPos = gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]].mTouchPos;
+        ScreenPoint aheadPos;
         u32 blocked = IsPlayerTouchAllowed(this, player) == FALSE;
         s32 recordOffset = player * 0x8c;
         // Once touch is blocked, only a release of the held touch passes until the stylus is lifted.
@@ -410,12 +410,12 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
             down = pressed;
         }
         if (mPlayerStates[player].mKeyTouchLatch != 0) {
-            Unk02001af4 *input = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+            InputState *input = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
             u32 downKeys = GetHeldKeys(input);
             if (downKeys & GetTouchSubstituteKeyMask(input)) {
                 down |= KEY_TOUCH;
             } else {
-                Unk02001af4 *releaseInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+                InputState *releaseInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
                 if (GetReleasedKeys(releaseInput) & GetTouchSubstituteKeyMask(releaseInput)) {
                     mPlayerStates[player].mKeyTouchLatch = FALSE;
                     released |= KEY_TOUCH;
@@ -434,7 +434,7 @@ void TPTargetMgr::UpdatePlayerTouch(s32 player) {
                     }
                 }
             } else {
-                Unk02001af4 *pressInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
+                InputState *pressInput = &gInputMgr->mPlayerTouchInputs[(gGameData->mPlayerRecordIndices + 1)[i]];
                 u32 pressedKeys = GetPressedKeys(pressInput);
                 // The substitute key tries points farther and farther ahead until one takes it.
                 if ((pressedKeys & GetTouchSubstituteKeyMask(pressInput)) && blocked == 0) {

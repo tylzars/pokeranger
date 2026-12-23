@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/screen_point.h"
 #include "main/code_02045a44.h"
 #include "main/code_02003260G.h"
 #include "main/code_02053f40.h"
@@ -49,8 +50,6 @@ public:
     /* 28 */ Character *mTouchOwner;
 };
 
-struct Unk020346f0D;
-
 class PlayerTouchState {
 public:
     PlayerTouchState();
@@ -93,7 +92,7 @@ public:
     virtual void DrawDrag(s32 playerIndex);
     virtual void NopAfterPlayerTouch(s32 a);
     virtual void SetDragHidden(s32 playerIndex, u8 isHidden);
-    virtual s32 OnTouchPressed(s32 player, Unk020346f0D *point, TPTarget *target);
+    virtual s32 OnTouchPressed(s32 player, ScreenPoint *point, TPTarget *target);
     virtual s32 OnTouchReleased(s32 player, TPTarget *target);
     virtual s32 OnTouchDown(s32 player, TPTarget *target);
 
@@ -103,10 +102,9 @@ public:
     /* 08 */ PlayerTouchState mPlayerStates[1];
 };
 
-int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed, u32 down, u32 released,
-                  u8 ignorePoint, u8 aheadSearch);
+int DispatchTouch(TPTargetMgr *mgr, s32 player, ScreenPoint *point, u32 pressed, u32 down, u32 released, u8 ignorePoint,
+                  u8 aheadSearch);
 BOOL IsPlayerTouchAllowed(TPTargetMgr *mgr, s32 player);
 BOOL IsPlayerMenuOpenAllowed(TPTargetMgr *mgr, s32 player);
-BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance);
-TPTarget *FindTouchedObject(TPTargetMgr *mgr, Unk020346f0D *point, s32 mode, s32 player, u8 ignorePoint,
-                            u8 aheadSearch);
+BOOL GetScreenPointAhead(s32 partyIndex, ScreenPoint *outPoint, s32 distance);
+TPTarget *FindTouchedObject(TPTargetMgr *mgr, ScreenPoint *point, s32 mode, s32 player, u8 ignorePoint, u8 aheadSearch);

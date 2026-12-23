@@ -5,7 +5,7 @@
 struct SaveData;
 struct ScriptMgr;
 struct MissionDataView;
-struct Unk0201800cD;
+struct MissionRequest;
 
 struct MissionState {
     s32 GetMissionId();
@@ -30,7 +30,7 @@ struct MissionState {
 
 class Map;
 
-MissionState *InitMissionState(MissionState *state, Unk0201800cD *request, SaveData *save);
+MissionState *InitMissionState(MissionState *state, MissionRequest *request, SaveData *save);
 MissionState *ReleaseMissionState(MissionState *state);
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);

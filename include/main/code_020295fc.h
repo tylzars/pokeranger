@@ -4,18 +4,13 @@
 #include "main/code_020020d4.h"
 #include "main/code_02095b14.h"
 
+struct ObjDescEntry;
+
 struct PaletteVramRef;
 
 struct ObjDataBlock {
     /* 00 */ signed char *mData;
     /* 04 */ u16 mSize;
-};
-
-struct Unk020295fcE {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ ObjDataBlock *mFrames;
-    /* 08 */ ObjDataBlock *mChars;
-    /* 0c */ ObjDataBlock *mPalette;
 };
 
 struct ObjStreamPart {
@@ -99,7 +94,7 @@ struct Obj {
     /* 0x10 */ u32 mVelocityY;
     /* 0x14 */ u32 mAccelerationX;
     /* 0x18 */ u32 mAccelerationY;
-    /* 0x1c */ Unk020295fcE *mDesc;
+    /* 0x1c */ ObjDescEntry *mDesc;
     /* 0x20 */ CharsVramRef *mCharsVram;
     /* 0x24 */ PaletteVramRef *mPaletteVram;
     /* 0x28 */ u16 mFlags;

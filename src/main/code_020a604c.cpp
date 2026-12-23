@@ -318,7 +318,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
         case QUIT_STATE_OPENING:
             if (IsTrialQuitAllowed(trial) == FALSE) {
                 InputMgr *input = gInputMgr;
-                Unk02001af4 *state = &input->mCaptureLineInput;
+                InputState *state = &input->mCaptureLineInput;
                 result = 0;
                 state->mDisabled = result;
                 state->mKeysDisabled = state->mDisabled;
@@ -339,7 +339,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             break;
         case QUIT_STATE_ASKING:
             if (IsTrialQuitAllowed(trial) == FALSE) {
-                Unk02001af4 *state;
+                InputState *state;
                 InputMgr *input;
                 CloseMessageWindow(3);
                 if (gMenuMgr->mMenu != NULL) {
@@ -380,7 +380,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             break;
         case QUIT_STATE_QUIT: {
             InputMgr *input = gInputMgr;
-            Unk02001af4 *state = &input->mCaptureLineInput;
+            InputState *state = &input->mCaptureLineInput;
             state->mDisabled = result;
             state->mKeysDisabled = state->mDisabled;
             trial->mEndRequested = TRUE;
@@ -389,7 +389,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
         }
         case QUIT_STATE_RESUME_WAIT:
             if (trial->mQuitStateFrames++ > 60) {
-                Unk02001af4 *state;
+                InputState *state;
                 InputMgr *input;
                 SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;

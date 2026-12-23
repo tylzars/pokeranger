@@ -118,30 +118,30 @@ BigNumber *BigNumberCreate(void) {
     return number;
 }
 
-Unk020bbe90 *BigNumberPoolCreate(void) {
-    Unk020bbe90 *pool = AllocSignatureMemory(0x110);
+BigNumberPool *BigNumberPoolCreate(void) {
+    BigNumberPool *pool = AllocSignatureMemory(sizeof(*pool));
     if (pool == 0) {
         return 0;
     }
     BigNumberPoolInit(pool);
-    pool->mUnk_108 = BIG_NUMBER_POOL_ALLOCATED;
+    pool->mFlags = BIG_NUMBER_POOL_ALLOCATED;
     return pool;
 }
 
-void BigNumberPoolInit(Unk020bbe90 *pool) {
-    MI_CpuFill8(pool, 0, 0x110);
-    pool->mUnk_00 = 0;
-    pool->mUnk_108 = 0;
+void BigNumberPoolInit(BigNumberPool *pool) {
+    MI_CpuFill8(pool, 0, sizeof(*pool));
+    pool->mUsedCount = 0;
+    pool->mFlags = 0;
 }
 
-void BigNumberPoolFree(Unk020bbe90 *pool) {
+void BigNumberPoolFree(BigNumberPool *pool) {
     s32 i;
-    BigNumber *number = pool->mUnk_04;
+    BigNumber *number = pool->mNumbers;
     for (i = 0; i < 12; i++) {
         BigNumberWipeAndFree(number);
         number++;
     }
-    if (pool->mUnk_108 & BIG_NUMBER_POOL_ALLOCATED) {
+    if (pool->mFlags & BIG_NUMBER_POOL_ALLOCATED) {
         FreeSignatureMemory(pool);
     }
 }

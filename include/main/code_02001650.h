@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-struct Unk02001af4;
+struct InputState;
 struct InputMgr;
 
-// Unk02001af4::mHeldKeys, mPressedKeys, mReleasedKeys, mRepeatKeys
+// InputState::mHeldKeys, mPressedKeys, mReleasedKeys, mRepeatKeys
 #define KEY_A 1
 #define KEY_B 2
 #define KEY_SELECT 4
@@ -28,8 +28,8 @@ void UpdateDemoPen(InputMgr *input);
 BOOL IsDemoPenFinished(InputMgr *input);
 void StartDemoPen(InputMgr *input, s32 pathSet);
 void SetDemoPenEnabled(InputMgr *input, s32 enabled);
-BOOL IsBit3KeyPressed(Unk02001af4 *state);
-void UpdateInputState(Unk02001af4 *state, u16 *input);
-void UpdateInputStateEmpty(Unk02001af4 *state);
-u16 GetRepeatKeys(Unk02001af4 *state);
-u32 GetReleasedKeys(Unk02001af4 *state);
+BOOL IsBit3KeyPressed(InputState *state);
+void UpdateInputState(InputState *state, u16 *input);
+void UpdateInputStateEmpty(InputState *state);
+u16 GetRepeatKeys(InputState *state);
+u32 GetReleasedKeys(InputState *state);

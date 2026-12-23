@@ -47,17 +47,6 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual);
 // States while HP falls by several points.
 #define HP_POINT_DROP_EMPTYING 4
 #define HP_POINT_DROP_EMPTIED 5
-// The same bytes as InfoHpGauge, with each digit object named.
-struct Unk02063534C {
-    /* 00 */ s32 mData;
-    /* 04 */ u16 mSize;
-};
-
-struct Unk02063534B {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ Unk02063534C *mPalette;
-};
-
 void LoadHpGaugeFiles(InfoHpGauge *gauge);
 
 void RefreshHpMaxDigits(InfoHpGauge *view);
@@ -90,8 +79,8 @@ struct InfoHpGauge {
 
     /* 038 */ u8 *mBaseDesc;
     /* 03c */ u8 *mDiskDesc;
-    /* 040 */ Unk02063534B *mPointDesc;
-    /* 044 */ Unk02063534B *mBoostDesc;
+    /* 040 */ ObjDescEntry *mPointDesc;
+    /* 044 */ ObjDescEntry *mBoostDesc;
     /* 048 */ void *mBaseFile;
     /* 04c */ void *mDiskFile;
     /* 050 */ void *mPointFile;

@@ -25,15 +25,15 @@ void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s
         scale = DivideEdgeWidth(FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12), halfWidth << 12);
         edgeX = normalX * scale >> 12;
         edgeY = normalY * scale >> 12;
-        points[index].mEdge.mUnk_00[0] = edgeX + (points[index].mSignedX << 12);
-        points[index].mEdge.mUnk_00[1] = edgeY + (points[index].mSignedY << 12);
-        points[index].mEdge.mUnk_00[2] = (points[index].mSignedX << 12) - edgeX;
-        points[index].mEdge.mUnk_00[3] = (points[index].mSignedY << 12) - edgeY;
+        points[index].mEdge.mCoords[0] = edgeX + (points[index].mSignedX << 12);
+        points[index].mEdge.mCoords[1] = edgeY + (points[index].mSignedY << 12);
+        points[index].mEdge.mCoords[2] = (points[index].mSignedX << 12) - edgeX;
+        points[index].mEdge.mCoords[3] = (points[index].mSignedY << 12) - edgeY;
         if (index < 2) {
-            points[index - 1].mEdge.mUnk_00[0] = edgeX + (points[index - 1].mSignedX << 12);
-            points[index - 1].mEdge.mUnk_00[1] = edgeY + (points[index - 1].mSignedY << 12);
-            points[index - 1].mEdge.mUnk_00[2] = (points[index - 1].mSignedX << 12) - edgeX;
-            points[index - 1].mEdge.mUnk_00[3] = (points[index - 1].mSignedY << 12) - edgeY;
+            points[index - 1].mEdge.mCoords[0] = edgeX + (points[index - 1].mSignedX << 12);
+            points[index - 1].mEdge.mCoords[1] = edgeY + (points[index - 1].mSignedY << 12);
+            points[index - 1].mEdge.mCoords[2] = (points[index - 1].mSignedX << 12) - edgeX;
+            points[index - 1].mEdge.mCoords[3] = (points[index - 1].mSignedY << 12) - edgeY;
         } else {
             before = &points[index - 2];
             normalY = -(pointX - (before->mSignedX << 12));
@@ -41,10 +41,10 @@ void SetLineEdgePoints(CaptureLine *captureLine, LinePoint *points, s32 index, s
             scale = FX_DivS32(halfWidth << 12, FX_Sqrt((s64) normalX * normalX + (s64) normalY * normalY >> 12));
             edgeX = normalX * scale >> 12;
             edgeY = normalY * scale >> 12;
-            points[index - 1].mEdge.mUnk_00[0] = edgeX + (points[index - 1].mSignedX << 12);
-            points[index - 1].mEdge.mUnk_00[1] = edgeY + (points[index - 1].mSignedY << 12);
-            points[index - 1].mEdge.mUnk_00[2] = (points[index - 1].mSignedX << 12) - edgeX;
-            points[index - 1].mEdge.mUnk_00[3] = (points[index - 1].mSignedY << 12) - edgeY;
+            points[index - 1].mEdge.mCoords[0] = edgeX + (points[index - 1].mSignedX << 12);
+            points[index - 1].mEdge.mCoords[1] = edgeY + (points[index - 1].mSignedY << 12);
+            points[index - 1].mEdge.mCoords[2] = (points[index - 1].mSignedX << 12) - edgeX;
+            points[index - 1].mEdge.mCoords[3] = (points[index - 1].mSignedY << 12) - edgeY;
         }
     }
 }

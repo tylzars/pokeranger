@@ -31,7 +31,7 @@ BOOL IsFastWalkEnabled() {
     return FALSE;
 }
 
-static inline Unk02001af4 *GetPlayerKeyState(PlayerPad *pad) {
+static inline InputState *GetPlayerKeyState(PlayerPad *pad) {
     return &gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[pad->mPlayerIndex]];
 }
 
@@ -49,7 +49,7 @@ void PlayerPad::func_v2(Character *owner) {
     s32 g;
     s32 length;
     s32 i;
-    Unk02001af4 *keys;
+    InputState *keys;
     BOOL isKeyActive;
     Map *map;
     ScreenPoint *screenPosPtr;

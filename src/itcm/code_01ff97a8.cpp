@@ -27,12 +27,8 @@ static inline Vec3 FloorVecToPixel(Vec3 *position) {
     return x;
 }
 
-struct Unk01ff97a8A : Vec3 {
-    Unk01ff97a8A() {}
-};
-
-static inline Unk01ff97a8A GetDrawOffset(Player *character) {
-    Unk01ff97a8A x;
+static inline Vec3Result GetDrawOffset(Player *character) {
+    Vec3Result x;
     x.x = character->mDrawOffsetX;
     x.y = character->mDrawOffsetY;
     x.z = character->mDrawOffsetZ;

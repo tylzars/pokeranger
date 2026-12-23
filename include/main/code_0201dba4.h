@@ -50,7 +50,7 @@ extern "C" char SDK_OVERLAY_OV000_ID[];
 class Character;
 struct SaveData;
 struct TrialParams;
-struct Unk020346f0F;
+struct TrialResult;
 struct CaptureResults;
 struct CompeResult;
 class MapCamera;
@@ -65,14 +65,6 @@ class CaptureRequest;
 void QueueClearVideoMemory(ModeBank &bank);
 
 void QueueDisableVramBanks(ModeBank *bank);
-
-struct Unk0201e330 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ s32 mMapId;
-    /* 0c */ u8 mIsFreeMode;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 pad_0e[0x2];
-};
 
 void SetupGameForMission(void *unused, s32 missionId);
 
@@ -163,7 +155,7 @@ public:
     virtual BOOL RequestCapture(CaptureRequest *b);
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *b);
-    virtual Unk020346f0F *GetTrialResult(s32 a);
+    virtual TrialResult *GetTrialResult(s32 a);
     virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);
@@ -460,7 +452,7 @@ public:
     virtual BOOL RequestCapture(CaptureRequest *b);
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *b);
-    virtual Unk020346f0F *GetTrialResult(s32 a);
+    virtual TrialResult *GetTrialResult(s32 a);
     virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual BOOL IsTelopDone(s32 a);

@@ -243,7 +243,7 @@ void UpdateScreenFades(void *unused) {
     }
 }
 
-inline Unk020b63a0C::Unk020b63a0C() {
+inline FadeTexture::FadeTexture() {
     ConstructTextureVram(this);
 }
 
@@ -294,8 +294,8 @@ static const u32 gFadeIrisTexels[256] = {
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
     0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8, 0xf8f8f8f8,
 };
-Unk020b63a0C gFadeIrisTexture;
-Unk020b63a0C gFadeWipeTexture;
+FadeTexture gFadeIrisTexture;
+FadeTexture gFadeWipeTexture;
 
 void ApplyFadeVolume(void *fade) {
     s32 volume;

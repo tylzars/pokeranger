@@ -12,7 +12,7 @@ s32 ComputeModPowFromBytes(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g
     BigNumber i;
     BigNumber j;
     BigNumber k;
-    Unk020bbe90 *l;
+    BigNumberPool *l;
     s32 m;
     if (a == 0 || c == 0 || e == 0) {
         return -3;

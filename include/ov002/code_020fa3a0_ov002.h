@@ -29,19 +29,15 @@ void SetPlayerProbeDisabled(s32 playerIndex, u8 disabled);
 void RunPlayerTo(s32 playerIndex, Vec3 *pos);
 void TurnPlayerTo(s32 playerIndex, Character *character);
 
-struct Unk0210a8c0B {
-    /* 00 */ s32 mWords[4];
-};
-
-struct Unk0210b130C {
+struct MemberWords {
     /* 00 */ s32 mWords[13];
 };
 
-struct Unk0210b130B {
+struct SavedMember {
     /* 00 */ u8 mIsPlayer;
     /* 01 */ u8 mRecalled;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ Unk0210b130C mMemberWords;
+    /* 04 */ MemberWords mMemberWords;
     /* 38 */ s16 mTalkScriptId;
     /* 3a */ u16 mSpawnCharacterId;
     /* 3c */ s32 mUnk_3c;
@@ -54,7 +50,7 @@ struct SaveDataView {
     /* 0ec5 */ u8 pad_0ec5[0x1];
     /* 0ec6 */ u16 mMemberCount;
     /* 0ec8 */ u8 pad_0ec8[0x18];
-    /* 0ee0 */ Unk0210b130B mMembers[24];
+    /* 0ee0 */ SavedMember mMembers[24];
     /* 14e0 */ u8 mIsFieldPlayerWritten;
     /* 14e1 */ u8 pad_14e1[0x2b];
     /* 150c */ u8 mIsSoundSeqsWritten;
@@ -193,28 +189,6 @@ struct UsedPokemon {
 struct MessagePair {
     /* 00 */ s32 mFirstNameId;
     /* 04 */ s32 mSecondNameId;
-};
-
-class Unk0210b9d8C {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17(s32 a, s32 b);
 };
 
 struct QueuedScript {
@@ -408,7 +382,7 @@ struct FieldPlayer {
     /* 3f0 */ u8 mTrialRequested;
     /* 3f1 */ u8 pad_3f1[0x3];
     /* 3f4 */ TrialParams mTrialParams;
-    /* 414 */ Unk020346f0F mTrialResult;
+    /* 414 */ TrialResult mTrialResult;
     /* 424 */ s32 mTrialTime;
     /* 428 */ Trial *mTrial;
     /* 42c */ s32 mTrialSoundSeqId;
@@ -524,8 +498,6 @@ struct Unk020ffd24A {
     /* 00 */ s32 mWords[3];
 };
 
-class Unk0210b9d8C;
-
 s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);
@@ -568,7 +540,7 @@ PlayerRecord *GetPlayerRecord(GameData *gameData, s32 playerIndex);
 GameData *GetGameData();
 void LoadPlayerMap(FieldPlayer *fieldPlayer, SaveData *saveData);
 
-BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *character);
+BOOL IsTouchPathBlocked(s32 playerIndex, ScreenPoint *touchPos, Character *character);
 BOOL IsAllowedCharacter(Character *character);
 
 #include "main/code_02003260.h"
@@ -669,7 +641,7 @@ public:
     virtual BOOL RequestCapture(CaptureRequest *request);
     virtual CaptureResults *GetCaptureResult(s32 a);
     virtual BOOL RequestTrial(TrialParams *params);
-    virtual Unk020346f0F *GetTrialResult(s32 a);
+    virtual TrialResult *GetTrialResult(s32 a);
     virtual CompeResult *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 playerIndex, s32 telopCode);
     virtual BOOL IsTelopDone(s32 a);
@@ -741,7 +713,7 @@ public:
     virtual void DrawDrag(s32 a);
     virtual void NopAfterPlayerTouch(s32 a);
     virtual void SetDragHidden(s32 a, u8 b);
-    virtual s32 OnTouchPressed(s32 b, Unk020346f0D *c0, TPTarget *d0);
+    virtual s32 OnTouchPressed(s32 b, ScreenPoint *c0, TPTarget *d0);
     virtual s32 OnTouchReleased(s32 b, TPTarget *c0);
     virtual s32 OnTouchDown(s32 b, TPTarget *c0);
     void UpdateHpGaugeSlide();
@@ -782,7 +754,7 @@ public:
     s32 StartTouchWhileHelping(s32 b, TPTarget *c);
     s32 StopTouchWhileIdle(s32 b, TPTarget *c);
     s32 UpdateTouchWhileIdle(s32 b, TPTarget *c);
-    s32 StartTouchWhileIdle(s32 b, Unk020346f0D *c, TPTarget *d);
+    s32 StartTouchWhileIdle(s32 b, ScreenPoint *c, TPTarget *d);
 
     /* 00c8 */ DataFileCache mDataFileCache;
     /* 00d0 */ MissionState *mMissionState;
