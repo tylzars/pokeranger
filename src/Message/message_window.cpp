@@ -450,7 +450,7 @@ void MessageWindow::LoadIconFile(s32 kind) {
 
 MessageWindowObject *MessageWindow::CreateObject(s32 kind, s32 x, s32 y) {
     MessageWindowObject *object;
-    if ((u32) (kind - 1) <= 1) {
+    if (kind == 1 || kind == 2) {
         object = new MessageWindowObject(kind, x, y, mIconDesc);
     } else if (mSourceObject != NULL) {
         object = new MessageWindowObject(*mSourceObject, kind, x, y);

@@ -378,7 +378,7 @@ struct PlayerRecord {
     /* 0x70b */ u8 mUnk_70b[0x31];
     /* 0x73c */ u8 mDictionaryStates[0x90];
     /* 0x7cc */ MissionRecord mMissionRecords[0x41];
-    /* 0x9d4 */ s32 mExperience;
+    /* 0x9d4 */ u32 mExperience;
     /* 0x9d8 */ u16 mRank;
     /* 0x9da */ u16 mLevel;
     /* 0x9dc */ u8 mPartnerGauge;

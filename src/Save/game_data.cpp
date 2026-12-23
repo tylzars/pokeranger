@@ -451,7 +451,7 @@ u32 GetLevelExperience(PlayerRecord *record) {
 }
 
 void AddExperience(PlayerRecord *record, u32 points) {
-    u64 total = (u64) ((u32) record->mExperience) + points;
+    u64 total = (u64) record->mExperience + points;
     s32 cap;
     GameData *game;
     if (total > 0x7fffffff) {
@@ -2577,8 +2577,8 @@ void UpdateTrailTargets(Party *party) {
         return;
     }
     s32 one = 1;
-    s32 oldestValue = (s32) GetTrailPointBack(party, length - 1);
-    TrailPoint *oldest = (TrailPoint *) oldestValue;
+    TrailPoint *oldestValue = GetTrailPointBack(party, length - 1);
+    TrailPoint *oldest = oldestValue;
     for (i = 1; i < party->mMemberCount; i++) {
         PartyMember *member = &party->mMembers[i];
         if (IsCharacterHandleValid(&member->mCharacter)) {

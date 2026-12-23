@@ -6327,18 +6327,18 @@ gSpreadNibbleBits kind:data(any) addr:0x020dea88 local
 @5259 kind:data(any) addr:0x020deab8 local
 gTextKindTable kind:data(any) addr:0x020deac8 local
 gTextFileTable kind:data(any) addr:0x020debe8 local
-@6972 kind:data(any) addr:0x020df148 local
-@6970 kind:data(any) addr:0x020df154 local
-@6915 kind:data(any) addr:0x020df160 local
+@6973 kind:data(any) addr:0x020df148 local
+@6971 kind:data(any) addr:0x020df154 local
+@6916 kind:data(any) addr:0x020df160 local
 @6598 kind:data(any) addr:0x020df16c local
-@6912 kind:data(any) addr:0x020df178 local
+@6913 kind:data(any) addr:0x020df178 local
 @6596 kind:data(any) addr:0x020df184 local
-@6918 kind:data(any) addr:0x020df190 local
-@6921 kind:data(any) addr:0x020df19c local
-@8048 kind:data(any) addr:0x020df1a8 local
-@8051 kind:data(any) addr:0x020df1b4 local
-@8054 kind:data(any) addr:0x020df1c0 local
-@8057 kind:data(any) addr:0x020df1cc local
+@6919 kind:data(any) addr:0x020df190 local
+@6922 kind:data(any) addr:0x020df19c local
+@8049 kind:data(any) addr:0x020df1a8 local
+@8052 kind:data(any) addr:0x020df1b4 local
+@8055 kind:data(any) addr:0x020df1c0 local
+@8058 kind:data(any) addr:0x020df1cc local
 gWindowPresets kind:data(any) addr:0x020df1d8
 gScriptEffectIds kind:data(any) addr:0x020df228 local
 gItemObjDescNames kind:data(any) addr:0x020df250 local
@@ -7955,11 +7955,11 @@ data_020eda0c kind:data(any) addr:0x020eda0c
 _ZTI13MessageWindow kind:data(any) addr:0x020eda20 weak
 gMessageBgLoadFuncs kind:data(any) addr:0x020eda40 local
 gMessageWindowStyles kind:data(any) addr:0x020eda80 local
-@7709 kind:data(any) addr:0x020edb90 local
-@7710 kind:data(any) addr:0x020edbac local
-@8303 kind:data(any) addr:0x020edbc8 local
-@8615 kind:data(any) addr:0x020edbe0 local
-@8616 kind:data(any) addr:0x020edbf4 local
+@7710 kind:data(any) addr:0x020edb90 local
+@7711 kind:data(any) addr:0x020edbac local
+@8305 kind:data(any) addr:0x020edbc8 local
+@8617 kind:data(any) addr:0x020edbe0 local
+@8618 kind:data(any) addr:0x020edbf4 local
 gSupportedGameCodes kind:data(any) addr:0x020edc08
 @8365 kind:data(any) addr:0x020edc34 local
 @8381 kind:data(any) addr:0x020edc3c local

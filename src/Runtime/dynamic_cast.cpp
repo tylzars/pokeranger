@@ -57,7 +57,7 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
         search->mPathTarget = object;
         search->mPublicBelowTarget = TRUE;
     }
-    prefix = (VtablePrefix *) (classType->mVtable - 8);
+    prefix = classType->mVtable - 1;
     if (HasSameTypeName(prefix, &gVmiClassVtable) != FALSE) {
     L1:
         s32 baseCount = classType->mBaseCount;
@@ -91,11 +91,11 @@ void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search) {
     search->mPathPublic = saved.mPathPublic;
 }
 
-extern "C" u8 *__dynamic_cast(u8 **object, std::type_info *sourceType, std::type_info *targetType) {
+extern "C" u8 *__dynamic_cast(VtablePrefix **object, std::type_info *sourceType, std::type_info *targetType) {
     VtablePrefix *prefix;
     CastSearch search;
 
-    prefix = (VtablePrefix *) (*object - 8);
+    prefix = *object - 1;
     if (prefix->mTypeInfo == NULL) {
         return NULL;
     }

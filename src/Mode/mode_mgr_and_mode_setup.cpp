@@ -274,12 +274,12 @@ void FillMemoryFast(void *dest, u32 value, u32 size) {
 // Queues the calls that clear video memory, both OAMs and both palettes.
 void QueueClearVideoMemory(ModeBank &bank) {
     gCallQueue->QueueCallOneArg(QUEUED_CALL_SET_LCDC_BANKS, 0x1ff);
-    EnumInt clearFunc = (EnumInt) (s32) ClearMemoryFast;
+    s32 clearFunc = (s32) ClearMemoryFast;
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x6800000, 0xa4000);
     gCallQueue->QueueCall(QUEUED_CALL_DISABLE_LCDC_BANKS);
     EnumInt regionSize = (EnumInt) 0x400;
     EnumInt oamValue = (EnumInt) 0xc0;
-    EnumInt fillFunc = (EnumInt) (s32) FillMemoryFast;
+    s32 fillFunc = (s32) FillMemoryFast;
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000000, oamValue, regionSize);
     gCallQueue->QueueCallThreeArgs(QUEUED_CALL_FUNCTION_TWO_ARGS, clearFunc, 0x5000000, regionSize);
     gCallQueue->QueueCallFourArgs(QUEUED_CALL_FUNCTION_THREE_ARGS, fillFunc, 0x7000400, oamValue, regionSize);

@@ -654,7 +654,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
     EffectHandle recordEffect;
     EffectHandle effect;
     Vec3 position;
-    u32 choice;
+    s32 choice;
     switch (mStep) {
         case 0:
             ResetCaptureCount();
@@ -695,7 +695,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                 choice = MapRandomBelow(3);
                 if (choice == mPrevEffectChoice) {
                     choice++;
-                    if ((s32) choice >= 3) {
+                    if (choice >= 3) {
                         choice = 0;
                     }
                 }

@@ -23,7 +23,7 @@ struct BaseEntry {
 };
 
 struct ClassTypeView {
-    /* 00 */ u8 *mVtable;
+    /* 00 */ VtablePrefix *mVtable;
     /* 04 */ std::type_info *mName;
     /* 08 */ ClassTypeView *mBaseType;
     /* 0c */ s32 mBaseCount;
@@ -56,5 +56,5 @@ extern VtablePrefix gVmiClassVtable;
 extern VtablePrefix gSiClassVtable;
 extern VtablePrefix gClassVtable;
 
-extern "C" u8 *__dynamic_cast(u8 **object, std::type_info *sourceType, std::type_info *targetType);
+extern "C" u8 *__dynamic_cast(VtablePrefix **object, std::type_info *sourceType, std::type_info *targetType);
 void SearchCastBases(u8 *object, ClassTypeView *classType, CastSearch *search);
