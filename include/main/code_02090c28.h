@@ -5,12 +5,12 @@
 
 struct Unk020f4734B;
 struct YakumonoAnim;
-struct Unk02092d04N;
+struct YakumonoListSlot;
 
 typedef struct YakumonoCsv {
     /* 00 */ s32 mKindMax;
     /* 04 */ Unk020f4734B *mYakumono;
-    /* 08 */ Unk02092d04N *mYakumonoList;
+    /* 08 */ YakumonoListSlot *mYakumonoList;
     /* 0c */ YakumonoAnim *mAnimList;
     /* 10 */ void *mFile;
 } YakumonoCsv;

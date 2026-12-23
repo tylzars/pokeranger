@@ -2795,7 +2795,7 @@ void func_0208b920(MenuMiniMapBase *a) {
             n++;
         }
 
-        for (yakumono = o->mUnk_19a0.mUnk_0000; yakumono != 0; yakumono = yakumono->mUnk_488) {
+        for (yakumono = o->mUnk_19a0.mUnk_0000; yakumono != 0; yakumono = yakumono->mNext) {
             e = yakumono->func_02003d78();
             if (e == 3) {
                 t[n].mUnk_00 = 2;
@@ -15568,7 +15568,7 @@ static inline void *func_02070208_inline(YakumonoCsv *g, s32 n) {
     if (g->mYakumono[n].mUnk_08 != 0) {
         return *g->mYakumono[n].mUnk_08;
     } else if (g->mYakumono[n].mUnk_10 != 0) {
-        return g->mYakumono[n].mUnk_10->mUnk_00;
+        return g->mYakumono[n].mUnk_10->mFileName;
     } else {
         return 0;
     }

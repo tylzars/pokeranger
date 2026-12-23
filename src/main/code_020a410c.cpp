@@ -57,7 +57,7 @@ s32 func_020a5570(s32 a) {
 }
 
 s32 func_020a555c(s32 a) {
-    return gYakumonoCsv->mYakumonoList[a].mUnk_00->mUnk_00;
+    return gYakumonoCsv->mYakumonoList[a].mEntry->mYakumonoIndex;
 }
 
 void func_020a54ec(s32 a, s32 b, s32 c) {

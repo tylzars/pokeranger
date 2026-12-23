@@ -327,13 +327,13 @@ s32 ScriptThread::ScriptRequestCapture(s32) {
         UnkStruct_020f18c8 *modeMgr = data_020f18c8;
         const Vec3 &lookAt = func_02053dd0(camera, map);
         UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
-        request.mUnk_00 = mPartyIndex;
-        request.mUnk_06 = 1;
-        request.mUnk_30.mUnk_00[0].mUnk_00 = character->vfunc_10();
-        request.mUnk_30.mUnk_00[0].mUnk_09 = 1;
-        SetCharacterHandle(&request.mUnk_30.mUnk_00[0].mUnk_0c, character);
-        request.mUnk_30.mUnk_00[0].mUnk_04 = character->vfunc_138();
-        request.mUnk_30.mUnk_00[0].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0;
+        request.mPartyIndex = mPartyIndex;
+        request.mPokemonCount = 1;
+        request.mPokemon.mUnk_00[0].mUnk_00 = character->vfunc_10();
+        request.mPokemon.mUnk_00[0].mUnk_09 = 1;
+        SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, character);
+        request.mPokemon.mUnk_00[0].mUnk_04 = character->vfunc_138();
+        request.mPokemon.mUnk_00[0].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0;
         if (requestValue != 0) {
             request.mUnk_02 = requestValue;
         }
@@ -372,20 +372,20 @@ s32 ScriptThread::ScriptRequestPairCapture(s32) {
     UnkStruct_020f18c8 *modeMgr = data_020f18c8;
     const Vec3 &lookAt = func_02053dd0(camera, map);
     UnkStruct_0201f3d0 request = modeMgr->vfunc_50(&lookAt, 0);
-    request.mUnk_00 = mPartyIndex;
-    request.mUnk_06 = 1;
-    request.mUnk_30.mUnk_00[0].mUnk_00 = first->vfunc_10();
-    request.mUnk_30.mUnk_00[0].mUnk_09 = 1;
-    SetCharacterHandle(&request.mUnk_30.mUnk_00[0].mUnk_0c, first);
-    request.mUnk_30.mUnk_00[0].mUnk_04 = first->vfunc_138();
-    request.mUnk_30.mUnk_00[0].mUnk_08 = (first->mUnk_418 & 0x1000000) != 0;
+    request.mPartyIndex = mPartyIndex;
+    request.mPokemonCount = 1;
+    request.mPokemon.mUnk_00[0].mUnk_00 = first->vfunc_10();
+    request.mPokemon.mUnk_00[0].mUnk_09 = 1;
+    SetCharacterHandle(&request.mPokemon.mUnk_00[0].mUnk_0c, first);
+    request.mPokemon.mUnk_00[0].mUnk_04 = first->vfunc_138();
+    request.mPokemon.mUnk_00[0].mUnk_08 = (first->mUnk_418 & 0x1000000) != 0;
     if (second != NULL) {
-        request.mUnk_06 = 2;
-        request.mUnk_30.mUnk_00[1].mUnk_00 = second->vfunc_10();
-        request.mUnk_30.mUnk_00[1].mUnk_09 = 1;
-        SetCharacterHandle(&request.mUnk_30.mUnk_00[1].mUnk_0c, second);
-        request.mUnk_30.mUnk_00[1].mUnk_04 = second->vfunc_138();
-        request.mUnk_30.mUnk_00[1].mUnk_08 = (second->mUnk_418 & 0x1000000) != 0;
+        request.mPokemonCount = 2;
+        request.mPokemon.mUnk_00[1].mUnk_00 = second->vfunc_10();
+        request.mPokemon.mUnk_00[1].mUnk_09 = 1;
+        SetCharacterHandle(&request.mPokemon.mUnk_00[1].mUnk_0c, second);
+        request.mPokemon.mUnk_00[1].mUnk_04 = second->vfunc_138();
+        request.mPokemon.mUnk_00[1].mUnk_08 = (second->mUnk_418 & 0x1000000) != 0;
     }
     if (requestValue != 0) {
         request.mUnk_02 = requestValue;

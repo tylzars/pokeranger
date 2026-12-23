@@ -298,7 +298,7 @@ public:
 
     /* 48c */ PokemonList *mList;
     /* 490 */ Pokemon *mNext;
-    /* 494 */ Pokemon *mUnk_494;
+    /* 494 */ Pokemon *mPrev;
     /* 498 */ struct SegmentChain *mSegmentChain;
     /* 49c */ s32 mUnk_49c;
     /* 4a0 */ u32 mKind;
@@ -308,7 +308,7 @@ public:
     /* 4ae */ s16 mSpawnMapId;
     /* 4b0 */ u8 mUnk_4b0;
     /* 4b1 */ u8 mUnk_4b1[0x3];
-    /* 4b4 */ s32 mUnk_4b4;
+    /* 4b4 */ s32 mStaggerNumber;
     /* 4b8 */ struct Unk0203f27cB *mRecord;
     /* 4bc */ s32 mUnk_4bc;
     /* 4c0 */ u8 mUnk_4c0[0x8];

@@ -252,7 +252,7 @@ s32 func_0205978c(MapSpawnMgr *a, Unk020519ccB *b, u32 c, MapSpawnSlot *d, Unk02
 }
 
 s32 Yakumono::func_020022e4() {
-    return mUnk_516;
+    return mSpawnId;
 }
 
 s32 Yakumono::func_02002290() {

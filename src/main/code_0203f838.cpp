@@ -207,7 +207,7 @@ void Pokemon::func_0203f858(Pokemon *b) {
 }
 
 s32 Yakumono::func_02002394() {
-    Unk02092d04I *p = mUnk_494;
+    YakumonoListEntry *p = mListEntry;
     int r;
     if (p != NULL) {
         r = p->mUnk_15;

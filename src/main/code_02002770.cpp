@@ -13,6 +13,6 @@ void SetCharacterScript(CharacterMgr *manager, Unk02003260A *character, s32 scri
             character->mUnk_474 = StartScriptThread(data_020f475c, scriptId, character, 0);
         }
     } else {
-        character->mUnk_468 = func_020027b8(manager, scriptId);
+        character->mUnk_468 = CreateScriptControl(manager, scriptId);
     }
 }

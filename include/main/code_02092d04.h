@@ -24,89 +24,89 @@ struct Unk020f4734B;
 struct Yakumono;
 struct Unk02040018R;
 
-struct Unk02092d04J {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+struct YakumonoDrawDesc {
+    /* 00 */ void *mFileName;
+    /* 04 */ u16 mScalePercent;
+    /* 06 */ s16 mAngleDegrees;
+    /* 08 */ s16 mOffsetX;
+    /* 0a */ s16 mOffsetZ;
+    /* 0c */ u8 mAlpha;
+    /* 0d */ u8 mSortMode;
+    /* 0e */ u8 mHasShadow;
+    /* 0f */ u8 mShadowSize;
     /* 10 */ u8 pad_10;
-    /* 11 */ signed char mUnk_11;
-    /* 12 */ signed char mUnk_12;
-    /* 13 */ u8 mUnk_13;
-    /* 14 */ signed char mUnk_14;
-    /* 15 */ signed char mUnk_15;
-    /* 16 */ u8 mUnk_16;
-    /* 17 */ u8 mUnk_17;
+    /* 11 */ signed char mShadowOffsetX;
+    /* 12 */ signed char mShadowOffsetZ;
+    /* 13 */ u8 mTouchShape;
+    /* 14 */ signed char mTouchOffsetX;
+    /* 15 */ signed char mTouchOffsetY;
+    /* 16 */ u8 mTouchWidth;
+    /* 17 */ u8 mTouchHeight;
     /* 18 */ u8 pad_18;
-    /* 19 */ u8 mUnk_19;
-    /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u8 mUnk_1c;
+    /* 19 */ u8 mViewExtentX;
+    /* 1a */ u8 mViewExtentY;
+    /* 1b */ u8 mViewOffsetX;
+    /* 1c */ u8 mViewOffsetZ;
     /* 1d */ u8 mUnk_1d;
     /* 1e */ u8 mUnk_1e;
 };
 
-struct Unk02092d04L {
-    /* 00 */ s32 mUnk_00;
+struct YakumonoReaction {
+    /* 00 */ s32 mNoReactionMessageId;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ AnimChannelCommand *mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 mUnk_18;
-    /* 19 */ signed char mUnk_19;
-    /* 1a */ signed char mUnk_1a;
-    /* 1b */ signed char mUnk_1b;
+    /* 08 */ s16 mPointOffsetX;
+    /* 0a */ s16 mPointOffsetY;
+    /* 0c */ AnimChannelCommand *mCommands;
+    /* 10 */ u16 mActionId;
+    /* 12 */ u16 mAfterKind;
+    /* 14 */ s32 mReplacementYakumonoId;
+    /* 18 */ u8 mSpawnsPokemon;
+    /* 19 */ signed char mSpawnOffsetX;
+    /* 1a */ signed char mSpawnOffsetY;
+    /* 1b */ signed char mSpawnOffsetZ;
     /* 1c */ u8 mUnk_1c;
     /* 1d */ u8 pad_1d[2];
     /* 1f */ u8 mUnk_1f;
     /* 20 */ u8 pad_20[0x4];
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mSpecies;
 };
 
-struct Unk02092d04I {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Unk02092d04J *mUnk_08;
+struct YakumonoListEntry {
+    /* 00 */ s32 mYakumonoIndex;
+    /* 04 */ s32 mSpecies;
+    /* 08 */ YakumonoDrawDesc *mDrawDesc;
     /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ AnimChannelCommand *mUnk_10;
+    /* 0e */ u16 mRestActionId;
+    /* 10 */ AnimChannelCommand *mInitCommands;
     /* 14 */ u8 mUnk_14;
     /* 15 */ u8 mUnk_15;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
+    /* 16 */ s16 mOffsetX;
+    /* 18 */ s16 mOffsetY;
     /* 1a */ u8 mUnk_1a;
-    /* 1b */ u8 mUnk_1b;
-    /* 1c */ u32 *mUnk_1c;
+    /* 1b */ u8 mAutoReacts;
+    /* 1c */ u32 *mHitTypes;
     /* 20 */ u8 pad_20;
     /* 21 */ u8 mUnk_21;
     /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 23 */ u8 mCellRectKind;
+    /* 24 */ s32 mCellCollision;
+    /* 28 */ s32 mCellTerrain;
     /* 2c */ u8 pad_2c[2];
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30;
-    /* 32 */ s16 mUnk_32;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ Unk02092d04L mUnk_38[4];
+    /* 2e */ s16 mCellRectMinX;
+    /* 30 */ s16 mCellRectMaxX;
+    /* 32 */ s16 mCellRectMinZ;
+    /* 34 */ s16 mCellRectMaxZ;
+    /* 36 */ u16 mExtraKind;
+    /* 38 */ YakumonoReaction mReactions[4];
 };
 
-struct Unk02092d04N {
-    /* 00 */ Unk02092d04I *mUnk_00;
+struct YakumonoListSlot {
+    /* 00 */ YakumonoListEntry *mEntry;
     /* 04 */ s32 mUnk_04;
 };
 
-struct Unk02092d04M {
-    /* 00 */ s32 mUnk_00[4];
+struct YakumonoReactionSpawn {
+    /* 00 */ s32 mSpecies[4];
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ s32 mUnk_14;
@@ -124,13 +124,13 @@ struct Unk02092d04Q {
     /* 65 */ u8 mUnk_65;
 };
 
-struct Unk02092d04C : Unk0206a318C {
-    Unk02092d04C() {
-        mUnk_00 = 0;
+struct YakumonoEffect : Unk0206a318C {
+    YakumonoEffect() {
+        mUnk_00 = NULL;
         mUnk_04 = 0;
     }
 
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mEffectId;
 };
 
 struct Unk02092d04D : public ColorFade {
@@ -140,41 +140,56 @@ struct Unk02092d04D : public ColorFade {
     ~Unk02092d04D() {}
 };
 
-struct Unk02092d04B {
-    Unk02092d04B();
+struct YakumonoCommandRunner {
+    YakumonoCommandRunner();
 
-    /* 00 */ AnimChannel mUnk_00[2];
-    /* 18 */ u8 mUnk_18;
+    /* 00 */ AnimChannel mChannels[2];
+    /* 18 */ u8 mHidden;
     /* 19 */ u8 pad_19[3];
-    /* 1c */ AnimChannelCommand *mUnk_1c;
-    /* 20 */ signed char mUnk_20;
+    /* 1c */ AnimChannelCommand *mCarriedCommands;
+    /* 20 */ signed char mEffectIndex;
     /* 21 */ u8 pad_21[3];
-    /* 24 */ Unk02092d04C mUnk_24[3];
-    /* 48 */ s16 mUnk_48;
-    /* 4a */ s16 mUnk_4a;
-    /* 4c */ s16 mUnk_4c;
-    /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
+    /* 24 */ YakumonoEffect mEffects[3];
+    /* 48 */ s16 mOffsetX;
+    /* 4a */ s16 mOffsetY;
+    /* 4c */ s16 mOffsetZ;
+    /* 4e */ s16 mEffectOffsetX;
+    /* 50 */ s16 mEffectOffsetY;
     /* 52 */ u8 pad_52[2];
-    /* 54 */ Unk02092d04D mUnk_54;
-    /* 68 */ Unk02092d04D mUnk_68;
-    /* 7c */ u8 mUnk_7c;
-    /* 7d */ u8 mUnk_7d;
-    /* 7e */ u8 mUnk_7e;
+    /* 54 */ Unk02092d04D mMultiplyColorFade;
+    /* 68 */ Unk02092d04D mAddColorFade;
+    /* 7c */ u8 mAlphaLevel;
+    /* 7d */ u8 mAlphaStart;
+    /* 7e */ u8 mAlphaEnd;
     /* 7f */ u8 pad_7f;
-    /* 80 */ s16 mUnk_80;
-    /* 82 */ s16 mUnk_82;
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s16 mUnk_88;
-    /* 8a */ s16 mUnk_8a;
-    /* 8c */ s16 mUnk_8c;
-    /* 8e */ s16 mUnk_8e;
-    /* 90 */ s16 mUnk_90;
-    /* 92 */ s16 mUnk_92;
-    /* 94 */ s16 mUnk_94;
+    /* 80 */ s16 mAlphaFrames;
+    /* 82 */ s16 mAlphaFrameCount;
+    /* 84 */ s32 mEffectScale;
+    /* 88 */ s16 mShrinkFrames;
+    /* 8a */ s16 mShrinkFrameCount;
+    /* 8c */ s16 mClipHeight;
+    /* 8e */ s16 mClipStart;
+    /* 90 */ s16 mClipEnd;
+    /* 92 */ s16 mClipFrames;
+    /* 94 */ s16 mClipFrameCount;
     /* 96 */ u8 pad_96[2];
 };
 
+#define YAKUMONO_STATE_REST 1
+#define YAKUMONO_STATE_REACTION_0 2
+#define YAKUMONO_STATE_REACTION_1 3
+#define YAKUMONO_STATE_REACTION_2 4
+#define YAKUMONO_STATE_REACTION_3 5
+#define YAKUMONO_STATE_DONE 6
+#define YAKUMONO_SORT_BY_Z 0
+#define YAKUMONO_SORT_Z_MINUS 1
+#define YAKUMONO_SORT_Z_PLUS 2
+#define YAKUMONO_TOUCH_NONE 0
+#define YAKUMONO_TOUCH_CIRCLE 1
+#define YAKUMONO_TOUCH_RECT 2
+#define YAKUMONO_AFTER_REST 0
+#define YAKUMONO_AFTER_REMOVE 1
+#define YAKUMONO_AFTER_REPLACE 2
 // A map object that Pokemon moves can act on; its data comes from the yakumonolist and yakumono tables.
 struct Yakumono : public Character {
     Yakumono(Unk02040018R *b, Map *c);
@@ -215,44 +230,44 @@ struct Yakumono : public Character {
     virtual Vec3 func_02002504(s32 a);
     virtual void vfunc_14();
 
-    /* 480 */ Yakumono **mUnk_480;
-    /* 484 */ Yakumono *mUnk_484;
-    /* 488 */ Yakumono *mUnk_488;
-    /* 48c */ s32 mUnk_48c;
-    /* 490 */ Unk020f4734B *mUnk_490;
-    /* 494 */ Unk02092d04I *mUnk_494;
-    /* 498 */ Unk02092d04J *mUnk_498;
-    /* 49c */ Shadow mUnk_49c;
+    /* 480 */ Yakumono **mListHead;
+    /* 484 */ Yakumono *mPrev;
+    /* 488 */ Yakumono *mNext;
+    /* 48c */ s32 mYakumonoId;
+    /* 490 */ Unk020f4734B *mYakumonoData;
+    /* 494 */ YakumonoListEntry *mListEntry;
+    /* 498 */ YakumonoDrawDesc *mDrawDesc;
+    /* 49c */ Shadow mShadow;
     /* 4d0 */ MapFgmHandle mUnk_4d0;
     /* 4f0 */ u8 mUnk_4f0;
-    /* 4f1 */ u8 mUnk_4f1;
-    /* 4f2 */ u8 mUnk_4f2;
-    /* 4f3 */ u8 mUnk_4f3;
-    /* 4f4 */ u8 mUnk_4f4;
+    /* 4f1 */ u8 mHitEnabled;
+    /* 4f2 */ u8 mTriggeredByPlayer;
+    /* 4f3 */ u8 mSpawnsChosen;
+    /* 4f4 */ u8 mAutoReactTimerDisabled;
     /* 4f5 */ u8 pad_4f5[0x3];
-    /* 4f8 */ SegmentChain *mUnk_4f8;
-    /* 4fc */ s32 mUnk_4fc;
-    /* 500 */ s32 mUnk_500;
+    /* 4f8 */ SegmentChain *mSegmentChain;
+    /* 4fc */ s32 mClipZ;
+    /* 500 */ s32 mActionId;
     /* 504 */ s32 mUnk_504;
-    /* 508 */ u32 mUnk_508;
-    /* 50c */ s32 mUnk_50c;
-    /* 510 */ Unk02092d04K *mUnk_510;
-    /* 514 */ s16 mUnk_514;
-    /* 516 */ s16 mUnk_516;
-    /* 518 */ u16 mUnk_518;
-    /* 51a */ s16 mUnk_51a;
-    /* 51c */ Unk02092d04L *mUnk_51c;
-    /* 520 */ Unk02092d04B mUnk_520;
-    /* 5b8 */ s32 mUnk_5b8;
-    /* 5bc */ s32 mUnk_5bc;
-    /* 5c0 */ Billboard *mUnk_5c0;
-    /* 5c4 */ Billboard *mUnk_5c4[3];
-    /* 5d0 */ u16 mUnk_5d0;
+    /* 508 */ u32 mHitTypeBits;
+    /* 50c */ s32 mState;
+    /* 510 */ YakumonoObjectData *mObjectData;
+    /* 514 */ s16 mSpawnMapId;
+    /* 516 */ s16 mSpawnId;
+    /* 518 */ u16 mAutoReactTimer;
+    /* 51a */ s16 mPlayerIndex;
+    /* 51c */ YakumonoReaction *mReaction;
+    /* 520 */ YakumonoCommandRunner mCommandRunner;
+    /* 5b8 */ s32 mShakeX;
+    /* 5bc */ s32 mShakeZ;
+    /* 5c0 */ Billboard *mSecondBillboard;
+    /* 5c4 */ Billboard *mScatterBillboards[3];
+    /* 5d0 */ u16 mScatterFrames;
     /* 5d2 */ u8 pad_5d2[0x2];
-    /* 5d4 */ Unk02092d04M mUnk_5d4[4];
-    /* 644 */ Unk0204fc00B *mUnk_644;
-    /* 648 */ MapCellAttr mUnk_648;
-    /* 650 */ Unk02007048B *mUnk_650[19];
+    /* 5d4 */ YakumonoReactionSpawn mUnk_5d4[4];
+    /* 644 */ Unk0204fc00B *mCellOverrides;
+    /* 648 */ MapCellAttr mCellAttr;
+    /* 650 */ Unk02007048B *mObjDescs[19];
     /* 69c */ s32 mUnk_69c;
-    /* 6a0 */ Unk02007048B *mUnk_6a0[19];
+    /* 6a0 */ Unk02007048B *mAbilityObjDescs[19];
 };

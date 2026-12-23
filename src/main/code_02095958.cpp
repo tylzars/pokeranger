@@ -35,7 +35,7 @@ void NopMapObjectRecord(void *mem) {}
 
 #pragma thumb on
 
-Unk02092d04K *FindMapObjectData(MapObjectRecord *record, s32 mapId, s32 index) {
+YakumonoObjectData *FindMapObjectData(MapObjectRecord *record, s32 mapId, s32 index) {
     s32 i;
     if (mapId != 0) {
         for (i = 0; i < 128; record++, i++) {
@@ -50,11 +50,11 @@ Unk02092d04K *FindMapObjectData(MapObjectRecord *record, s32 mapId, s32 index) {
 #pragma thumb on
 
 // per map object data, kept by map id and object index
-Unk02092d04K *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 index) {
+YakumonoObjectData *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 index) {
     if (mapId == 0) {
         return NULL;
     }
-    Unk02092d04K *data = FindMapObjectData(record, mapId, index);
+    YakumonoObjectData *data = FindMapObjectData(record, mapId, index);
     if (data != NULL) {
         return data;
     }
@@ -62,16 +62,16 @@ Unk02092d04K *FindOrAddMapObjectData(MapObjectRecord *record, s32 mapId, s32 ind
         if (record->mMapId == 0) {
             record->mMapId = mapId;
             record->mIndex = index;
-            record->mData.mUnk_00 = 0;
+            record->mData.mYakumonoId = 0;
             record->mData.mUnk_04 = 0;
-            record->mData.mUnk_08 = -1;
+            record->mData.mSpawnSlotId = -1;
             return &record->mData;
         }
     }
     return NULL;
 }
 
-void RemoveMapObjectData(MapObjectRecord *record, Unk02092d04K *data) {
+void RemoveMapObjectData(MapObjectRecord *record, YakumonoObjectData *data) {
     if (data != NULL) {
         for (s32 i = 0; i < 128; record++, i++) {
             if (&record->mData == data) {

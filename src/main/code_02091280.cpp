@@ -29,18 +29,18 @@
 #pragma thumb off
 
 // Returns the met reaction that requires the most for this id; some requirements add amounts up.
-Unk02092d04L *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amount) {
-    Unk02092d04L *found;
+YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amount) {
+    YakumonoReaction *found;
     s32 foundAmount;
     BOOL isEmpty;
     s32 i;
     s32 j;
-    if (yakumono->mUnk_490 != NULL && yakumono->mUnk_494 != NULL) {
+    if (yakumono->mYakumonoData != NULL && yakumono->mListEntry != NULL) {
         found = NULL;
         foundAmount = 0;
         for (i = 0; i < 4; i++) {
-            Unk02092d04L *reaction = &yakumono->mUnk_494->mUnk_38[i];
-            YakumonoRequirement *requirement = &yakumono->mUnk_490->mUnk_20[i];
+            YakumonoReaction *reaction = &yakumono->mListEntry->mReactions[i];
+            YakumonoRequirement *requirement = &yakumono->mYakumonoData->mUnk_20[i];
             isEmpty = TRUE;
             for (j = 0; j < 4; j++) {
                 if (requirement->mRequiredAmounts[j].mId != 0) {
@@ -54,8 +54,8 @@ Unk02092d04L *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amo
                 for (k = 0; k < 4; k++) {
                     if (listId == requirement->mRequiredAmounts[k].mId) {
                         if (requirement->mAccumulates != 0) {
-                            yakumono->mUnk_5d4[i].mUnk_00[k] += amount;
-                            if (yakumono->mUnk_5d4[i].mUnk_00[k] >= requirement->mRequiredAmounts[k].mAmount) {
+                            yakumono->mUnk_5d4[i].mSpecies[k] += amount;
+                            if (yakumono->mUnk_5d4[i].mSpecies[k] >= requirement->mRequiredAmounts[k].mAmount) {
                                 if (foundAmount < requirement->mRequiredAmounts[k].mAmount) {
                                     foundAmount = requirement->mRequiredAmounts[k].mAmount;
                                     found = reaction;
@@ -81,13 +81,13 @@ Unk02092d04L *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amo
 
 s32 Yakumono::func_02002328(s32 listId, s32 amount, s32 playerIndex) {
     s32 r;
-    Unk02092d04L *reaction;
-    if (mUnk_50c != 1) {
+    YakumonoReaction *reaction;
+    if (mState != YAKUMONO_STATE_REST) {
         return 0;
     }
     if (func_02002324(listId, amount, 1) == -1) {
         data_020f18c8->vfunc_32(playerIndex, 0x12e0063, this, 0, 0);
-        mUnk_4f2 = 0;
+        mTriggeredByPlayer = 0;
         return 0;
     }
     reaction = AddAndFindYakumonoReaction(this, listId, amount);
@@ -95,11 +95,11 @@ s32 Yakumono::func_02002328(s32 listId, s32 amount, s32 playerIndex) {
         data_020f18c8->vfunc_67(playerIndex);
         ClearYakumonoTotals(this);
         StartYakumonoReaction(this, reaction, playerIndex);
-        mUnk_4f2 = 1;
+        mTriggeredByPlayer = 1;
     } else {
         reaction = FindYakumonoEntryById(this, listId);
-        data_020f18c8->vfunc_32(playerIndex, reaction->mUnk_00, this, 0, 0);
-        mUnk_4f2 = 0;
+        data_020f18c8->vfunc_32(playerIndex, reaction->mNoReactionMessageId, this, 0, 0);
+        mTriggeredByPlayer = 0;
     }
     return 1;
 }
@@ -109,16 +109,16 @@ s32 Yakumono::func_02002314() {
 }
 
 s32 Yakumono::func_0200231c() {
-    if (func_02002318() != 0 || mUnk_50c - 2 <= 3U) {
+    if (func_02002318() != 0 || mState - YAKUMONO_STATE_REACTION_0 <= 3U) {
         return 0;
     }
     return 1;
 }
 
 s32 Yakumono::func_0200233c(s32 listId) {
-    Unk02092d04L *reaction;
+    YakumonoReaction *reaction;
     if (MapAccess::mUnk_00 != NULL) {
-        switch (func_020589d4(MapAccess::mUnk_00->mUnk_19e4, mUnk_516)) {
+        switch (func_020589d4(MapAccess::mUnk_00->mUnk_19e4, mSpawnId)) {
             case 0:
                 return 4;
             case 1:
@@ -153,9 +153,9 @@ s32 Yakumono::func_0200233c(s32 listId) {
 Vec3 GetYakumonoReactionOffset(Yakumono *yakumono) {
     Vec3 offset;
     SetVec(&offset, 0, 0, 0);
-    if (yakumono->mUnk_51c != NULL) {
-        offset.x = yakumono->mUnk_51c->mUnk_08 << 9;
-        offset.y = yakumono->mUnk_51c->mUnk_0a << 9;
+    if (yakumono->mReaction != NULL) {
+        offset.x = yakumono->mReaction->mPointOffsetX << 9;
+        offset.y = yakumono->mReaction->mPointOffsetY << 9;
         offset.z = 0;
     }
     return offset;
@@ -163,12 +163,12 @@ Vec3 GetYakumonoReactionOffset(Yakumono *yakumono) {
 
 Vec3 Yakumono::func_02002374(s32 listId) {
     Vec3 offset;
-    Unk02092d04L *reaction;
+    YakumonoReaction *reaction;
     SetVec(&offset, 0, 0, 0);
     reaction = FindYakumonoEntryById(this, listId);
     if (reaction != NULL) {
-        offset.x = reaction->mUnk_08 << 9;
-        offset.y = reaction->mUnk_0a << 9;
+        offset.x = reaction->mPointOffsetX << 9;
+        offset.y = reaction->mPointOffsetY << 9;
         offset.z = 0;
     }
     return offset;
@@ -188,9 +188,9 @@ Vec3 Yakumono::func_02002354(s32 listId) {
 
 Vec3 Yakumono::func_02002398() {
     Vec3 position = *vfunc_08();
-    if (mUnk_494 != NULL) {
-        position.x += mUnk_494->mUnk_16 << 9;
-        position.y += mUnk_494->mUnk_18 << 9;
+    if (mListEntry != NULL) {
+        position.x += mListEntry->mOffsetX << 9;
+        position.y += mListEntry->mOffsetY << 9;
     }
     return position;
 }
@@ -211,43 +211,43 @@ void Yakumono::vfunc_14() {
         s32 x = screen.mUnk_00;
         screenView = (Unk02040018F *) (&screen);
         s32 y = screenView->mUnk_04;
-        s32 offsetX = mUnk_498->mUnk_14;
-        s32 offsetY = mUnk_498->mUnk_15;
+        s32 offsetX = mDrawDesc->mTouchOffsetX;
+        s32 offsetY = mDrawDesc->mTouchOffsetY;
         TPTarget::mUnk_18 = x + offsetX;
         TPTarget::mUnk_1c = y - offsetY;
         TPTarget::mUnk_20 = vfunc_08()->z;
     }
 }
 
-void StartYakumonoReaction(Yakumono *yakumono, Unk02092d04L *reaction, s32 playerIndex) {
-    switch (reaction - yakumono->mUnk_494->mUnk_38) {
+void StartYakumonoReaction(Yakumono *yakumono, YakumonoReaction *reaction, s32 playerIndex) {
+    switch (reaction - yakumono->mListEntry->mReactions) {
         case 0:
         default:
-            yakumono->mUnk_50c = 2;
+            yakumono->mState = YAKUMONO_STATE_REACTION_0;
             break;
         case 1:
-            yakumono->mUnk_50c = 3;
+            yakumono->mState = YAKUMONO_STATE_REACTION_1;
             break;
         case 2:
-            yakumono->mUnk_50c = 4;
+            yakumono->mState = YAKUMONO_STATE_REACTION_2;
             break;
         case 3:
-            yakumono->mUnk_50c = 5;
+            yakumono->mState = YAKUMONO_STATE_REACTION_3;
             break;
     }
-    yakumono->mUnk_51c = reaction;
-    yakumono->mUnk_51a = playerIndex;
-    if (yakumono->mUnk_51c->mUnk_0c != 0) {
-        TryStartYakumonoCommands(yakumono, 1, yakumono->mUnk_51c->mUnk_0c);
+    yakumono->mReaction = reaction;
+    yakumono->mPlayerIndex = playerIndex;
+    if (yakumono->mReaction->mCommands != 0) {
+        TryStartYakumonoCommands(yakumono, 1, yakumono->mReaction->mCommands);
     }
-    if (yakumono->mUnk_51c->mUnk_10 != 0) {
-        SetYakumonoAction(yakumono, yakumono->mUnk_51c->mUnk_10);
+    if (yakumono->mReaction->mActionId != 0) {
+        SetYakumonoAction(yakumono, yakumono->mReaction->mActionId);
     }
 }
 
 void StartYakumonoReactionByIndex(Yakumono *yakumono, s32 reactionIndex, s32 playerIndex) {
-    if (yakumono->mUnk_50c == 1 || yakumono->mUnk_50c == 6) {
-        StartYakumonoReaction(yakumono, &yakumono->mUnk_494->mUnk_38[reactionIndex], playerIndex);
+    if (yakumono->mState == YAKUMONO_STATE_REST || yakumono->mState == YAKUMONO_STATE_DONE) {
+        StartYakumonoReaction(yakumono, &yakumono->mListEntry->mReactions[reactionIndex], playerIndex);
     }
 }
 
@@ -255,7 +255,7 @@ BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex) {
     s32 i;
     if (func_020053c8(yakumono, descIndex) == 0) {
         for (i = 0; i < 19; i++) {
-            if (yakumono->mUnk_650[i] != NULL) {
+            if (yakumono->mObjDescs[i] != NULL) {
                 func_020053c8(yakumono, i);
                 break;
             }
@@ -265,39 +265,39 @@ BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex) {
 }
 
 void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
-    if (yakumono->mUnk_5c0 == 0) {
-        if (yakumono->mUnk_650[descIndex] != NULL) {
-            yakumono->mUnk_5c0 = CreateBillboard(gBillboardPool, yakumono->mUnk_650[descIndex]);
+    if (yakumono->mSecondBillboard == 0) {
+        if (yakumono->mObjDescs[descIndex] != NULL) {
+            yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mObjDescs[descIndex]);
         }
     }
     if (yakumono->mUnk_69c != 0) {
-        if (yakumono->mUnk_6a0[descIndex] != NULL) {
-            SetBillboardDataAndRestart(yakumono->mUnk_5c0, yakumono->mUnk_6a0[descIndex]);
+        if (yakumono->mAbilityObjDescs[descIndex] != NULL) {
+            SetBillboardDataAndRestart(yakumono->mSecondBillboard, yakumono->mAbilityObjDescs[descIndex]);
         }
     }
-    if (yakumono->mUnk_5c0 != NULL) {
+    if (yakumono->mSecondBillboard != NULL) {
         Vec3 scale;
         s32 scaleFactor;
-        SetBillboardColor(yakumono->mUnk_5c0, 0x7fff);
-        scaleFactor = yakumono->mUnk_498->mUnk_04;
+        SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);
+        scaleFactor = yakumono->mDrawDesc->mScalePercent;
         if (scaleFactor == 100) {
             scaleFactor = 0x1000;
         } else {
             scaleFactor = (scaleFactor << 12) / 100;
         }
         SetVec(&scale, scaleFactor << 4, scaleFactor << 4, 0x1000);
-        Billboard *billboard = yakumono->mUnk_5c0;
+        Billboard *billboard = yakumono->mSecondBillboard;
         billboard->mUnk_70.x = scale.x;
         billboard->mUnk_70.y = scale.y;
         billboard->mUnk_70.z = scale.z;
-        SetBillboardPosition(yakumono->mUnk_5c0, yakumono->vfunc_08());
-        yakumono->mUnk_5c0->mUnk_87 = yakumono->mUnk_87;
+        SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
+        yakumono->mSecondBillboard->mUnk_87 = yakumono->mUnk_87;
     }
 }
 
 // TRUE when there is no second billboard or its animation is ending.
 BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
-    Billboard *billboard = yakumono->mUnk_5c0;
+    Billboard *billboard = yakumono->mSecondBillboard;
     if (billboard == NULL) {
         return TRUE;
     }
@@ -305,7 +305,7 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono) {
 }
 
 void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
-    Billboard *billboard = yakumono->mUnk_5c0;
+    Billboard *billboard = yakumono->mSecondBillboard;
     if (billboard == NULL) {
         return;
     }
@@ -317,13 +317,13 @@ void SetYakumonoSecondAnimPaused(Yakumono *yakumono, s32 paused) {
 }
 
 void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
-    yakumono->mUnk_500 = actionId;
+    yakumono->mActionId = actionId;
     yakumono->mUnk_404 = 0;
     yakumono->mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
     if (actionId == 1) {
         SetYakumonoObjDesc(yakumono, 0);
-        if (yakumono->mUnk_4f8 != NULL) {
-            yakumono->mUnk_4f8->mFlags &= ~4;
+        if (yakumono->mSegmentChain != NULL) {
+            yakumono->mSegmentChain->mFlags &= ~4;
         }
     } else if (actionId == 2) {
         SetYakumonoObjDesc(yakumono, 1);
@@ -378,13 +378,13 @@ void SetYakumonoAction(Yakumono *yakumono, s32 actionId) {
         SetYakumonoObjDesc(yakumono, 12);
     } else if (actionId == 17) {
         SetYakumonoObjDesc(yakumono, 13);
-        if (yakumono->mUnk_4f8 != NULL) {
-            yakumono->mUnk_4f8->mFlags |= 4;
+        if (yakumono->mSegmentChain != NULL) {
+            yakumono->mSegmentChain->mFlags |= 4;
         }
     } else if (actionId == 18) {
         SetYakumonoObjDesc(yakumono, 14);
-        if (yakumono->mUnk_4f8 != NULL) {
-            yakumono->mUnk_4f8->mFlags &= ~4;
+        if (yakumono->mSegmentChain != NULL) {
+            yakumono->mSegmentChain->mFlags &= ~4;
         }
     } else if (actionId == 23) {
         SetupYakumonoSecondBillboard(yakumono, 0);
@@ -409,7 +409,7 @@ BOOL TryStartYakumonoCommands(Yakumono *yakumono, s32 channel, AnimChannelComman
     if (commands == 0) {
         return FALSE;
     }
-    func_02095240(&yakumono->mUnk_520, channel, commands, yakumono);
+    func_02095240(&yakumono->mCommandRunner, channel, commands, yakumono);
     return TRUE;
 }
 
@@ -431,11 +431,11 @@ void StartYakumonoAnim(Yakumono *yakumono, s32 animId) {
 
 // TRUE when the first command channel has nothing left to run.
 BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
-    if (yakumono->mUnk_520.mUnk_00[0].mCommand == NULL) {
+    if (yakumono->mCommandRunner.mChannels[0].mCommand == NULL) {
         return TRUE;
     }
-    if (yakumono->mUnk_520.mUnk_00[0].mWaitTimer == -1) {
-        s32 commandOp = yakumono->mUnk_520.mUnk_00[0].mCommand->mOp;
+    if (yakumono->mCommandRunner.mChannels[0].mWaitTimer == -1) {
+        s32 commandOp = yakumono->mCommandRunner.mChannels[0].mCommand->mOp;
         BOOL finished = TRUE;
         if (commandOp != 2 && commandOp != 24) {
             finished = FALSE;
@@ -451,10 +451,10 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
     if ((yakumono->mUnk_418 & 4) != 0) {
         return FALSE;
     }
-    if (yakumono->mUnk_480 == NULL) {
+    if (yakumono->mListHead == NULL) {
         return FALSE;
     }
-    if (yakumono->mUnk_494 != NULL && yakumono->mUnk_494->mUnk_23 == 1) {
+    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
             MapMgr *mapMgr = data_020f44bc;
@@ -471,7 +471,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             map = NULL;
         }
     found:
-        if (yakumono->mUnk_644 == NULL) {
+        if (yakumono->mCellOverrides == NULL) {
             Vec3 center = *yakumono->vfunc_08();
             Unk0204fc00B *cellOverride;
             s32 minCellX;
@@ -480,20 +480,20 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             s32 maxCellZ;
             s32 cellZ;
             s32 cellX;
-            yakumono->mUnk_648.mCollision = yakumono->mUnk_494->mUnk_24;
-            yakumono->mUnk_648.mTerrain = yakumono->mUnk_494->mUnk_28;
-            minCellX = (center.x + (yakumono->mUnk_494->mUnk_2e << 9)) / 0x1000;
-            maxCellX = (center.x + (yakumono->mUnk_494->mUnk_30 << 9)) / 0x1000;
-            minCellZ = (center.z - (yakumono->mUnk_494->mUnk_32 << 9)) / 0x1000;
-            maxCellZ = (center.z - (yakumono->mUnk_494->mUnk_34 << 9)) / 0x1000;
-            yakumono->mUnk_644 =
+            yakumono->mCellAttr.mCollision = yakumono->mListEntry->mCellCollision;
+            yakumono->mCellAttr.mTerrain = yakumono->mListEntry->mCellTerrain;
+            minCellX = (center.x + (yakumono->mListEntry->mCellRectMinX << 9)) / 0x1000;
+            maxCellX = (center.x + (yakumono->mListEntry->mCellRectMaxX << 9)) / 0x1000;
+            minCellZ = (center.z - (yakumono->mListEntry->mCellRectMinZ << 9)) / 0x1000;
+            maxCellZ = (center.z - (yakumono->mListEntry->mCellRectMaxZ << 9)) / 0x1000;
+            yakumono->mCellOverrides =
                 func_0204fc00(yakumono->MapAccess::mUnk_00, (maxCellZ - minCellZ + 1) * (maxCellX - minCellX + 1));
-            cellOverride = yakumono->mUnk_644;
+            cellOverride = yakumono->mCellOverrides;
             for (cellZ = minCellZ; cellZ <= maxCellZ; cellZ++) {
                 for (cellX = minCellX; cellX <= maxCellX; cellX++) {
                     cellOverride->mUnk_08 = cellX;
                     cellOverride->mUnk_0a = cellZ;
-                    cellOverride->mUnk_0c = &yakumono->mUnk_648;
+                    cellOverride->mUnk_0c = &yakumono->mCellAttr;
                     cellOverride = cellOverride->mUnk_04;
                 }
             }
@@ -501,7 +501,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
         {
             Unk0204fc00B *entry;
             MapCellAttr cell;
-            for (entry = yakumono->mUnk_644; entry != NULL; entry = entry->mUnk_04) {
+            for (entry = yakumono->mCellOverrides; entry != NULL; entry = entry->mUnk_04) {
                 cell.mCollision = entry->mUnk_08;
                 cell.mTerrain = entry->mUnk_0a;
                 OverrideMapCell(&yakumono->MapColl::mDisabled, map, &cell, entry);

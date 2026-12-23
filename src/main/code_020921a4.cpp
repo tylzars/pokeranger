@@ -46,7 +46,7 @@ void CheckYakumonoHits(Yakumono *yakumono) {
     if ((yakumono->mUnk_418 & 3) == 0) {
         return;
     }
-    if (yakumono->mUnk_4f1 == 0) {
+    if (yakumono->mHitEnabled == 0) {
         return;
     }
     list = &data_020f44bc->mUnk_6f2c->mUnk_0798.mActiveList;
@@ -72,40 +72,41 @@ void CheckYakumonoHits(Yakumono *yakumono) {
 }
 
 void Yakumono::func_020045d4() {
-    if (mUnk_494 != NULL && mUnk_494->mUnk_14 != 0 && mUnk_50c == 1 && ((Pokemon *) this)->func_020043d8() == 0) {
+    if (mListEntry != NULL && mListEntry->mUnk_14 != 0 && mState == YAKUMONO_STATE_REST &&
+        ((Pokemon *) this)->func_020043d8() == 0) {
         return;
     }
-    if (mUnk_650[mAnimation] == NULL) {
+    if (mObjDescs[mAnimation] == NULL) {
         return;
     }
     Character::func_020045d4();
-    if (mUnk_5c0 != NULL && (mUnk_418 & 0x400) != 0) {
-        AdvanceBillboardAnim(mUnk_5c0);
+    if (mSecondBillboard != NULL && (mUnk_418 & 0x400) != 0) {
+        AdvanceBillboardAnim(mSecondBillboard);
     }
-    if (mUnk_4f8 != NULL) {
-        AnimateSegmentChain((SegmentChainView *) mUnk_4f8, 0);
+    if (mSegmentChain != NULL) {
+        AnimateSegmentChain((SegmentChainView *) mSegmentChain, 0);
     }
     func_02093818(this);
-    if (IsOneShotYakumonoAction(mUnk_500) != 0) {
+    if (IsOneShotYakumonoAction(mActionId) != 0) {
         if (IsAnimEnding(&mAnim, Billboard::mUnk_30) != 0) {
             mAnim.mFlags |= ANIM_FLAG_PAUSED;
         }
         if (IsYakumonoSecondAnimDone(this) == 0) {
             return;
         }
-        if (mUnk_500 == 27) {
+        if (mActionId == 27) {
             SetYakumonoAction(this, 23);
-        } else if (mUnk_500 == 24) {
+        } else if (mActionId == 24) {
             SetYakumonoAction(this, 26);
-        } else if (mUnk_500 == 30) {
+        } else if (mActionId == 30) {
             SetYakumonoAction(this, 23);
-        } else if (mUnk_500 == 28) {
+        } else if (mActionId == 28) {
             SetYakumonoAction(this, 29);
         } else {
             SetYakumonoSecondAnimPaused(this, 1);
         }
     } else {
-        if ((u32) (mUnk_500 - 8) > 1) {
+        if ((u32) (mActionId - 8) > 1) {
             return;
         }
         mAnim.mFlags |= ANIM_FLAG_PAUSED;
@@ -167,36 +168,36 @@ void Yakumono::func_0200455c() {
         return;
     }
     if ((mUnk_418 & 0xe000) == 0) {
-        if (mUnk_498 != NULL) {
+        if (mDrawDesc != NULL) {
             u16 color;
             u16 vertexColor;
             u8 value;
             s16 clipHeight;
             s32 baseColor = mUnk_40c;
-            s32 tint = mUnk_520.mUnk_68.mColor;
+            s32 tint = mCommandRunner.mAddColorFade.mColor;
             color = AddColors(baseColor, tint);
             Billboard::mUnk_8c.mUnk_0e = color;
             mUnk_84 |= 0x100;
-            if (mUnk_5c0 != NULL) {
-                SetBillboardWhiteWeights(mUnk_5c0, color);
+            if (mSecondBillboard != NULL) {
+                SetBillboardWhiteWeights(mSecondBillboard, color);
             }
             s32 vertexBase = mUnk_40e;
-            s32 vertexTint = mUnk_520.mUnk_54.mColor;
+            s32 vertexTint = mCommandRunner.mMultiplyColorFade.mColor;
             vertexColor = MultiplyYakumonoColors(vertexBase, vertexTint);
             SetBillboardColor(&(Billboard &) *this, vertexColor);
-            if (mUnk_5c0 != NULL) {
-                SetBillboardColor(mUnk_5c0, vertexColor);
+            if (mSecondBillboard != NULL) {
+                SetBillboardColor(mSecondBillboard, vertexColor);
             }
             color = mUnk_410;
             value = mUnk_412;
             Billboard::mUnk_8c.mUnk_10 = color;
             Billboard::mUnk_8c.mUnk_0c = value;
             mUnk_84 |= 0x100;
-            if (mUnk_5c0 != NULL) {
-                SetBillboardTint(mUnk_5c0, color, value);
+            if (mSecondBillboard != NULL) {
+                SetBillboardTint(mSecondBillboard, color, value);
             }
-            mAlpha = (((mUnk_520.mUnk_7c << 8) / 30) * mUnk_498->mUnk_0c) >> 8;
-            clipHeight = mUnk_520.mUnk_8c;
+            mAlpha = (((mCommandRunner.mAlphaLevel << 8) / 30) * mDrawDesc->mAlpha) >> 8;
+            clipHeight = mCommandRunner.mClipHeight;
             if (clipHeight == 0) {
                 mUnk_84 &= ~2;
             } else {
@@ -204,51 +205,51 @@ void Yakumono::func_0200455c() {
                 mUnk_82 = clipHeight;
             }
             Vec3 pos = *vfunc_08();
-            pos.x += mUnk_498->mUnk_08 << 9;
-            pos.z -= mUnk_498->mUnk_0a << 9;
-            pos.x += mUnk_5b8;
-            pos.z += mUnk_5bc;
-            pos.x += mUnk_520.mUnk_48 << 9;
-            pos.y += (mUnk_520.mUnk_4a - clipHeight) << 9;
+            pos.x += mDrawDesc->mOffsetX << 9;
+            pos.z -= mDrawDesc->mOffsetZ << 9;
+            pos.x += mShakeX;
+            pos.z += mShakeZ;
+            pos.x += mCommandRunner.mOffsetX << 9;
+            pos.y += (mCommandRunner.mOffsetY - clipHeight) << 9;
             SetBillboardPosition((u8 *) this + 8, &pos);
-            if (mUnk_5c0 != NULL) {
-                SetBillboardPosition(mUnk_5c0, &pos);
+            if (mSecondBillboard != NULL) {
+                SetBillboardPosition(mSecondBillboard, &pos);
             }
             alpha = mAlpha;
-            if (mUnk_4f8 != NULL) {
+            if (mSegmentChain != NULL) {
                 if (func_02094288(this, vfunc_08()) != 0) {
                     alpha = 0;
                 }
             }
             if (alpha > 0) {
                 SetZSortPolygonAttr(&(Billboard &) *this, 0, 0, 3, 1, alpha, 0);
-                if (mUnk_5c0 != NULL) {
-                    SetZSortPolygonAttr(mUnk_5c0, 0, 0, 3, 1, alpha, 0);
+                if (mSecondBillboard != NULL) {
+                    SetZSortPolygonAttr(mSecondBillboard, 0, 0, 3, 1, alpha, 0);
                 }
-                if (mUnk_498->mUnk_0d == 0) {
+                if (mDrawDesc->mSortMode == YAKUMONO_SORT_BY_Z) {
                     DrawOrAddZSort(&(Billboard &) *this, pos.z, 3);
-                    if (mUnk_5c0 != NULL) {
-                        DrawOrAddZSort(mUnk_5c0, pos.z, 3);
+                    if (mSecondBillboard != NULL) {
+                        DrawOrAddZSort(mSecondBillboard, pos.z, 3);
                     }
-                } else if (mUnk_498->mUnk_0d == 1) {
+                } else if (mDrawDesc->mSortMode == YAKUMONO_SORT_Z_MINUS) {
                     DrawOrAddZSort(&(Billboard &) *this, pos.z - 0x1f4000, 3);
-                    if (mUnk_5c0 != NULL) {
-                        DrawOrAddZSort(mUnk_5c0, pos.z - 0x1f4000, 3);
+                    if (mSecondBillboard != NULL) {
+                        DrawOrAddZSort(mSecondBillboard, pos.z - 0x1f4000, 3);
                     }
-                } else if (mUnk_498->mUnk_0d == 2) {
+                } else if (mDrawDesc->mSortMode == YAKUMONO_SORT_Z_PLUS) {
                     DrawOrAddZSort(&(Billboard &) *this, pos.z + 0x1f4000, 3);
-                    if (mUnk_5c0 != NULL) {
-                        DrawOrAddZSort(mUnk_5c0, pos.z + 0x1f4000, 3);
+                    if (mSecondBillboard != NULL) {
+                        DrawOrAddZSort(mSecondBillboard, pos.z + 0x1f4000, 3);
                     }
                 }
             }
-            if (mUnk_4f8 != NULL) {
-                for (i = 0; i < mUnk_4f8->mData->mSegmentCount; i++) {
-                    Vec3 *segmentPos = GetSegmentPosition(mUnk_4f8, i);
+            if (mSegmentChain != NULL) {
+                for (i = 0; i < mSegmentChain->mData->mSegmentCount; i++) {
+                    Vec3 *segmentPos = GetSegmentPosition(mSegmentChain, i);
                     if (segmentPos != NULL) {
                         s32 hidden = func_02094288(this, segmentPos);
-                        if (mUnk_4f8->mData != NULL && i <= mUnk_4f8->mData->mSegmentCount) {
-                            Billboard *billboard = mUnk_4f8->mSegments[i].mBillboard;
+                        if (mSegmentChain->mData != NULL && i <= mSegmentChain->mData->mSegmentCount) {
+                            Billboard *billboard = mSegmentChain->mSegments[i].mBillboard;
                             if (hidden != 0) {
                                 billboard->mUnk_84 |= 1;
                             } else {
@@ -257,12 +258,12 @@ void Yakumono::func_0200455c() {
                         }
                     }
                 }
-                DrawSegmentChain(mUnk_4f8);
+                DrawSegmentChain(mSegmentChain);
             }
         }
-        func_020951d8(&mUnk_520, 0);
+        func_020951d8(&mCommandRunner, 0);
     } else {
-        func_020951d8(&mUnk_520, 1);
+        func_020951d8(&mCommandRunner, 1);
     }
 }
 #pragma thumb on
@@ -316,12 +317,12 @@ void Yakumono::Draw() {
     if (outlinePalette == 0) {
         return;
     }
-    if (mUnk_5c0 != NULL) {
-        DrawBillboardOutline(mUnk_5c0, outlinePalette, mUnk_408);
+    if (mSecondBillboard != NULL) {
+        DrawBillboardOutline(mSecondBillboard, outlinePalette, mUnk_408);
     }
     outlineExtras = 0;
-    if (mUnk_494 != NULL) {
-        if (mUnk_494->mUnk_36 == 1) {
+    if (mListEntry != NULL) {
+        if (mListEntry->mExtraKind == 1) {
             outlineExtras = 1;
         }
     }
@@ -329,8 +330,8 @@ void Yakumono::Draw() {
         return;
     }
     for (i = 0; i < 3; i++) {
-        if (mUnk_5c4[i] != 0) {
-            DrawBillboardOutline(mUnk_5c4[i], outlinePalette, mUnk_408);
+        if (mScatterBillboards[i] != 0) {
+            DrawBillboardOutline(mScatterBillboards[i], outlinePalette, mUnk_408);
         }
     }
 }
@@ -342,37 +343,37 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
         if ((yakumono->mUnk_418 & 0xe000) == 0) {
             Vec3 ground = *yakumono->vfunc_08();
             ground.y = 0;
-            if (yakumono->mUnk_498 != NULL) {
-                ground.x += yakumono->mUnk_498->mUnk_11 << 9;
-                ground.z -= yakumono->mUnk_498->mUnk_12 << 9;
+            if (yakumono->mDrawDesc != NULL) {
+                ground.x += yakumono->mDrawDesc->mShadowOffsetX << 9;
+                ground.z -= yakumono->mDrawDesc->mShadowOffsetZ << 9;
             }
-            yakumono->mUnk_49c.mPosition = ground;
-            alpha = yakumono->mUnk_520.mUnk_7c;
-            shadowAlpha = (alpha - 1) * ((GetShadowFullAlpha(&yakumono->mUnk_49c) - 1) * 10000) / 29 / 10000 + 1;
+            yakumono->mShadow.mPosition = ground;
+            alpha = yakumono->mCommandRunner.mAlphaLevel;
+            shadowAlpha = (alpha - 1) * ((GetShadowFullAlpha(&yakumono->mShadow) - 1) * 10000) / 29 / 10000 + 1;
             if (shadowAlpha > 30) {
                 shadowAlpha = 30;
             } else if (shadowAlpha < 1) {
                 shadowAlpha = 1;
             }
-            yakumono->mUnk_49c.mAlpha = shadowAlpha;
-            DrawShadowQuad(&yakumono->mUnk_49c);
-            func_020951d8(&yakumono->mUnk_520, 0);
+            yakumono->mShadow.mAlpha = shadowAlpha;
+            DrawShadowQuad(&yakumono->mShadow);
+            func_020951d8(&yakumono->mCommandRunner, 0);
         } else {
-            func_020951d8(&yakumono->mUnk_520, 1);
+            func_020951d8(&yakumono->mCommandRunner, 1);
         }
     }
 }
 
-Unk02092d04L *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
+YakumonoReaction *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     s32 i;
     YakumonoRequirement *requirement;
     s32 j;
-    if (yakumono->mUnk_490 != NULL && yakumono->mUnk_494 != NULL) {
+    if (yakumono->mYakumonoData != NULL && yakumono->mListEntry != NULL) {
         for (i = 0; i < 4; i++) {
-            requirement = &(*(Unk020f4734B **) &yakumono->mUnk_490)->mUnk_20[i];
+            requirement = &(*(Unk020f4734B **) &yakumono->mYakumonoData)->mUnk_20[i];
             for (j = 0; j < 4; j++) {
                 if (entryId == requirement->mRequiredAmounts[j].mId) {
-                    return &yakumono->mUnk_494->mUnk_38[i];
+                    return &yakumono->mListEntry->mReactions[i];
                 }
             }
         }
@@ -383,14 +384,14 @@ Unk02092d04L *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
 s32 Yakumono::func_02002324(s32 entryId, u32 amount, s32 includeSingle) {
     s32 result = -1;
     s32 i;
-    if (mUnk_50c != 1) {
+    if (mState != YAKUMONO_STATE_REST) {
         return -1;
     }
     if (entryId == 0) {
         return -1;
     }
-    Unk020f4734B *data = mUnk_490;
-    if (data != NULL && mUnk_494 != NULL) {
+    Unk020f4734B *data = mYakumonoData;
+    if (data != NULL && mListEntry != NULL) {
         for (i = 0; i < 4; i++) {
             YakumonoRequirement *group = &data->mUnk_20[i];
             s32 j;

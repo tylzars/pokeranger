@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020b7ac8.h"
 
+struct CharacterMgr;
+
 class Unk020519ccU;
 
 class MapFgmHandle : public HSN::FgmHandle {
@@ -21,6 +23,6 @@ public:
 
 class Control;
 
-Control *func_020027b8(void *a, s32 b);
+Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId);
 
 typedef Vec3 Unk020067acB;

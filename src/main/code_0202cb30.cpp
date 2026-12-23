@@ -166,7 +166,7 @@ inline Shadow::Shadow(s32 a) {
 }
 
 Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
-    : Character(map), mList(0), mNext(0), mUnk_494(0), mSegmentChain(0), mPokemonFlags(0), mUnk_4b0(0), mUnk_4b4(0),
+    : Character(map), mList(0), mNext(0), mPrev(0), mSegmentChain(0), mPokemonFlags(0), mUnk_4b0(0), mStaggerNumber(0),
       mUnk_520(0) {
     Pokemon *self = this;
     s32 i;
@@ -322,11 +322,11 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     if (map != NULL) {
         list = map->vfunc_10();
         if (self->mList != NULL) {
-            if (self->mUnk_494 != NULL) {
-                self->mUnk_494->mNext = self->mNext;
+            if (self->mPrev != NULL) {
+                self->mPrev->mNext = self->mNext;
             }
             if (self->mNext != NULL) {
-                self->mNext->mUnk_494 = self->mUnk_494;
+                self->mNext->mPrev = self->mPrev;
             }
             if (self->mList->mFirst == self) {
                 self->mList->mFirst = self->mNext;
@@ -334,9 +334,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
             self->mList = NULL;
         }
         self->mNext = list->mFirst;
-        self->mUnk_494 = NULL;
+        self->mPrev = NULL;
         if (list->mFirst != NULL) {
-            list->mFirst->mUnk_494 = self;
+            list->mFirst->mPrev = self;
         }
         list->mFirst = self;
         self->mList = list;
@@ -355,7 +355,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     }
     SetPokemonSpecies(self, species);
     if (self->mList != NULL) {
-        self->mUnk_4b4 = AllocStaggerNumber(self->mList);
+        self->mStaggerNumber = AllocStaggerNumber(self->mList);
     }
     Vec3 position = spawn->mUnk_0c;
     if (self->mUnk_623 == 0) {
@@ -479,13 +479,13 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
 Pokemon::~Pokemon() {
     SegmentChain *p;
     if (mList != NULL) {
-        FreeStaggerNumber(mList, (u32) mUnk_4b4);
+        FreeStaggerNumber(mList, (u32) mStaggerNumber);
         if (mList != NULL) {
-            if (mUnk_494 != NULL) {
-                mUnk_494->mNext = mNext;
+            if (mPrev != NULL) {
+                mPrev->mNext = mNext;
             }
             if (mNext != NULL) {
-                mNext->mUnk_494 = mUnk_494;
+                mNext->mPrev = mPrev;
             }
             if (mList->mFirst == this) {
                 mList->mFirst = mNext;

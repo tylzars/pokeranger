@@ -35,31 +35,31 @@
 #pragma thumb off
 
 s32 Yakumono::func_02002294() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
+    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
         return 3;
     }
     return func_02002290();
 }
 
 s32 Yakumono::func_020022bc() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
-        return mUnk_494->mUnk_04;
+    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
+        return mListEntry->mSpecies;
     }
     return func_020022a4();
 }
 
 s32 Yakumono::func_020022d0() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_04 != 0) {
-        return gPokemonDataTable->mEntries[mUnk_494->mUnk_04].mRecord->mUnk_22;
+    if (mListEntry != 0 && mListEntry->mSpecies != 0) {
+        return gPokemonDataTable->mEntries[mListEntry->mSpecies].mRecord->mUnk_22;
     }
     return func_020022cc();
 }
 
 s32 Yakumono::func_02003d78() {
-    if (func_02003e48((Unk02003260A *) this) != 0 && mUnk_494 != 0) {
-        switch (mUnk_494->mUnk_1a) {
+    if (func_02003e48((Unk02003260A *) this) != 0 && mListEntry != 0) {
+        switch (mListEntry->mUnk_1a) {
             case 1:
-                if (mUnk_494->mUnk_04 != 0) {
+                if (mListEntry->mSpecies != 0) {
                     return 3;
                 }
                 return 5;
@@ -79,7 +79,7 @@ s32 Yakumono::func_02003d78() {
 }
 
 s32 Yakumono::func_0200240c() {
-    if (mUnk_494 != 0 && mUnk_494->mUnk_1a != 0) {
+    if (mListEntry != 0 && mListEntry->mUnk_1a != 0) {
         return 1;
     }
     return 0;
@@ -89,7 +89,7 @@ s32 Yakumono::func_0200240c() {
 #pragma thumb off
 
 BOOL func_020942a0(Yakumono *p) {
-    return p->mUnk_4f8 != 0;
+    return p->mSegmentChain != 0;
 }
 #pragma thumb on
 
@@ -97,9 +97,9 @@ BOOL func_020942a0(Yakumono *p) {
 
 static inline int func_02093818_inline(Yakumono *a) {
     int r = 0;
-    Unk02092d04I *p = a->mUnk_494;
+    YakumonoListEntry *p = a->mListEntry;
     if (p != 0) {
-        if (p->mUnk_36 == 1) {
+        if (p->mExtraKind == 1) {
             r = 1;
         }
     }
@@ -108,9 +108,9 @@ static inline int func_02093818_inline(Yakumono *a) {
 
 static inline int func_02093e28_inline(Yakumono *a) {
     int r = 0;
-    Unk02092d04I *p = *(Unk02092d04I *const *) &a->mUnk_494;
+    YakumonoListEntry *p = *(YakumonoListEntry *const *) &a->mListEntry;
     if (p != 0) {
-        if (p->mUnk_1b != 0) {
+        if (p->mAutoReacts != 0) {
             r = 1;
         }
     }
@@ -126,22 +126,22 @@ static inline s32 func_02093a2c_inline(RandomState *r, u32 n) {
 }
 
 s32 func_02094288(Yakumono *a, Vec3 *b) {
-    return b->z < a->mUnk_4fc;
+    return b->z < a->mClipZ;
 }
 
 void func_02094104(Yakumono *a) {
     s32 i;
     s32 j;
     s32 z;
-    if (a->mUnk_494 != 0 && a->mUnk_494->mUnk_36 != 4 && a->mUnk_494->mUnk_36 == 5) {
+    if (a->mListEntry != 0 && a->mListEntry->mExtraKind != 4 && a->mListEntry->mExtraKind == 5) {
         Unk02045748 *p;
         Vec3 v = *a->vfunc_08();
         p = new Unk02045748((Pokemon *) a, 119);
-        a->mUnk_4f8 = (SegmentChain *) p;
-        if (a->mUnk_4f8->mData != 0) {
-            a->mUnk_4f8->mFlags |= 1;
+        a->mSegmentChain = (SegmentChain *) p;
+        if (a->mSegmentChain->mData != 0) {
+            a->mSegmentChain->mFlags |= 1;
         } else {
-            a->mUnk_4f8->mFlags &= ~1;
+            a->mSegmentChain->mFlags &= ~1;
         }
         Vec3 w = v;
         z = v.z;
@@ -159,13 +159,13 @@ void func_02094104(Yakumono *a) {
                     }
                     w.x = v.x + MUL_FIXED12_ROUNDED(s, 0x800);
                     w.z = z - (j + (i << 2)) * 0x1800;
-                    ExtendTrailTo(a->mUnk_4f8, &w);
+                    ExtendTrailTo(a->mSegmentChain, &w);
                 }
 
                 i--;
             } while (i >= 0);
         }
-        a->mUnk_4fc = z - 0xc000;
+        a->mClipZ = z - 0xc000;
     }
 }
 
@@ -188,12 +188,12 @@ void func_02093ec8(Yakumono *a) {
     s32 i;
     s32 k;
     r9 = 0;
-    if (a->mUnk_516 != -1) {
+    if (a->mSpawnId != -1) {
         Map *s = a->MapAccess::mUnk_00;
         if (s == 0) {
             s = func_02093ec8_inline(a);
         }
-        r9 = func_02095104(s, a->mUnk_516);
+        r9 = func_02095104(s, a->mSpawnId);
     }
     for (i = 0; i < 4; i++) {
         a->mUnk_5d4[i].mUnk_10 = 0;
@@ -202,9 +202,9 @@ void func_02093ec8(Yakumono *a) {
         a->mUnk_5d4[i].mUnk_18 = 0;
         a->mUnk_5d4[i].mUnk_1b = 0;
         a->mUnk_5d4[i].mUnk_1a = 0;
-        if (a->mUnk_494 != 0) {
-            Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
-            if (l->mUnk_18 != 0) {
+        if (a->mListEntry != 0) {
+            YakumonoReaction *l = &a->mListEntry->mReactions[i];
+            if (l->mSpawnsPokemon != 0) {
                 if (r9 != 0 && r9->mUnk_10 != 0) {
                     Unk020935ecC *c = &r9->mUnk_10[i];
                     if (c->mUnk_04 != 0 && (u32) c->mUnk_00 > 0x2000000) {
@@ -225,7 +225,7 @@ void func_02093ec8(Yakumono *a) {
                         }
                     }
                 } else {
-                    s32 t = l->mUnk_24;
+                    s32 t = l->mSpecies;
                     if (t != 0) {
                         a->mUnk_5d4[i].mUnk_10 = t;
                     }
@@ -243,7 +243,7 @@ void func_02093ec8(Yakumono *a) {
             }
         }
     }
-    a->mUnk_4f3 = 1;
+    a->mSpawnsChosen = 1;
 }
 
 void Yakumono::func_02002430() {
@@ -253,11 +253,11 @@ void Yakumono::func_02002430() {
 
 void func_02093e28(Yakumono *a) {
     s32 i;
-    if (a->mUnk_50c == 1 && a->mUnk_494 != 0 && a->mUnk_490 != 0) {
+    if (a->mState == YAKUMONO_STATE_REST && a->mListEntry != 0 && a->mYakumonoData != 0) {
         if (func_02093e28_inline(a) != 0) {
             for (i = 0; i < 4; i++) {
-                Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
-                if (l->mUnk_24 != 0) {
+                YakumonoReaction *l = &a->mListEntry->mReactions[i];
+                if (l->mSpecies != 0) {
                     StartYakumonoReaction(a, l, -1);
                     break;
                 }
@@ -268,28 +268,28 @@ void func_02093e28(Yakumono *a) {
 
 Vec3 Yakumono::func_02002504(s32 a) {
     Vec3 v;
-    Unk02092d04I *p;
+    YakumonoListEntry *p;
     v.z = 0;
     v.y = 0;
     v.x = 0;
-    p = mUnk_494;
-    if (p != 0 && p->mUnk_23 != 0) {
+    p = mListEntry;
+    if (p != 0 && p->mCellRectKind != 0) {
         switch (a) {
             case 0:
-                v.x = p->mUnk_2e << 9;
-                v.z = -(p->mUnk_34 << 9);
+                v.x = p->mCellRectMinX << 9;
+                v.z = -(p->mCellRectMaxZ << 9);
                 break;
             case 1:
-                v.x = p->mUnk_2e << 9;
-                v.z = -(p->mUnk_32 << 9);
+                v.x = p->mCellRectMinX << 9;
+                v.z = -(p->mCellRectMinZ << 9);
                 break;
             case 2:
-                v.x = p->mUnk_30 << 9;
-                v.z = -(p->mUnk_32 << 9);
+                v.x = p->mCellRectMaxX << 9;
+                v.z = -(p->mCellRectMinZ << 9);
                 break;
             case 3:
-                v.x = p->mUnk_30 << 9;
-                v.z = -(p->mUnk_34 << 9);
+                v.x = p->mCellRectMaxX << 9;
+                v.z = -(p->mCellRectMaxZ << 9);
                 break;
         }
     }
@@ -317,10 +317,10 @@ s32 func_02093c1c(Yakumono *a) {
                 v.z = c->z;
                 SubtractFromVec(&u, &v);
                 if (VEC_Mag(&u) < a->mUnk_5d4[i].mUnk_14) {
-                    Unk02092d04L *l = &a->mUnk_494->mUnk_38[i];
+                    YakumonoReaction *l = &a->mListEntry->mReactions[i];
                     ClearYakumonoTotals(a);
                     StartYakumonoReaction(a, l, j);
-                    a->mUnk_4f2 = 1;
+                    a->mTriggeredByPlayer = 1;
                     return 1;
                 }
             }
@@ -334,22 +334,22 @@ void func_02093a2c(Yakumono *a) {
     s32 i;
     Billboard *p;
     if (func_02093818_inline(a) != 0) {
-        a->mUnk_5d0++;
-        if (a->mUnk_5d0 > 60) {
+        a->mScatterFrames++;
+        if (a->mScatterFrames > 60) {
             for (i = 0; i < 3; i++) {
-                if (a->mUnk_5c4[i] == 0) {
+                if (a->mScatterBillboards[i] == 0) {
                     break;
                 }
             }
             if (i < 3) {
-                p = CreateBillboard(gBillboardPool, a->mUnk_650[0]);
-                a->mUnk_5c4[i] = p;
+                p = CreateBillboard(gBillboardPool, a->mObjDescs[0]);
+                a->mScatterBillboards[i] = p;
                 if (p != 0) {
                     s32 d;
                     s32 e;
                     Vec3 f;
                     SetBillboardColor(p, 0x7fff);
-                    d = a->mUnk_498->mUnk_04;
+                    d = a->mDrawDesc->mScalePercent;
                     if (d == 100) {
                         e = 0x1000;
                     } else {
@@ -366,7 +366,7 @@ void func_02093a2c(Yakumono *a) {
                     p->mUnk_87 = a->mUnk_87;
                 }
             }
-            a->mUnk_5d0 = 0;
+            a->mScatterFrames = 0;
         }
     }
 }
@@ -375,7 +375,7 @@ void func_02093818(Yakumono *a) {
     s32 i;
     if (func_02093818_inline(a) != 0 && (a->mUnk_418 & 0x400) != 0) {
         for (i = 0; i < 3; i++) {
-            Billboard *p = a->mUnk_5c4[i];
+            Billboard *p = a->mScatterBillboards[i];
             if (p != 0) {
                 AdvanceBillboardAnim(p);
                 if (IsAnimEnding(&p->mAnim, p->Billboard::mUnk_30) != 0) {
@@ -387,8 +387,8 @@ void func_02093818(Yakumono *a) {
             }
         }
         if (IsAnimEnding(&a->mAnim, a->Billboard::mUnk_30) != 0) {
-            a->mUnk_5b8 = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
-            a->mUnk_5bc = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
+            a->mShakeX = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
+            a->mShakeZ = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
         }
     }
 }
@@ -397,8 +397,8 @@ void func_020937bc(Yakumono *a) {
     s32 i;
     if (func_02093818_inline(a) != 0) {
         for (i = 0; i < 3; i++) {
-            if (a->mUnk_5c4[i] != 0) {
-                a->mUnk_5c4[i]->Billboard::Draw();
+            if (a->mScatterBillboards[i] != 0) {
+                a->mScatterBillboards[i]->Billboard::Draw();
             }
         }
     }
@@ -414,8 +414,8 @@ void func_02093704(Yakumono *a, s32 b) {
     }
     p = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]];
     func_02019210(p, a->func_020022cc());
-    if (a->mUnk_490 != 0 && a->mUnk_490->mUnk_00 != 0) {
-        func_02019210(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], a->mUnk_490->mUnk_00);
+    if (a->mYakumonoData != 0 && a->mYakumonoData->mUnk_00 != 0) {
+        func_02019210(&gGameData->mPlayerRecords[gGameData->mUnk_56e6[b]], a->mYakumonoData->mUnk_00);
     }
 }
 

@@ -138,19 +138,19 @@ int Pokemon::TryReact(int turnToPlayer) {
     BOOL result = FALSE;
     switch (mKind) {
         case 1:
-            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+            if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
             result = TryKind1Follow(turnToPlayer);
             break;
         case 2:
-            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+            if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
             result = TryKind2Reaction(turnToPlayer);
             break;
         case 0:
-            if ((mUnk_4b4 & 3) != (mUpdateFrames & 3)) {
+            if ((mStaggerNumber & 3) != (mUpdateFrames & 3)) {
                 return result;
             }
             result = TryKind0Reaction(turnToPlayer);

@@ -45,10 +45,10 @@ public:
     UnkStruct_0201f3d0();
     UnkStruct_0201f3d0(const UnkStruct_0201f3d0 &a);
 
-    /* 00 */ s16 mUnk_00;
+    /* 00 */ s16 mPartyIndex;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mPokemonCount;
     /* 08 */ Vec3 mUnk_08;
     /* 14 */ s32 mUnk_14;
     /* 18 */ s32 mUnk_18;
@@ -65,7 +65,7 @@ public:
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk020fb90cI mUnk_30;
+    /* 30 */ Unk020fb90cI mPokemon;
 };
 
 inline UnkStruct_0201f3d0::UnkStruct_0201f3d0() {

@@ -747,8 +747,8 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
     UnkStruct_020f18c8 *g = data_020f18c8;
     Unk02053e88A v = func_02053dd0(t, p->mUnk_2f8);
     UnkStruct_0201f3d0 e = g->vfunc_50(&v, 0);
-    e.mUnk_00 = b;
-    e.mUnk_06 = n;
+    e.mPartyIndex = b;
+    e.mPokemonCount = n;
     e.mUnk_14 = a->mUnk_458;
     e.mUnk_1c = a->mUnk_45c;
     e.mUnk_18 = a->mUnk_460;
@@ -796,17 +796,17 @@ void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
         s32 r = a->mUnk_434[i];
         if ((r & 0xff000000) == 0) {
             Unk02003260A *o = func_02003758(data_020f1884, r);
-            e.mUnk_30.mUnk_00[i].mUnk_00 = o->vfunc_10();
-            e.mUnk_30.mUnk_00[i].mUnk_09 = 1;
-            SetCharacterHandle(&e.mUnk_30.mUnk_00[i].mUnk_0c, o);
-            e.mUnk_30.mUnk_00[i].mUnk_04 = o->vfunc_138();
-            e.mUnk_30.mUnk_00[i].mUnk_08 = (o->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+            e.mPokemon.mUnk_00[i].mUnk_00 = o->vfunc_10();
+            e.mPokemon.mUnk_00[i].mUnk_09 = 1;
+            SetCharacterHandle(&e.mPokemon.mUnk_00[i].mUnk_0c, o);
+            e.mPokemon.mUnk_00[i].mUnk_04 = o->vfunc_138();
+            e.mPokemon.mUnk_00[i].mUnk_08 = (o->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
         } else {
-            e.mUnk_30.mUnk_00[i].mUnk_00 = r & 0xffffff;
-            e.mUnk_30.mUnk_00[i].mUnk_09 = 0;
-            SetCharacterHandle(&e.mUnk_30.mUnk_00[i].mUnk_0c, 0);
-            e.mUnk_30.mUnk_00[i].mUnk_04 = 0x3244;
-            e.mUnk_30.mUnk_00[i].mUnk_08 = 0;
+            e.mPokemon.mUnk_00[i].mUnk_00 = r & 0xffffff;
+            e.mPokemon.mUnk_00[i].mUnk_09 = 0;
+            SetCharacterHandle(&e.mPokemon.mUnk_00[i].mUnk_0c, 0);
+            e.mPokemon.mUnk_00[i].mUnk_04 = 0x3244;
+            e.mPokemon.mUnk_00[i].mUnk_08 = 0;
         }
     }
     data_020f18c8->vfunc_53(&e);

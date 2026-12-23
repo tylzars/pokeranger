@@ -1129,7 +1129,7 @@ Yakumono *MapSpecialEnemybaseSensor::func_0205c7c8(Yakumono *a, s32 b) {
     Unk02040018R s;
     Vec3 *p;
     Yakumono *t;
-    Unk02092d04K *q;
+    YakumonoObjectData *q;
     s.mUnk_00 = b;
     p = a->vfunc_08();
     s.mUnk_04.x = p->x;
@@ -1138,8 +1138,8 @@ Yakumono *MapSpecialEnemybaseSensor::func_0205c7c8(Yakumono *a, s32 b) {
     s.mUnk_10 = mUnk_08->mUnk_04;
     s.mUnk_12 = func_02058cf0(k, (Unk02003260A *) a);
     q = FindMapObjectData(gMapObjectRecords, s.mUnk_10, s.mUnk_12);
-    if (q != 0 && b != q->mUnk_00) {
-        q->mUnk_00 = b;
+    if (q != 0 && b != q->mYakumonoId) {
+        q->mYakumonoId = b;
     }
     delete a;
     t = ::new (func_020038b0(data_020f1884)) Yakumono(&s, mUnk_08);
@@ -1166,7 +1166,7 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
     v1 = data_020ddb5c[a].mUnk_00;
     r4 = *v2;
     while (r4 != 0) {
-        v3 = r4->mUnk_488;
+        v3 = r4->mNext;
         if (v1 == r4->mUnk_478) {
             if (b == 2 || r4 == r6) {
                 t = 80;
@@ -1190,7 +1190,7 @@ void MapSpecialEnemybaseSensor::func_0205c70c(s32 a, s32 b) {
 }
 
 s32 Yakumono::func_020022a4() {
-    return mUnk_48c;
+    return mYakumonoId;
 }
 
 void MapSpecialEnemybaseSensor::func_v4() {
@@ -1291,7 +1291,7 @@ void MapSpecialEnemybaseSensor::func_v4() {
                                 mUnk_80 = -1;
                             }
                         }
-                        r5 = r5->mUnk_488;
+                        r5 = r5->mNext;
                     }
                 }
                 if (f0 != 0) {

@@ -268,7 +268,7 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
             InitAndOpenFile(&f, data_020dde0c[a].mUnk_00);
             mUnk_008 = GetFileDataSize(&f);
             {
-                UnkStruct_020ad118 g;
+                HeapSettingsScope g;
                 mUnk_004 = AllocBlock(mUnk_008);
                 ReadFileData(&f, mUnk_004, 0);
                 DC_FlushRange(mUnk_004, mUnk_008);

@@ -399,15 +399,15 @@ Unk02003260A *SpawnYakumono(MapSpawnSlot *slot, s32 yakumonoId, s32 x, s32 z, Ma
                             MapSpawnMgr *manager) {
     Unk02040018R params;
     Unk02003260A *object;
-    Unk02092d04K *record;
+    YakumonoObjectData *record;
     if (yakumonoId != 0) {
         record = FindMapObjectData(gMapObjectRecords, map->mUnk_04, slotId);
         if (record != NULL) {
             if (record->mUnk_04 == 5) {
                 return NULL;
             }
-            if (record->mUnk_08 != -1) {
-                func_02058dcc(manager, record->mUnk_08);
+            if (record->mSpawnSlotId != -1) {
+                func_02058dcc(manager, record->mSpawnSlotId);
             }
         }
         params.mUnk_00 = yakumonoId;

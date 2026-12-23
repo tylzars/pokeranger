@@ -1,7 +1,7 @@
     .text
     .extern MIi_UncompressBackward
     .extern OS_IrqHandler
-    .extern _Z13func_02000b48v
+    .extern _Z14NopGameStartupv
     .extern _Z13func_020da768v
     .extern data_027c0000
     .extern do_autoload
@@ -93,7 +93,7 @@ Entry_flush_line:
     str r0, [r1]
     // three start-up calls
     bl NopStartup
-    bl _Z13func_02000b48v
+    bl _Z14NopGameStartupv
     bl _Z13func_020da768v
     // jump to main (Thumb) with lr = the return-address word
     ldr r1, Entry_main

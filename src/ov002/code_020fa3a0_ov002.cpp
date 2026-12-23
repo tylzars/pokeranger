@@ -570,7 +570,7 @@ s32 ModeField::func_v52(s32 b, Vec3 *c, Unk0210b404B *d) {
 }
 
 s32 ModeField::func_v53(UnkStruct_0201f3d0 *b) {
-    Unk020fb90c *p = mUnk_bfa4[b->mUnk_00];
+    Unk020fb90c *p = mUnk_bfa4[b->mPartyIndex];
     if (p != 0) {
         p->func_ov002_020ffd24(b, 1);
         return 1;
@@ -2685,7 +2685,7 @@ s32 ModeField::func_v77(s32 a, Pokemon *b, s32 c) {
     if (p != 0) {
         if (p->mUnk_04 == 16) {
             if (c == 1) {
-                q = &gGameData->mParties[p->mUnk_1ec.mUnk_00];
+                q = &gGameData->mParties[p->mUnk_1ec.mPartyIndex];
                 for (i = 0; i < q->mMemberCount; i++) {
                     e = &q->mMembers[i];
                     if (e->mKind == 1) {
@@ -2847,7 +2847,7 @@ UnkStruct_0201f3d0 ModeField::func_v50(Vec3 *a, Pokemon *b) {
     }
     c = 0;
 found:
-    r.mUnk_00 = gGameData->mLocalPlayerIndex;
+    r.mPartyIndex = gGameData->mLocalPlayerIndex;
     r.mUnk_02 = 0;
     r.mUnk_04 = -1;
     r.mUnk_08.x = a->x;
@@ -2857,7 +2857,7 @@ found:
     r.mUnk_14 = 0;
     r.mUnk_18 = 0;
     r.mUnk_1c = 0;
-    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[r.mUnk_00]].mPlayerKind == 0) {
+    if (gGameData->mPlayerRecords[gGameData->mUnk_56e6[r.mPartyIndex]].mPlayerKind == 0) {
         r.mUnk_24 = 0;
     } else {
         r.mUnk_24 = 1;
@@ -2874,15 +2874,15 @@ found:
     r.mUnk_29 = 0;
     r.mUnk_2f = 0;
     if (b != 0) {
-        r.mUnk_30.mUnk_00[0].mUnk_00 = b->func_020022ac();
-        r.mUnk_30.mUnk_00[0].mUnk_09 = 1;
-        SetCharacterHandle(&r.mUnk_30.mUnk_00[0].mUnk_0c, (Unk02003260A *) b);
+        r.mPokemon.mUnk_00[0].mUnk_00 = b->func_020022ac();
+        r.mPokemon.mUnk_00[0].mUnk_09 = 1;
+        SetCharacterHandle(&r.mPokemon.mUnk_00[0].mUnk_0c, (Unk02003260A *) b);
         h = b != 0 ? b->func_020024a0() : k;
         if (ABS(h) < 0x1922) {
             h = 0x3244;
         }
-        r.mUnk_30.mUnk_00[0].mUnk_04 = h;
-        r.mUnk_30.mUnk_00[0].mUnk_08 = (b->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+        r.mPokemon.mUnk_00[0].mUnk_04 = h;
+        r.mPokemon.mUnk_00[0].mUnk_08 = (b->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
         k++;
     }
     l = (Pokemon *) c->vfunc_10()->mFirst;
@@ -2899,11 +2899,11 @@ found:
                     n = GetVecLengthXZ(&d);
                     z = n < MUL_FIXED12_ROUNDED(g, f) + 0x8000 ? 1 : 0;
                     if (z != 0) {
-                        r.mUnk_30.mUnk_00[k].mUnk_00 = l->func_020022ac();
-                        r.mUnk_30.mUnk_00[k].mUnk_09 = 1;
-                        SetCharacterHandle(&r.mUnk_30.mUnk_00[k].mUnk_0c, (Unk02003260A *) l);
-                        r.mUnk_30.mUnk_00[k].mUnk_04 = l->mHeading;
-                        r.mUnk_30.mUnk_00[k].mUnk_08 = (l->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+                        r.mPokemon.mUnk_00[k].mUnk_00 = l->func_020022ac();
+                        r.mPokemon.mUnk_00[k].mUnk_09 = 1;
+                        SetCharacterHandle(&r.mPokemon.mUnk_00[k].mUnk_0c, (Unk02003260A *) l);
+                        r.mPokemon.mUnk_00[k].mUnk_04 = l->mHeading;
+                        r.mPokemon.mUnk_00[k].mUnk_08 = (l->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
                         k++;
                         if (k == 8) {
                             break;
@@ -2914,7 +2914,7 @@ found:
         }
         l = l->mNext;
     }
-    r.mUnk_06 = k;
+    r.mPokemonCount = k;
     return r;
 }
 
@@ -7506,10 +7506,10 @@ s32 Unk020fb90c::func_ov002_020fff98() {
 
 void Unk020fb90c::func_ov002_020ffe4c(Vec3 *b, void *c, u8 d) {
     const UnkStruct_0201f3d0 &e = data_020f18c8->vfunc_50(b, c);
-    mUnk_1ec.mUnk_00 = e.mUnk_00;
+    mUnk_1ec.mPartyIndex = e.mPartyIndex;
     mUnk_1ec.mUnk_02 = e.mUnk_02;
     mUnk_1ec.mUnk_04 = e.mUnk_04;
-    mUnk_1ec.mUnk_06 = e.mUnk_06;
+    mUnk_1ec.mPokemonCount = e.mPokemonCount;
     *(Unk020ffd24A *) &mUnk_1ec.mUnk_08 = *(Unk020ffd24A *) &e.mUnk_08;
     mUnk_1ec.mUnk_14 = e.mUnk_14;
     mUnk_1ec.mUnk_18 = e.mUnk_18;
@@ -7526,11 +7526,11 @@ void Unk020fb90c::func_ov002_020ffe4c(Vec3 *b, void *c, u8 d) {
     mUnk_1ec.mUnk_2d = e.mUnk_2d;
     mUnk_1ec.mUnk_2e = e.mUnk_2e;
     mUnk_1ec.mUnk_2f = e.mUnk_2f;
-    mUnk_1ec.mUnk_30 = e.mUnk_30;
-    mUnk_1ec.mUnk_00 = mUnk_0c;
+    mUnk_1ec.mPokemon = e.mPokemon;
+    mUnk_1ec.mPartyIndex = mUnk_0c;
     mUnk_1ec.mUnk_2b = d;
     if (d != 0) {
-        mUnk_1ec.mUnk_06 = 1;
+        mUnk_1ec.mPokemonCount = 1;
     }
     if (func_ov002_020fe738() != 0) {
         mUnk_1ec.mUnk_29 = 1;
@@ -7542,10 +7542,10 @@ void Unk020fb90c::func_ov002_020ffe4c(Vec3 *b, void *c, u8 d) {
 }
 
 void Unk020fb90c::func_ov002_020ffd24(UnkStruct_0201f3d0 *b, u8 c) {
-    mUnk_1ec.mUnk_00 = b->mUnk_00;
+    mUnk_1ec.mPartyIndex = b->mPartyIndex;
     mUnk_1ec.mUnk_02 = b->mUnk_02;
     mUnk_1ec.mUnk_04 = b->mUnk_04;
-    mUnk_1ec.mUnk_06 = b->mUnk_06;
+    mUnk_1ec.mPokemonCount = b->mPokemonCount;
     *(Unk020ffd24A *) &mUnk_1ec.mUnk_08 = *(Unk020ffd24A *) &b->mUnk_08;
     mUnk_1ec.mUnk_14 = b->mUnk_14;
     mUnk_1ec.mUnk_18 = b->mUnk_18;
@@ -7562,7 +7562,7 @@ void Unk020fb90c::func_ov002_020ffd24(UnkStruct_0201f3d0 *b, u8 c) {
     mUnk_1ec.mUnk_2d = b->mUnk_2d;
     mUnk_1ec.mUnk_2e = b->mUnk_2e;
     mUnk_1ec.mUnk_2f = b->mUnk_2f;
-    mUnk_1ec.mUnk_30 = b->mUnk_30;
+    mUnk_1ec.mPokemon = b->mPokemon;
     mUnk_10 = 1;
     mUnk_11 = c;
 }
@@ -7571,11 +7571,11 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
     s32 i;
     s32 j;
     UnkStruct_02007bc4 *t = 0;
-    for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
-        if (mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_09 != 0) {
+    for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
+        if (mUnk_1ec.mPokemon.mUnk_00[i].mUnk_09 != 0) {
             UnkStruct_02007bc4 *x;
-            if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-                x = (UnkStruct_02007bc4 *) mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+            if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+                x = (UnkStruct_02007bc4 *) mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
             } else {
                 x = t;
             }
@@ -7584,22 +7584,22 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
                     continue;
                 }
             }
-            mUnk_1ec.mUnk_06 = mUnk_1ec.mUnk_06 - 1;
-            for (j = i; j < mUnk_1ec.mUnk_06; j++) {
-                mUnk_1ec.mUnk_30.mUnk_00[j] = mUnk_1ec.mUnk_30.mUnk_00[j + 1];
+            mUnk_1ec.mPokemonCount = mUnk_1ec.mPokemonCount - 1;
+            for (j = i; j < mUnk_1ec.mPokemonCount; j++) {
+                mUnk_1ec.mPokemon.mUnk_00[j] = mUnk_1ec.mPokemon.mUnk_00[j + 1];
             }
             i--;
         }
     }
-    if (mUnk_1ec.mUnk_06 == 0) {
+    if (mUnk_1ec.mPokemonCount == 0) {
         return 0;
     }
     {
         UnkStruct_02007bc4 *t2 = 0;
-        for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
+        for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
             UnkStruct_02007bc4 *x;
-            if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-                x = (UnkStruct_02007bc4 *) mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+            if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+                x = (UnkStruct_02007bc4 *) mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
             } else {
                 x = t2;
             }
@@ -7609,7 +7609,7 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
         }
     }
     {
-        UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mUnk_00]);
+        UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (g != 0) {
             g->vfunc_184();
             func_02002e00(data_020f1884, g);
@@ -7621,10 +7621,10 @@ s32 Unk020fb90c::func_ov002_020ffbe8() {
 void Unk020fb90c::func_ov002_020ffb50(s32 b) {
     s32 i;
     UnkStruct_02007bc4 *t = 0;
-    for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
+    for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
         UnkStruct_02007bc4 *x;
-        if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-            x = (UnkStruct_02007bc4 *) mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+        if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+            x = (UnkStruct_02007bc4 *) mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
         } else {
             x = t;
         }
@@ -7633,7 +7633,7 @@ void Unk020fb90c::func_ov002_020ffb50(s32 b) {
         }
     }
     {
-        UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mUnk_00]);
+        UnkStruct_02007bc4 *g = GetPlayerCharacter(&gGameData->mParties[mUnk_1ec.mPartyIndex]);
         if (g != 0) {
             g->vfunc_188(b);
             func_02002e6c(data_020f1884, g);
@@ -7671,8 +7671,8 @@ void Unk020fb90c::func_ov002_020ff9c8() {
         b.mUnk_1c = mUnk_1ec.mUnk_18;
     } else {
         Unk02003260A *x;
-        if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[0].mUnk_0c) != 0) {
-            x = mUnk_1ec.mUnk_30.mUnk_00[0].mUnk_0c.mUnk_00;
+        if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[0].mUnk_0c) != 0) {
+            x = mUnk_1ec.mPokemon.mUnk_00[0].mUnk_0c.mUnk_00;
         } else {
             x = 0;
         }
@@ -7684,7 +7684,7 @@ void Unk020fb90c::func_ov002_020ff9c8() {
     }
     if (mUnk_1ec.mUnk_14 != 0) {
         b.mUnk_20 = mUnk_1ec.mUnk_14;
-    } else if (mUnk_1ec.mUnk_06 == 1) {
+    } else if (mUnk_1ec.mPokemonCount == 1) {
         b.mUnk_20 = 0x012e0049;
     } else {
         b.mUnk_20 = 0x012e004a;
@@ -7699,10 +7699,10 @@ void Unk020fb90c::func_ov002_020ff9c8() {
     k.mUnk_04[34] = k.mUnk_09;
     k.mUnk_04[32] = k.mUnk_08;
     mUnk_1e8 = p;
-    for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
+    for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
         Unk02003260A *x;
-        if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-            x = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+        if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+            x = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
         } else {
             x = t;
         }
@@ -7722,10 +7722,10 @@ void Unk020fb90c::func_ov002_020ff938() {
     mUnk_1e8 = 0;
     s32 i = 0;
     Unk02003260A *z = 0;
-    for (; i < mUnk_1ec.mUnk_06; i++) {
+    for (; i < mUnk_1ec.mPokemonCount; i++) {
         Unk02003260A *o;
-        if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-            o = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+        if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+            o = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
         } else {
             o = z;
         }
@@ -7737,9 +7737,9 @@ void Unk020fb90c::func_ov002_020ff938() {
 
 void Unk020fb90c::func_ov002_020ff7ec() {
     s32 i;
-    for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
+    for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
         enum Unk020ff7ecB { Unk020ff7ecB_0 };
-        Unk020ff7ecB v = (Unk020ff7ecB) mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_00;
+        Unk020ff7ecB v = (Unk020ff7ecB) mUnk_1ec.mPokemon.mUnk_00[i].mUnk_00;
         Unk020f398cC *c = gPokemonDataTable->mEntries[v].mRecord;
         if (c != 0) {
             GameData *d = gGameData;
@@ -7844,10 +7844,10 @@ void Unk020fb90c::func_ov002_020ff090() {
     mUnk_2c4 = mUnk_1d8->vfunc_28();
     mUnk_2c6 = mUnk_1d8->vfunc_30();
     mUnk_2c0 = gGameData->mLocalPlayerIndex;
-    mUnk_2c2 = mUnk_1ec.mUnk_06;
+    mUnk_2c2 = mUnk_1ec.mPokemonCount;
     mUnk_2c8 = mUnk_1d8->vfunc_58();
     n = mUnk_1d8->vfunc_80(&v7);
-    for (i = 0; i < mUnk_1ec.mUnk_06; i++) {
+    for (i = 0; i < mUnk_1ec.mPokemonCount; i++) {
         v2 = 0;
         for (j = 0; j < n; j++) {
             if (i == v7[j].mUnk_04) {
@@ -7857,7 +7857,7 @@ void Unk020fb90c::func_ov002_020ff090() {
         }
 
         p = (Pokemon *) mUnk_1d8->vfunc_71(i);
-        m = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_00;
+        m = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_00;
         if (m != 0) {
             v3 = gPokemonDataTable->mEntries[m].mRecord->mUnk_22;
             r4 = 0;
@@ -7866,8 +7866,8 @@ void Unk020fb90c::func_ov002_020ff090() {
                 if (v3 == p->func_020022cc()) {
                     p->func_0200234c();
                     AddStat(gPlayStats, 0x11000002, 1);
-                    if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-                        r4 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+                    if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+                        r4 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
                     } else {
                         r4 = 0;
                     }
@@ -7893,7 +7893,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                         if (v5 != 0) {
                             v4 = 1;
                         } else if (mUnk_1ec.mUnk_28 == 0) {
-                            b = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_08;
+                            b = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_08;
                             s.mSpecies = m;
                             s.mKind = 1;
                             s.mPokemonFlags = 0;
@@ -7914,10 +7914,10 @@ void Unk020fb90c::func_ov002_020ff090() {
                             s.mPlayerIndex = mUnk_0c;
                             s.mUnk_2c = 0;
                             s.mUnk_2a = 0;
-                            func_ov002_020ff76c(mUnk_1ec.mUnk_00);
-                            k = InsertPokemonMember(&gGameData->mParties[mUnk_1ec.mUnk_00], &s, r6, -1);
+                            func_ov002_020ff76c(mUnk_1ec.mPartyIndex);
+                            k = InsertPokemonMember(&gGameData->mParties[mUnk_1ec.mPartyIndex], &s, r6, -1);
                             if (b != 0) {
-                                SetMemberRemovable(&gGameData->mParties[mUnk_1ec.mUnk_00], k, 0);
+                                SetMemberRemovable(&gGameData->mParties[mUnk_1ec.mPartyIndex], k, 0);
                             }
                             v4 = 1;
                         }
@@ -7929,21 +7929,21 @@ void Unk020fb90c::func_ov002_020ff090() {
             } else {
                 if (v3 == p->func_020022cc()) {
                     AddStat(gPlayStats, 0x11000003, 1);
-                    if (IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0) {
-                        r4 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
+                    if (IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0) {
+                        r4 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
                     } else {
                         r4 = 0;
                     }
-                    mUnk_2cc[i].mUnk_00 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_00;
+                    mUnk_2cc[i].mUnk_00 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_00;
                     mUnk_2cc[i].mUnk_04 = 0;
-                    mUnk_2cc[i].mUnk_08B.mUnk_00 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_00;
-                    mUnk_2cc[i].mUnk_08B.mUnk_04 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c.mUnk_04;
+                    mUnk_2cc[i].mUnk_08B.mUnk_00 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_00;
+                    mUnk_2cc[i].mUnk_08B.mUnk_04 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c.mUnk_04;
                     if (r4 != 0) {
                         ((Pokemon *) r4)->ApplyPokemonFlags(p->mPokemonFlags);
                     }
                 }
-                SetCharacterHandle(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c, 0);
-                mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_00 = 0;
+                SetCharacterHandle(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c, 0);
+                mUnk_1ec.mPokemon.mUnk_00[i].mUnk_00 = 0;
             }
             if (r4 != 0) {
                 if (v4 != 0 || mUnk_1ec.mUnk_2c != 0) {
@@ -8041,7 +8041,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
     if (mUnk_1ec.mUnk_29 != 0) {
         s.mUnk_2a = 0;
     }
-    SetStat(gPlayStats, 0x11200001, mUnk_1ec.mUnk_06);
+    SetStat(gPlayStats, 0x11200001, mUnk_1ec.mPokemonCount);
     s.mUnk_30 = 0;
     if (mUnk_1ec.mUnk_27 == 0) {
         Party *p = &gGameData->mParties[mUnk_0c];
@@ -8064,7 +8064,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
             }
         }
     }
-    if (mUnk_1ec.mUnk_06 == 0) {
+    if (mUnk_1ec.mPokemonCount == 0) {
         s.mUnk_2e = 1;
         s.mUnk_34[0].mUnk_00 = gGameData->mUnk_7470;
         s.mUnk_34[0].mUnk_04 = 0;
@@ -8076,11 +8076,11 @@ Map *Unk020fb90c::func_ov002_020fed34() {
         s.mUnk_34[0].mUnk_1c = 0;
     } else {
         s32 c = 0;
-        s.mUnk_2e = mUnk_1ec.mUnk_06;
+        s.mUnk_2e = mUnk_1ec.mPokemonCount;
         for (s32 i = 0; i < s.mUnk_2e; i++) {
             Unk020fb90c *q = (Unk020fb90c *) ((u8 *) this + i * sizeof(Unk0201f3d0B));
-            Pokemon *r = IsCharacterHandleValid(&mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_0c) != 0
-                             ? (Pokemon *) q->mUnk_1ec.mUnk_30.mUnk_00[0].mUnk_0c.mUnk_00
+            Pokemon *r = IsCharacterHandleValid(&mUnk_1ec.mPokemon.mUnk_00[i].mUnk_0c) != 0
+                             ? (Pokemon *) q->mUnk_1ec.mPokemon.mUnk_00[0].mUnk_0c.mUnk_00
                              : 0;
             Vec3 w;
             w.x = w.y = w.z = 0;
@@ -8091,7 +8091,7 @@ Map *Unk020fb90c::func_ov002_020fed34() {
                 func_ov002_020fed34_inline(&w, r->vfunc_08());
                 SubtractVec(&w, k);
             } else {
-                s.mUnk_34[i].mUnk_00 = q->mUnk_1ec.mUnk_30.mUnk_00[0].mUnk_00;
+                s.mUnk_34[i].mUnk_00 = q->mUnk_1ec.mPokemon.mUnk_00[0].mUnk_00;
                 s.mUnk_34[i].mUnk_04 = 0;
                 if (c == 0) {
                     w.x = w.y = w.z = 0;
@@ -8105,9 +8105,9 @@ Map *Unk020fb90c::func_ov002_020fed34() {
             s.mUnk_34[i].mUnk_08 = w.x;
             s.mUnk_34[i].mUnk_0c = w.y;
             s.mUnk_34[i].mUnk_10 = w.z;
-            s.mUnk_34[i].mUnk_14 = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_04;
+            s.mUnk_34[i].mUnk_14 = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_04;
             s.mUnk_34[i].mUnk_18 = 0;
-            s.mUnk_34[i].mUnk_1c = mUnk_1ec.mUnk_30.mUnk_00[i].mUnk_08;
+            s.mUnk_34[i].mUnk_1c = mUnk_1ec.mPokemon.mUnk_00[i].mUnk_08;
         }
     }
     return func_0204774c(data_020f44bc, &s);

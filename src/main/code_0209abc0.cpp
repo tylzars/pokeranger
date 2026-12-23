@@ -22,7 +22,7 @@ const WindowPreset gWindowPresets[8] = {
 const WindowPreset *gCurrentWindowPreset;
 
 MessageWindow *SetupMessageWindow(u8 kind) {
-    UnkStruct_020ad118 scope;
+    HeapSettingsScope scope;
     MessageWindow *window;
     const WindowPreset *preset;
     u8 charSpacing;

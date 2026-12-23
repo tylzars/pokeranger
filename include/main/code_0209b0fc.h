@@ -92,7 +92,7 @@ struct ScriptThread {
     s32 func_0209cfd4(s32 b);
     s32 ScriptResetCameraToPlayer(s32 b);
     s32 func_0209cb24(s32 b);
-    s32 func_0209f708(s32 b);
+    s32 ScriptShowCharacterMessage(s32 b);
     s32 func_020a2fac(s32 b);
     s32 ScriptWaitBothCharacterControls(s32 b);
     s32 func_0209f828(s32 b);

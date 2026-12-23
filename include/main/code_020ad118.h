@@ -7,36 +7,37 @@
 
 struct Unk020a9b4cA;
 
-struct Unk020ad118B {
-    Unk020ad118B() {}
-    Unk020ad118B(u8 v) : mUnk_00(v) {}
-    /* 00 */ mutable u8 mUnk_00;
+struct HeapSettingArg {
+    HeapSettingArg() {}
+    HeapSettingArg(u8 v) : mValue(v) {}
+    /* 00 */ mutable u8 mValue;
 };
 
-class UnkStruct_020ad118 {
+// Sets the current heap's alignment to 4 and its allocation direction for as long as it lives.
+class HeapSettingsScope {
 public:
-    UnkStruct_020ad118(const Unk020ad118B &a = 0, const Unk020ad118B &b = Unk020ad118B()) {
+    HeapSettingsScope(const HeapSettingArg &a = 0, const HeapSettingArg &b = HeapSettingArg()) {
         HeapView *p = data_020f1864->mCurrentHeap;
-        mUnk_00 = p;
-        b.mUnk_00 = 4;
-        mUnk_04 = ExchangeFirstByte(&p->mAlignment, &b.mUnk_00);
-        mUnk_05 = ExchangeSecondByte(&p->mAllocFromLow, &a.mUnk_00);
+        mHeap = p;
+        b.mValue = 4;
+        mSavedAlignment = ExchangeFirstByte(&p->mAlignment, &b.mValue);
+        mSavedAllocFromLow = ExchangeSecondByte(&p->mAllocFromLow, &a.mValue);
     }
-    ~UnkStruct_020ad118() {
-        mUnk_00->mAllocFromLow = mUnk_05;
-        mUnk_00->mAlignment = mUnk_04;
+    ~HeapSettingsScope() {
+        mHeap->mAllocFromLow = mSavedAllocFromLow;
+        mHeap->mAlignment = mSavedAlignment;
     }
 
-    /* 00 */ HeapView *mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+    /* 00 */ HeapView *mHeap;
+    /* 04 */ u8 mSavedAlignment;
+    /* 05 */ u8 mSavedAllocFromLow;
 };
 
 struct Com;
 
-class Unk020ad118A : public UnkStruct_020ad118 {
+class HayateDemoComs : public HeapSettingsScope {
 public:
-    /* 08 */ Com *mUnk_08[54];
+    /* 08 */ Com *mComs[54];
 };
 
 void AddHayateDemo(void *pen, Unk020a9b4cA *list);

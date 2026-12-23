@@ -415,7 +415,7 @@ void MessageWindow::func_0209a2b0(s32 b) {
     mUnk_84 = 0;
 }
 void MessageWindow::func_0209a0ac() {
-    UnkStruct_020ad118 g;
+    HeapSettingsScope g;
     CompressibleFile f;
     s32 c;
     u32 r;

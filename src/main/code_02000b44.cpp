@@ -2,6 +2,6 @@
 
 #pragma thumb off
 
-void func_02000b48() {}
+void NopGameStartup() {}
 
 void func_02000b44() {}

@@ -14,34 +14,35 @@
 #pragma thumb on
 
 s32 ScriptThread::func_0209f828(s32) {
-    s32 r5 = mUnk_34[mStackTop--];
-    Unk02003260A *p = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-    Unk02003260A *q = func_02003758(data_020f1884, r5);
-    if (p != 0 && q != 0) {
-        p->vfunc_4c((s32) q, 0);
-        p->vfunc_58();
+    s32 secondId = mUnk_34[mStackTop--];
+    Unk02003260A *first = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
+    Unk02003260A *second = func_02003758(data_020f1884, secondId);
+    if (first != NULL && second != NULL) {
+        first->vfunc_4c((s32) second, 0);
+        first->vfunc_58();
     }
     return 3;
 }
 
-s32 ScriptThread::func_0209f708(s32 b) {
-    s32 r7 = mUnk_34[mStackTop--];
-    s32 y = mUnk_34[mStackTop--];
-    s32 z = mUnk_34[mStackTop--];
-    s32 r6 = mUnk_34[mStackTop--];
-    if (b == 0) {
-        Unk02003260A *p = func_02003758(data_020f1884, r6);
-        if (p != 0) {
-            p->mUnk_418 &= 0xfffffc1f;
-            p->mUnk_418 |= 0x100;
-            MessageWindow *r4 = mMessageWindow;
-            if (r4 != 0) {
-                delete r4;
+// Shows one of two messages for a character and waits until the window is done.
+s32 ScriptThread::ScriptShowCharacterMessage(s32 isWaiting) {
+    s32 useAltText = mUnk_34[mStackTop--];
+    s32 textId = mUnk_34[mStackTop--];
+    s32 altTextId = mUnk_34[mStackTop--];
+    s32 speakerId = mUnk_34[mStackTop--];
+    if (isWaiting == 0) {
+        Unk02003260A *speaker = func_02003758(data_020f1884, speakerId);
+        if (speaker != NULL) {
+            speaker->mUnk_418 &= 0xfffffc1f;
+            speaker->mUnk_418 |= 0x100;
+            MessageWindow *oldWindow = mMessageWindow;
+            if (oldWindow != NULL) {
+                delete oldWindow;
             }
-            if (r7 != 0) {
-                mMessageWindow = ShowCharacterMessage(1, r6, z);
+            if (useAltText != 0) {
+                mMessageWindow = ShowCharacterMessage(1, speakerId, altTextId);
             } else {
-                mMessageWindow = ShowCharacterMessage(1, r6, y);
+                mMessageWindow = ShowCharacterMessage(1, speakerId, textId);
             }
             if ((mUnk_198 | mUnk_19c) != 0) {
                 mMessageWindow->func_02099b80(mUnk_19c, mUnk_198);
@@ -49,23 +50,23 @@ s32 ScriptThread::func_0209f708(s32 b) {
                 mUnk_19c = 0;
             }
             if (mUnk_194 == 0) {
-                MessageWindow *t = mMessageWindow;
-                t->mUnk_51 = 2;
-                t->mUnk_52 = 1;
+                MessageWindow *window = mMessageWindow;
+                window->mUnk_51 = 2;
+                window->mUnk_52 = 1;
             }
         }
         return 1;
     }
-    u8 v = mMessageWindow->mUnk_4d;
-    if ((v & 2) <= 0 && (v & 8) <= 0) {
+    u8 windowBits = mMessageWindow->mUnk_4d;
+    if ((windowBits & 2) <= 0 && (windowBits & 8) <= 0) {
         return 1;
     }
     return 3;
 }
 
 s32 ScriptThread::func_0209f5d4(s32) {
-    s32 t = mUnk_34[mStackTop--];
-    switch (t) {
+    s32 operation = mUnk_34[mStackTop--];
+    switch (operation) {
         case 0: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
@@ -100,26 +101,26 @@ s32 ScriptThread::func_0209f5d4(s32) {
 }
 
 s32 ScriptThread::func_0209f4f0(s32) {
-    s32 r5 = mUnk_34[mStackTop--];
-    Unk020346f0H *p = data_020f18c8->vfunc_54(0);
-    s32 r0 = 0;
-    switch (r5) {
+    s32 operation = mUnk_34[mStackTop--];
+    Unk020346f0H *record = data_020f18c8->vfunc_54(0);
+    s32 result = 0;
+    switch (operation) {
         case 0:
-            r0 = p->mUnk_06;
+            result = record->mUnk_06;
             break;
         case 1:
-            r0 = p->mUnk_08;
+            result = record->mUnk_08;
             break;
         case 2:
-            r0 = p->mUnk_0a;
+            result = record->mUnk_0a;
             break;
         case 3: {
             s32 x = mUnk_34[mStackTop--];
             s32 i = 0;
-            s32 n = p->mUnk_06;
+            s32 n = record->mUnk_06;
             for (; i < n; i++) {
-                if (x == p->mUnk_10[i].mUnk_00) {
-                    r0++;
+                if (x == record->mUnk_10[i].mUnk_00) {
+                    result++;
                 }
             }
             break;
@@ -127,10 +128,10 @@ s32 ScriptThread::func_0209f4f0(s32) {
         case 4: {
             s32 n;
             s32 i = 0;
-            n = p->mUnk_06;
+            n = record->mUnk_06;
             for (; i < n; i++) {
-                if (p->mUnk_10[i].mUnk_04 != 0) {
-                    r0++;
+                if (record->mUnk_10[i].mUnk_04 != 0) {
+                    result++;
                 }
             }
             break;
@@ -139,27 +140,27 @@ s32 ScriptThread::func_0209f4f0(s32) {
             s32 n;
             s32 x = mUnk_34[mStackTop--];
             s32 i = 0;
-            n = p->mUnk_06;
+            n = record->mUnk_06;
             for (; i < n; i++) {
-                if (p->mUnk_10[i].mUnk_04 != 0) {
-                    if (x == p->mUnk_10[i].mUnk_00) {
-                        r0++;
+                if (record->mUnk_10[i].mUnk_04 != 0) {
+                    if (x == record->mUnk_10[i].mUnk_00) {
+                        result++;
                     }
                 }
             }
             break;
         }
         case 6:
-            r0 = p->mUnk_0c;
+            result = record->mUnk_0c;
             break;
     }
-    mUnk_34[++mStackTop] = r0;
+    mUnk_34[++mStackTop] = result;
     return 3;
 }
 
 s32 ScriptThread::func_0209f2c4(s32) {
-    s32 t = mUnk_34[mStackTop--];
-    switch (t) {
+    s32 operation = mUnk_34[mStackTop--];
+    switch (operation) {
         case 0: {
             s32 v = func_0209ba74(data_020f475c, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = v;
@@ -191,7 +192,7 @@ s32 ScriptThread::func_0209f2c4(s32) {
         }
         case 5: {
             Unk02003260A *p = func_02003758(data_020f1884, mUnk_34[mStackTop--]);
-            if (p != 0) {
+            if (p != NULL) {
                 data_020f475c->mUnk_460 = p->vfunc_30();
             }
             mUnk_34[++mStackTop] = 0;
@@ -234,54 +235,54 @@ s32 ScriptThread::func_0209f2ac(s32) {
 }
 
 s32 ScriptThread::func_0209f1a8(s32) {
-    s32 r2 = mUnk_34[mStackTop--];
-    s32 r4 = mUnk_34[mStackTop--];
-    s32 r1 = mUnk_34[mStackTop--];
-    switch (r2) {
+    s32 operation = mUnk_34[mStackTop--];
+    s32 value = mUnk_34[mStackTop--];
+    s32 lookupId = mUnk_34[mStackTop--];
+    switch (operation) {
         case 0: {
-            s32 x = func_0200345c(data_020f1884, r1);
+            s32 x = func_0200345c(data_020f1884, lookupId);
             if (x != -1) {
                 Unk02003260A *p = func_02003758(data_020f1884, x);
-                if (p != 0) {
-                    p->vfunc_c0(r4);
+                if (p != NULL) {
+                    p->vfunc_c0(value);
                 }
             }
             break;
         }
         case 1: {
-            Unk02003260A *p = func_02003758(data_020f1884, r1);
-            if (p != 0) {
+            Unk02003260A *p = func_02003758(data_020f1884, lookupId);
+            if (p != NULL) {
                 if (p->vfunc_08() == 5) {
-                    p->vfunc_c0(r4);
+                    p->vfunc_c0(value);
                 }
             }
             break;
         }
         case 2: {
-            Unk02003260A *p = func_02003758(data_020f1884, r1);
-            if (p != 0) {
-                p->mUnk_46c = r4;
+            Unk02003260A *p = func_02003758(data_020f1884, lookupId);
+            if (p != NULL) {
+                p->mUnk_46c = value;
             }
             break;
         }
         case 3: {
-            Unk02003260A *p = func_02003758(data_020f1884, r1);
-            if (p != 0) {
+            Unk02003260A *p = func_02003758(data_020f1884, lookupId);
+            if (p != NULL) {
                 RemoveCharacterScript(data_020f1884, p);
             }
             break;
         }
         case 4: {
-            Unk02003260A *p = func_02003758(data_020f1884, r1);
-            if (p != 0) {
+            Unk02003260A *p = func_02003758(data_020f1884, lookupId);
+            if (p != NULL) {
                 SetCharacterScript(data_020f1884, p, CHARACTER_SCRIPT_WAIT);
             }
             break;
         }
         case 5: {
-            Unk02003260A *p = func_02003758(data_020f1884, r1);
-            if (p != 0) {
-                SetCharacterScript(data_020f1884, p, r4);
+            Unk02003260A *p = func_02003758(data_020f1884, lookupId);
+            if (p != NULL) {
+                SetCharacterScript(data_020f1884, p, value);
             }
             break;
         }

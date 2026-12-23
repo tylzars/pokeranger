@@ -30,10 +30,10 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
     Unk0204fc00B *cellOverride;
     Vec3 *position;
     s32 i;
-    if (yakumono->mUnk_480 == NULL) {
+    if (yakumono->mListHead == NULL) {
         return FALSE;
     }
-    if (yakumono->mUnk_494 != NULL && yakumono->mUnk_494->mUnk_23 == 1 && yakumono->mUnk_644 != NULL) {
+    if (yakumono->mListEntry != NULL && yakumono->mListEntry->mCellRectKind == 1 && yakumono->mCellOverrides != NULL) {
         map = yakumono->MapAccess::mUnk_00;
         if (map == NULL) {
             mapMgr = data_020f44bc;
@@ -47,13 +47,13 @@ BOOL RestoreYakumonoCells(Yakumono *yakumono) {
             map = NULL;
         }
     found:
-        for (cellOverride = yakumono->mUnk_644; cellOverride != NULL; cellOverride = cellOverride->mUnk_04) {
+        for (cellOverride = yakumono->mCellOverrides; cellOverride != NULL; cellOverride = cellOverride->mUnk_04) {
             cell.mCollision = cellOverride->mUnk_08;
             cell.mTerrain = cellOverride->mUnk_0a;
             RestoreMapCell(&yakumono->MapColl::mDisabled, map, &cell, cellOverride);
         }
-        func_0204fbb4(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mUnk_644);
-        yakumono->mUnk_644 = NULL;
+        func_0204fbb4(yakumono->MapAccess::mUnk_00, (Unk0204fc00B *) yakumono->mCellOverrides);
+        yakumono->mCellOverrides = NULL;
         return TRUE;
     }
     return FALSE;
@@ -64,13 +64,13 @@ void Yakumono::func_v2(CollCommon *other) {}
 void Yakumono::func_020024ac(HitArea *area) {
     if (area != NULL) {
         BOOL isSelfSpawning = FALSE;
-        if (mUnk_494 != 0) {
-            if (mUnk_494->mUnk_1b != 0) {
+        if (mListEntry != 0) {
+            if (mListEntry->mAutoReacts != 0) {
                 isSelfSpawning = TRUE;
             }
         }
         if (isSelfSpawning != FALSE) {
-            if ((mUnk_508 & area->mKindBits) != 0) {
+            if ((mHitTypeBits & area->mKindBits) != 0) {
                 func_02093e28(this);
             }
         }
@@ -84,17 +84,17 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     s32 i;
     yakumono->mUnk_69c = pokemon->func_020022a4();
     for (i = 0; i < 8; i++) {
-        yakumono->mUnk_6a0[i] = pokemon->func_02005400(data_020eba74[i]);
+        yakumono->mAbilityObjDescs[i] = pokemon->func_02005400(data_020eba74[i]);
     }
-    yakumono->mUnk_5c0 = CreateBillboard(gBillboardPool, yakumono->mUnk_6a0[0]);
-    SetBillboardColor(yakumono->mUnk_5c0, 0x7fff);
+    yakumono->mSecondBillboard = CreateBillboard(gBillboardPool, yakumono->mAbilityObjDescs[0]);
+    SetBillboardColor(yakumono->mSecondBillboard, 0x7fff);
     SetVec(&scale, 0x10000, 0x10000, 0x1000);
-    billboard = yakumono->mUnk_5c0;
+    billboard = yakumono->mSecondBillboard;
     billboard->mUnk_70.x = scale.x;
     billboard->mUnk_70.y = scale.y;
     billboard->mUnk_70.z = scale.z;
-    SetBillboardPosition(yakumono->mUnk_5c0, yakumono->vfunc_08());
-    yakumono->mUnk_5c0->mUnk_87 = pokemon->mUnk_87;
+    SetBillboardPosition(yakumono->mSecondBillboard, yakumono->vfunc_08());
+    yakumono->mSecondBillboard->mUnk_87 = pokemon->mUnk_87;
     Vec3 userPosition = *yakumono->vfunc_08();
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 23);
@@ -123,7 +123,7 @@ BOOL IsYakumonoAbilityDone(Yakumono *yakumono) {
 
 void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
-        SetAnim(&yakumono->mUnk_5c0->mAnim, yakumono->mUnk_5c0->mUnk_30, 1);
+        SetAnim(&yakumono->mSecondBillboard->mAnim, yakumono->mSecondBillboard->mUnk_30, 1);
         SetYakumonoAction(yakumono, 27);
         func_0200411c(user, 0);
     } else if (yakumono->mUnk_69c == 96 || yakumono->mUnk_69c == 203) {
@@ -132,9 +132,9 @@ void FinishYakumonoAbility(Yakumono *yakumono, Character *user) {
 }
 
 void ReleaseYakumonoAbility(Yakumono *yakumono) {
-    if (yakumono->mUnk_5c0 != NULL) {
-        FreeBillboard(gBillboardPool, yakumono->mUnk_5c0);
-        yakumono->mUnk_5c0 = NULL;
+    if (yakumono->mSecondBillboard != NULL) {
+        FreeBillboard(gBillboardPool, yakumono->mSecondBillboard);
+        yakumono->mSecondBillboard = NULL;
     }
 }
 
@@ -151,37 +151,37 @@ Unk020519ccF::~Unk020519ccF() {
 
 void AdvanceAllYakumono(Unk020519ccF *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->func_020023b8();
     }
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         CheckYakumonoHits(yakumono);
     }
 }
 
 void AnimateAllYakumono(Unk020519ccF *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->func_020045d4();
     }
 }
 
 void DrawAllYakumono(Unk020519ccF *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         yakumono->func_0200455c();
     }
 }
 
 void DrawAllYakumonoShadows(Unk020519ccF *list) {
     Yakumono *yakumono;
-    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mUnk_488) {
+    for (yakumono = list->mUnk_0000; yakumono != NULL; yakumono = yakumono->mNext) {
         DrawYakumonoShadow(yakumono);
     }
 }
 
 s32 Yakumono::func_02002318() {
-    return mUnk_4f2;
+    return mTriggeredByPlayer;
 }
 
 void Yakumono::func_020023f4(s32 scriptId) {
@@ -195,19 +195,19 @@ Vec3 Yakumono::func_02002434() {
 }
 
 Unk02007048B **Yakumono::func_020023fc() {
-    return (Unk02007048B **) mUnk_650;
+    return (Unk02007048B **) mObjDescs;
 }
 
 s32 Yakumono::func_020022f0() {
-    if (mUnk_490 != NULL) {
-        return mUnk_490->mUnk_04;
+    if (mYakumonoData != NULL) {
+        return mYakumonoData->mUnk_04;
     }
     return 0;
 }
 
 s32 Yakumono::func_020022cc() {
-    if (mUnk_494 != NULL) {
-        return mUnk_494->mUnk_00;
+    if (mListEntry != NULL) {
+        return mListEntry->mYakumonoIndex;
     }
     return 0;
 }

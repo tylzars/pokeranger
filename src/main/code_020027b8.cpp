@@ -34,18 +34,18 @@ inline ScriptControlRandomWalk::ScriptControlRandomWalk(Unk020067acB *a)
 
 inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 
-Control *func_020027b8(void *a, s32 b) {
-    ScriptControlRandomWalk *q;
-    Unk020067acB c;
-    if (b == CHARACTER_SCRIPT_WAIT) {
+Control *CreateScriptControl(CharacterMgr *characterMgr, s32 scriptId) {
+    ScriptControlRandomWalk *walk;
+    Unk020067acB zero;
+    if (scriptId == CHARACTER_SCRIPT_WAIT) {
         return new (data_020f1884) ScriptControlWait;
-    } else if (b == CHARACTER_SCRIPT_RANDOM_DIR) {
+    } else if (scriptId == CHARACTER_SCRIPT_RANDOM_DIR) {
         return new (data_020f1884) ScriptControlRandomDir;
-    } else if (b == CHARACTER_SCRIPT_LOOK_PLAYER) {
+    } else if (scriptId == CHARACTER_SCRIPT_LOOK_PLAYER) {
         return new (data_020f1884) ScriptControlLookPlayer;
-    } else if (b == CHARACTER_SCRIPT_RANDOM_WALK) {
-        q = new ScriptControlRandomWalk((ClearVec3Words(&c), &c));
-        return q;
+    } else if (scriptId == CHARACTER_SCRIPT_RANDOM_WALK) {
+        walk = new ScriptControlRandomWalk((ClearVec3Words(&zero), &zero));
+        return walk;
     }
-    return 0;
+    return NULL;
 }

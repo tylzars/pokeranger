@@ -13,7 +13,7 @@ u16 Pokemon::PickOtherAsTarget() {
     s32 maxDistance;
     s32 distance;
     u32 infoKind;
-    Unk02092d04I *info;
+    YakumonoListEntry *info;
     Yakumono *other;
     Vec3 *r;
     Vec3 *s;
@@ -25,8 +25,8 @@ u16 Pokemon::PickOtherAsTarget() {
         }
         count = 0;
         other = mUnk_00->mUnk_19a0.mUnk_0000;
-        for (; other != NULL; other = other->mUnk_488) {
-            info = other->mUnk_494;
+        for (; other != NULL; other = other->mNext) {
+            info = other->mListEntry;
             if (info != NULL) {
                 infoKind = info->mUnk_15;
             } else {

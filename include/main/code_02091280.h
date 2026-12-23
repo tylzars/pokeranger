@@ -5,7 +5,7 @@
 #include "itcm/code_01ffece4.h"
 
 struct Yakumono;
-struct Unk02092d04L;
+struct YakumonoReaction;
 
 BOOL OverrideYakumonoCells(Yakumono *yakumono);
 BOOL IsYakumonoAnimFinished(Yakumono *yakumono);
@@ -18,9 +18,9 @@ BOOL IsYakumonoSecondAnimDone(Yakumono *yakumono);
 void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex);
 BOOL SetYakumonoObjDesc(Yakumono *yakumono, s32 descIndex);
 void StartYakumonoReactionByIndex(Yakumono *yakumono, s32 reactionIndex, s32 playerIndex);
-void StartYakumonoReaction(Yakumono *yakumono, Unk02092d04L *reaction, s32 playerIndex);
+void StartYakumonoReaction(Yakumono *yakumono, YakumonoReaction *reaction, s32 playerIndex);
 Vec3 GetYakumonoReactionOffset(Yakumono *yakumono);
-Unk02092d04L *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amount);
+YakumonoReaction *AddAndFindYakumonoReaction(Yakumono *yakumono, s32 listId, s32 amount);
 
 typedef struct YakumonoRequiredAmount {
     /* 00 */ u8 mId;

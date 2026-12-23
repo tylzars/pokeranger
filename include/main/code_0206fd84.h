@@ -36,7 +36,7 @@ typedef struct Unk020f4734B {
     /* 04 */ s32 mUnk_04;
     /* 08 */ void **mUnk_08;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct Unk02092d04J *mUnk_10;
+    /* 10 */ struct YakumonoDrawDesc *mUnk_10;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ AnimChannelCommand *mUnk_18;

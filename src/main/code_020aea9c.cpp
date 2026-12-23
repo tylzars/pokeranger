@@ -46,7 +46,7 @@ inline Unk020aef18B::Unk020aef18B() : mUnk_54(0), mUnk_58(0), mUnk_68(0x800) {
 }
 
 Unk020aef18C *func_020aed98(Unk020aef18C *a) {
-    UnkStruct_020ad118 s;
+    HeapSettingsScope s;
     a->mUnk_00 = new Unk020aef18B;
     return a;
 }
