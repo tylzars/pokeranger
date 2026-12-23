@@ -71,7 +71,7 @@ public:
     virtual BOOL func_02002314();
     virtual BOOL IsTriggeredByPlayer();
     virtual BOOL func_0200231c();
-    virtual s32 func_02002320();
+    virtual s32 IsActionPending();
     virtual s32 CheckRequirement(s32 a, u32 b, s32 c);
     virtual BOOL TryStartReaction(s32 a, s32 b, s32 c);
     virtual BOOL func_0200232c();
@@ -88,7 +88,7 @@ public:
     virtual void func_02002350(Vec3 *a, s32 *b);
     virtual Vec3 GetReactionPoint(s32 a);
     virtual Vec3 GetReactionPointOffset(s32 a);
-    virtual BOOL func_02002394();
+    virtual BOOL HasTargetPoint();
     virtual Vec3 GetTargetPoint();
     virtual void func_020023b8();
     virtual s32 IsControlDone();
@@ -114,7 +114,7 @@ public:
     virtual void UpdateMoveInput();
     virtual void func_v63(s32 a, s32 b);
     virtual void UpdateCollisionPosition();
-    virtual void func_0200465c();
+    virtual void UpdateMovement();
     virtual void UpdateBillboardPosition();
     virtual void UpdateAnim();
     virtual void DrawCharacter();
@@ -123,7 +123,7 @@ public:
     virtual Vec3 func_02002434();
     virtual void SetPosition(Vec3 *a);
     virtual void SetPositionCoords(s32 a, s32 b, s32 c);
-    virtual Vec3 *vfunc_08();
+    virtual Vec3 *GetPosition();
     virtual void SetHeading(s32 a);
     virtual s32 GetHeading();
     virtual s32 GetShapeExtent();

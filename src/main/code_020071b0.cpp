@@ -45,7 +45,7 @@ void AddZSort(ZSort *entry) {
         prev = next;
         next = next->mNext;
     }
-    posX = entry->vfunc_08()->x;
+    posX = entry->GetPosition()->x;
     head = gZSortHead;
     if (head == NULL) {
         gZSortMaxX = posX;

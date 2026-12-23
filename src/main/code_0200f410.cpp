@@ -652,7 +652,7 @@ Player::Player(PlayerMemberRecord *spawn, Map *map)
         if (a->mKind == 2) {
             a->mCharacterFlags |= 0x80000;
         }
-        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*a, a->vfunc_08()) & 0x90) ? 1 : 0;
+        a->mSpawnedOnLadder = (GetProbeNonFlowCollisionAt(*a, a->GetPosition()) & 0x90) ? 1 : 0;
         a->UpdateAnim();
     }
 }
@@ -909,10 +909,10 @@ void Player::SetAnimUpdatesEnabled(s32 enabled) {
 
 // Stores the distance up the screen to the first collision cell, plus a margin, as the rise offset.
 void Player::SetupRiseOffset() {
-    Vec3 probe = *vfunc_08();
+    Vec3 probe = *GetPosition();
     s32 i;
     for (i = 0; i < 96; i++) {
-        Vec3 *position = vfunc_08();
+        Vec3 *position = GetPosition();
         probe.x = position->x;
         probe.y = position->y;
         probe.z = position->z;
@@ -922,11 +922,11 @@ void Player::SetupRiseOffset() {
         }
     }
     probe.z = probe.z - 0x800;
-    mRiseOffset = vfunc_08()->z - probe.z;
+    mRiseOffset = GetPosition()->z - probe.z;
 }
 
 BOOL Player::SetupFallPastCells() {
-    Vec3 v = *vfunc_08();
+    Vec3 v = *GetPosition();
     Vec3 w;
     Vec3 q;
     Vec3 r;
@@ -934,7 +934,7 @@ BOOL Player::SetupFallPastCells() {
     s32 i;
     s32 j;
     SetVec(&w, 0, 0, 0x400);
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     q.x = p->x;
     q.y = p->y;
     q.z = p->z;
@@ -988,7 +988,7 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     s32 stepZ = (cellsZ << 12) / 2;
     Vec3 step;
     SetVec(&step, stepX, 0, stepZ);
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
@@ -1033,7 +1033,7 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
 BOOL Player::SetupJumpDown() {
     Vec3 v0;
     SetVec(&v0, 0, 0, 0x800);
-    Vec3 v1 = *vfunc_08();
+    Vec3 v1 = *GetPosition();
     Vec3 v2;
     Vec3 v3;
     v2 = v1;
@@ -1065,7 +1065,7 @@ BOOL Player::SetupJumpDown() {
 }
 
 BOOL Player::SetupJumpTo(Vec3 *goal) {
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     mUnk_718 = p->x;
     mUnk_71c = p->y;
     mUnk_720 = p->z;
@@ -1104,7 +1104,7 @@ BOOL Player::UpdateJump() {
         if (GetVecLengthXZ(&toGoal) > 0) {
             SetCharacterHeading(this, FX_Atan2(-toGoal.x, -toGoal.z));
         }
-        *(Unk02040480A *) &flatPosition = *(Unk02040480A *) vfunc_08();
+        *(Unk02040480A *) &flatPosition = *(Unk02040480A *) GetPosition();
         flatPosition.y = 0;
         remaining.x = remaining.y = remaining.z = 0;
         v10.x = mLandingPos.x;
@@ -1133,7 +1133,7 @@ BOOL Player::UpdateJump() {
         ScaleVec(&mVelocity, speed);
         mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
         mJumpHeight = mJumpHeight + mJumpRiseSpeed;
-        mVerticalVelocity = mJumpHeight - vfunc_08()->y;
+        mVerticalVelocity = mJumpHeight - GetPosition()->y;
         return FALSE;
     }
     mVerticalVelocity = 0;
@@ -1149,7 +1149,7 @@ BOOL Player::SetupFall() {
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     Vec3 *b;
     v0.x = p->x;
     v0.y = p->y;
@@ -1247,7 +1247,7 @@ BOOL Player::FindFreeSpotBelow(Vec3 *spot) {
     s32 mask = mCollisionMask.mCollision | 0x10000010;
     Vec3 step;
     SetVec(&step, 0, 0, 0x400);
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     Vec3 clearSpot;
     clearSpot.x = p->x;
     clearSpot.y = p->y;
@@ -1440,7 +1440,7 @@ BOOL Player::TryStartFall() {
 }
 
 BOOL Player::IsAtLadderTop() {
-    Vec3 v = *vfunc_08();
+    Vec3 v = *GetPosition();
     v.z -= 0x4000;
     if ((GetProbeNonFlowCollisionAt(*this, &v) & 0x90) == 0) {
         if (IsProbeAreaFree(*this, &v) != 0) {
@@ -1499,7 +1499,7 @@ BOOL Player::TryUseLadder() {
             }
             Vec3 v;
             Vec3 w;
-            Vec3 *p = vfunc_08();
+            Vec3 *p = GetPosition();
             v.x = p->x;
             v.y = p->y;
             v.z = p->z;
@@ -1528,7 +1528,7 @@ BOOL Player::TryUseLadder() {
             } else {
                 FaceDownAndDisableTurn();
                 EnterLadderState();
-                s32 r = GetProbeTerrainAt(*this, vfunc_08());
+                s32 r = GetProbeTerrainAt(*this, GetPosition());
                 mFgmHandles[0].Play(GetLadderStepFgm(r));
             }
             return TRUE;
@@ -1639,7 +1639,7 @@ void Player::ApplyHitArea(HitArea *area) {
     }
     Vec3 v;
     Vec3 w;
-    Vec3 *p = vfunc_08();
+    Vec3 *p = GetPosition();
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;
@@ -1773,7 +1773,7 @@ BOOL Player::TryStartTalkOrScript(s32 playerIndex) {
 void Player::UpdateTouchArea() {
     Player *a = this;
     if (a->mUnk_00 != NULL) {
-        ScreenPoint q = GetMapScreenPosition(&a->mUnk_00, a->vfunc_08());
+        ScreenPoint q = GetMapScreenPosition(&a->mUnk_00, a->GetPosition());
         s32 x = q.mX;
         s32 y = q.mY;
         if (a->mKind == 1) {
@@ -1784,7 +1784,7 @@ void Player::UpdateTouchArea() {
             a->mScreenX = x;
             a->mScreenY = y - t;
         }
-        a->mTouchDepth = a->vfunc_08()->z;
+        a->mTouchDepth = a->GetPosition()->z;
     }
 }
 
@@ -1987,13 +1987,13 @@ void Player::EnterLadderUpState() {
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    w = *vfunc_08();
+    w = *GetPosition();
     CopyVec(&mLadderEndPos, &w);
     mLadderEndPos.z = mLadderEndPos.z - 0x4000;
-    x = *vfunc_08();
+    x = *GetPosition();
     CopyVec(&mUnk_744, &x);
     SubtractFromVec(&mUnk_744, mLadderEndPos);
-    v = *(Unk0200fe80A *) vfunc_08();
+    v = *(Unk0200fe80A *) GetPosition();
     v.m.z = v.m.z - 0x3000;
     mPos.x = v.m.x;
     mPos.y = v.m.y;
@@ -2009,10 +2009,10 @@ void Player::EnterLadderDownState() {
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    v = *vfunc_08();
+    v = *GetPosition();
     CopyVec(&mLadderEndPos, &v);
     mLadderEndPos.z = mLadderEndPos.z + 0x4000;
-    w = *vfunc_08();
+    w = *GetPosition();
     CopyVec(&mUnk_744, &w);
     SubtractFromVec(&mUnk_744, mLadderEndPos);
 }
@@ -2313,5 +2313,5 @@ void Player::EnterState22() {
             RemoveMemberCharacter(&gGameData->mParties[mPartyIndex], b);
         }
     }
-    SetupJumpTo(vfunc_08());
+    SetupJumpTo(GetPosition());
 }

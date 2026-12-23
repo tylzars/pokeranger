@@ -60,10 +60,10 @@ void Pokemon::UpdateMoveEffects(Vec3 *velocity) {
 void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     s32 onClipTerrain = 0;
     s32 skipKindEffect = 0;
-    s32 terrain = GetProbeTerrainAt(*this, vfunc_08());
+    s32 terrain = GetProbeTerrainAt(*this, GetPosition());
     switch (terrain) {
         case 0x100:
-            if (vfunc_08()->y == 0) {
+            if (GetPosition()->y == 0) {
                 if ((mUpdateFrames & 15) == 0) {
                     SpawnEffect53Pair();
                 }
@@ -73,7 +73,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
             break;
         case 8:
         case 16:
-            if (vfunc_08()->y == 0) {
+            if (GetPosition()->y == 0) {
                 if (mMoveKind != 26) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
@@ -85,7 +85,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
             }
             break;
         default:
-            if (vfunc_08()->y == 0) {
+            if (GetPosition()->y == 0) {
                 if (mFootstepsEnabled != 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
@@ -111,7 +111,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     if (mKind == 2 && mMoveKind == 39 && (mUpdateFrames & 31) == 0) {
         Vec3 effectOffset;
         SetVec(&effectOffset, 0, GetEffectHeight(), 4);
-        Vec3 *source = vfunc_08();
+        Vec3 *source = GetPosition();
         Vec3 position;
         position.x = source->x;
         position.y = source->y;
@@ -128,7 +128,7 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
                 if (mEffectSeriesInterval > 0x320) {
                     mEffectSeriesInterval = 0x320;
                 }
-                Vec3 *seriesSource = vfunc_08();
+                Vec3 *seriesSource = GetPosition();
                 Vec3 seriesPos;
                 seriesPos.x = seriesSource->x;
                 seriesPos.y = seriesSource->y;
@@ -143,12 +143,12 @@ void Pokemon::UpdateTerrainAndKindEffects(Vec3 *velocity) {
     UpdateClipAndShadow(onClipTerrain);
     if (GetNoInKind() == 82) {
         if (mAnimation == 12) {
-            s32 depth = -vfunc_08()->y << 7 >> 16;
+            s32 depth = -GetPosition()->y << 7 >> 16;
             mClipHeight = depth;
             mDrawFlags |= 2;
             if (depth >= -96 && (mUpdateFrames & 15) == 0) {
-                s32 posX = vfunc_08()->x;
-                s32 posZ = vfunc_08()->z + 0x1000;
+                s32 posX = GetPosition()->x;
+                s32 posZ = GetPosition()->z + 0x1000;
                 Vec3 centerPos;
                 SetVec(&centerPos, posX, 0, posZ);
                 SpawnEffectPairAt(&centerPos);
@@ -184,11 +184,11 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
     if (effectId != 0) {
         if ((mUpdateFrames & 31) == 0) {
             if (velocity->x != 0 || velocity->z != 0) {
-                if (vfunc_08()->y == 0) {
+                if (GetPosition()->y == 0) {
                     s32 angle = FX_Atan2(velocity->x, velocity->z);
                     angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
                     s32 distance = MapRandomBelow(0x400);
-                    Vec3 *source = vfunc_08();
+                    Vec3 *source = GetPosition();
                     Vec3 position;
                     position.x = source->x;
                     position.y = source->y;
@@ -213,7 +213,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
         switch (GetNoInKind()) {
             case 72:
             case 73:
-                if (vfunc_08()->y == 0) {
+                if (GetPosition()->y == 0) {
                     if ((mUpdateFrames & 15) == 0) {
                         if (velocity->x != 0 || velocity->z != 0) {
                             SpawnEffect5fPair();
@@ -227,7 +227,7 @@ void Pokemon::SpawnMoveKind11Effect(Vec3 *velocity) {
 
 void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
     s32 scatters = 0;
-    if (vfunc_08()->y == 0) {
+    if (GetPosition()->y == 0) {
         switch (GetNoInKind()) {
             case 28:
             case 29:
@@ -245,7 +245,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
             s32 angle = FX_Atan2(velocity->x, velocity->z);
             angle = WrapRadians(angle + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
             s32 distance = MapRandomBelow(0x800);
-            Vec3 *source = vfunc_08();
+            Vec3 *source = GetPosition();
             Vec3 position;
             position.x = source->x;
             position.y = source->y;
@@ -269,7 +269,7 @@ void Pokemon::SpawnMoveKind9Effect(Vec3 *velocity, int frames) {
 
 void Pokemon::UpdateShadowAlpha() {
     if (mShadow.mHidden == 0) {
-        s32 height = vfunc_08()->y;
+        s32 height = GetPosition()->y;
         if (mMoveKind == 20) {
             height = 0;
         } else if (mPokemonFlags & 0x80) {
@@ -295,8 +295,8 @@ void Pokemon::UpdateClipAndShadow(int onClipTerrain) {
         if (hidden != 0) {
             mDrawFlags |= 1;
         } else if (mRecord->mClipsAtTerrainHeight == 1) {
-            s32 terrainHeight = GetRampedTerrainHeight(*this, vfunc_08());
-            s32 clipHeight = terrainHeight - (vfunc_08()->y >> 9);
+            s32 terrainHeight = GetRampedTerrainHeight(*this, GetPosition());
+            s32 clipHeight = terrainHeight - (GetPosition()->y >> 9);
             if (clipHeight > 0) {
                 mClipHeight = clipHeight;
                 mDrawFlags |= 2;
@@ -351,7 +351,7 @@ void Pokemon::UpdateHiddenGroundEffect() {
         }
     }
     if (mHidden != 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             if ((mUpdateFrames & 31) == 0) {
                 SetGroundEffect(1);
             }

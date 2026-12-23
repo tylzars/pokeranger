@@ -497,7 +497,7 @@ void ModeDictionary::LoadListObjs() {
         SetObjDesc(mUnreadMarks[0], mUnreadMarkDesc, 1, 1);
         SetObjPosition(mUnreadMarks[0], markX, 49);
         SetObjAnim(mUnreadMarks[0], 0);
-        func_02029ee4(mUnreadMarks[0], 2);
+        SetObjPriority(mUnreadMarks[0], 2);
         SetObjParked(mUnreadMarks[0], TRUE);
     }
     for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
@@ -549,7 +549,7 @@ void ModeDictionary::LoadZitenObjs() {
         SetObjDesc(mZitenFrameObj, mZitenFrameDesc, 1, 1);
         SetObjPosition(mZitenFrameObj, 0x80, 0x60);
         SetObjAnim(mZitenFrameObj, 0);
-        func_02029ee4(mZitenFrameObj, 0);
+        SetObjPriority(mZitenFrameObj, 0);
         SetObjParked(mZitenFrameObj, TRUE);
     }
     if (mZitenICNFile == NULL) {
@@ -565,7 +565,7 @@ void ModeDictionary::LoadZitenObjs() {
         SetObjDesc(mZitenICNObj, mZitenICNDesc, 1, 1);
         SetObjPosition(mZitenICNObj, 0x80, 0x60);
         SetObjAnim(mZitenICNObj, 0);
-        func_02029ee4(mZitenICNObj, 0);
+        SetObjPriority(mZitenICNObj, 0);
         SetObjParked(mZitenICNObj, TRUE);
     }
     if (IsFontOrIconFileOpen(&file) != 0) {

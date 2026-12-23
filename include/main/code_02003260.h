@@ -212,7 +212,7 @@ public:
     virtual ObjDescEntry **GetObjDescs();
     virtual BOOL HasMapIcon();
     virtual void UpdateMoveInput();
-    virtual void func_0200465c();
+    virtual void UpdateMovement();
     virtual void UpdateAnim();
     virtual void DrawCharacter();
     virtual Vec3 func_02002434();
@@ -518,7 +518,7 @@ struct CharacterMgr {
     /* 0x0020 */ Character *mFreeHead;
     /* 0x0024 */ s32 mUnk_24;
     /* 0x0028 */ s32 mUnk_28;
-    /* 0x002c */ u32 mUnk_2c;
+    /* 0x002c */ u32 mOutlineOffset;
     /* 0x0030 */ Unk02092d04D mOutlineFades[5];
     /* 0x0094 */ TextureVram mOutlinePaletteVram[5];
     /* 0x00d0 */ u16 mOutlinePaletteColors[5][64];

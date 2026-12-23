@@ -41,7 +41,7 @@ void UpdateOutlinePalettes(CharacterMgr *mgr) {
     s32 j;
     u16 oldColor;
     u16 newColor;
-    mgr->mUnk_2c = 0x600;
+    mgr->mOutlineOffset = 0x600;
     for (i = 0; i < 5; i++) {
         if (mgr->mOutlineFades[i].mFadeTimer == 0) {
             if (data_020dc6ac[i].mFirstColor == mgr->mOutlineFades[i].mEndColor) {
@@ -85,7 +85,7 @@ s32 Character::GetShapeExtent() {
     return MUL_FIXED12_ROUNDED_S64(mBodyRadius, mBodyRadiusScale);
 }
 
-Vec3 *Character::vfunc_08() {
+Vec3 *Character::GetPosition() {
     return &mPos;
 }
 
@@ -274,5 +274,5 @@ void Character::func_020023b8() {
 }
 
 Vec3 Character::GetTargetPoint() {
-    return *vfunc_08();
+    return *GetPosition();
 }

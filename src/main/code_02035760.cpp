@@ -99,7 +99,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 if (GetPokemonPointDistance(this, k) > 0x2000) {
                     AddHeadingStep(velocity, 1000, c);
                 }
-                if (vfunc_08()->y > 0x2000) {
+                if (GetPosition()->y > 0x2000) {
                     velocity->y = -h;
                 }
             }
@@ -149,7 +149,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 20: {
-            Vec3 k2 = *vfunc_08();
+            Vec3 k2 = *GetPosition();
             if (mStateTimer == 0) {
                 mVelocityY = mVelocityY - 0x199;
             }
@@ -183,7 +183,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             break;
         }
         case 30: {
-            Vec3 k3 = *vfunc_08();
+            Vec3 k3 = *GetPosition();
             mVelocityY = mVelocityY - 0x199;
             k3.y = k3.y + mVelocityY;
             if (k3.y <= 0) {
@@ -261,7 +261,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
             }
             break;
         case 52:
-            q = vfunc_08();
+            q = GetPosition();
             if (q->y > 0x1a000 && HasRisenOutOfView(this) != 0) {
                 if (mSegmentChain != 0) {
                     for (i = 0; (u32) i < ((const SegmentChain *) mSegmentChain)->mData->mSegmentCount; i++) {
@@ -273,7 +273,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 }
                 mStep = 60;
             } else {
-                Vec3 k4 = *vfunc_08();
+                Vec3 k4 = *GetPosition();
                 k4.y = k4.y + mVelocityY;
                 SetPosition(&k4);
                 if (GetNoInKind() != 82) {
@@ -286,7 +286,7 @@ void Pokemon::UpdateCapturedState(Vec3 *velocity) {
                 mStep = 60;
                 break;
             }
-            Vec3 l = *vfunc_08();
+            Vec3 l = *GetPosition();
             l.z = l.z - mVelocityY;
             velocity->z = velocity->z - mVelocityY;
             SpawnMoveKind9Effect(velocity, mUpdateFrames & 1);

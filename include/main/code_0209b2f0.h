@@ -67,7 +67,7 @@ u32 ReadScriptByte(ScriptThread *thread);
 void ExecScriptThread(ScriptThread *thread);
 void ExecScriptThreadWrapper(ScriptThread *thread);
 s32 GetEighthTurnHeading(s32 eighth);
-void func_020a5320(s32 party, s32 enable);
+void SetPartyMembersFlag(s32 party, s32 enable);
 s32 GetScriptPlayStat(s32 stat);
 void RequestScriptMode(s32 request, s32 party);
 void StartPartyMapColorFade(s32 party, s32 color, s32 frames);

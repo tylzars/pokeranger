@@ -52,8 +52,8 @@ void Pokemon::UpdateOvershootTargetAndClearCount() {
 
     if (mKind == 2 && GetSightAction() == 48) {
         if (FindLineEndInSight(this, &targetPos, &heading, &distance)) {
-            angle = vfunc_08()->x - targetPos.x;
-            deltaZ = vfunc_08()->z - targetPos.z;
+            angle = GetPosition()->x - targetPos.x;
+            deltaZ = GetPosition()->z - targetPos.z;
             angle = WrapRadians(FX_Atan2(angle, deltaZ));
             Vec3 position = targetPos;
             RestAddHeadingStep(&position, 0xa000, angle);
@@ -179,7 +179,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
 
 BOOL Pokemon::ShouldEndRest() {
     if (mKind == 0) {
-        if (IsNoRestPosition(vfunc_08())) {
+        if (IsNoRestPosition(GetPosition())) {
             return TRUE;
         }
     } else if (mKind == 2) {
@@ -259,12 +259,12 @@ void Pokemon::UpdateAirRestState(Vec3 *move) {
         case 1:
             move->y = NextBobOffset(GetWalkSpeed());
             if (move->y < 0) {
-                if (move->y + vfunc_08()->y <= 0) {
+                if (move->y + GetPosition()->y <= 0) {
                     move->y = 0;
                 }
             }
             if (move->y > 0) {
-                if (move->y + vfunc_08()->y > mTargetHeight) {
+                if (move->y + GetPosition()->y > mTargetHeight) {
                     move->y = 0;
                 }
             }

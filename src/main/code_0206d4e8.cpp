@@ -16,7 +16,7 @@ void UpdateEffectHitArea(EffectControl *effect) {
     s32 holeExtent;
     s32 scale;
     if (effect->mTargetMask != 0) {
-        Vec3 pos = *effect->vfunc_08();
+        Vec3 pos = *effect->GetPosition();
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             area->mKindBits = effect->mHitKindBits;
@@ -78,7 +78,7 @@ void AdvanceEffectArcSpeed(EffectControl *effect) {
 }
 
 void AdvanceEffectStraight(EffectControl *effect) {
-    Vec3 pos = *effect->vfunc_08();
+    Vec3 pos = *effect->GetPosition();
     pos.x += effect->mVelocity.x;
     pos.y += effect->mVelocity.y;
     pos.z += effect->mVelocity.z;
@@ -86,7 +86,7 @@ void AdvanceEffectStraight(EffectControl *effect) {
 }
 
 void AdvanceEffectArcPos(EffectControl *effect, s32 isUp) {
-    Vec3 pos = *effect->vfunc_08();
+    Vec3 pos = *effect->GetPosition();
     pos.x += effect->mVelocity.x >> 1;
     pos.z += effect->mVelocity.z >> 1;
     if (isUp != 0) {
@@ -108,7 +108,7 @@ void AdvanceEffectArcDown(EffectControl *effect) {
 }
 
 void AdvanceEffectOutAndBack(EffectControl *effect) {
-    Vec3 pos = *effect->vfunc_08();
+    Vec3 pos = *effect->GetPosition();
     pos.x += effect->mVelocity.x;
     pos.y += effect->mVelocity.y;
     pos.z += effect->mVelocity.z;
@@ -191,7 +191,7 @@ void AddEffectAnimOffset(EffectControl *effect, Character *owner, Vec3 *pos) {
 void AdvanceEffectFollowOwner(EffectControl *effect) {
     Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
     if (owner != NULL) {
-        Vec3 pos = *owner->vfunc_08();
+        Vec3 pos = *owner->GetPosition();
         pos.x += effect->mOffset.x;
         pos.y += effect->mOffset.y;
         pos.z += effect->mOffset.z;
@@ -204,8 +204,8 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
 void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
     Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
     if (owner != NULL) {
-        Vec3 pos = *effect->vfunc_08();
-        Vec3 target = *owner->vfunc_08();
+        Vec3 pos = *effect->GetPosition();
+        Vec3 target = *owner->GetPosition();
         target.x += effect->mOffset.x;
         target.y = pos.y;
         target.z += effect->mOffset.z;
@@ -222,7 +222,7 @@ void AdvanceEffectMotion(EffectControl *effect) {
     Shadow *shadow;
     AdvanceEffectSteering(effect);
     if (effect->mUseShadow != 0 && gShadowMgr != NULL) {
-        Vec3 pos = *effect->vfunc_08();
+        Vec3 pos = *effect->GetPosition();
         size = effect->mSizeX >> 4;
         if (effect->mEffectScaleX != 0x1000) {
             size = MUL_FIXED12_ROUNDED(size, effect->mEffectScaleX);

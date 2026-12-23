@@ -86,7 +86,7 @@ SegmentChain::SegmentChain(Pokemon *character, s32 kind)
         mHitAreaIds[i] = 0;
     }
     {
-        Vec3 *ownerPos = character->vfunc_08();
+        Vec3 *ownerPos = character->GetPosition();
         mLastOwnerPos.x = ownerPos->x;
         mLastOwnerPos.y = ownerPos->y;
         mLastOwnerPos.z = ownerPos->z;

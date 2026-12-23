@@ -18,7 +18,7 @@
 
 #pragma thumb on
 
-static inline s32 func_02040310_inline(Pokemon *a);
+static inline s32 GetFocusHeading(Pokemon *pokemon);
 
 Vec3 GetPointPastFocus(Pokemon *a) {
     s32 d = a->mRecord->mSize;
@@ -59,11 +59,11 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
     s32 m = character->mSightedLineEnd;
     if (GetLineTailMapPos(&v1) != 0) {
         v1.z = v1.z + character->mTargetHeight;
-        o1 = character->vfunc_08();
-        d1 = ComputeLength2D(o1->x - v1.x, character->vfunc_08()->z - v1.z);
+        o1 = character->GetPosition();
+        d1 = ComputeLength2D(o1->x - v1.x, character->GetPosition()->z - v1.z);
         if (m != 0 || d1 < v3) {
-            e1 = character->vfunc_08()->z - v1.z;
-            g1 = WrapRadians(FX_Atan2(character->vfunc_08()->x - v1.x, e1));
+            e1 = character->GetPosition()->z - v1.z;
+            g1 = WrapRadians(FX_Atan2(character->GetPosition()->x - v1.x, e1));
             if (m != 0 || character->IsHeadingInView(g1) != 0) {
                 f1 = 1;
             }
@@ -71,11 +71,11 @@ BOOL FindLineEndInSight(Pokemon *character, Vec3 *outPosition, s32 *outHeading, 
     }
     if (GetLineHeadMapPos(&v2) != 0) {
         v2.z = v2.z + character->mTargetHeight;
-        o2 = character->vfunc_08();
-        d2 = ComputeLength2D(o2->x - v2.x, character->vfunc_08()->z - v2.z);
+        o2 = character->GetPosition();
+        d2 = ComputeLength2D(o2->x - v2.x, character->GetPosition()->z - v2.z);
         if (m != 0 || d2 < v3) {
-            e2 = character->vfunc_08()->z - v2.z;
-            g2 = WrapRadians(FX_Atan2(character->vfunc_08()->x - v2.x, e2));
+            e2 = character->GetPosition()->z - v2.z;
+            g2 = WrapRadians(FX_Atan2(character->GetPosition()->x - v2.x, e2));
             if (m != 0 || character->IsHeadingInView(g2) != 0) {
                 f2 = 1;
             }
@@ -255,7 +255,7 @@ void PickMoveTarget(Pokemon *a) {
                         break;
                     }
                     s32 s = a->GetTargetHeading();
-                    q = *a->vfunc_08();
+                    q = *a->GetPosition();
                     s32 c;
                     if (s >= 0) {
                         c = gSinCosTable[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2];
@@ -293,7 +293,7 @@ void PickMoveTarget(Pokemon *a) {
 }
 
 Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
-    Vec3 position = *character->vfunc_08();
+    Vec3 position = *character->GetPosition();
     ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, &position);
     s32 screenX;
     if (farSide != 0) {
@@ -319,7 +319,7 @@ Vec3 GetViewSidePoint(Pokemon *character, int farSide) {
 }
 
 BOOL IsNearViewSide(Pokemon *character) {
-    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->GetPosition());
     if (screenPos.mX < 0x40 || screenPos.mX > 0xc0) {
         return TRUE;
     }
@@ -333,9 +333,9 @@ BOOL HasRisenOutOfView(Pokemon *character) {
     } else {
         margin = margin + (margin >> 1);
     }
-    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&character->mUnk_00, character->GetPosition());
     if (screenPos.mY << 9 < -margin) {
-        if (character->vfunc_08()->y > 0xc000) {
+        if (character->GetPosition()->y > 0xc000) {
             return TRUE;
         }
     }
@@ -344,12 +344,12 @@ BOOL HasRisenOutOfView(Pokemon *character) {
 
 BOOL IsHeadingOutOfView(Pokemon *character) {
     Vec3 origin = GetMapOrigin(&character->mUnk_00);
-    Vec3 position = *character->vfunc_08();
+    Vec3 position = *character->GetPosition();
     if (position.x > origin.x + 0x5000 && position.x < origin.x + 0x1b000 && position.z > origin.z + 0x5000 &&
         position.z < origin.z + 0x13000) {
         return FALSE;
     }
-    s32 turn = ComputeTurnStep(character->mHeading, WrapRadians(func_02040310_inline(character)), 0x3243);
+    s32 turn = ComputeTurnStep(character->mHeading, WrapRadians(GetFocusHeading(character)), 0x3243);
     if (turn < 0) {
         turn = -turn;
     }
@@ -361,7 +361,7 @@ BOOL IsHeadingOutOfView(Pokemon *character) {
 
 BOOL IsFullyInView(Pokemon *character) {
     Vec3 origin = GetMapOrigin(&character->mUnk_00);
-    Vec3 position = *character->vfunc_08();
+    Vec3 position = *character->GetPosition();
     s32 radius = character->mRecord->mSize << 9;
     s32 margin = radius + (radius >> 1);
     if (position.x > origin.x + margin) {
@@ -380,7 +380,7 @@ BOOL IsFlyingOrGrounded(Pokemon *a) {
     if (a->mFlying != 0) {
         return TRUE;
     }
-    if (a->vfunc_08()->y == 0) {
+    if (a->GetPosition()->y == 0) {
         return TRUE;
     }
     return FALSE;
@@ -390,15 +390,15 @@ u32 Map::GetTimeRemaining() {
     return 0;
 }
 
-static inline s32 func_02040310_inline(Pokemon *a) {
-    Vec3 w;
+static inline s32 GetFocusHeading(Pokemon *pokemon) {
+    Vec3 position;
     {
-        const Vec3 &v = GetFocusPosition(a);
-        w.x = v.x;
-        w.y = v.y;
-        w.z = v.z;
+        const Vec3 &focus = GetFocusPosition(pokemon);
+        position.x = focus.x;
+        position.y = focus.y;
+        position.z = focus.z;
     }
-    return a->GetPointHeading(&w);
+    return pokemon->GetPointHeading(&position);
 }
 
 // The character's time or the map's time is running out, or it was told to leave

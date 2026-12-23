@@ -120,7 +120,7 @@ public:
     virtual ~GameMainLoop() {}
 };
 
-s32 func_02000ec0() {
+s32 GetCommonDataWord() {
     return 0;
 }
 

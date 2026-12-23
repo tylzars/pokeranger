@@ -119,7 +119,7 @@ BOOL Yakumono::func_0200231c() {
 s32 Yakumono::GetReactionValue(s32 listId) {
     YakumonoReaction *reaction;
     if (MapAccess::mUnk_00 != NULL) {
-        switch (func_020589d4(MapAccess::mUnk_00->mSpawnMgr, mSpawnId)) {
+        switch (GetSpawnReactionOverride(MapAccess::mUnk_00->mSpawnMgr, mSpawnId)) {
             case 0:
                 return 4;
             case 1:
@@ -178,7 +178,7 @@ Vec3 Yakumono::GetReactionPointOffset(s32 listId) {
 Vec3 Yakumono::GetReactionPoint(s32 listId) {
     Vec3 position;
     Vec3 offset;
-    Vec3 *origin = vfunc_08();
+    Vec3 *origin = GetPosition();
     position.x = origin->x;
     position.y = origin->y;
     position.z = origin->z;
@@ -188,7 +188,7 @@ Vec3 Yakumono::GetReactionPoint(s32 listId) {
 }
 
 Vec3 Yakumono::GetTargetPoint() {
-    Vec3 position = *vfunc_08();
+    Vec3 position = *GetPosition();
     if (mListEntry != NULL) {
         position.x += mListEntry->mOffsetX << 9;
         position.y += mListEntry->mOffsetY << 9;
@@ -208,7 +208,7 @@ BOOL Yakumono::TryStartTalkOrScript(s32 playerIndex) {
 void Yakumono::UpdateTouchArea() {
     ScreenPoint *screenView;
     if (MapAccess::mUnk_00 != NULL) {
-        ScreenPoint screen = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
+        ScreenPoint screen = GetMapScreenPosition(&this->MapAccess::mUnk_00, GetPosition());
         s32 x = screen.mX;
         screenView = (ScreenPoint *) (&screen);
         s32 y = screenView->mY;
@@ -216,7 +216,7 @@ void Yakumono::UpdateTouchArea() {
         s32 offsetY = mDrawDesc->mTouchOffsetY;
         TPTarget::mScreenX = x + offsetX;
         TPTarget::mScreenY = y - offsetY;
-        TPTarget::mTouchDepth = vfunc_08()->z;
+        TPTarget::mTouchDepth = GetPosition()->z;
     }
 }
 
@@ -291,7 +291,7 @@ void SetupYakumonoSecondBillboard(Yakumono *yakumono, s32 descIndex) {
         billboard->mScale.x = scale.x;
         billboard->mScale.y = scale.y;
         billboard->mScale.z = scale.z;
-        SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->vfunc_08());
+        SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->GetPosition());
         yakumono->mSecondBillboard->mPaletteRow = yakumono->mPaletteRow;
     }
 }
@@ -448,7 +448,7 @@ BOOL IsYakumonoAnimFinished(Yakumono *yakumono) {
 
 static inline Map *func_02091280_inline(Yakumono *yakumono) {
     MapMgr *mapMgr = gMapMgr;
-    Vec3 *position = yakumono->vfunc_08();
+    Vec3 *position = yakumono->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
@@ -473,7 +473,7 @@ BOOL OverrideYakumonoCells(Yakumono *yakumono) {
             map = func_02091280_inline(yakumono);
         }
         if (yakumono->mCellOverrides == NULL) {
-            Vec3 center = *yakumono->vfunc_08();
+            Vec3 center = *yakumono->GetPosition();
             MapCellOverride *cellOverride;
             s32 minCellX;
             s32 maxCellX;

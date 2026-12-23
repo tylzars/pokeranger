@@ -54,12 +54,12 @@
 StreamSound *gStreamSound;
 MicrophoneHistory *gMicrophoneHistory;
 
-static inline s32 func_020a56b8_inline(RandomState *r, u32 n) {
-    u32 a;
-    r->mValue *= RANDOM_MULTIPLIER;
-    a = r->mValue;
-    r->mValue *= RANDOM_MULTIPLIER;
-    return (u64) ((s64) ((a & 0xffff0000) | (r->mValue >> 16)) * n) >> 32;
+static inline s32 RandomWalkNextRandomBelow(RandomState *random, u32 limit) {
+    u32 high;
+    random->mValue *= RANDOM_MULTIPLIER;
+    high = random->mValue;
+    random->mValue *= RANDOM_MULTIPLIER;
+    return (u64) ((s64) ((high & 0xffff0000) | (random->mValue >> 16)) * limit) >> 32;
 }
 
 inline Control::~Control() {
@@ -81,17 +81,18 @@ void SetWazaVolume(WazaSound *waza, s32 volume) {
     }
 }
 
-void func_020a5b90(u32 taggedId) {
+// Plays the sound a message code names.
+void PlayMessageSound(u32 taggedId) {
     HSN::FgmHandle handle;
-    switch (taggedId & 0xf000) {
-        case 0:
-            handle.HSN::FgmHandle::Play(taggedId & 0xffff0fff);
+    switch (taggedId & MESSAGE_SOUND_KIND_MASK) {
+        case MESSAGE_SOUND_KIND_FGM:
+            handle.HSN::FgmHandle::Play(taggedId & MESSAGE_SOUND_ID_MASK);
             break;
-        case 0x1000:
-            gModeMgr->StartSoundSeqById(taggedId & 0xffff0fff, 0);
+        case MESSAGE_SOUND_KIND_SEQ:
+            gModeMgr->StartSoundSeqById(taggedId & MESSAGE_SOUND_ID_MASK, 0);
             break;
-        case 0x2000:
-            PlayWazaSound(gWazaSound, taggedId & 0xffff0fff);
+        case MESSAGE_SOUND_KIND_WAZA:
+            PlayWazaSound(gWazaSound, taggedId & MESSAGE_SOUND_ID_MASK);
             break;
     }
 }
@@ -275,7 +276,7 @@ void ScriptControlLookPlayer::func_v2(Character *ownerAddress) {
         mMoveY = 0;
         mUnk_29 = 0;
     } else {
-        s32 i = FindNearestPlayerIndex(character->vfunc_08(), 0x8000);
+        s32 i = FindNearestPlayerIndex(character->GetPosition(), 0x8000);
         if (i != 1) {
             SetCharacterHandle(&mTargetHandle, GetPlayerCharacter(&gGameData->mParties[i]));
             ControlTurnChar::func_v2(ownerAddress);
@@ -292,7 +293,7 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
     Character *character = ownerAddress;
     if (mHomePending != 0) {
         mHomePending = FALSE;
-        Vec3 *position = character->vfunc_08();
+        Vec3 *position = character->GetPosition();
         mHomeX = position->x;
         mHomeY = position->y;
         mHomeZ = position->z;
@@ -325,8 +326,8 @@ void ScriptControlRandomWalk::func_v2(Character *ownerAddress) {
         mTargetPosition.y = mHomeY;
         mTargetPosition.z = mHomeZ;
         span = range * 2 - 1;
-        mTargetPosition.x += func_020a56b8_inline(&gMapMgr->mRandom, span) - (range = range - 1u);
-        mTargetPosition.z += func_020a56b8_inline(&gMapMgr->mRandom, span) - range;
+        mTargetPosition.x += RandomWalkNextRandomBelow(&gMapMgr->mRandom, span) - (range = range - 1u);
+        mTargetPosition.z += RandomWalkNextRandomBelow(&gMapMgr->mRandom, span) - range;
         mDone = 0;
     }
     ControlWalk::func_v2(ownerAddress);

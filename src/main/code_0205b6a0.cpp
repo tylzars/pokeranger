@@ -117,7 +117,7 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 inline MapSpecialLaplace::~MapSpecialLaplace() {}
 
-static inline BOOL func_0205e488_inline(Map *map) {
+static inline BOOL IsMapWithoutExtras(Map *map) {
     if (map->mParams != NULL) {
         if (map->mParams->mExtrasDisabled != 0) {
             return TRUE;
@@ -171,7 +171,7 @@ MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap) {
             mapSpecial = new MapSpecialSubmarine(map, 0, 0x3000, 0);
             break;
         default:
-            if (func_0205e488_inline(map) == 0) {
+            if (IsMapWithoutExtras(map) == 0) {
                 mapSpecial = new MapSpecial(map);
             }
             break;
@@ -1141,7 +1141,7 @@ Yakumono *MapSpecialEnemybaseSensor::RespawnSensor(Yakumono *object, s32 yakumon
     Yakumono *created;
     YakumonoObjectData *objectData;
     spawn.mObjectId = yakumonoId;
-    position = object->vfunc_08();
+    position = object->GetPosition();
     spawn.mPosition.x = position->x;
     spawn.mPosition.y = position->y;
     spawn.mPosition.z = position->z;
@@ -1263,7 +1263,7 @@ void MapSpecialEnemybaseSensor::Update() {
                     while (object != NULL) {
                         if (characterId == object->mSpawnCharacterId &&
                             object->GetCharacterId() == SENSOR_YAKUMONO_ON) {
-                            Vec3 *view = object->vfunc_08();
+                            Vec3 *view = object->GetPosition();
                             s32 deltaX = playerPos.x - view->x;
                             s32 deltaZ = playerZ - view->z;
                             s32 isNear;
@@ -1286,7 +1286,7 @@ void MapSpecialEnemybaseSensor::Update() {
                             }
                         }
                         if (triggered == object) {
-                            Vec3 *objectPos = object->vfunc_08();
+                            Vec3 *objectPos = object->GetPosition();
                             s32 keptDeltaX = playerPos.x - objectPos->x;
                             s32 keptDeltaZ = playerZ - objectPos->z;
                             s32 isStillNear;
@@ -1516,7 +1516,7 @@ MapSpecialZero1::MapSpecialZero1(Map *map) : MapSpecial(map) {
     }
 }
 
-static inline BOOL func_0205bd74_inline() {
+static inline BOOL ShouldSpawnZero1Yakumono() {
     return GetVariable(gMissionState, 0x100002) > 0;
 }
 
@@ -1527,7 +1527,7 @@ Character *MapSpecialZero1::FindOrSpawnYakumono() {
         }
         return NULL;
     }
-    if (func_0205bd74_inline()) {
+    if (ShouldSpawnZero1Yakumono()) {
         Vec3 place;
         Vec3 origin = mMap->mOrigin;
         place.x = origin.x;

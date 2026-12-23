@@ -283,20 +283,20 @@ void TouchObj::UpdateObj() {
                 mPressOffsetX = 0;
                 mPressOffsetY = 0;
             } else {
-                s32 x = 0;
-                s32 y = 0;
+                s32 targetX = 0;
+                s32 targetY = 0;
                 if (timer >= mReturnFrameCount) {
-                    x = mPressTargetOffsetX;
-                    y = mPressTargetOffsetY;
+                    targetX = mPressTargetOffsetX;
+                    targetY = mPressTargetOffsetY;
                 }
-                if (mPressOffsetX < x) {
+                if (mPressOffsetX < targetX) {
                     mPressOffsetX = mPressOffsetX + 1;
-                } else if (mPressOffsetX > x) {
+                } else if (mPressOffsetX > targetX) {
                     mPressOffsetX = mPressOffsetX - 1;
                 }
-                if (mPressOffsetY < y) {
+                if (mPressOffsetY < targetY) {
                     mPressOffsetY = mPressOffsetY + 1;
-                } else if (mPressOffsetY > y) {
+                } else if (mPressOffsetY > targetY) {
                     mPressOffsetY = mPressOffsetY - 1;
                 }
             }
@@ -700,7 +700,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
     RewindObjAnim(&mUnk_0c24);
     SetObjAnimPaused(&mUnk_0c24, 0);
     k = e;
-    func_02029ee4(&mUnk_0c24, k);
+    SetObjPriority(&mUnk_0c24, k);
     SetObjReverseParts(&mUnk_0c24, 1);
     MIi_CpuCopy16(mUnk_0000->mPalette->mData, &mUnk_0c04, 0x20);
     for (i = 0; i < 16; i++) {
@@ -715,7 +715,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
         }
         FreeObjMatrix(mUnk_0c90);
         RewindObjAnim(mUnk_0c90);
-        func_02029ee4(mUnk_0c90, k);
+        SetObjPriority(mUnk_0c90, k);
         if (mUnk_0cc0 == 1) {
             SetObjAnimPaused(mUnk_0c90, 0);
             SetObjAnim(mUnk_0c90, 1);
@@ -731,7 +731,7 @@ void UnkStruct_0208fbf8::func_0208f8c8(s32 a, signed char b, s32 c, u8 d, u8 e) 
             SetObjAnim(mUnk_0c94, data_020ea990[a].mUnk_14);
             FreeObjMatrix(mUnk_0c94);
             RewindObjAnim(mUnk_0c94);
-            func_02029ee4(mUnk_0c94, k);
+            SetObjPriority(mUnk_0c94, k);
             if (data_020ea990[a].mUnk_14 == 0) {
                 mUnk_0c94->mPaletteOffset = b - (signed char) (mUnk_0c94->mPaletteVram->mEntry->mBlock->mStart >> 5);
             }
@@ -1476,7 +1476,7 @@ void func_0208e6f4(UnkStruct_0208e818 *a) {
         case 3:
             if (a->mUnk_0e50 == 0) {
                 SetObjPosition(&a->mUnk_0e00, a->mUnk_0e54, a->mUnk_0e56);
-                func_02029ee4(&a->mUnk_0e00, 1);
+                SetObjPriority(&a->mUnk_0e00, 1);
                 a->mUnk_0e4c = 2;
                 return;
             }
@@ -1681,15 +1681,15 @@ void func_0208e2fc(ZukanIcon *a, s32 b, s32 c) {
 }
 
 void SetZukanIconPriority(ZukanIcon *a, u8 b) {
-    func_02029ee4(&a->mUnk_04, b);
+    SetObjPriority(&a->mUnk_04, b);
     if (a->mUnk_04.mUnk_6c != 0) {
-        func_02029ee4(a->mUnk_04.mUnk_6c, b);
+        SetObjPriority(a->mUnk_04.mUnk_6c, b);
     }
     if (a->mUnk_04.mUnk_80 != 0) {
         if (b == 3) {
-            func_02029ee4(a->mUnk_04.mUnk_80, b);
+            SetObjPriority(a->mUnk_04.mUnk_80, b);
         } else {
-            func_02029ee4(a->mUnk_04.mUnk_80, b + 1);
+            SetObjPriority(a->mUnk_04.mUnk_80, b + 1);
         }
     }
 }
@@ -1710,7 +1710,7 @@ void func_0208e238(ZukanIcon *a) {
         b = GetObjY(&a->mUnk_04);
         c = GetObjX(&a->mUnk_04);
         SetObjPosition(a->mUnk_04.mUnk_80, c + 2, b + 2);
-        func_02029ee4(a->mUnk_04.mUnk_80, 2);
+        SetObjPriority(a->mUnk_04.mUnk_80, 2);
     }
 }
 
@@ -1771,12 +1771,12 @@ static inline BOOL IsSubTextureObjFileOpen(CompressibleFile *file) {
 }
 
 void SetCursorObjPriority(CursorObjBase *a, u32 b, s32 c) {
-    func_02029ee4(a, b);
+    SetObjPriority(a, b);
     if (a->mUnk_80 != 0) {
         if (c == 0 || b == 3) {
-            func_02029ee4(a->mUnk_80, b);
+            SetObjPriority(a->mUnk_80, b);
         } else {
-            func_02029ee4(a->mUnk_80, b + 1);
+            SetObjPriority(a->mUnk_80, b + 1);
         }
     }
 }
@@ -1823,7 +1823,7 @@ void func_0208df64(CursorObjBase *a, s32 b, s32 c, s32 d) {
         e = GetObjY(a);
         f = GetObjX(a);
         SetObjPosition(a->mUnk_80, f + 2, e + 2);
-        func_02029ee4(a->mUnk_80, 1);
+        SetObjPriority(a->mUnk_80, 1);
         if (d == -1) {
             SetObjAnim(a->mUnk_80, GetObjAnim(a) + 1);
         } else {
@@ -2126,7 +2126,7 @@ void ScrollBarCtrl::func_v0() {
         SetTouchObjArea(mUnk_24[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
         mUnk_24[0]->mTouchEnabled = 1;
         SetTouchObjParked(mUnk_24[0], 1);
-        func_02029ee4(mUnk_24[0], 0);
+        SetObjPriority(mUnk_24[0], 0);
     }
     if (mUnk_24[1] == 0) {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
@@ -2284,7 +2284,7 @@ void DictionaryScrollBarCtrl::func_v0() {
         SetTouchObjArea(mUnk_24[0], TOUCH_AREA_AT_OBJ, -12, -8, 12, 8);
         mUnk_24[0]->mTouchEnabled = 1;
         SetTouchObjParked(mUnk_24[0], 1);
-        func_02029ee4(mUnk_24[0], 0);
+        SetObjPriority(mUnk_24[0], 0);
     }
     if (mUnk_24[1] == 0) {
         p = new ScrollBarBase::ArrowObj(*mUnk_24[0]);
@@ -2472,7 +2472,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
         SetObjDesc(a->mUnk_44[0], a->mUnk_40, 1, 1);
-        func_02029ee4(a->mUnk_44[0], 2);
+        SetObjPriority(a->mUnk_44[0], 2);
         SetObjParked(a->mUnk_44[0], 0);
         for (i = 1; i < 7; i++) {
             a->mUnk_44[i] = new Obj(*a->mUnk_44[0]);
@@ -3025,7 +3025,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
     s32 x1;
     s32 y0;
     s32 y1;
-    Vec3 v = *GetPlayerCharacter(gGameData->mParties)->vfunc_08();
+    Vec3 v = *GetPlayerCharacter(gGameData->mParties)->GetPosition();
     Vec3 b;
     v2 = (u32) v.x << 7 >> 16;
     v3 = (u32) v.z << 7 >> 16;
@@ -3059,7 +3059,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             } else {
                 continue;
             }
-            v1 = l->vfunc_08();
+            v1 = l->GetPosition();
             j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
             t[n].mUnk_06 = j >> 9;
@@ -3077,7 +3077,7 @@ void UpdateMiniMap(MenuMiniMapBase *a) {
             } else {
                 continue;
             }
-            v1 = yakumono->vfunc_08();
+            v1 = yakumono->GetPosition();
             j = v1->z;
             t[n].mUnk_04 = v1->x >> 9;
             t[n].mUnk_06 = j >> 9;
@@ -3186,7 +3186,7 @@ void LoadMiniMapIcons(MenuMiniMapBase *owner) {
     SetObjAnim(owner->mMapIconObjs[0], 5);
     for (i = 1; i < 30; i++) {
         owner->mMapIconObjs[i] = new Obj(*owner->mMapIconObjs[0]);
-        func_02029ee4(owner->mMapIconObjs[i], 2);
+        SetObjPriority(owner->mMapIconObjs[i], 2);
     }
     if (IsMiniMapFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -3586,7 +3586,7 @@ void MenuMiniMapNormal::StartRadarAnim(s32 row) {
         mRadarIconObj = new Obj(OBJ_FLAG_ANIM_ONCE | OBJ_FLAG_SUB_SCREEN);
         SetObjDesc(mRadarIconObj, desc, 1, 1);
         SetObjAnim(mRadarIconObj, 0);
-        func_02029ee4(mRadarIconObj, 1);
+        SetObjPriority(mRadarIconObj, 1);
         SetObjParked(mRadarIconObj, 0);
         SetObjPosition(mRadarIconObj, 188, row * 16 + 40);
         mRadarAnimPlaying = 1;
@@ -3983,7 +3983,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     owner->mRankIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
     SetObjDesc(owner->mRankIconObjs[0], desc, 1, 1);
     SetObjAnim(owner->mRankIconObjs[0], 0);
-    func_02029ee4(owner->mRankIconObjs[0], 1);
+    SetObjPriority(owner->mRankIconObjs[0], 1);
     SetObjParked(owner->mRankIconObjs[0], 1);
     SetObjPosition(owner->mRankIconObjs[0], 15, 173);
     for (i = 1; i < 10; i++) {
@@ -4012,7 +4012,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     desc = FindDataFileEntry(&data, "standObjDesc");
     owner->mPlayerIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
     SetObjDesc(owner->mPlayerIconObj, desc, 1, 1);
-    func_02029ee4(owner->mPlayerIconObj, 0);
+    SetObjPriority(owner->mPlayerIconObj, 0);
     SetObjParked(owner->mPlayerIconObj, 0);
     if (gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mPlayerKind == 0) {
         SetObjPosition(owner->mPlayerIconObj, 188, 52);
@@ -4032,7 +4032,7 @@ void CreatePlayerSubObjs(MenuPlayerSub *owner) {
     desc = FindDataFileEntry(&data, "standObjDesc");
     owner->mCompleteIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
     SetObjDesc(owner->mCompleteIconObj, desc, 2, 1);
-    func_02029ee4(owner->mCompleteIconObj, 1);
+    SetObjPriority(owner->mCompleteIconObj, 1);
     SetObjPosition(owner->mCompleteIconObj, 234, 46);
     SetObjReverseParts(owner->mCompleteIconObj, 1);
     if (IsZukanComplete(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0) {
@@ -4168,7 +4168,7 @@ void PrintPlayerData(MenuPlayerSub *a) {
     t = GetKindText(gMessageTextMgr, 22, 0xd4001f);
     PrintText(&a->mTextPrinter, t);
     a->mTextPrinter.mPenX = 100;
-    if (func_02018fcc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == 0x1000) {
+    if (FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) == 0x1000) {
         t = GetKindText(gMessageTextMgr, 22, 0xd40020);
         PrintText(&a->mTextPrinter, t);
     } else {
@@ -4514,14 +4514,14 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     if (GetVariable(gMissionState, 0x10006a) != 2) {
         if (gModeMgr->IsMenuSaveEnabled() == 0) {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 1, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             } else {
                 func_0208ee58(&menu->mMenuIcons, 2, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             }
         } else {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 3, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             } else {
                 func_0208ee58(&menu->mMenuIcons, 4, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
@@ -4530,14 +4530,14 @@ void OpenPlayerMenuIcons(MenuPlayer *menu) {
     } else {
         if (gModeMgr->IsMenuSaveEnabled() == 0) {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 5, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             } else {
                 func_0208ee58(&menu->mMenuIcons, 6, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             }
         } else {
             g = gGameData;
-            if (func_02018fcc(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
+            if (FindFlaggedMissionByStatus(g->mPlayerRecords + g->mPlayerRecordIndices[0]) == 0x1000) {
                 func_0208ee58(&menu->mMenuIcons, 7, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
             } else {
                 func_0208ee58(&menu->mMenuIcons, 8, menu->mUnk_0014.mUnk_04, menu->mUnk_0014.mUnk_06, 0, enabledKind);
@@ -4667,7 +4667,7 @@ MenuNoteBase::MenuNoteBase(const Unk020737c8D &a) : MenuBase(a), mTextPrinter(),
     SetObjDesc(mMapIconObjs[0], q, 5, 1);
     SetObjPosition(mMapIconObjs[0], gMapIconPositions[0].mX, gMapIconPositions[0].mY);
     SetObjAnim(mMapIconObjs[0], 0);
-    func_02029ee4(mMapIconObjs[0], 1);
+    SetObjPriority(mMapIconObjs[0], 1);
     SetObjParked(mMapIconObjs[0], 1);
     for (i = 1; i < 22; i++) {
         mMapIconObjs[i] = new Obj(*mMapIconObjs[0]);
@@ -5305,7 +5305,7 @@ void MenuMissionQuestBase::LoadClientPicture() {
                           "standObjDesc", 1);
             RewindObjAnim(mClientPicture);
             SetObjParked(mClientPicture, 0);
-            func_02029ee4(mClientPicture, 1);
+            SetObjPriority(mClientPicture, 1);
         } else {
             SetObjParked(mClientPicture, 1);
         }
@@ -5523,7 +5523,7 @@ void MenuMission::SetMissionId(s32 a) {
 }
 
 s32 MenuMission::HasMission() {
-    return func_02018fcc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
+    return FindFlaggedMissionByStatus(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0]) != 0x1000;
 }
 
 MenuRangerTest::MenuRangerTest(const Unk020737c8D &param_1) : MenuMissionQuestBase(param_1) {
@@ -7874,7 +7874,7 @@ void MenuPokemonTap::SetupWazaIcons() {
         mNoPictureIconObj = new Obj(OBJ_FLAG_SUB_SCREEN);
         SetObjDesc(mNoPictureIconObj, q, 1, 1);
         RewindObjAnim(mNoPictureIconObj);
-        func_02029ee4(mNoPictureIconObj, 1);
+        SetObjPriority(mNoPictureIconObj, 1);
         SetObjPosition(mNoPictureIconObj, 0, 210);
         SetObjParked(mNoPictureIconObj, 1);
     }
@@ -8991,7 +8991,7 @@ void MenuFile::LoadFileScreen() {
     mLabelObjs[0] = new Obj(0x2800);
     SetObjDesc(mLabelObjs[0], t, 1, 1);
     SetObjPosition(mLabelObjs[0], 0, 200);
-    func_02029ee4(mLabelObjs[0], 1);
+    SetObjPriority(mLabelObjs[0], 1);
     OpenCompressibleFile(&f, "menu/icon_zukanwaza.dat");
     mPageIconFile = AllocBlock(GetFileScreenBufferSize(&f, 1));
     ReadFileData(&f, mPageIconFile, 0);
@@ -9001,7 +9001,7 @@ void MenuFile::LoadFileScreen() {
     mPageIconObjs[0] = new Obj(0x2800);
     SetObjDesc(mPageIconObjs[0], t, 4, 1);
     SetObjPosition(mPageIconObjs[0], 0, 200);
-    func_02029ee4(mPageIconObjs[0], 1);
+    SetObjPriority(mPageIconObjs[0], 1);
     SetObjParked(mPageIconObjs[0], 0);
     OpenCompressibleFile(&f, "menu/icon_zukanbase.dat");
     mButtonFile = AllocBlock(GetFileScreenBufferSize(&f, 1));
@@ -12103,7 +12103,7 @@ void CaptureWinObj::func_020785fc(const char *a) {
         e = GetDataFileEntry(&c, 0);
         mUnk_04 = new Obj(0x1020);
         SetObjDesc(mUnk_04, e, 2, 1);
-        func_02029ee4(mUnk_04, 0);
+        SetObjPriority(mUnk_04, 0);
         SetObjPosition(mUnk_04, mUnk_0e, mUnk_10);
         SetObjReverseParts(mUnk_04, 1);
     }
@@ -12217,7 +12217,7 @@ void CaptureTimeWinObj::func_020782a0() {
         e = GetDataFileEntry(&c, 0);
         mUnk_20[0] = new Obj(0x20);
         SetObjDesc(mUnk_20[0], e, 1, 1);
-        func_02029ee4(mUnk_20[0], 0);
+        SetObjPriority(mUnk_20[0], 0);
         SetObjParked(mUnk_20[0], 1);
         for (s32 i = 1; i < 5; i++) {
             mUnk_20[i] = new Obj(*mUnk_20[0]);
@@ -12320,7 +12320,7 @@ void CaptureExpWinObj::func_02077f80() {
         e = GetDataFileEntry(&c, 0);
         mUnk_20 = new Obj(0x60);
         SetObjDesc(mUnk_20, e, 3, 1);
-        func_02029ee4(mUnk_20, 0);
+        SetObjPriority(mUnk_20, 0);
         SetObjPosition(mUnk_20, -64, -200);
         SetObjParked(mUnk_20, 0);
         SetObjReverseParts(mUnk_20, 1);
@@ -14125,12 +14125,12 @@ void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c) {
     } else {
         switch (c) {
             case 0:
-                v = func_0201a7b0(GetSignedStat64(gPlayStats, 0x14000000)) +
-                    func_0201a788(GetSignedStat64(gPlayStats, 0x14000002));
+                v = ConvertWalkedDistance(GetSignedStat64(gPlayStats, 0x14000000)) +
+                    ConvertRiddenDistance(GetSignedStat64(gPlayStats, 0x14000002));
                 break;
 
             case 6:
-                v = func_0201a764(GetSignedStat64(gPlayStats, 0x14000003)) * 33 / 10 / 100;
+                v = ConvertLineLength(GetSignedStat64(gPlayStats, 0x14000003)) * 33 / 10 / 100;
                 break;
 
             case 9:
@@ -14569,7 +14569,7 @@ void CreateDictionaryRowButtons(MenuDictionary *a) {
         a->mRowMarkObjs[0] = new Obj(0);
         SetObjDesc(a->mRowMarkObjs[0], a->mRowMarkObjDesc, 1, 1);
         SetObjAnim(a->mRowMarkObjs[0], 0);
-        func_02029ee4(a->mRowMarkObjs[0], 2);
+        SetObjPriority(a->mRowMarkObjs[0], 2);
         SetObjParked(a->mRowMarkObjs[0], 1);
     }
     for (i = 1; i < 6; i++) {
@@ -15946,7 +15946,7 @@ void func_02070578(MenuMgr *a, s32 b, s32 c) {
         SetObjPosition(a->mUnk_0a8, -40, 220);
         RewindObjAnim(a->mUnk_0a8);
         SetObjParked(a->mUnk_0a8, 0);
-        func_02029ee4(a->mUnk_0a8, 1);
+        SetObjPriority(a->mUnk_0a8, 1);
         SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0ac = b;
@@ -15989,7 +15989,7 @@ void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d) {
         SetObjPosition(a->mUnk_0a8, -40, 220);
         RewindObjAnim(a->mUnk_0a8);
         SetObjParked(a->mUnk_0a8, 0);
-        func_02029ee4(a->mUnk_0a8, 1);
+        SetObjPriority(a->mUnk_0a8, 1);
         SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0ac = b;
@@ -16018,7 +16018,7 @@ void func_02070318(MenuMgr *a, s32 b) {
     SetObjPosition(a->mUnk_0a8, -40, 220);
     RewindObjAnim(a->mUnk_0a8);
     SetObjParked(a->mUnk_0a8, 0);
-    func_02029ee4(a->mUnk_0a8, 1);
+    SetObjPriority(a->mUnk_0a8, 1);
     SetObjReverseParts(a->mUnk_0a8, 1);
     a->mUnk_0ac = 213;
     a->mUnk_0b0 = 0;
@@ -16046,7 +16046,7 @@ void func_02070208(MenuMgr *a, s32 b, s32 c) {
         SetObjPosition(a->mUnk_0a8, -40, 220);
         RewindObjAnim(a->mUnk_0a8);
         SetObjParked(a->mUnk_0a8, 0);
-        func_02029ee4(a->mUnk_0a8, 1);
+        SetObjPriority(a->mUnk_0a8, 1);
         SetObjReverseParts(a->mUnk_0a8, 1);
     }
     a->mUnk_0b0 = b;

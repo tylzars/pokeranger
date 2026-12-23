@@ -87,19 +87,21 @@ void func_0201afe4(MissionData *data, s32 b, s32 c) {
     LoadMissionFile(data);
 }
 
-BOOL func_0201af48(MissionData *data, s32 b, s32 c, u32 *d) {
+// Gives the script run on arriving at a map record, if one applies.
+BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *scriptId) {
     MapEventEntry *entry;
     s32 i;
 
     if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
         entry = data->mLoadedData->mMapEvents;
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
-            if (entry->mUnk_00 == b && (entry->mUnk_04 == -2 || entry->mUnk_04 == c) &&
+            if (entry->mMapId == mapId &&
+                (entry->mArrivalRecordIndex == MAP_EVENT_ANY || entry->mArrivalRecordIndex == arrivalIndex) &&
                 CheckCondition(gMissionState, &entry->mFirstCondition) &&
                 CheckCondition(gMissionState, &entry->mSecondCondition) &&
                 CheckCondition(gMissionState, &entry->mThirdCondition) &&
                 CheckCondition(gMissionState, &entry->mFourthCondition)) {
-                *d = entry->mUnk_02;
+                *scriptId = entry->mScriptId;
                 return TRUE;
             }
         }
@@ -107,20 +109,22 @@ BOOL func_0201af48(MissionData *data, s32 b, s32 c, u32 *d) {
     return FALSE;
 }
 
-BOOL func_0201ae9c(MissionData *data, s32 b, s32 c, u32 *d, u8 *e) {
+// Gives the script run on leaving a map by an exit, and whether the map change goes on.
+BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptId, u8 *allowsChange) {
     MapEventEntry *entry;
     s32 i;
 
     if (data->mLoadedData != 0 && data->mLoadedData->mMapEventCount != 0) {
         entry = data->mLoadedData->mMapEvents;
         for (i = 0; i < data->mLoadedData->mMapEventCount; i++, entry++) {
-            if (entry->mUnk_00 == b && (entry->mUnk_06 == -2 || entry->mUnk_06 == c) &&
+            if (entry->mMapId == mapId &&
+                (entry->mExitEntryIndex == MAP_EVENT_ANY || entry->mExitEntryIndex == exitIndex) &&
                 CheckCondition(gMissionState, &entry->mFirstCondition) &&
                 CheckCondition(gMissionState, &entry->mSecondCondition) &&
                 CheckCondition(gMissionState, &entry->mThirdCondition) &&
                 CheckCondition(gMissionState, &entry->mFourthCondition)) {
-                *d = entry->mUnk_02;
-                *e = entry->mUnk_08 != 0 ? 1 : 0;
+                *scriptId = entry->mScriptId;
+                *allowsChange = entry->mAllowsMapChange != 0 ? 1 : 0;
                 return TRUE;
             }
         }
@@ -331,7 +335,7 @@ void CopyDeliveriesToScenarioList(MissionData *data) {
     }
 }
 
-s32 func_0201a7b0(s64 value) {
+s32 ConvertWalkedDistance(s64 value) {
     s64 result = (value >> 9) / 32;
     if ((u64) result > 0x7fffffff) {
         return 0x7fffffff;
@@ -339,7 +343,7 @@ s32 func_0201a7b0(s64 value) {
     return result;
 }
 
-s32 func_0201a788(s64 value) {
+s32 ConvertRiddenDistance(s64 value) {
     s64 result = (value >> 9) / 48;
     if ((u64) result > 0x7fffffff) {
         return 0x7fffffff;
@@ -347,7 +351,8 @@ s32 func_0201a788(s64 value) {
     return result;
 }
 
-s32 func_0201a764(s64 value) {
+// First step from the total line length stat to the number shown.
+s32 ConvertLineLength(s64 value) {
     return (u64) ((value >> 12) * 62) / 0xa00;
 }
 

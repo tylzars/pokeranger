@@ -100,7 +100,7 @@ void PlayerPad::func_v2(Character *a) {
     if ((held & 0x4000) != 0) {
         map = p->mUnk_00;
         if (map != NULL) {
-            Vec3 *r = p->vfunc_08();
+            Vec3 *r = p->GetPosition();
             screenY = r->z - map->mLookAtInMap.z - map->mOrigin.z >> 9;
             screenX = r->y - map->mLookAtInMap.y - map->mOrigin.y >> 9;
             screenY = screenY - screenX;
@@ -173,7 +173,7 @@ void SteerToFollowPosition(PlayerPad *control, Player *follower, s32 partyIndex,
     if (spacing < 0) {
         spacing = 0;
     }
-    Vec3 followerPos = *follower->vfunc_08();
+    Vec3 followerPos = *follower->GetPosition();
     Vec3 toTarget;
     Vec3 followerPosCopy;
     memberIndex = follower->GetMemberIndex();

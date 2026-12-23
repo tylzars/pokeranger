@@ -16,8 +16,8 @@ void Pokemon::SetGroundEffect(int enable) {
         Unk0206a318C largeEffect;
         Unk0206a318C smallEffect;
         Unk0206a318C effect;
-        Vec3 *xSource = vfunc_08();
-        Vec3 *zSource = vfunc_08();
+        Vec3 *xSource = GetPosition();
+        Vec3 *zSource = GetPosition();
         SetVec(&position, xSource->x, 0, zSource->z);
         if (IsLargeSize() != 0) {
             if (IsEffectAlive(&mGroundEffect) == 0) {

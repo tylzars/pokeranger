@@ -20,7 +20,7 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
         mMoveStarting = nextState;
         SetAnimation(1);
         mTargetHeading = GetTargetHeading();
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             mVelocityY = GetJumpVelocity();
             if (mMoveKind == 8) {
                 if (mKind == 0 || mKind == 2) {
@@ -44,8 +44,8 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
             move->x = move->x * distance >> 12;
             move->z = move->z * distance >> 12;
         }
-        if (move->y + vfunc_08()->y < 0) {
-            move->y = -vfunc_08()->y;
+        if (move->y + GetPosition()->y < 0) {
+            move->y = -GetPosition()->y;
             mRetargetTimer = mRecord->mLandingRetargetTime;
             if (mRetargetTimer > 1) {
                 SetAnimation(0);
@@ -142,13 +142,13 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
             move->x = move->z;
         }
         move->y = -mVelocityY;
-        if (move->y + vfunc_08()->y <= 0) {
-            move->y = -vfunc_08()->y;
+        if (move->y + GetPosition()->y <= 0) {
+            move->y = -GetPosition()->y;
             nextState = 4;
         }
-    } else if (vfunc_08()->y < mTargetHeight) {
+    } else if (GetPosition()->y < mTargetHeight) {
         move->y = mVelocityY;
-    } else if (vfunc_08()->y > mTargetHeight) {
+    } else if (GetPosition()->y > mTargetHeight) {
         move->y = -mVelocityY;
     } else {
         move->y = 0;

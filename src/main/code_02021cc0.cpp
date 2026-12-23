@@ -369,7 +369,7 @@ void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
             break;
     }
     line->mAnchor.LoadNormalAnchor(line->mType);
-    line->mLineFlash.func_020273bc_inline(func_02026558(line));
+    line->mLineFlash.func_020273bc_inline(GetLineFlashIndex(line));
     s32 timer = line->mTypeTimer;
     MenuBase *listener = data_020f4724->mUnk_09c;
     if (listener) {
@@ -854,10 +854,10 @@ void RefreshLineLoopDepths(CaptureLine *line) {
     }
 }
 
-static const u32 data_020dd784[18] = {0, 0, 3, 0, 5, 0, 0, 0, 0, 6, 9, 2, 8, 7, 4, 0, 1, 0};
+static const u32 gFlashIndexByLineType[18] = {0, 0, 3, 0, 5, 0, 0, 0, 0, 6, 9, 2, 8, 7, 4, 0, 1, 0};
 
-u32 func_02026558(CaptureLine *captureLine) {
-    return data_020dd784[captureLine->mType];
+u32 GetLineFlashIndex(CaptureLine *captureLine) {
+    return gFlashIndexByLineType[captureLine->mType];
 }
 
 // Counts down what is left of the mode, then starts the next queued mode or mode 0

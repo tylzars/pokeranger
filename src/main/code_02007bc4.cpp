@@ -33,7 +33,7 @@ s32 Player::StartLaunchToward(Vec3 *goal) {
     offset.y = goal->y;
     offset.z = goal->z;
     Vec3 position;
-    Vec3 *current = vfunc_08();
+    Vec3 *current = GetPosition();
     position.x = current->x;
     position.y = current->y;
     position.z = current->z;
@@ -74,7 +74,7 @@ BOOL Player::StartRide(Character *pokemon) {
     }
     SetCharacterHandle(&mRideHandle, pokemon);
     if (rideKind != 3) {
-        Vec3 position = *vfunc_08();
+        Vec3 position = *GetPosition();
         position.z -= 0x200;
         SetRunControl(gCharacterMgr, pokemon, &position);
         pokemon->mDisabled = 1;
@@ -113,7 +113,7 @@ Character *Player::PlaceRidePokemon() {
             party->mMembers[index].mData.mRidden = 0;
         }
         pokemon->func_02002404();
-        pokemon->SetPosition(vfunc_08());
+        pokemon->SetPosition(GetPosition());
     } else {
         PokemonSpawnParams spawn;
         switch (mRideKind) {
@@ -126,7 +126,7 @@ Character *Player::PlaceRidePokemon() {
         }
         spawn.mKind = 0;
         spawn.mPokemonFlags = 0;
-        spawn.mPosition = *vfunc_08();
+        spawn.mPosition = *GetPosition();
         spawn.mPosition.z += 0x200;
         spawn.mHeading = 0;
         spawn.mSpawnMapId = 0;
@@ -241,7 +241,7 @@ void Player::StartPendingLadderClimb() {
     if (state == 30) {
         FaceDownAndDisableTurn();
         EnterLadderState();
-        mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, vfunc_08())));
+        mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, GetPosition())));
     } else if (state == 31) {
         FaceDownAndDisableTurn();
         EnterLadderDownState();
@@ -442,7 +442,7 @@ void Player::func_v2(CollCommon *other) {
             Unk02007bc4A i4 = (Unk02007bc4A) self->mState;
             if (gPlayerStateFlags[i4].mFlags[7] != 0) {
                 ModeMgr *g = gModeMgr;
-                g->TryRequestCaptureAt(self->mPartyIndex, self->vfunc_08(), source);
+                g->TryRequestCaptureAt(self->mPartyIndex, self->GetPosition(), source);
             }
         }
     }

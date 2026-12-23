@@ -827,7 +827,7 @@ void MessageWindow::ExecCodes() {
             case MSG_CODE_SOUND:
             case MSG_CODE_SOUND_FF08:
                 mNextCode = mNextCode + 1;
-                func_020a5b90(*mNextCode);
+                PlayMessageSound(*mNextCode);
                 break;
             case 8:
             case 0xff09:

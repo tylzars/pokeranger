@@ -18,7 +18,7 @@ void SetCondition8EffectHold(Character *character, int enabled) {
             character->mConditionFlags |= 8;
             character->mConditionFrames = 0;
             offset = character->func_02002434();
-            characterPosition = character->vfunc_08();
+            characterPosition = character->GetPosition();
             position = *characterPosition;
             AddToVec(&position, offset);
             SetEffectHandle(&effectHandle, SpawnEffect(&character->mUnk_00->mEffectMgr, 0x7d, character, &position, 0,

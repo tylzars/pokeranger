@@ -142,7 +142,7 @@ BOOL PushOutOfCharacters(CollCommon &object, Vec3 *newPosition, Vec3 *pushedPosi
                 continue;
             }
         }
-        Vec3 ownerPosition = *owner->vfunc_08();
+        Vec3 ownerPosition = *owner->GetPosition();
         Vec3 ownerPrevPosition = owner->mPrevPos;
         Vec3 toNew;
         Vec3 otherPosition;

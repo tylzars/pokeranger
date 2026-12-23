@@ -41,7 +41,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
     }
     if (c != 0) {
         SetTouchable(1);
-        if (IsBlockedPosition(vfunc_08()) == 0) {
+        if (IsBlockedPosition(GetPosition()) == 0) {
             SetCollisionEnabled(1);
         }
         mHidden = 0;
@@ -74,7 +74,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 SetState(15);
             } else {
                 s32 d = WrapRadians(GetPlayerHeading() + 0x3244);
-                Vec3 w = *vfunc_08();
+                Vec3 w = *GetPosition();
                 w.x = w.x - (d >= 0 ? gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
                                     : -gSinCosTable[(((-d << 16) / 0x6488 & 0xffff) >> 4) * 2]);
                 if (d < 0) {
@@ -91,7 +91,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
                 SetState(18);
             }
         } else {
-            Vec3 x = *vfunc_08();
+            Vec3 x = *GetPosition();
             mHeading = mSpawnHeading;
             s32 d = mHeading;
             x.x = x.x - (d >= 0 ? gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2]
@@ -110,7 +110,7 @@ void Pokemon::UpdateHiddenWaitState(Vec3 *velocity) {
             SetState(18);
         }
         mPokemonFlags = mPokemonFlags & ~0x20;
-        if (vfunc_08()->y == 0) {
+        if (GetPosition()->y == 0) {
             SpawnTerrainEffect();
             PlayLandingFgm();
         }
@@ -418,8 +418,8 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *b, s32 c) {
         v5[i] = ComputeLength2D(GetPlayerPosition()->x - v1[i].x, GetPlayerPosition()->z - v1[i].z);
         v6[i] = z1;
         if (c == 0) {
-            d1 = v1[i].x - vfunc_08()->x;
-            d2 = v1[i].z - vfunc_08()->z;
+            d1 = v1[i].x - GetPosition()->x;
+            d2 = v1[i].z - GetPosition()->z;
             e = WrapRadians(FX_Atan2(d1, d2));
             d1 = (-(e >= 0 ? gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2]
                            : -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2])) /
@@ -461,7 +461,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
         case 1:
             mViewWarpDisabled = 1;
             if (mFlying == 0) {
-                if (vfunc_08()->y > 0) {
+                if (GetPosition()->y > 0) {
                     ApplyFall(velocity);
                     break;
                 }
@@ -491,7 +491,7 @@ void Pokemon::UpdateForcedLeaveState(Vec3 *velocity) {
                     mTarget.x = v.x;
                     mTarget.y = v.y;
                     mTarget.z = v.z;
-                    if (vfunc_08()->x > mTarget.x) {
+                    if (GetPosition()->x > mTarget.x) {
                         mTarget.x = mTarget.x - 0x20000;
                     } else {
                         mTarget.x = mTarget.x + 0x20000;
@@ -590,8 +590,8 @@ void Pokemon::UpdateHopState(Vec3 *velocity) {
         case 1:
             velocity->y = mVelocityY;
             mVelocityY = mVelocityY + mFallAccel;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 func_0200232c();
             }
             break;
@@ -647,7 +647,7 @@ void Pokemon::UpdateLeaveState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             if (mFlying == 0) {
-                if (vfunc_08()->y > 0) {
+                if (GetPosition()->y > 0) {
                     ApplyFall(velocity);
                     break;
                 }

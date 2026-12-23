@@ -40,7 +40,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 if (mKind == 1) {
                     if (gModeMgr->IsDraggingOrHelping()) {
                         Map *view = mUnk_00;
-                        if (IsBoxInMapView(view, vfunc_08(), -32, -32)) {
+                        if (IsBoxInMapView(view, GetPosition(), -32, -32)) {
                             SetState(4);
                             return;
                         }
@@ -51,7 +51,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 }
             }
             if (mState == 11) {
-                func_020426a4();
+                SpawnOverheadEffect();
                 PlaySpeciesStreamSound();
                 StopRecordEffect();
             }
@@ -135,7 +135,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 int k;
                 s32 spread;
                 heading = mHeading;
-                position = *vfunc_08();
+                position = *GetPosition();
                 spread = -6434;
                 blocked = FALSE;
                 k = 0;

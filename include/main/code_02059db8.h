@@ -118,7 +118,7 @@ struct MapObjectSpawn {
     /* 02 */ u16 mZ;
     /* 04 */ u16 mCharacterId;
     /* 06 */ u16 mKind;
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mReactionOverride;
     /* 09 */ u8 mProgressBounds;
     /* 0a */ u8 mStartProgress;
     /* 0b */ u8 mEndProgress;

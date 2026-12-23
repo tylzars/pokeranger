@@ -25,12 +25,12 @@ namespace HSN {
 
 class Controller {
 public:
-    Controller() : mUnk_04(0) {}
-    virtual void func_v0();
-    virtual u16 func_v1();
-    virtual u16 func_v2(u16 b, ...);
+    Controller() : mKeys(0) {}
+    virtual void ReadKeys();
+    virtual u16 GetKeys();
+    virtual u16 GetKeyBits(u16 b, ...);
 
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mKeys;
 };
 
 class ControllerStd;
@@ -45,7 +45,7 @@ public:
 class ControllerStd : public Singleton<ControllerStd> {
 public:
     ControllerStd();
-    virtual void func_v0();
+    virtual void UpdateController();
     void UpdateKeys(u16 b);
 
     /* 04 */ s32 mRepeatInterval;

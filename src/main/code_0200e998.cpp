@@ -23,10 +23,10 @@ void Player::EnterState25(Vec3 *goal) {
     ResetStateFields();
     mHitAreaEnabled = FALSE;
     mTerrainEnabled = TRUE;
-    if (GetProbeTerrainBitsAt(*this, vfunc_08(), 4) != 0) {
-        start = *vfunc_08();
+    if (GetProbeTerrainBitsAt(*this, GetPosition(), 4) != 0) {
+        start = *GetPosition();
     } else {
-        start = *vfunc_08();
+        start = *GetPosition();
         start.x += 0x6000;
         mPos.x = start.x;
         mPos.y = start.y;
@@ -278,7 +278,7 @@ void Player::EnterState37(Vec3 *goal) {
     mTerrainEnabled = FALSE;
     SetHiddenByState(FALSE);
     offset = *goal;
-    position = *vfunc_08();
+    position = *GetPosition();
     SubtractFromVec(&offset, position);
     if (VEC_Mag(&offset) > 0) {
         SetCharacterHeading(this, FX_Atan2(offset.x, offset.z));

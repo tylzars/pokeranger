@@ -40,7 +40,7 @@ BOOL HasCharacterFinishedApproachAction(CharacterHandle *handle) {
 }
 
 s32 IsCharacterStillBusy(CharacterHandle *handle) {
-    return handle->mCharacter->func_02002320();
+    return handle->mCharacter->IsActionPending();
 }
 
 void StartCharacterForcedLeave(CharacterHandle *handle) {

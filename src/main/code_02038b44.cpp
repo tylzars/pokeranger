@@ -60,7 +60,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         if (mState == 11) {
             SetState11Animation();
         } else {
-            if (mTargetHeight > 0 || vfunc_08()->y > 0) {
+            if (mTargetHeight > 0 || GetPosition()->y > 0) {
                 if (GetAnimation() != 13) {
                     if (mAnimData15) {
                         SetAnimation(15);
@@ -81,10 +81,10 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
             }
         }
         s32 climbRate;
-        if (mTargetHeight - vfunc_08()->y < 0) {
-            climbRate = -(mTargetHeight - vfunc_08()->y);
+        if (mTargetHeight - GetPosition()->y < 0) {
+            climbRate = -(mTargetHeight - GetPosition()->y);
         } else {
-            climbRate = mTargetHeight - vfunc_08()->y;
+            climbRate = mTargetHeight - GetPosition()->y;
         }
         climbRate = climbRate / 60;
         if (climbRate < 68) {
@@ -110,24 +110,24 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         }
     }
     UpdateMoveEffect();
-    if (vfunc_08()->y < mTargetHeight) {
+    if (GetPosition()->y < mTargetHeight) {
         move->y = mMoveValues[0];
     }
-    if (vfunc_08()->y > mTargetHeight) {
+    if (GetPosition()->y > mTargetHeight) {
         move->y = -mMoveValues[0];
     }
     if (move->y > 0) {
-        if (move->y + vfunc_08()->y > mTargetHeight) {
-            move->y = mTargetHeight - vfunc_08()->y;
+        if (move->y + GetPosition()->y > mTargetHeight) {
+            move->y = mTargetHeight - GetPosition()->y;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_08()->y < 0) {
-            move->y = -vfunc_08()->y;
+        if (move->y + GetPosition()->y < 0) {
+            move->y = -GetPosition()->y;
         }
     }
     if (mTargetHeight == 0) {
-        if (vfunc_08()->y == 0) {
+        if (GetPosition()->y == 0) {
             SetAnimation(1);
         }
     }
@@ -140,7 +140,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     AddHeadingStep(move, speed, mHeading);
     if (distance < speed * 2) {
         move->x = move->z = 0;
-        if (mTargetHeight == vfunc_08()->y) {
+        if (mTargetHeight == GetPosition()->y) {
             s32 arriveAnimation = GetAnimation();
             if (arriveAnimation != 14 && arriveAnimation != 15) {
                 nextState = GetRestState();

@@ -9,8 +9,8 @@
 #pragma thumb on
 
 int Pokemon::GetPointHeading(Vec3 *point) {
-    s32 deltaZ = vfunc_08()->z - point->z;
-    return WrapRadians(FX_Atan2(vfunc_08()->x - point->x, deltaZ));
+    s32 deltaZ = GetPosition()->z - point->z;
+    return WrapRadians(FX_Atan2(GetPosition()->x - point->x, deltaZ));
 }
 
 void Pokemon::TurnTowardPlayer() {

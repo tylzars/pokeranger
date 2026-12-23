@@ -166,7 +166,7 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     Vec3 *posForX;
     Vec3 *posForZ;
     if (gGameData->mUnk_7450.mSteerPokemonByKeys != 0 || mControl != 0 || mScriptThread != 0 || mScriptControl != 0) {
-        if (mFlying != 0 || vfunc_08()->y <= 0) {
+        if (mFlying != 0 || GetPosition()->y <= 0) {
             if (mState != 1) {
                 ResetActionFields();
                 SetState(1);
@@ -176,8 +176,8 @@ BOOL Pokemon::TryKind1Follow(int turnToPlayer) {
     }
     followXOrDistance = mFollowPoint.x;
     followZ = mFollowPoint.z;
-    posForX = vfunc_08();
-    posForZ = vfunc_08();
+    posForX = GetPosition();
+    posForZ = GetPosition();
     followXOrDistance = ComputeLength2D(posForX->x - followXOrDistance, posForZ->z - followZ);
     if (mFollowSettled != 0 && mFollowsAtSide != 0) {
         if (followXOrDistance <= GetPlayerDistance()) {

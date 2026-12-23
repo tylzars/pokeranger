@@ -256,13 +256,13 @@ void Item::func_020023b8() {
                 flyPos.y = position->y;
                 flyPos.z = position->z;
                 flyPos.y += 0x4000;
-                position = vfunc_08();
+                position = GetPosition();
                 flyFrom.x = position->x;
                 flyFrom.y = position->y;
                 flyFrom.z = position->z;
                 SubtractFromVec(&flyPos, flyFrom);
                 DivideVec(&flyPos, 0x2000);
-                position = vfunc_08();
+                position = GetPosition();
                 flyBase.x = position->x;
                 flyBase.y = position->y;
                 flyBase.z = position->z;
@@ -283,13 +283,13 @@ void Item::func_020023b8() {
                 homePos.y = position->y;
                 homePos.z = position->z;
                 homePos.y += 0x5000;
-                position = vfunc_08();
+                position = GetPosition();
                 homeFrom.x = position->x;
                 homeFrom.y = position->y;
                 homeFrom.z = position->z;
                 SubtractFromVec(&homePos, homeFrom);
                 DivideVec(&homePos, divisor);
-                position = vfunc_08();
+                position = GetPosition();
                 homeBase.x = position->x;
                 homeBase.y = position->y;
                 homeBase.z = position->z;
@@ -400,7 +400,7 @@ void Item::DrawCharacter() {
         mPaletteBlend.mTintWeight = blend;
         mDrawFlags |= 0x100;
     }
-    position = vfunc_08();
+    position = GetPosition();
     Vec3 drawPos = *position;
     drawPos.y += mRiseOffset;
     SetBillboardPosition(*this, drawPos);
@@ -438,10 +438,10 @@ BOOL Item::TryStartTalkOrScript(s32 playerIndex) {
 
 void Item::UpdateTouchArea() {
     if (MapAccess::mUnk_00 != 0) {
-        ScreenPoint t = GetMapScreenPosition(&this->MapAccess::mUnk_00, vfunc_08());
+        ScreenPoint t = GetMapScreenPosition(&this->MapAccess::mUnk_00, GetPosition());
         TPTarget::mScreenX = t.mX;
         TPTarget::mScreenY = t.mY;
-        TPTarget::mTouchDepth = vfunc_08()->z;
+        TPTarget::mTouchDepth = GetPosition()->z;
     }
 }
 
@@ -455,7 +455,7 @@ void GiveItemToPlayer(Item *item, Player *player) {
     SetItemObtained(record, item->GetCharacterId());
     if (item->mParam->mRestoresHp == 1) {
         healAmount = item->mParam->mHealAmount;
-        GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_08();
+        GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
         HSN::FgmHandle handle;
         handle.HSN::FgmHandle::Play(0x38);
         healedRecord = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];

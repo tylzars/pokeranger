@@ -142,7 +142,7 @@ void SpawnTrailEffect(EffectControl *effect) {
     Character *owner;
     if (effect->mTrailEffectId != 0) {
         if (RandomBelow(effect->mMgr->mRandom, 6) == 0) {
-            Vec3 pos = *effect->vfunc_08();
+            Vec3 pos = *effect->GetPosition();
             pos.x += RandomSigned(effect->mMgr->mRandom, 0x1000);
             pos.z += RandomSigned(effect->mMgr->mRandom, 0x1000);
             owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
@@ -154,7 +154,7 @@ void SpawnTrailEffect(EffectControl *effect) {
 void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     EffectEmitter *child;
     Character *owner;
-    Vec3 pos = *effect->vfunc_08();
+    Vec3 pos = *effect->GetPosition();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mAnimId);
     owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
@@ -201,7 +201,7 @@ void ShiftEffectHitArea(EffectControl *effect) {
 
 void AdvanceEffectAnimAndEnd(EffectControl *effect) {
     BOOL isOver;
-    effect->vfunc_08();
+    effect->GetPosition();
     isOver = FALSE;
     if (effect->mColorAnim != NULL) {
         effect->mTintColor = effect->mColorAnim->mColor[0] | (effect->mColorAnim->mColor[1] << 5) |
@@ -246,7 +246,7 @@ BOOL IsEffectInViewOrCull(EffectControl *effect) {
         return TRUE;
     }
     Map *view = gMapMgr->mViewMap;
-    if (IsPointInMapView(view, effect->vfunc_08()) != 0) {
+    if (IsPointInMapView(view, effect->GetPosition()) != 0) {
         return TRUE;
     }
     effect->mCullPending = TRUE;

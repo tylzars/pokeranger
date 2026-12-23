@@ -147,7 +147,7 @@ u16 Pokemon::PickKind2IdleState() {
                     case 25:
                         if (IsFullyInView(this) != 0) {
                             s32 heading = mHeading;
-                            Vec3 *position = vfunc_08();
+                            Vec3 *position = GetPosition();
                             s32 pointX = position->x;
                             s32 pointY = position->y;
                             s32 pointZ = position->z;

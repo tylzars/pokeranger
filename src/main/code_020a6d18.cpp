@@ -302,8 +302,8 @@ void AddTrialCondition(Trial *trial, u16 kind, u16 variant, s32 arg1, s32 arg2, 
 
 enum Unk020a6d18E { Unk020a6d18E_0, Unk020a6d18E_1, Unk020a6d18E_2 };
 
-static inline PokemonDataEntry *func_020a6d18_inline(Unk020a6d18E i) {
-    return &gPokemonDataTable->mEntries[i];
+static inline PokemonDataEntry *GetTrialPokemonDataEntry(Unk020a6d18E index) {
+    return &gPokemonDataTable->mEntries[index];
 }
 
 BOOL UpdateTrialConditions(Trial *trial) {
@@ -329,7 +329,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
         negated = condition->mCommand.mKind == 8 ? 1 : 0;
         switch (condition->mCommand.mVariant - 39) {
             case 0:
-                for (species = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
+                for (species = GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo,
                     indexOrSpecies = 0;
                      indexOrSpecies < 32; indexOrSpecies++) {
                     if (species == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
@@ -382,7 +382,8 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 break;
             case 4:
                 removedCount = 0;
-                removedSpecies = func_020a6d18_inline((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
+                removedSpecies =
+                    GetTrialPokemonDataEntry((Unk020a6d18E) condition->mCommand.mArg1)->mRecord->mSpeciesNo;
                 for (indexOrSpecies = 0; indexOrSpecies < 32; indexOrSpecies++) {
                     if (removedSpecies == trial->mRemovedRecords[indexOrSpecies].mSpeciesNo &&
                         trial->mRemovedRecords[indexOrSpecies].mUnk_08 != 0) {

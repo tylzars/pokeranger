@@ -41,7 +41,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                     mIgnoresHits = TRUE;
             }
             if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mAttackParams->mRepeatCount) {
-                func_020426a4();
+                SpawnOverheadEffect();
             }
             StopRecordEffect();
             mStateCounter = mRecord->mAttackParams->mEffectCountBase;

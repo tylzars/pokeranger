@@ -177,7 +177,7 @@ void UpdateCharacterAfterMove(Player *character) {
         return;
     }
     if (character->mKind == 1) {
-        position = *character->vfunc_08();
+        position = *character->GetPosition();
         SetPartyPositionFromVec(&gGameData->mParties[character->mPartyIndex], position);
         s32 state = character->mState;
         if (state != 11 && state != 13 && state != 62) {
@@ -217,7 +217,7 @@ void UpdateCharacterAfterMove(Player *character) {
         Vec3 *previous = &character->mPrevPos;
         Vec3 moved;
         moved = *previous;
-        SubtractCharacterVecCopy(&moved, *character->vfunc_08());
+        SubtractCharacterVecCopy(&moved, *character->GetPosition());
         s32 distance = GetVecLengthXZ(&moved);
         if (distance <= 0) {
             return;
@@ -263,7 +263,7 @@ void UpdateCharacterAfterMove(Player *character) {
         RecallMember(&GetCharacterPlayerParty(character->mPartyIndex)->mMembers[recalledIndex]);
         s32 returnedIndex = actor->GetMemberIndex();
         ReturnRecalledMember(GetCharacterPartyMember(GetCharacterPlayerParty(character->mPartyIndex), returnedIndex),
-                             player->vfunc_08());
+                             player->GetPosition());
         character->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
     }
 }
@@ -464,7 +464,7 @@ BOOL PushPlayerOutOfCharacters(Player *character, Vec3 *newPosition, Vec3 *pushe
     return FALSE;
 }
 
-void Player::func_0200465c() {
+void Player::UpdateMovement() {
     BOOL flag;
     s32 state;
     s32 collision;
@@ -484,11 +484,11 @@ void Player::func_0200465c() {
     if (mUpdateHeld != 0) {
         return;
     }
-    position = vfunc_08();
+    position = GetPosition();
     mPrevPos.x = position->x;
     mPrevPos.y = position->y;
     mPrevPos.z = position->z;
-    Vec3 oldPos = *vfunc_08();
+    Vec3 oldPos = *GetPosition();
     Vec3 nextPos = ComputeCharacterNextPos(this);
     Vec3 wantedPos = nextPos;
     Vec3 resultPos;

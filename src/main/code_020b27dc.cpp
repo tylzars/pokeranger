@@ -144,8 +144,8 @@ u16 GetTouchSamplerY(TouchSampler *sampler) {
     return sampler->mY;
 }
 
-void HSN::Controller::func_v0() {
-    mUnk_04 = ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
+void HSN::Controller::ReadKeys() {
+    mKeys = ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
 HSN::ControllerStd::ControllerStd() {
@@ -162,7 +162,7 @@ static inline u16 ReadControllerKeys(void) {
     return ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
-void HSN::ControllerStd::func_v0() {
+void HSN::ControllerStd::UpdateController() {
     UpdateTouchSampler(&mTouchSampler);
     if (IsTouchSamplerTouching(&mTouchSampler) != 0) {
         UpdateKeys(ReadControllerKeys() | 0x4000);
@@ -192,10 +192,10 @@ void HSN::ControllerStd::UpdateKeys(u16 keys) {
     mHeldKeys = keys;
 }
 
-u16 HSN::Controller::func_v1() {
-    return mUnk_04;
+u16 HSN::Controller::GetKeys() {
+    return mKeys;
 }
 
-u16 HSN::Controller::func_v2(u16 mask, ...) {
-    return mask & mUnk_04;
+u16 HSN::Controller::GetKeyBits(u16 mask, ...) {
+    return mask & mKeys;
 }

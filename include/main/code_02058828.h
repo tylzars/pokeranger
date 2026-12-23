@@ -3,6 +3,8 @@
 #include "types.h"
 #include "main/code_020027b8.h"
 #include "main/code_02003260G.h"
+// an object spawn that overrides nothing
+#define OBJECT_SPAWN_NO_OVERRIDE 255
 #include "main/code_02002398.h"
 
 class MapFgmList;
@@ -31,7 +33,7 @@ struct Unk020f4fc8D;
 // spawn ids from this value up are character or player spawns, lower ones are object spawns
 #define SPAWN_ID_CHARACTER_BASE 0x1000
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle);
-u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId);
+u8 GetSpawnReactionOverride(MapSpawnMgr *mgr, s32 spawnId);
 void SetSpawnCaptured(MapSpawnMgr *mgr, Character *character, s32 spawnId);
 s32 GetCharacterTalkScriptId(MapSpawnMgr *mgr, Character *character);
 s32 GetSpawnTalkScriptId(MapSpawnMgr *mgr, s32 spawnId);

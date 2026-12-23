@@ -24,12 +24,12 @@ template <class T> class ObjLinkM {
 public:
     class Mgr {
     public:
-        Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
+        Mgr() : mCount(0), mHead(0), mTail(0) {}
         virtual ~Mgr() {}
 
-        /* 04 */ s32 mUnk_04;
-        /* 08 */ ObjLinkM *mUnk_08;
-        /* 0c */ ObjLinkM *mUnk_0c;
+        /* 04 */ s32 mCount;
+        /* 08 */ ObjLinkM *mHead;
+        /* 0c */ ObjLinkM *mTail;
     };
 
     ObjLinkM() {
@@ -38,19 +38,19 @@ public:
         mUnk_0c = 0;
     }
     virtual ~ObjLinkM() {
-        func_v8();
+        RemoveFromList();
     }
-    virtual s32 func_v2() {
+    virtual s32 IsLinked() {
         return func_02001418_inline();
     }
-    virtual ObjLinkM *func_v3();
+    virtual ObjLinkM *GetPrevLink();
     virtual ObjLinkM *GetNextLink();
-    virtual void func_v5(Mgr *a);
-    virtual void func_v6(Mgr *a);
-    virtual void func_v7(Mgr *a);
-    virtual void func_v8();
+    virtual void AddToList(Mgr *a);
+    virtual void AddToListStart(Mgr *a);
+    virtual void AddToListEnd(Mgr *a);
+    virtual void RemoveFromList();
     BOOL func_02001418_inline() {
-        if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mUnk_08 == this) {
+        if (mUnk_08 != 0 || mUnk_0c != 0 || mUnk_04->mHead == this) {
             return TRUE;
         }
         return FALSE;
@@ -61,7 +61,7 @@ public:
     /* 0c */ ObjLinkM *mUnk_0c;
 };
 
-template <class T> ObjLinkM<T> *ObjLinkM<T>::func_v3() {
+template <class T> ObjLinkM<T> *ObjLinkM<T>::GetPrevLink() {
     return mUnk_08;
 }
 
@@ -69,43 +69,43 @@ template <class T> ObjLinkM<T> *ObjLinkM<T>::GetNextLink() {
     return mUnk_0c;
 }
 
-template <class T> void ObjLinkM<T>::func_v5(Mgr *list) {
-    func_v7(list);
+template <class T> void ObjLinkM<T>::AddToList(Mgr *list) {
+    AddToListEnd(list);
 }
 
-template <class T> void ObjLinkM<T>::func_v6(Mgr *list) {
+template <class T> void ObjLinkM<T>::AddToListStart(Mgr *list) {
     mUnk_04 = list;
-    ObjLinkM *head = list->mUnk_08;
+    ObjLinkM *head = list->mHead;
     if (head != NULL) {
         mUnk_0c = head;
-        list->mUnk_08->mUnk_08 = this;
-        list->mUnk_08 = this;
+        list->mHead->mUnk_08 = this;
+        list->mHead = this;
     } else {
-        list->mUnk_0c = this;
-        list->mUnk_08 = list->mUnk_0c;
+        list->mTail = this;
+        list->mHead = list->mTail;
     }
-    list->mUnk_04++;
+    list->mCount++;
 }
 
-template <class T> void ObjLinkM<T>::func_v7(Mgr *list) {
+template <class T> void ObjLinkM<T>::AddToListEnd(Mgr *list) {
     mUnk_04 = list;
-    if (list->mUnk_08 != NULL) {
-        mUnk_08 = list->mUnk_0c;
-        list->mUnk_0c->mUnk_0c = this;
-        list->mUnk_0c = this;
+    if (list->mHead != NULL) {
+        mUnk_08 = list->mTail;
+        list->mTail->mUnk_0c = this;
+        list->mTail = this;
     } else {
-        list->mUnk_0c = this;
-        list->mUnk_08 = list->mUnk_0c;
+        list->mTail = this;
+        list->mHead = list->mTail;
     }
-    list->mUnk_04++;
+    list->mCount++;
 }
 
-template <class T> void ObjLinkM<T>::func_v8() {
+template <class T> void ObjLinkM<T>::RemoveFromList() {
     ObjLinkM *prev = mUnk_08;
     if (prev == NULL) {
-        mUnk_04->mUnk_08 = mUnk_0c;
+        mUnk_04->mHead = mUnk_0c;
         Mgr *headList = mUnk_04;
-        ObjLinkM *head = headList->mUnk_08;
+        ObjLinkM *head = headList->mHead;
         if (head != NULL) {
             head->mUnk_08 = NULL;
         }
@@ -114,9 +114,9 @@ template <class T> void ObjLinkM<T>::func_v8() {
     }
     ObjLinkM *next = mUnk_0c;
     if (next == NULL) {
-        mUnk_04->mUnk_0c = mUnk_08;
+        mUnk_04->mTail = mUnk_08;
         Mgr *tailList = mUnk_04;
-        ObjLinkM *tail = tailList->mUnk_0c;
+        ObjLinkM *tail = tailList->mTail;
         if (tail != NULL) {
             tail->mUnk_0c = NULL;
         }
@@ -125,7 +125,7 @@ template <class T> void ObjLinkM<T>::func_v8() {
     }
     mUnk_0c = NULL;
     mUnk_08 = mUnk_0c;
-    mUnk_04->mUnk_04--;
+    mUnk_04->mCount--;
     mUnk_04 = NULL;
 }
 

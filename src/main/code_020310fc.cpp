@@ -72,8 +72,8 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
         case 0:
             SpawnNoticeEffect();
             result = GetPlayerHeading();
-            offsetZ = vfunc_08()->z - mHomePosition.z;
-            offsetX = vfunc_08()->x - mHomePosition.x;
+            offsetZ = GetPosition()->z - mHomePosition.z;
+            offsetX = GetPosition()->x - mHomePosition.x;
             result = ComputeTurnStep(result, WrapRadians(FX_Atan2(offsetX, offsetZ)), 0x3243);
             if (result < 0) {
                 result = -result;
@@ -141,8 +141,8 @@ void Pokemon::UpdateReturnHomeState(Vec3 *velocity) {
             }
             mVelocityY += ComputeFallAccel(this, 0x1000);
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 SpawnTerrainEffect();
                 value = mNoActionTimer;
                 if (value < 240) {
@@ -199,8 +199,8 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
             if (IsCharacterHandleValid(&mOtherObject) != 0 &&
                 (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
                 Vec3 point2 = *GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
-                position = vfunc_08();
-                if (ComputeLength2D(position->x - point2.x, vfunc_08()->z - point2.z) > spacing) {
+                position = GetPosition();
+                if (ComputeLength2D(position->x - point2.x, GetPosition()->z - point2.z) > spacing) {
                     point2.x += MapRandomSigned(spacing);
                     point2.z += MapRandomSigned(spacing);
                     mTarget.x = point2.x;
@@ -242,10 +242,10 @@ void Pokemon::UpdateGroupLeadership() {
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mLeadsGroup != 0 &&
             GetCharacterId() == other->GetCharacterId()) {
-            position = other->vfunc_08();
+            position = other->GetPosition();
             x = position->x;
             z = position->z;
-            if (ComputeLength2D(vfunc_08()->x - x, vfunc_08()->z - z) < 0xc000) {
+            if (ComputeLength2D(GetPosition()->x - x, GetPosition()->z - z) < 0xc000) {
                 leader = other;
                 break;
             }
@@ -259,10 +259,10 @@ void Pokemon::UpdateGroupLeadership() {
     for (other = mList->mFirst; other != NULL; other = other->mNext) {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && (other->mKind == 0 || other->mKind == 2) &&
             GetCharacterId() == other->GetCharacterId()) {
-            position = other->vfunc_08();
+            position = other->GetPosition();
             x = position->x;
             z = position->z;
-            if (ComputeLength2D(vfunc_08()->x - x, vfunc_08()->z - z) < 0xc000) {
+            if (ComputeLength2D(GetPosition()->x - x, GetPosition()->z - z) < 0xc000) {
                 other->FollowGroupLeader(this);
             }
         }
@@ -292,7 +292,7 @@ void Pokemon::UpdateState28(Vec3 *velocity) {
         case 0:
             mStateTimer = 0;
             SetAnimation(0);
-            func_020426a4();
+            SpawnOverheadEffect();
             mStep = 1;
         case 1:
             distance = GetPlayerDistance();

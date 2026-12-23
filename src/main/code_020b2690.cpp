@@ -7,7 +7,7 @@ HSN::HeapBase *FindContainingHeap(void *mgr, u32 address, u32 size, HSN::HeapBas
         u32 start = heap->GetStart();
         u32 length = heap->GetSize();
         if (address + size <= start + length) {
-            HSN::HeapBase *child = static_cast<HSN::HeapBase *>(heap->mUnk_10.mUnk_08);
+            HSN::HeapBase *child = static_cast<HSN::HeapBase *>(heap->mChildHeaps.mHead);
             if (child != NULL) {
                 do {
                     HSN::HeapBase *found = FindContainingHeap(mgr, address, size, child);

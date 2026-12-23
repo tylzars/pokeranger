@@ -739,7 +739,7 @@ typedef struct DeliveryMissions {
 } DeliveryMissions;
 
 typedef struct GameData {
-    BOOL func_020148d4();
+    BOOL IsSaveLoadedWithStatZero();
     GameData();
     ~GameData();
     void AddPendingCountToStat();
@@ -833,7 +833,7 @@ s32 ComputeLineLengthLimit(LevelRow *a);
 
 void CompleteEarlierMissions(PlayerRecord *record, s32 missionId);
 
-s32 func_02018fcc(PlayerRecord *record);
+s32 FindFlaggedMissionByStatus(PlayerRecord *record);
 s32 GetLeadingClearedTrialCount(PlayerRecord *record);
 s32 GetFirstUnclearedTrial(PlayerRecord *record);
 BOOL IsDictionaryEntryRead(PlayerRecord *record, s32 entry);
@@ -876,7 +876,7 @@ void AddExperience(PlayerRecord *record, u32 points);
 u32 GetLevelExperience(PlayerRecord *record);
 u32 GetNextLevelExperience(PlayerRecord *record);
 u8 GetLevelCap(PlayerRecord *record);
-u32 func_02019824(PlayerRecord *record);
+u32 GetStatMatchedVariable(PlayerRecord *record);
 u32 GetMissionProgress(PlayerRecord *record);
 void SetPartnerGaugeFraction(PlayerRecord *record, s32 hundredths);
 void SetPartnerGauge(PlayerRecord *record, s32 value);

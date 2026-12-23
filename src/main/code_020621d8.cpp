@@ -38,7 +38,7 @@ InfoHpGaugePointObj::InfoHpGaugePointObj(InfoHpGaugePointObj &a) : InfoHpGaugeOb
 }
 
 void InfoHpGaugePointObj::UpdateObj() {
-    s32 b[4];
+    s32 matrix[4];
     switch (mState) {
         case HP_POINT_EMPTY:
         case HP_POINT_FULL:
@@ -50,7 +50,7 @@ void InfoHpGaugePointObj::UpdateObj() {
             mTimer = mTimer - 1;
             if (mTimer == 0) {
                 SetObjAttrBits(this, 0);
-                func_02029ee4(this, 1);
+                SetObjPriority(this, 1);
                 if (mState == HP_POINT_DROP_EMPTYING) {
                     mState = HP_POINT_DROP_EMPTIED;
                     mTimer = 60;
@@ -79,11 +79,11 @@ void InfoHpGaugePointObj::UpdateObj() {
                         SetObjAnim(this, mUnk_50);
                     }
                 }
-                __clear(b, 16);
-                b[0] = mScale;
-                b[3] = mScale;
+                __clear(matrix, 16);
+                matrix[0] = mScale;
+                matrix[3] = mScale;
                 FreeObjMatrix(this);
-                SetObjMatrix(this, b);
+                SetObjMatrix(this, matrix);
             }
             break;
         case HP_POINT_DROP_EMPTIED:
@@ -119,7 +119,7 @@ void EmptyHpPoint(InfoHpGaugePointObj *point, int dropping, int gradual) {
             }
             point->mScale = 0x1000;
             SetObjAttrBits(point, 0x100);
-            func_02029ee4(point, 0);
+            SetObjPriority(point, 0);
             SetObjAnim(point, 4);
         }
     }
@@ -141,7 +141,7 @@ void FillHpPoint(InfoHpGaugePointObj *point, int b, int gradual) {
             point->mState = HP_POINT_FILLING;
             point->mScale = 0x1000;
             SetObjAttrBits(point, 0x100);
-            func_02029ee4(point, 0);
+            SetObjPriority(point, 0);
         }
     }
     point->mUnk_50 = b;
@@ -366,18 +366,18 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
         SetObjDesc(gauge->mPointBaseObjs[0], gauge->mBaseDesc, 1, TRUE);
         SetObjPosition(gauge->mPointBaseObjs[0], 50, 10);
         SetObjAnim(gauge->mPointBaseObjs[0], data_020e7d3c[0]);
-        func_02029ee4(gauge->mPointBaseObjs[0], 1);
+        SetObjPriority(gauge->mPointBaseObjs[0], 1);
         for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
             gauge->mPointBaseObjs[i] = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
             SetObjPosition(gauge->mPointBaseObjs[i], i * 12 + 50, 10);
             SetObjAnim(gauge->mPointBaseObjs[i], data_020e7d3c[i]);
-            func_02029ee4(gauge->mPointBaseObjs[i], 1);
+            SetObjPriority(gauge->mPointBaseObjs[i], 1);
         }
         if (gauge->mBaseObj == NULL) {
             gauge->mBaseObj = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);
             SetObjPosition(gauge->mBaseObj, 26, 19);
             SetObjAnim(gauge->mBaseObj, 0);
-            func_02029ee4(gauge->mBaseObj, 1);
+            SetObjPriority(gauge->mBaseObj, 1);
         }
     }
     if (gauge->mDiskObj == NULL) {
@@ -385,41 +385,41 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
         SetObjDesc(gauge->mDiskObj, gauge->mDiskDesc, 1, TRUE);
         SetObjPosition(gauge->mDiskObj, 20, 21);
         SetObjAnim(gauge->mDiskObj, 0);
-        func_02029ee4(gauge->mDiskObj, 1);
+        SetObjPriority(gauge->mDiskObj, 1);
     }
     if (gauge->mHpDigitObjs[0] == NULL) {
         for (i = 0; i < 2; i++) {
             gauge->mHpDigitObjs[i] = new InfoHpGaugeObj(*gauge->mDiskObj);
             SetObjPosition(gauge->mHpDigitObjs[i], i * 10 + 15, 17);
             SetObjAnim(gauge->mHpDigitObjs[i], 1);
-            func_02029ee4(gauge->mHpDigitObjs[i], 1);
+            SetObjPriority(gauge->mHpDigitObjs[i], 1);
         }
         for (i = 0; i < 2; i++) {
             gauge->mHpMaxDigitObjs[i] = new InfoHpGaugeObj(*gauge->mDiskObj);
             SetObjPosition(gauge->mHpMaxDigitObjs[i], i * 6 + 20, 31);
             SetObjAnim(gauge->mHpMaxDigitObjs[i], 11);
-            func_02029ee4(gauge->mHpMaxDigitObjs[i], 1);
+            SetObjPriority(gauge->mHpMaxDigitObjs[i], 1);
         }
     }
     if (gauge->mPointObjs[0] == NULL) {
         gauge->mPointObjs[0] = new InfoHpGaugePointObj(0);
         SetObjDesc(gauge->mPointObjs[0], (u8 *) gauge->mPointDesc, 3, TRUE);
         SetObjPosition(gauge->mPointObjs[0], 50, 10);
-        func_02029ee4(gauge->mPointObjs[0], 1);
+        SetObjPriority(gauge->mPointObjs[0], 1);
         for (i = 1; i < HP_GAUGE_POINT_COUNT; i++) {
             if (gauge->mPointObjs[i] == NULL) {
                 gauge->mPointObjs[i] = new InfoHpGaugePointObj(*gauge->mPointObjs[0]);
             }
             SetObjPosition(gauge->mPointObjs[i], i * 12 + 50, 10);
             SetObjAnim(gauge->mPointObjs[i], 1);
-            func_02029ee4(gauge->mPointObjs[i], 1);
+            SetObjPriority(gauge->mPointObjs[i], 1);
         }
     }
     if (gauge->mPartnerGaugeObjs[0] == NULL) {
         gauge->mPartnerGaugeObjs[0] = new InfoHpGaugeObj(0x800);
         SetObjDesc(gauge->mPartnerGaugeObjs[0], (u8 *) gauge->mBoostDesc, 4, TRUE);
         SetObjPosition(gauge->mPartnerGaugeObjs[0], 57, 28);
-        func_02029ee4(gauge->mPartnerGaugeObjs[0], 1);
+        SetObjPriority(gauge->mPartnerGaugeObjs[0], 1);
         SetObjParked(gauge->mPartnerGaugeObjs[0], TRUE);
     }
     for (i = 1; i < PARTNER_GAUGE_SEGMENT_COUNT; i++) {
@@ -428,7 +428,7 @@ void SetupHpGaugeObjs(InfoHpGauge *gauge) {
         }
         SetObjPosition(gauge->mPartnerGaugeObjs[i], i * 36 + 57, 28);
         SetObjAnim(gauge->mPartnerGaugeObjs[i], i);
-        func_02029ee4(gauge->mPartnerGaugeObjs[i], 1);
+        SetObjPriority(gauge->mPartnerGaugeObjs[i], 1);
     }
     if (gauge->mEffectObj == NULL) {
         gauge->mEffectObj = new InfoHpGaugeObj(*gauge->mPointBaseObjs[0]);

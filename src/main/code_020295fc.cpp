@@ -10,7 +10,7 @@ void ResetObj(Obj *obj) {
     obj->mFlags = 0;
     obj->mUploadedCellIndex = -1;
     obj->mMatrixIndex = -1;
-    obj->mUnk_2c = 0;
+    obj->mPriority = 0;
     obj->mUnk_2e = 0;
     obj->mAttrBits = 0;
     RewindObjAnim(obj);

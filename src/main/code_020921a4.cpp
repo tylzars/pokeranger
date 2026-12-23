@@ -162,7 +162,7 @@ void Yakumono::DrawCharacter() {
     s32 alpha;
     u32 i;
     if (IsInView() == FALSE) {
-        SetBillboardPosition(*this, *vfunc_08());
+        SetBillboardPosition(*this, *GetPosition());
         return;
     }
     if ((mCharacterFlags & 0xe000) == 0) {
@@ -202,7 +202,7 @@ void Yakumono::DrawCharacter() {
                 mDrawFlags |= 2;
                 mClipHeight = clipHeight;
             }
-            Vec3 pos = *vfunc_08();
+            Vec3 pos = *GetPosition();
             pos.x += mDrawDesc->mOffsetX << 9;
             pos.z -= mDrawDesc->mOffsetZ << 9;
             pos.x += mShakeX;
@@ -215,7 +215,7 @@ void Yakumono::DrawCharacter() {
             }
             alpha = mAlpha;
             if (mSegmentChain != NULL) {
-                if (IsYakumonoPointHidden(this, vfunc_08()) != FALSE) {
+                if (IsYakumonoPointHidden(this, GetPosition()) != FALSE) {
                     alpha = 0;
                 }
             }
@@ -339,7 +339,7 @@ void DrawYakumonoShadow(Yakumono *yakumono) {
     s32 shadowAlpha;
     if (yakumono->IsInView() != FALSE) {
         if ((yakumono->mCharacterFlags & 0xe000) == 0) {
-            Vec3 ground = *yakumono->vfunc_08();
+            Vec3 ground = *yakumono->GetPosition();
             ground.y = 0;
             if (yakumono->mDrawDesc != NULL) {
                 ground.x += yakumono->mDrawDesc->mShadowOffsetX << 9;

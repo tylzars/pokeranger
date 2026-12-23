@@ -3,16 +3,16 @@
 
 #pragma thumb on
 
-BOOL Character::func_02002394() {
+BOOL Character::HasTargetPoint() {
     return FALSE;
 }
 
 Vec3 Character::GetReactionPointOffset(s32 a) {
-    return *vfunc_08();
+    return *GetPosition();
 }
 
 Vec3 Character::GetReactionPoint(s32 a) {
-    return *vfunc_08();
+    return *GetPosition();
 }
 
 void Character::func_02002350(Vec3 *a, s32 *b) {}
@@ -61,7 +61,7 @@ s32 Character::CheckRequirement(s32 a, u32 b, s32 c) {
     return 0;
 }
 
-s32 Character::func_02002320() {
+s32 Character::IsActionPending() {
     return 0;
 }
 

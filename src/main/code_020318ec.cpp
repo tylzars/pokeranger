@@ -21,8 +21,8 @@ void Pokemon::UpdateRunHalfwayState(Vec3 *step) {
         case 0:
             playerPos = *GetPlayerPosition();
             CopyVec(&halfway, &playerPos);
-            halfway.x = (halfway.x + vfunc_08()->x) / 2;
-            halfway.z = (halfway.z + vfunc_08()->z) / 2;
+            halfway.x = (halfway.x + GetPosition()->x) / 2;
+            halfway.z = (halfway.z + GetPosition()->z) / 2;
             mTarget.x = halfway.x;
             mTarget.y = halfway.y;
             mTarget.z = halfway.z;

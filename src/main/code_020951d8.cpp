@@ -51,7 +51,7 @@ void ResetYakumonoCommands(YakumonoCommandRunner *commands) {
 
 // Spawns an effect in the next of three slots, stopping the one it replaces
 void SpawnYakumonoEffect(YakumonoCommandRunner *commands, Yakumono *yakumono, u32 effectId) {
-    Vec3 position = *yakumono->vfunc_08();
+    Vec3 position = *yakumono->GetPosition();
     Vec3 offset = GetYakumonoReactionOffset(yakumono);
     Unk0206a318C handle;
     position.z -= 0x200;

@@ -114,9 +114,9 @@ BOOL UpdateFootstepShake(Pokemon *pokemon) {
         if (isFootstepFrame != 0) {
             if (pokemon->mKind == 0) {
                 Vec3 *playerPos = GetPlayerPosition();
-                s32 deltaX = playerPos->x - pokemon->vfunc_08()->x;
+                s32 deltaX = playerPos->x - pokemon->GetPosition()->x;
                 playerPos = GetPlayerPosition();
-                s32 deltaZ = playerPos->z - pokemon->vfunc_08()->z;
+                s32 deltaZ = playerPos->z - pokemon->GetPosition()->z;
                 s32 distance = FX_Sqrt(MUL_FIXED12_ROUNDED(deltaX, deltaX) + MUL_FIXED12_ROUNDED(deltaZ, deltaZ));
                 if (distance < 0x50000) {
                     s32 volume = (0x50000 - distance) * 127 / 0x48000;
@@ -259,7 +259,7 @@ void UpdateSteeredState(Pokemon *pokemon, Vec3 *velocity) {
             s32 speed;
             s32 diagonalSpeed;
             if (strength <= 0) {
-                if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
+                if (pokemon->mFlying != 0 && pokemon->GetPosition()->y > 0) {
                     if (pokemon->GetAnimation() != 12) {
                         SetCharacterObjDesc(pokemon, 12);
                     }
@@ -421,7 +421,7 @@ void SetupInitialState(Pokemon *pokemon) {
     }
     if (pokemon->mMoveKind == 26) {
         pokemon->SetAnimation(5);
-    } else if (pokemon->mFlying != 0 && pokemon->vfunc_08()->y > 0) {
+    } else if (pokemon->mFlying != 0 && pokemon->GetPosition()->y > 0) {
         pokemon->SetAnimation(12);
     } else {
         pokemon->SetAnimation(0);
@@ -501,8 +501,8 @@ void UpdateDecideState(Pokemon *pokemon) {
     } else if (pokemon->mKind == 1) {
         s32 followX = pokemon->mFollowPoint.x;
         s32 followZ = pokemon->mFollowPoint.z;
-        Vec3 *posForX = pokemon->vfunc_08();
-        Vec3 *posForZ = pokemon->vfunc_08();
+        Vec3 *posForX = pokemon->GetPosition();
+        Vec3 *posForZ = pokemon->GetPosition();
         if (ComputeLength2D(posForX->x - followX, posForZ->z - followZ) < 0x2000) {
             pokemon->SetState((u16) pokemon->GetRestState());
         } else {

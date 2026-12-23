@@ -22,9 +22,9 @@ void Pokemon::SetGroundEffectLevel(int level) {
     }
 }
 
-void Pokemon::func_02041e98() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+void Pokemon::SpawnGroundEffect() {
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C handle;
     SetVec(&position, forX->x, 0, forZ->z);
@@ -32,8 +32,8 @@ void Pokemon::func_02041e98() {
 }
 
 void Pokemon::SpawnEffectBelow(Unk0206a318C *outHandle) {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Vec3 direction;
     Unk0206a318C handle;
@@ -54,9 +54,9 @@ void Pokemon::SpawnFacingRecordEffect() {
 }
 
 void Pokemon::SpawnFadeOutEffect() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forY = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forY = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C handle;
     SetVec(&position, forX->x, forY->y, forZ->z + 1);

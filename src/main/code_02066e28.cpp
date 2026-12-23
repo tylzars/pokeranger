@@ -207,7 +207,7 @@ void SpawnJaggedBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *p
     SetPolygonEffectRef(ref, effect);
 }
 
-Vec3 *PolygonEffect::vfunc_08() {
+Vec3 *PolygonEffect::GetPosition() {
     switch (mKind) {
         case POLYGON_EFFECT_CURVE_BEAM:
             return &mUnk_3c_b.mSortPosition;

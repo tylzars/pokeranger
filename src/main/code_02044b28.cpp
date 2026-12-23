@@ -7,7 +7,7 @@ Vec3 *GetSegmentPosition(SegmentChain *chain, u32 index) {
     if (chain->mData != NULL && index <= chain->mData->mSegmentCount) {
         Billboard *billboard = chain->mSegments[index].mBillboard;
         if (billboard != NULL) {
-            return billboard->vfunc_08();
+            return billboard->GetPosition();
         }
     }
     return NULL;

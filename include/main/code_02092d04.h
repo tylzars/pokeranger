@@ -196,7 +196,7 @@ struct Yakumono : public Character {
     virtual BOOL IsPointInView(Vec3 *a, s32 b);
     virtual Vec3 GetReactionPoint(s32 a);
     virtual Vec3 GetReactionPointOffset(s32 a);
-    virtual BOOL func_02002394();
+    virtual BOOL HasTargetPoint();
     virtual Vec3 GetTargetPoint();
     virtual void func_020023b8();
     virtual void SetHelpDoneScriptId(s32 a);

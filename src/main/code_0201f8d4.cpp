@@ -416,7 +416,7 @@ void DrawIrisFade(void *fade, s32 screen) {
             if (player != NULL) {
                 map = player->mUnk_00;
                 if (map != NULL) {
-                    playerPos = player->vfunc_08();
+                    playerPos = player->GetPosition();
                     x = ((playerPos->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
                         ((playerPos->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9);
                     y = ((playerPos->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9) + 0x80;

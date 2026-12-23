@@ -88,7 +88,7 @@ Obj::Obj(Obj &a) {
         ReadObjMatrix(&GetObjMgr(this)->mOamBuffer[a.mMatrixIndex], t);
         SetObjMatrix(this, t);
     }
-    mUnk_2c = a.mUnk_2c;
+    mPriority = a.mPriority;
     mUnk_2e = a.mUnk_2e;
     mAttrBits = a.mAttrBits;
     mAnim = a.mAnim;

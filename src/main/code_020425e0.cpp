@@ -11,7 +11,7 @@ void Pokemon::SpawnEffect78() {
     Vec3 offset;
     Vec3 position;
     SetVec(&offset, 0, GetEffectHeight(), 7);
-    position = *vfunc_08();
+    position = *GetPosition();
     SpawnPlainEffect(&effect, this, 0x78, &position, 0, &offset, 0xffff);
 }
 
@@ -26,6 +26,6 @@ void Pokemon::SpawnEffect7a() {
         height = GetEffectHeight();
     }
     SetVec(&offset, 0, height, 4);
-    position = *vfunc_08();
+    position = *GetPosition();
     SpawnPlainEffect(&effect, this, 0x7a, &position, 0, &offset, 0xffff);
 }

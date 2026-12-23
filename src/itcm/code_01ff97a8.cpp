@@ -114,8 +114,8 @@ void Player::DrawCharacter() {
         secondBillboard->mPaletteBlend.mTintWeight = blendStrength;
         secondBillboard->mDrawFlags |= 0x100;
     }
-    drawPos = *player->vfunc_08();
-    if ((GetProbeNonFlowCollisionAt(*player, player->vfunc_08()) & 8) != 0) {
+    drawPos = *player->GetPosition();
+    if ((GetProbeNonFlowCollisionAt(*player, player->GetPosition()) & 8) != 0) {
         if ((drawPos.z / 0x1000 & 1) > 0) {
             drawPos.y += 0x400;
         }
@@ -213,6 +213,6 @@ void Player::DrawCharacter() {
         } else {
             SetZSortPolygonAttr(*player->mExtraBillboard, 0, 0, 3, 21, drawAlpha, 0);
         }
-        DrawOrAddZSort(*player->mExtraBillboard, player->vfunc_08()->z - 10, 3);
+        DrawOrAddZSort(*player->mExtraBillboard, player->GetPosition()->z - 10, 3);
     }
 }

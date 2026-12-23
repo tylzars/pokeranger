@@ -65,7 +65,7 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     if (frames < 1) {
         frames = 1;
     }
-    mVelocityY = FX_DivS32(mTargetHeight - vfunc_08()->y, frames);
+    mVelocityY = FX_DivS32(mTargetHeight - GetPosition()->y, frames);
     s32 velocity = mVelocityY;
     if ((velocity < 0 ? -velocity : velocity) > speed) {
         mVelocityY = velocity > 0 ? speed : -speed;
@@ -73,26 +73,26 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_08()->y > mTargetHeight) {
+        if (move->y + GetPosition()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_08()->y < mTargetHeight) {
+        if (move->y + GetPosition()->y < mTargetHeight) {
             move->y = 0;
         }
     }
     if (distance < speed * 2) {
         move->z = 0;
         move->x = move->z;
-        if (move->y == 0 ||
-            (mTargetHeight - vfunc_08()->y < 0 ? -(mTargetHeight - vfunc_08()->y) : mTargetHeight - vfunc_08()->y) <
-                (move->y < 0 ? -move->y : move->y) * 2) {
+        if (move->y == 0 || (mTargetHeight - GetPosition()->y < 0
+                                 ? -(mTargetHeight - GetPosition()->y)
+                                 : mTargetHeight - GetPosition()->y) < (move->y < 0 ? -move->y : move->y) * 2) {
             nextState = mTargetHeight > 0 ? 5 : 4;
         }
     }
     if (nextState == 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             move->y++;
         }
     }

@@ -23,7 +23,7 @@ void DrawSegmentChain(SegmentChain *chain) {
     if (enabled) {
         reg_G3_POLYGON_ATTR = 0x101e00c0;
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        Vec3 lastPosition = *chain->mOwner->vfunc_08();
+        Vec3 lastPosition = *chain->mOwner->GetPosition();
         color = GetBillboardColor(*chain->mOwner);
         toonAttr = plainAttr = fallbackHidden = hiddenDefault = i = 0;
         for (; i < chain->mData->mSegmentCount; i++) {
@@ -35,7 +35,7 @@ void DrawSegmentChain(SegmentChain *chain) {
             if (hidden > 0) {
                 continue;
             }
-            Vec3 position = *chain->mSegments[i].mBillboard->vfunc_08();
+            Vec3 position = *chain->mSegments[i].mBillboard->GetPosition();
             if (lastPosition.x == position.x && lastPosition.y == position.y && lastPosition.z == position.z) {
                 continue;
             }

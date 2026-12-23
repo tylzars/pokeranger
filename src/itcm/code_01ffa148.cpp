@@ -56,7 +56,7 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
     if (pokemon->mCaptureRingVisible != 0 || pokemon->mShrinkRingVisible != 0) {
         reg_G3_MTX_PUSH = 0;
         reg_G3_MTX_MODE = 2;
-        position = pokemon->vfunc_08();
+        position = pokemon->GetPosition();
         posZ = position->z;
         posY = position->y;
         offsetY = pokemon->mRecord->mDrawParams->mRingHeight;
@@ -103,7 +103,7 @@ extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
     s32 offsetX, offsetZ;
 
     if ((pokemon->mCharacterFlags & 0x10) != 0 && pokemon->mHiddenInObject == 0) {
-        *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->vfunc_08();
+        *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->GetPosition();
         offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
         offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;
         if (pokemon->GetFacing() >= 2) {
@@ -194,8 +194,8 @@ extern "C" void QueueObjFrameChars(Obj *obj, s32 frameIndex) {
     }
 }
 
-static inline void func_01ffabfc_inline(ObjEntry *entry, u32 x, u32 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set,
-                                        u32 attrBits, u32 sizeBits, u32 tile, u32 palette, u32 matrixIndex) {
+static inline void WriteObjTileEntry(ObjEntry *entry, u32 x, u32 y, u32 attr2Bits, u32 attr0Bits, u32 flag2Set,
+                                     u32 attrBits, u32 sizeBits, u32 tile, u32 palette, u32 matrixIndex) {
     if (attrBits == 0x100 || attrBits == 0x300) {
         entry->mAttr01 =
             attrBits | (sizeBits | ((matrixIndex << 25) | (y & 0xff) | (attr0Bits << 10) | (flag2Set << 12)) |
@@ -314,8 +314,8 @@ extern "C" void DrawObjTileParts(Obj *obj) {
         sizeBits = GetObjSizeBits(part->mSizeShiftS, part->mSizeShiftT);
         s32 n = part->mY + obj->mY;
         s32 p = part->mX + obj->mX;
-        func_01ffabfc_inline(entry, p + (obj->mAnim.mOffsetX >> 8), n + (obj->mAnim.mOffsetY >> 8), obj->mUnk_2c,
-                             obj->mUnk_2e, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
+        WriteObjTileEntry(entry, p + (obj->mAnim.mOffsetX >> 8), n + (obj->mAnim.mOffsetY >> 8), obj->mPriority,
+                          obj->mUnk_2e, flag2Set, attrBits, sizeBits, tile, palette, matrixIndex);
         if ((obj->mFlags & OBJ_FLAG_REVERSE_PARTS) == 0) {
             tileOffset += height * width;
         }
@@ -423,7 +423,7 @@ extern "C" void DrawObjAttrParts(Obj *obj) {
         } else {
             entry->mAttr01 &= ~0x1000;
         }
-        entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (obj->mUnk_2c << 10);
+        entry->mAttr2 = (entry->mAttr2 & ~0xc00) | (obj->mPriority << 10);
         attr0Bits = obj->mUnk_2e;
         if (attr0Bits != 0) {
             entry->mAttr01 = (entry->mAttr01 & ~0xc00) | (attr0Bits << 10);

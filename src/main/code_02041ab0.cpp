@@ -8,7 +8,7 @@
 
 void Pokemon::SetEffecte0(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_08();
+        Vec3 *position = GetPosition();
         Vec3 spawnPos;
         Unk0206a318C effect;
         spawnPos.x = position->x;

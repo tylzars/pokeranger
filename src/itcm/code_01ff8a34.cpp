@@ -60,12 +60,12 @@ void DrawCharacterShadow(Player *character) {
             freePosCopy = freePos;
             CopyVec(&position, &freePosCopy);
         } else {
-            basePos = *character->vfunc_08();
+            basePos = *character->GetPosition();
             CopyVec(&position, &basePos);
         }
         position.y = 0;
     } else {
-        ownPos = *character->vfunc_08();
+        ownPos = *character->GetPosition();
         CopyVec(&position, &ownPos);
         offset.x = character->mDrawOffsetX;
         offset.y = character->mDrawOffsetY;
@@ -106,7 +106,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
     s32 mapParamFlag;
     MapParams *mapParam;
 
-    position = *character->vfunc_08();
+    position = *character->GetPosition();
     speed = character->mMoveSpeed;
     velocity = character->mVelocity;
     if (VEC_Mag(&velocity) > 0) {
@@ -141,7 +141,7 @@ Vec3 ComputeCharacterNextPos(Player *character) {
         }
     }
     if ((character->mControl == 0 || (character->mCharacterFlags & 0x40000) != 0) && character->mKind == 1) {
-        Vec3Result flowPush = GetFlowPushAt(*character, character->vfunc_08(), character->mTerrainEnabled);
+        Vec3Result flowPush = GetFlowPushAt(*character, character->GetPosition(), character->mTerrainEnabled);
         push = flowPush;
         pushLength = VEC_Mag(&push);
         flowLocked = PROBE_FLAG_OFF;
@@ -445,7 +445,7 @@ void ZSortCamera::ReleaseView() {
     while (entry != NULL) {
         polygonId = entry->mPolygonId;
         if (polygonId == -1) {
-            posX = entry->vfunc_08()->x;
+            posX = entry->GetPosition()->x;
             if (posX > rightBound) {
                 polygonId = rightId;
                 rightId++;

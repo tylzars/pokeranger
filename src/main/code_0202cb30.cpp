@@ -633,7 +633,7 @@ void DrawPokemon(Pokemon *pokemon) {
     } else {
         SetZSortPolygonAttr(*pokemon, 0, 0, 3, 16, pokemon->mAlpha, 0);
     }
-    DrawOrAddZSort(*pokemon, pokemon->vfunc_08()->z, 3);
+    DrawOrAddZSort(*pokemon, pokemon->GetPosition()->z, 3);
 }
 
 void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
@@ -650,7 +650,7 @@ void DrawPokemonTrailImage(Pokemon *pokemon, s32 framesAgo, s32 alpha) {
         historyIndex += 41;
     }
     Vec3 pastPosition = pokemon->mPositionHistory[historyIndex];
-    Vec3 position = *pokemon->vfunc_08();
+    Vec3 position = *pokemon->GetPosition();
     SetBillboardPosition(*pokemon, pastPosition);
     pokemon->Billboard::Draw();
     SetBillboardPosition(*pokemon, position);

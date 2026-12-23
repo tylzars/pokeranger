@@ -242,7 +242,7 @@ void SetNameselectPlayerSDesc(NameselectPlayerS *player, s32 descIndex) {
         if (player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO] != NULL) {
             effect = new NameselectPlayerS::SubEffect(player->mDescs[NAMESELECT_PLAYER_DESC_POSE_KO]);
             player->mEffect = effect;
-            SetBillboardPosition(*player->mEffect, *player->vfunc_08());
+            SetBillboardPosition(*player->mEffect, *player->GetPosition());
         }
     }
 }
@@ -477,7 +477,7 @@ void NameselectSetString::NameselectCursor::Update() {
 void NameselectSetString::NameselectCursor::DrawWithAlpha() {
     if (mAlpha != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 21, mAlpha, 0);
-        DrawOrAddZSort(*this, vfunc_08()->z, 3);
+        DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
@@ -595,7 +595,7 @@ ModeNameselect::ModeNameselect()
     mIconObj = new Obj(32);
     SetObjDesc(mIconObj, y, 2, 1);
     SetObjAnim(mIconObj, 0);
-    func_02029ee4(mIconObj, 1);
+    SetObjPriority(mIconObj, 1);
     SetObjPosition(mIconObj, 204, 115);
     SetObjReverseParts(mIconObj, TRUE);
     OpenCompressibleFile(&f, "mainmenu/icon_clip.dat");
@@ -607,7 +607,7 @@ ModeNameselect::ModeNameselect()
     mClipObj = new Obj(32);
     SetObjDesc(mClipObj, y, 1, 1);
     SetObjAnim(mClipObj, 0);
-    func_02029ee4(mClipObj, 0);
+    SetObjPriority(mClipObj, 0);
     SetObjPosition(mClipObj, 223, 18);
     SetObjReverseParts(mClipObj, TRUE);
     ChangeMenu(31);
@@ -1319,7 +1319,7 @@ MenuNameselectFinish::MenuNameselectFinish(const Unk020737c8D &a) : MenuNamesele
     mIconObj = new Obj(64);
     SetObjDesc(mIconObj, x, 1, 1);
     SetObjAnim(mIconObj, 0);
-    func_02029ee4(mIconObj, 3);
+    SetObjPriority(mIconObj, 3);
     SetObjPosition(mIconObj, 210, 148);
     SetObjParked(mIconObj, TRUE);
     FadeInMainScreen(this, 10);

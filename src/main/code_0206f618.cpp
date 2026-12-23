@@ -67,7 +67,7 @@ void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
         owner = NULL;
     }
     if ((sequence->mFlags & EFFECT_SEQ_USE_OWNER_POSITION) != 0 && owner != NULL) {
-        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->vfunc_08();
+        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->GetPosition();
         position = &ownerPosition;
     } else {
         position = &sequence->mPosition;

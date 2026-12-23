@@ -31,7 +31,7 @@ void AddPolygonEffectToZSort(PolygonEffect *effect) {
         if (effect->mDepthLayer != 1) {
             depth = GetLayerSortDepth(effect->mDepthLayer);
         } else {
-            depth = effect->vfunc_08()->z;
+            depth = effect->GetPosition()->z;
         }
     } else {
         depth = 0;

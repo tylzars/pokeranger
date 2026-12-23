@@ -80,7 +80,7 @@ struct JaggedBeamParams {
 struct PolygonEffect : public ZSort {
     PolygonEffect();
     virtual ~PolygonEffect() {}
-    virtual Vec3 *vfunc_08();
+    virtual Vec3 *GetPosition();
     virtual void Draw();
 
     /* 030 */ s32 mId;

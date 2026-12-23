@@ -126,7 +126,7 @@ int UpdateTimersAndFollow(Pokemon *object) {
     if (object->mSmoothTurnTimer != 0) {
         object->mSmoothTurnTimer--;
     }
-    object->mPositionHistory[object->mHistoryIndex] = *object->vfunc_08();
+    object->mPositionHistory[object->mHistoryIndex] = *object->GetPosition();
     object->mHistoryIndex++;
     if (object->mHistoryIndex >= 41) {
         object->mHistoryIndex = 0;

@@ -25,7 +25,7 @@
 
 static inline Map *func_02091160_inline(Yakumono *yakumono) {
     MapMgr *mapMgr = gMapMgr;
-    Vec3 *position = yakumono->vfunc_08();
+    Vec3 *position = yakumono->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != NULL && mapMgr->mMaps[i]->ContainsPoint(position) != 0) {
@@ -93,9 +93,9 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
     billboard->mScale.x = scale.x;
     billboard->mScale.y = scale.y;
     billboard->mScale.z = scale.z;
-    SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->vfunc_08());
+    SetBillboardPosition(*yakumono->mSecondBillboard, *yakumono->GetPosition());
     yakumono->mSecondBillboard->mPaletteRow = pokemon->mPaletteRow;
-    Vec3 userPosition = *yakumono->vfunc_08();
+    Vec3 userPosition = *yakumono->GetPosition();
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 23);
         userPosition.z -= 0x1000;
@@ -112,7 +112,7 @@ Vec3 InitYakumonoAbility(Yakumono *yakumono, Pokemon *pokemon) {
 void StartYakumonoAbility(Yakumono *yakumono, Character *user) {
     if (yakumono->mUnk_69c == 47 || yakumono->mUnk_69c == 48) {
         SetYakumonoAction(yakumono, 24);
-        user->SetPosition(yakumono->vfunc_08());
+        user->SetPosition(yakumono->GetPosition());
         SetCharacterHidden(user, 1);
     }
 }

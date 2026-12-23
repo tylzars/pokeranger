@@ -6,5 +6,5 @@
 
 HSN::HeapBase::HeapBase(u32 *buffer, s32 size) {
     HSN::HeapBase *parent = FindContainingHeap(gHeapMgr, (u32) buffer, size, &gHeapMgr->mRootHeap);
-    func_v5(&parent->mUnk_10);
+    AddToList(&parent->mChildHeaps);
 }

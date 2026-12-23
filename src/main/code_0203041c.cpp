@@ -32,10 +32,10 @@ Pokemon *Pokemon::StateFindNearestFollower() {
         if (object != this && (object->mCharacterFlags & 0x10) && object->mKind == 1) {
             void *speciesTable = gPokemonDataTable;
             if (IsExcludedSpecies(speciesTable, object->GetCharacterId()) == 0) {
-                Vec3 *pos = vfunc_08();
-                Vec3 *otherPos = object->vfunc_08();
-                Vec3 *pos2 = vfunc_08();
-                Vec3 *otherPos2 = object->vfunc_08();
+                Vec3 *pos = GetPosition();
+                Vec3 *otherPos = object->GetPosition();
+                Vec3 *pos2 = GetPosition();
+                Vec3 *otherPos2 = object->GetPosition();
                 int dist = ComputeLength2D(pos->x - otherPos->x, pos2->z - otherPos2->z);
                 if (dist < nearestDist) {
                     nearest = object;
@@ -211,7 +211,7 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
             int effectId;
             SetAnimation(3);
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             effectId = GetIdleActionValue();
             if (effectId) {
                 position = GetFacingPointPosition(GetFacing());
@@ -223,9 +223,9 @@ void Pokemon::UpdateState34(Vec3 *velocity) {
             }
             if (mKind == 0) {
                 Vec3 playerDirection;
-                Vec3 *selfPosition = vfunc_08();
+                Vec3 *selfPosition = GetPosition();
                 s32 deltaX = selfPosition->x - GetPlayerPosition()->x;
-                Vec3 *selfPositionForZ = vfunc_08();
+                Vec3 *selfPositionForZ = GetPosition();
                 s32 deltaZ = selfPositionForZ->z - GetPlayerPosition()->z;
                 SetVec(&playerDirection, -deltaX, 0, -deltaZ);
                 NormalizeVec(&playerDirection);
@@ -273,7 +273,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
         case 0:
             SetAnimation(3);
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             mStateTimer = 180;
             mStep = 1;
             break;
@@ -282,7 +282,7 @@ void Pokemon::UpdateRunAheadState(Vec3 *velocity) {
             direction = GetAngleVector(mHeading);
             s32 directionX = direction.x;
             s32 directionZ = direction.z;
-            Vec3 point = *vfunc_08();
+            Vec3 point = *GetPosition();
             point.x += directionX << 3;
             point.z += directionZ << 3;
             mTarget.x = point.x;
@@ -332,7 +332,7 @@ void Pokemon::UpdateState39(Vec3 *velocity) {
             Unk0206a318C effect;
             SetAnimation(5);
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             direction = GetAngleVector(mHeading);
             Vec3 position = GetFacingPointPosition(GetFacing());
             SpawnKindFlagEffect(&effect, this, GetIdleActionValue(), &position, &direction, 0xffff);
@@ -367,7 +367,7 @@ void Pokemon::UpdatePolygonEffectState(Vec3 *velocity) {
         case 2: {
             PolygonEffectRef ref;
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             Vec3 position = GetFacingPointPosition(GetFacing());
             Vec3 targetPoint = mTarget;
             PolygonEffectMgr *effectMgr = gPolygonEffectMgr;
@@ -465,7 +465,7 @@ void Pokemon::UpdateState41(Vec3 *velocity) {
             if (IsAnimEnding(&mAnim, mData)) {
                 u16 yakumonoId = mRecord->mYakumonoId;
                 if (yakumonoId != 0) {
-                    SpawnYakumonoFromCharacter(this, yakumonoId, vfunc_08());
+                    SpawnYakumonoFromCharacter(this, yakumonoId, GetPosition());
                     RemoveFromPlay();
                 } else {
                     SetState(6);

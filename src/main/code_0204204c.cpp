@@ -9,8 +9,8 @@
 
 // Effect left behind while moving on the ground.
 void Pokemon::SpawnFootstepEffect() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C largeHandle;
     Unk0206a318C smallHandle;
@@ -32,7 +32,7 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
     Vec3 position;
     Vec3 *source;
     SetVec(&offset, 0, mBodyOffsetY, 1);
-    source = vfunc_08();
+    source = GetPosition();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
@@ -94,9 +94,9 @@ EffectHandleResult Pokemon::SpawnSizedEffectPart(int part) {
 }
 
 void Pokemon::SpawnEffect9b() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forY = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forY = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C handle;
     SetVec(&position, forX->x, forY->y, forZ->z + 2);
@@ -104,8 +104,8 @@ void Pokemon::SpawnEffect9b() {
 }
 
 void Pokemon::SpawnEffectPairBelow() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
@@ -124,14 +124,14 @@ void Pokemon::SpawnEffectPairAt(Vec3 *point) {
 }
 
 void Pokemon::SpawnTerrainEffect() {
-    Vec3 *forX = vfunc_08();
-    Vec3 *forZ = vfunc_08();
+    Vec3 *forX = GetPosition();
+    Vec3 *forZ = GetPosition();
     Vec3 position;
     Unk0206a318C firstHandle;
     Unk0206a318C secondHandle;
     Unk0206a318C thirdHandle;
     SetVec(&position, forX->x, 0, forZ->z + 0x200);
-    u32 terrain = GetProbeTerrainAt(*this, vfunc_08());
+    u32 terrain = GetProbeTerrainAt(*this, GetPosition());
     switch (terrain) {
         case 8:
         case 0x10:

@@ -43,7 +43,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
                     }
                     break;
             }
-            mVelocityY = mTargetHeight - vfunc_08()->y;
+            mVelocityY = mTargetHeight - GetPosition()->y;
             frames = distance / speed;
             if (mVelocityY > 0) {
                 frames = frames / 2;
@@ -65,7 +65,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
         if (frames < 1) {
             frames = 1;
         }
-        mVelocityY = (mTargetHeight - vfunc_08()->y) / frames;
+        mVelocityY = (mTargetHeight - GetPosition()->y) / frames;
         if (ABS(mVelocityY) > speed) {
             mVelocityY = mVelocityY > 0 ? speed : -speed;
         }
@@ -73,12 +73,12 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_08()->y > mTargetHeight) {
+        if (move->y + GetPosition()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_08()->y < mTargetHeight) {
+        if (move->y + GetPosition()->y < mTargetHeight) {
             move->y = 0;
         }
     }
@@ -94,12 +94,12 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
     if (distance < speed * 2) {
         move->z = 0;
         move->x = move->z;
-        if (move->y == 0 || ABS(mTargetHeight - vfunc_08()->y) < ABS(move->y) * 2) {
+        if (move->y == 0 || ABS(mTargetHeight - GetPosition()->y) < ABS(move->y) * 2) {
             nextState = mTargetHeight > 0 ? 5 : 4;
         }
     }
     if (nextState == 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             move->y++;
         }
     }
@@ -130,7 +130,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
             if (value < 1) {
                 value = 1;
             }
-            mVelocityY = ((mTargetHeight - vfunc_08()->y) / value) << 1;
+            mVelocityY = ((mTargetHeight - GetPosition()->y) / value) << 1;
         } else if (mReachedTargetHeading == 0) {
             mTurnInPlaceTimer = 60;
         }
@@ -142,7 +142,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         }
     }
     if (mTargetHeight > 0) {
-        if (vfunc_08()->y >= mTargetHeight) {
+        if (GetPosition()->y >= mTargetHeight) {
             mTargetHeight = 0;
         }
     }
@@ -151,7 +151,7 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         if (value < 1) {
             value = 1;
         }
-        mVelocityY = -vfunc_08()->y / value;
+        mVelocityY = -GetPosition()->y / value;
     }
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
@@ -159,16 +159,16 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     value = move->y;
-    if (value > 0 && value + vfunc_08()->y > mTargetHeight) {
-        move->y = mTargetHeight - vfunc_08()->y;
-    } else if (value < 0 && move->y + vfunc_08()->y < mTargetHeight) {
-        move->y = mTargetHeight - vfunc_08()->y;
+    if (value > 0 && value + GetPosition()->y > mTargetHeight) {
+        move->y = mTargetHeight - GetPosition()->y;
+    } else if (value < 0 && move->y + GetPosition()->y < mTargetHeight) {
+        move->y = mTargetHeight - GetPosition()->y;
     }
     if (distance < speed * 2) {
         nextState = 4;
     }
     if (nextState == 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             move->y++;
         }
     }
@@ -212,19 +212,19 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     if (frames < 1) {
         frames = 1;
     }
-    mVelocityY = (mTargetHeight - vfunc_08()->y) / frames;
+    mVelocityY = (mTargetHeight - GetPosition()->y) / frames;
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
     }
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
     if (move->y > 0) {
-        if (move->y + vfunc_08()->y > mTargetHeight) {
+        if (move->y + GetPosition()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_08()->y < mTargetHeight) {
+        if (move->y + GetPosition()->y < mTargetHeight) {
             move->y = 0;
         }
     }
@@ -233,7 +233,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
         move->z = 0;
         move->x = move->z;
         if (mNeedsHeightToArrive != 0) {
-            if (ABS(vfunc_08()->y - mTargetHeight) < speed) {
+            if (ABS(GetPosition()->y - mTargetHeight) < speed) {
                 nextState = 5;
             }
         } else {
@@ -241,7 +241,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
         }
     }
     if (nextState == 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             move->y++;
         }
     }
@@ -275,7 +275,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         } else {
             mTargetHeight = GetRandomHeight();
         }
-        mVelocityY = (mTargetHeight - vfunc_08()->y) / value;
+        mVelocityY = (mTargetHeight - GetPosition()->y) / value;
     }
     if (GetAnimation() == 15) {
         if (IsAnimEnding(&mAnim, mData)) {
@@ -321,12 +321,12 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             break;
     }
     if (move->y > 0) {
-        if (move->y + vfunc_08()->y > mTargetHeight) {
+        if (move->y + GetPosition()->y > mTargetHeight) {
             move->y = 0;
         }
     }
     if (move->y < 0) {
-        if (move->y + vfunc_08()->y < 0) {
+        if (move->y + GetPosition()->y < 0) {
             move->y = 0;
         }
     }
@@ -349,7 +349,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         }
     }
     if (nextState == 0) {
-        if (vfunc_08()->y <= 0) {
+        if (GetPosition()->y <= 0) {
             move->y++;
         }
     }

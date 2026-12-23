@@ -168,7 +168,7 @@ MapSpawnMgr::~MapSpawnMgr() {
     }
 }
 
-static inline StatusValues func_0205978c_inline(Player *character) {
+static inline StatusValues GetStatusValues(Player *character) {
     return character->mUnk_5f4;
 }
 
@@ -202,7 +202,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
     kind = character->GetCharacterKind();
     if (kind == 2) {
         needsSave = TRUE;
-        saved->mMapState.mUnk_0018[entryIndex].mKindValue = func_0205978c_inline((Player *) character);
+        saved->mMapState.mUnk_0018[entryIndex].mKindValue = GetStatusValues((Player *) character);
     } else if (kind == 3) {
         Pokemon *p = (Pokemon *) character;
         if ((p->mPokemonFlags & 0x20) == 0) {
@@ -227,7 +227,7 @@ BOOL TrySaveCharacter(MapSpawnMgr *mgr, SaveData *saved, u32 entryIndex, MapSpaw
     if (needsSave != 0) {
         saved->mMapState.mUnk_0018[entryIndex].mSpawnId = spawnId;
         saved->mMapState.mUnk_0018[entryIndex].mCharacterId = character->GetCharacterId();
-        position = character->vfunc_08();
+        position = character->GetPosition();
         saved->mMapState.mUnk_0018[entryIndex].mPosition.x = position->x;
         saved->mMapState.mUnk_0018[entryIndex].mPosition.y = position->y;
         saved->mMapState.mUnk_0018[entryIndex].mPosition.z = position->z;
@@ -769,14 +769,15 @@ void SetSpawnCaptured(MapSpawnMgr *mgr, Character *character, s32 spawnId) {
     AddGeneConditionHits(&mgr->mGeneConditions, character, geneRow);
 }
 
-u8 func_020589d4(MapSpawnMgr *mgr, s32 spawnId) {
+// Reaction of an object spawn that replaces the one of its reaction entry.
+u8 GetSpawnReactionOverride(MapSpawnMgr *mgr, s32 spawnId) {
     if (spawnId == -1) {
-        return 255;
+        return OBJECT_SPAWN_NO_OVERRIDE;
     }
     if (spawnId < SPAWN_ID_CHARACTER_BASE) {
-        return mgr->mObjectSpawns[spawnId].mUnk_08;
+        return mgr->mObjectSpawns[spawnId].mReactionOverride;
     }
-    return 255;
+    return OBJECT_SPAWN_NO_OVERRIDE;
 }
 
 s32 GetMapFgmScaledVolume(MapFgmHandle *handle) {

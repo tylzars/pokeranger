@@ -8,13 +8,13 @@
 #pragma thumb on
 
 int Pokemon::GetPointQuadrant(Vec3 *point) {
-    if (vfunc_08()->x < point->x) {
-        if (vfunc_08()->z < point->z) {
+    if (GetPosition()->x < point->x) {
+        if (GetPosition()->z < point->z) {
             return 1;
         }
         return 0;
     }
-    if (vfunc_08()->z < point->z) {
+    if (GetPosition()->z < point->z) {
         return 2;
     }
     return 3;
@@ -23,7 +23,7 @@ int Pokemon::GetPointQuadrant(Vec3 *point) {
 // Picks a point just outside the view around the focus position.
 Vec3 PickOffViewPoint(Pokemon *actor) {
     Vec3 point = GetFocusPosition(actor);
-    point.z -= actor->vfunc_08()->y;
+    point.z -= actor->GetPosition()->y;
     s32 quadrant;
     if (actor->IsInView() != 0) {
         quadrant = MapRandomBelow(4);

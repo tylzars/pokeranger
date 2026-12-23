@@ -212,7 +212,7 @@ static inline BOOL IsCharacterNearView(Character *character, MapCamera *view) {
     Vec3 center;
     Vec3 *position;
 
-    position = character->vfunc_08();
+    position = character->GetPosition();
     offset = *position;
     if (view->mEnabled == 0) {
         return FALSE;
@@ -546,7 +546,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 spawnId == character->mSpawnCharacterId) {
                 Vec3 offset;
                 Vec3 origin;
-                offset = *character->vfunc_08();
+                offset = *character->GetPosition();
                 origin = *center;
                 SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {
@@ -582,7 +582,7 @@ s32 FindNearbyYakumono(CharacterMgr *mgr, u32 characterId, Vec3 *center, s32 rad
                 characterId == character->GetCharacterId()) {
                 Vec3 offset;
                 Vec3 origin;
-                offset = *character->vfunc_08();
+                offset = *character->GetPosition();
                 origin = *center;
                 SubtractFromVec(&offset, origin);
                 if (VEC_Mag(&offset) < limit) {

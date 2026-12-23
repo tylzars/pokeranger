@@ -23,7 +23,7 @@
 
 struct CaptureLine;
 
-u32 func_02026558(CaptureLine *captureLine);
+u32 GetLineFlashIndex(CaptureLine *captureLine);
 
 struct LineCharacter {
     LineCharacter() {

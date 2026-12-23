@@ -94,7 +94,7 @@ void AdvanceEffectSteering(EffectControl *effect) {
                 return;
             }
             {
-                Vec3 pos = *effect->vfunc_08();
+                Vec3 pos = *effect->GetPosition();
                 pos.x = effect->mSteerDirection.x - pos.x;
                 pos.z = effect->mSteerDirection.z - pos.z;
                 crossOrDist = FX_Sqrt(MUL_FIXED12_ROUNDED(pos.x, pos.x) + MUL_FIXED12_ROUNDED(pos.z, pos.z));

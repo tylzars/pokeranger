@@ -4,4 +4,4 @@
 #include "main/code_020346f0.h"
 #include "main/code_02003260.h"
 
-int func_02042fb8();
+int IsPokemonActionPending();

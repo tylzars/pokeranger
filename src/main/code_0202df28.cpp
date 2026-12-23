@@ -131,8 +131,8 @@ void ApplyPokemonHitArea(Pokemon *pokemon, HitArea *area) {
 void RunTowardHitSource(Pokemon *pokemon, HitArea *area, Pokemon *source) {
     if (source->GetCharacterKind() == 1) {
         if (GetHitEffectId(area) == 29) {
-            pokemon->func_020426a4();
-            Vec3 *sourcePos = source->vfunc_08();
+            pokemon->SpawnOverheadEffect();
+            Vec3 *sourcePos = source->GetPosition();
             pokemon->mTarget.x = sourcePos->x;
             pokemon->mTarget.y = sourcePos->y;
             pokemon->mTarget.z = sourcePos->z;

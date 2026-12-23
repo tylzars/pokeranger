@@ -2,6 +2,12 @@
 
 #include "types.h"
 #include "main/code_020027b8.h"
+// parts of a message sound code
+#define MESSAGE_SOUND_KIND_MASK 0xf000
+#define MESSAGE_SOUND_ID_MASK 0xffff0fff
+#define MESSAGE_SOUND_KIND_FGM 0
+#define MESSAGE_SOUND_KIND_SEQ 0x1000
+#define MESSAGE_SOUND_KIND_WAZA 0x2000
 #include "main/code_02005fe8.h"
 
 struct Unk020067acC {
@@ -67,7 +73,7 @@ u8 GetMicrophoneHistoryValue(MicrophoneHistory *history, u8 *values, s32 offset)
 void RefreshMicrophoneStats(MicrophoneHistory *history);
 BOOL IsMicrophoneLoud(MicrophoneHistory *history, u32 strength);
 void UpdateMicrophoneHistory(MicrophoneHistory *history);
-void func_020a5b90(u32 taggedId);
+void PlayMessageSound(u32 taggedId);
 void SetWazaVolume(WazaSound *waza, s32 volume);
 
 extern MicrophoneHistory *gMicrophoneHistory;

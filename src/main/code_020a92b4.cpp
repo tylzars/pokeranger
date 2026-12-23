@@ -20,7 +20,7 @@ static inline u32 GetTrialFileBytes(CompressibleFile *file, s32 n) {
     return GetFileDataSize(file) * n;
 }
 
-static inline BOOL func_020a92d8_inline2(CompressibleFile *compressibleFile) {
+static inline BOOL IsTrialFileOpen(CompressibleFile *compressibleFile) {
     return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -103,7 +103,7 @@ TrialData::TrialData() {
         mGroups[j].mTotalWeight = x;
         mGroups[j].mEntryCount = y;
     }
-    if (func_020a92d8_inline2(&file)) {
+    if (IsTrialFileOpen(&file)) {
         FS_CloseFile(&file);
     }
 }

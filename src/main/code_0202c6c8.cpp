@@ -17,11 +17,11 @@
 
 #pragma thumb off
 
-void Pokemon::func_0200465c() {
+void Pokemon::UpdateMovement() {
     Pokemon *pokemon = this;
     Vec3 *pos;
     if ((pokemon->mFlags & COLLISION_FLAG_ENABLED) == 0) {
-        Character::func_0200465c();
+        Character::UpdateMovement();
         pokemon->mHitWall = 0;
         return;
     }
@@ -30,11 +30,11 @@ void Pokemon::func_0200465c() {
     } else {
         pokemon->mCollisionMask.mCollision = 0x20000096;
     }
-    pos = pokemon->vfunc_08();
+    pos = pokemon->GetPosition();
     pokemon->mPrevPos.x = pos->x;
     pokemon->mPrevPos.y = pos->y;
     pokemon->mPrevPos.z = pos->z;
-    Vec3 current = *pokemon->vfunc_08();
+    Vec3 current = *pokemon->GetPosition();
     Vec3 next;
     VEC_Add(&current, &pokemon->mCharacterVelocity, &next);
     VEC_Add(&next, &pokemon->mCollisionPush, &next);
@@ -76,7 +76,7 @@ void AnimatePokemonList(PokemonList *list) {
 void UpdatePokemonMovement(PokemonList *list) {
     Pokemon *object;
     for (object = list->mFirst; object != NULL; object = object->mNext) {
-        object->func_0200465c();
+        object->UpdateMovement();
     }
 }
 

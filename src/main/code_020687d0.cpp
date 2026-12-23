@@ -184,7 +184,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
         reg_G3_MTX_PUSH = 0;
         target = IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL;
-        Vec3 v = *target->vfunc_08();
+        Vec3 v = *target->GetPosition();
         WriteParticleTranslate(v.x + (params->mParticles[index].mOffsetX << 4),
                                v.y + (params->mParticles[index].mOffsetY << 4), v.z + 1);
         WriteParticleScale(params->mParticles[index].mScale, params->mParticles[index].mScale,

@@ -45,7 +45,7 @@ u8 Pokemon::HasFinishedApproachAction() {
     return mApproachActionDone;
 }
 
-int func_02042fb8() {
+int IsPokemonActionPending() {
     return 0;
 }
 

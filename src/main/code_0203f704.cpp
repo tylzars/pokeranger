@@ -33,8 +33,8 @@ u16 Pokemon::PickOtherAsTarget() {
                 infoKind = 0;
             }
             if (infoKind == 2) {
-                position = other->vfunc_08();
-                posForZ = other->vfunc_08();
+                position = other->GetPosition();
+                posForZ = other->GetPosition();
                 distance = ComputeLength2D(position->x - mHomePosition.x, posForZ->z - mHomePosition.z);
                 if (distance > GetNearDistance() && distance < maxDistance) {
                     candidates[count++] = other;
@@ -46,13 +46,13 @@ u16 Pokemon::PickOtherAsTarget() {
         }
         if (count > 0) {
             other = candidates[MapRandomBelow(count)];
-            if (other->func_02002394()) {
+            if (other->HasTargetPoint()) {
                 const Vec3 &target = other->GetTargetPoint();
                 mTarget.x = target.x;
                 mTarget.y = target.y;
                 mTarget.z = target.z;
             } else {
-                position = other->vfunc_08();
+                position = other->GetPosition();
                 mTarget.x = position->x;
                 mTarget.y = position->y;
                 mTarget.z = position->z;

@@ -240,12 +240,12 @@ void CopyMissionVariablesFromSaveData(MissionData *missionData, SaveData *save) 
     }
 }
 
-static inline BOOL func_0201b944_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? TRUE : FALSE;
+static inline BOOL IsScenarioFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_0201b944_inline2(CompressibleFile *f, s32 n) {
-    return GetFileDataSize(f) * n;
+static inline u32 GetScenarioFileBytes(CompressibleFile *file, s32 count) {
+    return GetFileDataSize(file) * count;
 }
 
 MissionData::MissionData() {
@@ -270,7 +270,7 @@ MissionData::MissionData() {
     gMissionData = this;
     InitFile(&f);
     if (OpenCompressibleFile(&f, "scenario/scenario_csv.dat") != 0) {
-        mScenarioFile = (u8 *) AllocBlock(func_0201b944_inline2(&f, 1));
+        mScenarioFile = (u8 *) AllocBlock(GetScenarioFileBytes(&f, 1));
         ReadFileData(&f, mScenarioFile, 0);
         DC_FlushRange(mScenarioFile, GetFileDataSize(&f));
         size = GetFileDataSize(&f);
@@ -285,7 +285,7 @@ MissionData::MissionData() {
     }
     UnloadMissionFile(this);
     ClearMissionVariables(this);
-    if (func_0201b944_inline(&f)) {
+    if (IsScenarioFileOpen(&f)) {
         FS_CloseFile(&f);
     }
 }

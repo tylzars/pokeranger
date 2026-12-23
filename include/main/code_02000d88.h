@@ -19,19 +19,19 @@ public:
     virtual s32 GetSize() {
         return -16;
     }
-    virtual s32 func_v11() {
+    virtual s32 CountBlocks() {
         return 0;
     }
-    virtual s32 func_v12() {
+    virtual s32 GetFreeSize() {
         return 0;
     }
     virtual u32 *AllocBytes(s32 size) {
         return 0;
     }
     virtual void FreeBytes(u32 *block) {}
-    virtual void func_v15() {}
+    virtual void WalkBlocks() {}
 
-    /* 10 */ Mgr mUnk_10;
+    /* 10 */ Mgr mChildHeaps;
 };
 
 } // namespace HSN

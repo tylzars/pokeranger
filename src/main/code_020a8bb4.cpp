@@ -160,7 +160,7 @@ void UpdatePinnedCharacters(Trial *trial) {
         Character *character =
             IsCharacterHandleValid(&trial->mCharacters[i]) != 0 ? trial->mCharacters[i].mRef.mCharacter : NULL;
         if (character != NULL && trial->mCharacters[i].mPinned != 0) {
-            Vec3 position = *character->vfunc_08();
+            Vec3 position = *character->GetPosition();
             position.x = trial->mCharacters[i].mPinX;
             position.z = trial->mCharacters[i].mPinZ;
             character->SetPosition(&position);
@@ -174,8 +174,8 @@ void PinCharacter(Trial *trial, Map *map, s32 slot) {
     if (character != NULL) {
         SetWaitControl(gCharacterMgr, character);
         trial->mCharacters[slot - 1].mPinned = TRUE;
-        trial->mCharacters[slot - 1].mPinX = character->vfunc_08()->x;
-        trial->mCharacters[slot - 1].mPinZ = character->vfunc_08()->z;
+        trial->mCharacters[slot - 1].mPinX = character->GetPosition()->x;
+        trial->mCharacters[slot - 1].mPinZ = character->GetPosition()->z;
     }
 }
 

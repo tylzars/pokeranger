@@ -46,7 +46,7 @@ static inline Vec3 GetFacingVector(s32 angle) {
 }
 
 void Player::UpdateSounds() {
-    ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
+    ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, GetPosition());
     s32 dist = screenPos.mX - 128;
     if (dist < 0) {
         dist = -dist;
@@ -89,7 +89,7 @@ void Player::UpdateSounds() {
     if (mTerrainEnabled == 0) {
         return;
     }
-    s32 ground = GetProbeTerrainAt(*this, vfunc_08());
+    s32 ground = GetProbeTerrainAt(*this, GetPosition());
     if (mRideKind == 0 || mRideAnimator.mBillboard == 0) {
         s32 soundId;
         BOOL playStep;

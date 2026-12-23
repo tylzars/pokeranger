@@ -119,7 +119,7 @@ BOOL Pokemon::TryStartActionState() {
             case 0x3f:
                 if (mState != 0xe) {
                     state = mHeading;
-                    Vec3 *p = vfunc_08();
+                    Vec3 *p = GetPosition();
                     s32 x = p->x;
                     s32 y = p->y;
                     s32 z = p->z;

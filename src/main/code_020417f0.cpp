@@ -6,7 +6,7 @@
 #pragma thumb on
 
 void Pokemon::PlayLandingFgm() {
-    u32 terrain = GetProbeTerrainAt(*this, vfunc_08());
+    u32 terrain = GetProbeTerrainAt(*this, GetPosition());
     switch (terrain) {
         case 2:
         case 0x80:

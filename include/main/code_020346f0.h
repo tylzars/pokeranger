@@ -141,7 +141,7 @@ public:
     virtual BOOL func_0200230c();
     virtual BOOL func_02002310();
     virtual BOOL func_02002314();
-    virtual s32 func_02002320();
+    virtual s32 IsActionPending();
     virtual BOOL func_02002330();
     virtual BOOL func_02002334();
     virtual s32 func_02002338(Character *a);
@@ -167,7 +167,7 @@ public:
     virtual ObjDescEntry **GetObjDescs();
     virtual void SetHeading(s32 a);
     virtual s32 GetHeading();
-    virtual void func_0200465c();
+    virtual void UpdateMovement();
     virtual s32 CanCollideWithPlayer();
     virtual s32 GetShapeScale();
     virtual void UpdateTouchArea();
@@ -653,13 +653,13 @@ public:
     void SetSizedEffect14e(int b);
     void SpawnCondition2Effect();
     void SpawnFadeOutEffect();
-    void func_02041e98();
+    void SpawnGroundEffect();
     void SetGroundEffect(int b);
     void SpawnEffectPairBelow();
     void SpawnSizedEffectfb();
     void SpawnTimeLimitEffect();
     void SpawnEffect7a();
-    void func_020426a4();
+    void SpawnOverheadEffect();
     void SpawnRateEffect(s32 b);
     void StopRecordEffect();
     s32 GetJumpVelocity();

@@ -36,7 +36,7 @@ int Pokemon::GetUnreactingRestState() {
         case 16:
         case 21:
         case 22:
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 return 7;
             }
             break;
@@ -58,7 +58,7 @@ int Pokemon::GetRecordEffectState() {
                 return 0;
             }
     }
-    if (GetNoInKind() == 0xcb && vfunc_08()->y > 0) {
+    if (GetNoInKind() == 0xcb && GetPosition()->y > 0) {
         return 0;
     }
     return 8;
@@ -166,10 +166,10 @@ Pokemon *Pokemon::FindNearestFollower() {
         if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 1) {
             void *table = gPokemonDataTable;
             if (IsExcludedSpecies(table, other->GetCharacterId()) == 0) {
-                Vec3 *v1 = vfunc_08();
-                Vec3 *v2 = other->vfunc_08();
-                Vec3 *v3 = vfunc_08();
-                Vec3 *v4 = other->vfunc_08();
+                Vec3 *v1 = GetPosition();
+                Vec3 *v2 = other->GetPosition();
+                Vec3 *v3 = GetPosition();
+                Vec3 *v4 = other->GetPosition();
                 s32 distance = ComputeLength2D(v1->x - v2->x, v3->z - v4->z);
                 if (distance < bestDistance) {
                     nearest = other;
@@ -206,15 +206,15 @@ void Pokemon::HideInObject(Pokemon *b) {
     mStep = 10;
 }
 
-BOOL Yakumono::func_02002394() {
-    YakumonoListEntry *p = mListEntry;
-    int r;
-    if (p != NULL) {
-        r = p->mUnk_15;
+BOOL Yakumono::HasTargetPoint() {
+    YakumonoListEntry *listData = mListEntry;
+    int targetFlag;
+    if (listData != NULL) {
+        targetFlag = listData->mUnk_15;
     } else {
-        r = 0;
+        targetFlag = 0;
     }
-    if (r != 0) {
+    if (targetFlag != 0) {
         return TRUE;
     }
     return FALSE;

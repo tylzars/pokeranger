@@ -10,7 +10,7 @@
 
 void Pokemon::SetSizedEffect14e(int enable) {
     if (enable) {
-        Vec3 *position = vfunc_08();
+        Vec3 *position = GetPosition();
         Vec3 spawnPos;
         Vec3 offset;
         spawnPos.x = position->x;

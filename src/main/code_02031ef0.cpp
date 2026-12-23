@@ -127,12 +127,12 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
                     move->y += gSinCosTable[((mLineLoopCount & 0xffff) >> 4) * 2] / 32;
                     mLineLoopCount += 0x222;
                     if (move->y < 0) {
-                        if (move->y + vfunc_08()->y < 0) {
+                        if (move->y + GetPosition()->y < 0) {
                             move->y = 0;
                         }
                     }
                     if (move->y > 0) {
-                        if (move->y + vfunc_08()->y > 0x1000) {
+                        if (move->y + GetPosition()->y > 0x1000) {
                             move->y = 0;
                         }
                     }
@@ -158,7 +158,7 @@ void Pokemon::UpdateFloatState(Vec3 *move) {
             break;
         case 4:
             ApplyFall(move);
-            if (vfunc_08()->y <= 0) {
+            if (GetPosition()->y <= 0) {
                 SetState(2);
             }
             break;
@@ -211,7 +211,7 @@ void Pokemon::UpdateKnockbackState(Vec3 *move) {
                 mStep = 3;
             }
         case 3:
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(move);
             } else {
                 mStateTimer = 30;
@@ -459,7 +459,7 @@ void Pokemon::UpdateState74(Vec3 *move) {
                     if (mStateCounter == 0) {
                         mVelocityY = 0;
                         SetEffect152(0);
-                        if (vfunc_08()->y > 0) {
+                        if (GetPosition()->y > 0) {
                             mStep = 20;
                         } else {
                             SetState(2);
@@ -469,11 +469,11 @@ void Pokemon::UpdateState74(Vec3 *move) {
             }
             value = GetNoInKind();
             if (value != 28 && value != 29) {
-                if (vfunc_08()->y < 0x2800) {
+                if (GetPosition()->y < 0x2800) {
                     move->y = move->y + 0x800;
                 }
             }
-            ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
+            ScreenPoint screenPos = GetMapScreenPosition(&mUnk_00, GetPosition());
             if (screenPos.mX < 32 || screenPos.mX > 224 || screenPos.mY < 52 || screenPos.mY > 160) {
                 focusOut = GetFocusPosition(this);
                 focus = focusOut;
@@ -483,8 +483,8 @@ void Pokemon::UpdateState74(Vec3 *move) {
         case 20:
             mVelocityY += mBaseFallAccel;
             move->y = mVelocityY;
-            if (move->y + vfunc_08()->y < 0) {
-                move->y = -vfunc_08()->y;
+            if (move->y + GetPosition()->y < 0) {
+                move->y = -GetPosition()->y;
                 SetState(2);
             }
             break;
@@ -517,7 +517,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
     switch (mStep) {
         case 0:
             mStateCounter = 0;
-            func_020426a4();
+            SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             ResetMoveState();
             switch (mMoveKind) {
@@ -593,7 +593,7 @@ void Pokemon::UpdateChaseState(Vec3 *move) {
                 mTarget.z = playerPos->z;
                 distance = GetPlayerDistance();
                 if (mIgnoresHomeArea == 0) {
-                    selfPos = *vfunc_08();
+                    selfPos = *GetPosition();
                     if (IsInHomeArea(&selfPos) == 0) {
                         outsideHomeArea = TRUE;
                     }
@@ -718,10 +718,10 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
     goal.x = 0;
     switch (mStep) {
         case 0:
-            func_020426a4();
+            SpawnOverheadEffect();
             if (mKind == 0) {
-                value = vfunc_08()->x - GetPlayerPosition()->x;
-                deltaZ = vfunc_08()->z - GetPlayerPosition()->z;
+                value = GetPosition()->x - GetPlayerPosition()->x;
+                deltaZ = GetPosition()->z - GetPlayerPosition()->z;
                 heading = WrapRadians(FX_Atan2(value, deltaZ));
                 playerPos = *GetPlayerPosition();
                 CopyVec(&goal, &playerPos);
@@ -802,8 +802,8 @@ void Pokemon::UpdateRunPastState(Vec3 *move) {
                     goalPtr = &mTarget;
                     goalCopy = *goalPtr;
                     CopyVec(&targetPos, &goalCopy);
-                    value = vfunc_08()->x - targetPos.x;
-                    deltaZ = vfunc_08()->z - targetPos.z;
+                    value = GetPosition()->x - targetPos.x;
+                    deltaZ = GetPosition()->z - targetPos.z;
                     heading = WrapRadians(FX_Atan2(value, deltaZ));
                 }
                 CopyVec(&goal, &targetPos);

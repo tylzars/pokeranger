@@ -20,7 +20,7 @@ void UpdateMapCharacters(Unk020519ccK *list) {
 void MoveMapCharacters(Unk020519ccK *list) {
     Player *character;
     for (character = list->mFirst; character != NULL; character = character->mNextCharacter) {
-        character->func_0200465c();
+        character->UpdateMovement();
     }
 }
 

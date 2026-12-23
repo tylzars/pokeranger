@@ -131,14 +131,14 @@ void DistselectPlayer::DrawEffect() {
     s8 polygonId = GetEffectBasePolygonId(this);
     if (alpha != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, polygonId, alpha, 0);
-        DrawOrAddZSort(*this, vfunc_08()->z, 3);
+        DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
 void DistselectPlayer::UpdateMove() {
     Vec3 v;
     if (mMoveTimer != 0) {
-        Vec3 *current = vfunc_08();
+        Vec3 *current = GetPosition();
         v.x = current->x;
         v.y = current->y;
         v.z = current->z;
@@ -162,7 +162,7 @@ void DistselectPlayer::StartMove(s32 moveKind) {
     u16 frames;
     mMoveTimer = 30;
     positions = gDistselectIconPositions[mIsHeroine];
-    Vec3 position = *vfunc_08();
+    Vec3 position = *GetPosition();
     Vec3 w;
     Vec3 x;
     Vec3 y;

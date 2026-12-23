@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "main/code_0201c184.h"
+// a map event that matches every record or exit
+#define MAP_EVENT_ANY -2
 #include "main/code_0201b174.h"
 
 class Character;
@@ -47,11 +49,11 @@ struct YakuMessageEntry {
 };
 
 struct MapEventEntry {
-    /* 0x00 */ u16 mUnk_00;
-    /* 0x02 */ u16 mUnk_02;
-    /* 0x04 */ s16 mUnk_04;
-    /* 0x06 */ s16 mUnk_06;
-    /* 0x08 */ u16 mUnk_08;
+    /* 0x00 */ u16 mMapId;
+    /* 0x02 */ u16 mScriptId;
+    /* 0x04 */ s16 mArrivalRecordIndex;
+    /* 0x06 */ s16 mExitEntryIndex;
+    /* 0x08 */ u16 mAllowsMapChange;
     /* 0x0a */ u8 pad_0a[0x2];
     /* 0x0c */ Condition mFirstCondition;
     /* 0x18 */ Condition mSecondCondition;
@@ -62,9 +64,9 @@ struct MapEventEntry {
 void LoadPlayStats(PlayStats *stats, SaveData *save);
 void SavePlayStats(PlayStats *stats, SaveData *save);
 void ClearStoredPlayStats(StoredPlayStats *stored);
-s32 func_0201a764(s64 value);
-s32 func_0201a788(s64 value);
-s32 func_0201a7b0(s64 value);
+s32 ConvertLineLength(s64 value);
+s32 ConvertRiddenDistance(s64 value);
+s32 ConvertWalkedDistance(s64 value);
 
 void CopyDeliveriesToScenarioList(MissionData *data);
 BOOL func_0201a8a8(MissionData *data, s32 b, s32 c, s32 d);
@@ -73,7 +75,7 @@ s32 FindYakuHelpDoneScriptId(MissionData *data, Yakumono *yakumono);
 s32 FindYakuQueuedScriptId(MissionData *data, Character *character);
 s32 FindYakuMessageId(MissionData *data, Character *character);
 s32 FindYakuScriptId(MissionData *data, Character *character);
-BOOL func_0201ae9c(MissionData *data, s32 b, s32 c, u32 *d, u8 *e);
-BOOL func_0201af48(MissionData *data, s32 b, s32 c, u32 *d);
+BOOL FindMapExitScript(MissionData *data, s32 mapId, s32 exitIndex, u32 *scriptId, u8 *allowsChange);
+BOOL FindMapArrivalScript(MissionData *data, s32 mapId, s32 arrivalIndex, u32 *scriptId);
 void func_0201afe4(MissionData *data, s32 b, s32 c);
 s32 func_0201b088(MissionData *data);

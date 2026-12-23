@@ -10,7 +10,7 @@
 #pragma thumb on
 
 void UpdateCharacterInView(Character *character) {
-    if (character->IsPointInView(character->vfunc_08(), character->mViewExtent) != 0) {
+    if (character->IsPointInView(character->GetPosition(), character->mViewExtent) != 0) {
         character->mCharacterFlags &= 0xfdffffff;
     } else {
         character->mCharacterFlags |= 0x2000000;
@@ -18,43 +18,43 @@ void UpdateCharacterInView(Character *character) {
 }
 
 void Character::Draw() {
-    u16 h;
-    Vec3 *p;
+    u16 color;
+    Vec3 *positionPtr;
     Billboard::Draw();
     if ((mCharacterFlags & 0x3e0) != 0) {
-        s32 r = GetCharacterOutlinePalette(this);
-        if (r != 0) {
-            mPaletteOverride = r;
-            p = &mBillboardPos;
-            Vec3 v = *p;
-            Vec3 w = v;
-            h = GetBillboardColor(*this);
+        s32 outlinePalette = GetCharacterOutlinePalette(this);
+        if (outlinePalette != 0) {
+            mPaletteOverride = outlinePalette;
+            positionPtr = &mBillboardPos;
+            Vec3 position = *positionPtr;
+            Vec3 offsetPosition = position;
+            color = GetBillboardColor(*this);
             SetBillboardColor(*this, 0x7fff);
-            mOutlineOffset = gCharacterMgr->mUnk_2c;
-            w.x = w.x + mOutlineOffset;
-            SetBillboardPosition(*this, w);
+            mOutlineOffset = gCharacterMgr->mOutlineOffset;
+            offsetPosition.x = offsetPosition.x + mOutlineOffset;
+            SetBillboardPosition(*this, offsetPosition);
             Billboard::Draw();
-            w.x = v.x;
-            w.y = v.y;
-            w.z = v.z;
-            w.y = w.y + mOutlineOffset;
-            SetBillboardPosition(*this, w);
+            offsetPosition.x = position.x;
+            offsetPosition.y = position.y;
+            offsetPosition.z = position.z;
+            offsetPosition.y = offsetPosition.y + mOutlineOffset;
+            SetBillboardPosition(*this, offsetPosition);
             Billboard::Draw();
-            w.x = v.x;
-            w.y = v.y;
-            w.z = v.z;
-            w.x = w.x - mOutlineOffset;
-            SetBillboardPosition(*this, w);
+            offsetPosition.x = position.x;
+            offsetPosition.y = position.y;
+            offsetPosition.z = position.z;
+            offsetPosition.x = offsetPosition.x - mOutlineOffset;
+            SetBillboardPosition(*this, offsetPosition);
             Billboard::Draw();
-            w.x = v.x;
-            w.y = v.y;
-            w.z = v.z;
-            w.y = w.y - mOutlineOffset;
-            SetBillboardPosition(*this, w);
+            offsetPosition.x = position.x;
+            offsetPosition.y = position.y;
+            offsetPosition.z = position.z;
+            offsetPosition.y = offsetPosition.y - mOutlineOffset;
+            SetBillboardPosition(*this, offsetPosition);
             Billboard::Draw();
-            SetBillboardColor(*this, h);
+            SetBillboardColor(*this, color);
             mPaletteOverride = 0;
-            SetBillboardPosition(*this, v);
+            SetBillboardPosition(*this, position);
         }
     }
 }

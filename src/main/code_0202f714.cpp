@@ -64,8 +64,8 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
         case 1:
             velocity->y = mVelocityY;
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 mStateTimer = 0;
                 mStep = 2;
             }
@@ -100,7 +100,7 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            func_020426a4();
+            SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
@@ -169,7 +169,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            func_020426a4();
+            SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             mStateTimer = 180;
             ResetMoveState();
@@ -193,7 +193,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
 void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
     Pokemon *target = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
     Pokemon *released;
-    target->SetPosition(vfunc_08());
+    target->SetPosition(GetPosition());
     velocity->y += 0x400;
     if (HasRisenOutOfView(this) != 0) {
         mHitKind = 0;
@@ -221,8 +221,8 @@ void Pokemon::UpdateJumpThenRunOffState(Vec3 *velocity) {
         case 1:
             velocity->y = mVelocityY;
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 StartRunToViewEdge();
             }
             break;
@@ -283,14 +283,14 @@ void Pokemon::UpdateSinkState(Vec3 *velocity) {
             break;
         case 1:
             velocity->y = -0x200;
-            if (velocity->y + vfunc_08()->y < -0x8000) {
-                SetPositionCoords(vfunc_08()->x, 0, vfunc_08()->z);
+            if (velocity->y + GetPosition()->y < -0x8000) {
+                SetPositionCoords(GetPosition()->x, 0, GetPosition()->z);
                 mHidden = 1;
                 mDrawFlags &= ~2;
                 SetState(3);
             } else {
                 mHidden = 0;
-                mClipHeight = -vfunc_08()->y >> 9;
+                mClipHeight = -GetPosition()->y >> 9;
                 mDrawFlags |= 2;
                 SetGroundEffect(1);
             }
@@ -305,15 +305,15 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             SpawnEffectPairBelow();
             SetAnimation(11);
             mVelocityY = GetJumpVelocity();
-            SetPositionCoords(vfunc_08()->x, -0x8000, vfunc_08()->z);
+            SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
             mStep = 1;
             break;
         case 1:
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
             mHidden = 0;
-            if (velocity->y + vfunc_08()->y < 0) {
-                mClipHeight = -vfunc_08()->y >> 9;
+            if (velocity->y + GetPosition()->y < 0) {
+                mClipHeight = -GetPosition()->y >> 9;
                 mDrawFlags |= 2;
             } else {
                 mDrawFlags &= ~2;
@@ -324,8 +324,8 @@ void Pokemon::UpdateEmergeState(Vec3 *velocity) {
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
             if (velocity->y < 0) {
-                if (velocity->y + vfunc_08()->y <= 0) {
-                    velocity->y = -vfunc_08()->y;
+                if (velocity->y + GetPosition()->y <= 0) {
+                    velocity->y = -GetPosition()->y;
                     SetCollisionEnabled(1);
                     SpawnEffectPairBelow();
                     SetState(3);
@@ -354,7 +354,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             SetGroundEffect(0);
             SpawnEffectPairBelow();
             mVelocityY = GetJumpVelocity();
-            SetPositionCoords(vfunc_08()->x, -0x8000, vfunc_08()->z);
+            SetPositionCoords(GetPosition()->x, -0x8000, GetPosition()->z);
             PickMoveTarget(this);
             mTurnHeading = mHeading;
             FaceHeading();
@@ -392,13 +392,13 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             AddHeadingStep(velocity, GetRunSpeed(), mTurnHeading);
             if (velocity->y < 0) {
-                if (velocity->y + vfunc_08()->y <= 0) {
+                if (velocity->y + GetPosition()->y <= 0) {
                     SpawnEffectPairBelow();
                     if (mSegmentChain != NULL) {
                         mHidden = 1;
                         mStep = 3;
                     } else {
-                        velocity->y = -vfunc_08()->y;
+                        velocity->y = -GetPosition()->y;
                         if (mAnimData10 != 0) {
                             SetAnimation(10);
                             mStep = 2;
@@ -438,7 +438,7 @@ void Pokemon::UpdateLeapOutState(Vec3 *velocity) {
                 }
             }
             if (anyAbove == 0) {
-                velocity->y = -vfunc_08()->y;
+                velocity->y = -GetPosition()->y;
                 mStep = 10;
             }
             break;
@@ -502,7 +502,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetMoveAnimation();
-            func_020426a4();
+            SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             const Vec3 &destination = PickWanderPoint(this);
             mTarget.x = destination.x;
@@ -513,7 +513,7 @@ void Pokemon::UpdateLandingState(Vec3 *velocity) {
             break;
         case 1:
             AdvanceMove(velocity, GetRunSpeed());
-            if (vfunc_08()->y < 0x1000) {
+            if (GetPosition()->y < 0x1000) {
                 timer = mNoActionTimer;
                 if (timer < 240) {
                     mNoActionTimer = 240;

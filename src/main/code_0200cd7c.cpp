@@ -30,7 +30,7 @@ void Player::UpdateNpcCollision() {
         } else {
             Vec3 *lastPosition = &mPrevPos;
             movement = *lastPosition;
-            current = *vfunc_08();
+            current = *GetPosition();
             SubtractFromVec(&movement, current);
             enable = GetVecLengthXZ(&movement) < 512;
         }
@@ -118,7 +118,7 @@ void UpdateNpcWallPass(Player *npc) {
     if (npc->GetMemberIndex() != 255 && npc->mKind == 2) {
         if (npc->mUnk_564 == 0) {
             u8 blocked = npc->mHit;
-            movement = *npc->vfunc_08();
+            movement = *npc->GetPosition();
             Vec3 *lastPosition = &npc->mPrevPos;
             last = *lastPosition;
             SubtractFromVec(&movement, last);
@@ -145,7 +145,7 @@ void UpdateNpcWallPass(Player *npc) {
                 npc->mUnk_566 = npc->mUnk_566 - 1;
             }
             if (npc->mUnk_566 == 0) {
-                if (IsProbeAreaFree(*npc, npc->vfunc_08()) != 0) {
+                if (IsProbeAreaFree(*npc, npc->GetPosition()) != 0) {
                     npc->mUnk_564 = FALSE;
                     npc->mUnk_565 = 0;
                     npc->mUnk_566 = 0;

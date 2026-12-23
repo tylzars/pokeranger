@@ -21,11 +21,11 @@ int Pokemon::PickOtherInSightState() {
         if (other != this && (other->mCharacterFlags & 0x10) && other->mKind == 2 && other->mHiddenInObject == 0 &&
             other->mTransformed == 0) {
             if (GetCharacterId() != other->GetCharacterId()) {
-                Vec3 *ownPos = vfunc_08();
-                Vec3 *otherPos = other->vfunc_08();
+                Vec3 *ownPos = GetPosition();
+                Vec3 *otherPos = other->GetPosition();
                 s32 deltaX = ownPos->x - otherPos->x;
-                ownPos = vfunc_08();
-                otherPos = other->vfunc_08();
+                ownPos = GetPosition();
+                otherPos = other->GetPosition();
                 s32 deltaZ = ownPos->z - otherPos->z;
                 s32 distance = ComputeLength2D(deltaX, deltaZ);
                 if (distance < GetFarDistance() && distance < bestDistance) {

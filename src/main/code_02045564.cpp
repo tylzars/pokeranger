@@ -22,7 +22,7 @@ void AnimateSegmentChain(SegmentChain *chain, s32 animKind) {
             animating = FALSE;
         }
         if (animating != FALSE) {
-            Vec3 position = *chain->mOwner->vfunc_08();
+            Vec3 position = *chain->mOwner->GetPosition();
             s32 movedX;
             s32 animSet;
             BOOL setChanged;

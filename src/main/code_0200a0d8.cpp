@@ -154,7 +154,7 @@ void Player::func_020023b8() {
     mCollisionPush.y = mCollisionPush.z;
     mCollisionPush.x = mCollisionPush.y;
     GetHeading();
-    mCollisionBits = GetProbeNonFlowCollisionAt(*this, vfunc_08());
+    mCollisionBits = GetProbeNonFlowCollisionAt(*this, GetPosition());
     UpdateCharacterVelocity(this);
     s32 moveX = GetCharacterMoveX(this);
     SetVec(&input, moveX, 0, -GetCharacterMoveY(this));
@@ -202,7 +202,7 @@ void Player::func_020023b8() {
         }
     }
     mSpawnedOnLadder = FALSE;
-    s32 terrain = GetProbeTerrainAt(*this, vfunc_08());
+    s32 terrain = GetProbeTerrainAt(*this, GetPosition());
     s32 accelScale = GetTerrainAccelScale(&mUnk_00, terrain);
     decelOrSpeed = GetTerrainDecelScale(&mUnk_00, terrain);
     s32 prevState = mState;
@@ -296,7 +296,7 @@ void Player::func_020023b8() {
             mVerticalVelocity = 0;
             if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
                 Map *map = mUnk_00;
-                Vec3 *position = vfunc_08();
+                Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
             }
             CopyPlayerVecValue(
@@ -355,7 +355,7 @@ void Player::func_020023b8() {
             }
             if (IsOffLadder(this) != 0) {
                 ClearVelocity();
-                if (mPrevPos.z < vfunc_08()->z) {
+                if (mPrevPos.z < GetPosition()->z) {
                     SetCharacterHeading(this, 0);
                 }
                 if (mKind == 1) {
@@ -401,7 +401,7 @@ void Player::func_020023b8() {
                 mPos.y = mLadderEndPos.y;
                 mPos.z = mLadderEndPos.z;
                 EnterLadderState();
-                mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, vfunc_08())));
+                mFgmHandles[0].Play(GetLadderStepFgm(GetProbeTerrainAt(*this, GetPosition())));
             }
             break;
         case 30:
@@ -435,7 +435,7 @@ void Player::func_020023b8() {
         case 42:
             mTerrainEnabled = FALSE;
             ClearVelocity();
-            value = mVerticalVelocity + vfunc_08()->y;
+            value = mVerticalVelocity + GetPosition()->y;
             if (value > 0) {
                 mVerticalVelocity = mVerticalVelocity - mJumpGravity;
                 break;
@@ -455,7 +455,7 @@ void Player::func_020023b8() {
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 SetMotion(PLAYER_MOTION_FLY);
             }
-            value = mVerticalVelocity + vfunc_08()->y;
+            value = mVerticalVelocity + GetPosition()->y;
             if (value > 0) {
                 mVerticalVelocity = mVerticalVelocity - mJumpGravity;
                 break;
@@ -479,7 +479,7 @@ void Player::func_020023b8() {
             if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
                 StartLandingFgm(mFgmHandles);
                 Map *map = mUnk_00;
-                NopSpawnLandingEffects(map, vfunc_08());
+                NopSpawnLandingEffects(map, GetPosition());
             }
             if (mStateFrames >= mLandingFrameCount) {
                 EnterRestState();
@@ -497,14 +497,14 @@ void Player::func_020023b8() {
             mVelocity.y = 0;
             mVelocity.z = mPushVelocityZ;
             value = mCollisionBits & 0xf6;
-            if (mVerticalVelocity + vfunc_08()->y > 0 && value == 0) {
+            if (mVerticalVelocity + GetPosition()->y > 0 && value == 0) {
                 break;
             }
             SetCharacterTurnEnabled(this, TRUE);
             ClearVelocity();
             mVerticalVelocity = 0;
             {
-                Vec3 ground = *vfunc_08();
+                Vec3 ground = *GetPosition();
                 ground.y = 0;
                 mPos.x = ground.x;
                 mPos.y = ground.y;
@@ -642,7 +642,7 @@ void Player::func_020023b8() {
             rideRate = 0x1000;
             if ((mStateFrames & 15) == 0 && (mCharacterFlags & 0xe000) == 0) {
                 Map *map = mUnk_00;
-                Vec3 *position = vfunc_08();
+                Vec3 *position = GetPosition();
                 SpawnStepEffects(map, position, GetHeading());
             }
             CopyPlayerVecValue(
@@ -705,7 +705,7 @@ void Player::func_020023b8() {
                 toGoal.x = mCameraLookAtX;
                 toGoal.y = mCameraLookAtY;
                 toGoal.z = mCameraLookAtZ;
-                SubtractPlayerVecValue(&toGoal, *vfunc_08());
+                SubtractPlayerVecValue(&toGoal, *GetPosition());
                 toGoal.x = toGoal.x / value;
                 toGoal.y = toGoal.y / value;
                 toGoal.z = toGoal.z / value;
@@ -871,8 +871,8 @@ void Player::func_020023b8() {
                 value = 0x6b3;
             }
             SetCharacterHeading(this, heading - value);
-            PlayerVec3 toTide(GetTidePointOrSame(mUnk_00, *vfunc_08()));
-            SubtractPlayerVecValue(&toTide, *vfunc_08());
+            PlayerVec3 toTide(GetTidePointOrSame(mUnk_00, *GetPosition()));
+            SubtractPlayerVecValue(&toTide, *GetPosition());
             if (GetVecLengthXZ(&toTide) > 0) {
                 toTide.y = 0;
                 ResizeVec(&toTide, 136);
@@ -902,7 +902,7 @@ void Player::func_020023b8() {
                 SetHiddenByState(TRUE);
             }
             mDrawOffsetZ = -mRiseOffset;
-            value = mTargetX - vfunc_08()->x;
+            value = mTargetX - GetPosition()->x;
             if (value > mRiseOffset) {
                 mDrawOffsetX = mRiseOffset;
             } else if (value < -mRiseOffset) {
@@ -987,7 +987,7 @@ void Player::func_020023b8() {
             mJumpMoveSpeed = mJumpMoveSpeed - (mPlayerParams->mJumpMoveDecel << 9) / 3600;
             if (mJumpMoveSpeed > 0) {
                 CopyPlayerVecValue(&mVelocity, mLandingPos);
-                SubtractPlayerVecValue(&mVelocity, *vfunc_08());
+                SubtractPlayerVecValue(&mVelocity, *GetPosition());
                 mVelocity.y = 0;
                 ResizeVec(&mVelocity, mJumpMoveSpeed);
                 if (mJumpRiseSpeed > 0) {
@@ -1021,7 +1021,7 @@ void Player::func_020023b8() {
                 if (mJumpHeight < 0) {
                     mJumpHeight = 0;
                 }
-                mVerticalVelocity = mJumpHeight - vfunc_08()->y;
+                mVerticalVelocity = mJumpHeight - GetPosition()->y;
                 Vec3 travel;
                 travel.x = mVelocity.x;
                 travel.y = mVelocity.y;
@@ -1065,20 +1065,20 @@ void Player::func_020023b8() {
             mTerrainEnabled = FALSE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 EnterState15();
             }
             break;
         case 15:
             mTerrainEnabled = FALSE;
-            value = mVerticalVelocity + vfunc_08()->y;
+            value = mVerticalVelocity + GetPosition()->y;
             if (value > 0) {
                 mVerticalVelocity = mVerticalVelocity - (mPlayerParams->mUnk_7c << 9) / 3600;
                 break;
             }
             mVerticalVelocity = 0;
             {
-                Vec3 ground = *vfunc_08();
+                Vec3 ground = *GetPosition();
                 ground.y = 0;
                 mPos.x = ground.x;
                 mPos.y = ground.y;
@@ -1093,7 +1093,7 @@ void Player::func_020023b8() {
             if (mStateFrames == 1 && (mCharacterFlags & 0xe000) == 0) {
                 StartLandingFgm(mFgmHandles);
                 Map *map = mUnk_00;
-                NopSpawnLandingEffects(map, vfunc_08());
+                NopSpawnLandingEffects(map, GetPosition());
             }
             if (mStateFrames >= mLandingFrameCount) {
                 EnterState14();
@@ -1157,7 +1157,7 @@ void Player::func_020023b8() {
     if (gPlayerStateFlags[(u32) mState].mFlags[13] == 0 && gPlayerStateFlags[prevState].mFlags[13] == 0) {
         isOnLadder = FALSE;
     }
-    Vec3 trailPosition = *vfunc_08();
+    Vec3 trailPosition = *GetPosition();
     if (mState == 41 || mState == 47) {
         if (trailPosition.y > 0) {
             trailPosition.z = trailPosition.z - trailPosition.y;

@@ -65,7 +65,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             break;
         case 1:
             AdvanceMove(velocity, speed);
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
                 mStep = 2;
@@ -103,7 +103,7 @@ void Pokemon::UpdateHealState(Vec3 *velocity) {
             }
             break;
         case 12: {
-            Vec3 *position = vfunc_08();
+            Vec3 *position = GetPosition();
             effectPosition.x = position->x;
             effectPosition.y = position->y;
             effectPosition.z = position->z;
@@ -243,7 +243,7 @@ void Pokemon::UpdateHpToLineTypeState(Vec3 *velocity) {
         }
         case 1:
             AdvanceMove(velocity, speed);
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
                 mStep = 2;
@@ -353,7 +353,7 @@ void Pokemon::UpdateHoldOthersState(Vec3 *velocity) {
         }
         case 1:
             AdvanceMove(velocity, speed);
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
                 mStep = 2;
@@ -474,8 +474,8 @@ void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {
         case 1:
             mVelocityY = mVelocityY - 0x199;
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_08()->y <= 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y <= 0) {
+                velocity->y = -GetPosition()->y;
                 if (mStateCounter == 0) {
                     mHopHitIgnoreTimer = 60;
                     SetAnimation(0);
@@ -527,8 +527,8 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
             mVelocityY = mVelocityY - 0x190;
             AddHeadingStep(velocity, speed, mHeading);
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 mStep = 100;
             } else if ((mUpdateFrames & 7) == 0) {
                 SpawnSizedEffectfb();
@@ -537,7 +537,7 @@ void Pokemon::UpdateHopBackState(Vec3 *velocity) {
         case 10:
             AddHeadingStep(velocity, speed, mHeading);
             if (mStateTimer == 0) {
-                velocity->y = -vfunc_08()->y;
+                velocity->y = -GetPosition()->y;
                 mStep = 100;
             } else if ((mUpdateFrames & 7) == 0) {
                 SpawnSizedEffectfb();
@@ -571,8 +571,8 @@ void Pokemon::UpdateState59(Vec3 *velocity) {
             velocity->y = mVelocityY;
             velocity->x = mHitVelocity.x;
             velocity->z = mHitVelocity.z;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 SetMoveAnimation();
                 mAnim.mStepsPerCall = 2;
                 mStateCounter = mStateValue;
@@ -610,7 +610,7 @@ void Pokemon::UpdateState60(Vec3 *velocity) {
         case 0:
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
-            velocity->y = -vfunc_08()->y;
+            velocity->y = -GetPosition()->y;
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
             mStateTimer = 0;
@@ -654,7 +654,7 @@ void Pokemon::UpdateState61(Vec3 *velocity) {
         case 0:
             ClearCaptureBlockedFlag();
             SetMoveAnimation();
-            velocity->y = -vfunc_08()->y;
+            velocity->y = -GetPosition()->y;
             mAnim.mStepsPerCall = 2;
             mStateCounter = mStateValue;
             mStateTimer = 0;

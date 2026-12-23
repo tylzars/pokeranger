@@ -1136,7 +1136,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
     found:
         if (map != 0) {
             if (character != 0) {
-                v = *character->vfunc_08();
+                v = *character->GetPosition();
             } else {
                 t.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
                 t.y = 0;
@@ -1146,7 +1146,7 @@ BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Character *char
                 v.y = v1.mUnk_00[1];
                 v.z = v1.mUnk_00[2];
             }
-            playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->vfunc_08();
+            playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
             e = v;
             CopyWordsToVec(&u, playerPos);
             SubtractFromVec(&e, u);
@@ -2195,8 +2195,8 @@ void TurnPlayerTo(s32 playerIndex, Character *character) {
     Vec3 s;
     Vec3 t;
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->vfunc_08();
-    t = *character->vfunc_08();
+    s = *playerCharacter->GetPosition();
+    t = *character->GetPosition();
     SubtractFromVec(&t, s);
     if (IsZeroVec(&t) == 0) {
         NormalizeVec(&t);
@@ -2209,7 +2209,7 @@ void RunPlayerTo(s32 playerIndex, Vec3 *pos) {
     Vec3 s;
     Vec3 t;
     Player *playerCharacter = GetPlayerCharacter(&gGameData->mParties[playerIndex]);
-    s = *playerCharacter->vfunc_08();
+    s = *playerCharacter->GetPosition();
     t = *pos;
     SubtractFromVec(&t, s);
     if (IsZeroVec(&t) == 0) {
@@ -2244,7 +2244,7 @@ void WalkPlayerForward(s32 playerIndex) {
     if (v.x != 0 || v.z != 0) {
         ResizeVec(&v, 0x4000);
     }
-    t = *playerCharacter->vfunc_08();
+    t = *playerCharacter->GetPosition();
     AddToVec(&v, t);
     SetWalkControl(gCharacterMgr, playerCharacter, &v);
 }
@@ -2472,7 +2472,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    v = *memberCharacter->vfunc_08();
+                    v = *memberCharacter->GetPosition();
                     if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
                         ReturnRecalledMember(GetPartyMember(&gGameData->mParties[playerIndex], memberIndex), &v);
@@ -2489,7 +2489,7 @@ s32 ModeField::PlacePartyOnMap(s32 playerIndex, MapRecord *c, Map *map, s32 e, s
             for (memberIndex = 0; memberIndex < memberCount; memberIndex++) {
                 memberCharacter = GetMemberCharacter(&gGameData->mParties[playerIndex], memberIndex);
                 if (memberCharacter != 0) {
-                    v = *memberCharacter->vfunc_08();
+                    v = *memberCharacter->GetPosition();
                     if (memberCharacter->GetCharacterKind() == 1 || memberCharacter->GetCharacterKind() == 2) {
                         v.y += (memberIndex * 40 + 92) << 9;
                         memberCharacter->SetPosition(&v);
@@ -2739,7 +2739,7 @@ BOOL ModeField::PickLineupPokemon(s32 playerIndex, Pokemon *character) {
             return FALSE;
         }
         if (player->mState == 71) {
-            if (func_020a6954(player->mTrial, character) != 0) {
+            if (PickTrialPokemon(player->mTrial, character) != 0) {
                 return TRUE;
             }
             return FALSE;
@@ -2847,7 +2847,7 @@ void ModeField::func_v80(s32 playerIndex) {
         if (player->mState == 16) {
             player->mCaptureMap->RequestLineupToggle();
         } else if (player->mState == 71) {
-            func_020a693c(player->mTrial);
+            RequestTrialLineupToggle(player->mTrial);
         }
     }
 }
@@ -4407,7 +4407,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 {
                     Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0) {
-                        Vec3 *v = p->vfunc_08();
+                        Vec3 *v = p->GetPosition();
                         StopPartyRide(a->mPlayerIndex, *v, 1, 0);
                     }
                 }
@@ -4470,7 +4470,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mModeField->SetFreezeFlag8(1, 1);
                     p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
                     if (p != 0) {
-                        Vec3 v1 = *p->vfunc_08();
+                        Vec3 v1 = *p->GetPosition();
                         Vec3 v2 = p->func_02002434();
                         func_ov002_021001a4_inline18(
                             SpawnEffect(a->mMap->GetEffectMgr(), 119, p, &v1, 0, &v2, 0xffff, 0, 0, 6));
@@ -4489,7 +4489,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         for (i = 0; i < h; i++) {
                             Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_08();
+                                p->GetPosition();
                                 if (p->GetCharacterKind() == 1) {
                                     p->TryEnterState(56);
                                 }
@@ -4500,7 +4500,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         for (i = 0; i < h; i++) {
                             Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_08();
+                                p->GetPosition();
                                 if (p->GetCharacterKind() == 1) {
                                     p->TryEnterState(59);
                                 }
@@ -4531,7 +4531,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         for (i = 0; i < h; i++) {
                             Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_08();
+                                p->GetPosition();
                                 p->GetCharacterKind();
                             }
                         }
@@ -4539,7 +4539,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                         for (i = 0; i < h; i++) {
                             Player *p = GetMemberCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex), i);
                             if (p != 0) {
-                                p->vfunc_08();
+                                p->GetPosition();
                                 if (p->GetCharacterKind() == 1) {
                                     p->TryEnterState(62);
                                 }
@@ -5150,7 +5150,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     if (q != 0) {
                         if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0 &&
                             GetPartyRideKind(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex)) != 3) {
-                            Vec3 *v = q->vfunc_08();
+                            Vec3 *v = q->GetPosition();
                             StopPartyRide(a->mPlayerIndex, *v, 0, 0);
                         }
                         q->TryEnterState(1);
@@ -5231,13 +5231,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 Pokemon *p = FindRidePokemon(a->mMap);
                 StartPartyRide(a->mPlayerIndex, p);
                 if (func_ov002_021001a4_inline12(a->mMap) == 45) {
-                    RunPlayerInCurve(a->mPlayerIndex, p->vfunc_08());
+                    RunPlayerInCurve(a->mPlayerIndex, p->GetPosition());
                     a->mStep = 100;
                 } else if (a->mMapExitKind == 2) {
-                    RunPlayerToOffsetX(a->mPlayerIndex, p->vfunc_08());
+                    RunPlayerToOffsetX(a->mPlayerIndex, p->GetPosition());
                     a->mStep = 90;
                 } else if (a->mMapExitKind == 4) {
-                    RunPlayerToOffsetZ(a->mPlayerIndex, p->vfunc_08());
+                    RunPlayerToOffsetZ(a->mPlayerIndex, p->GetPosition());
                     a->mStep = 90;
                 }
                 GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex))->mDisabled = 1;
@@ -5484,8 +5484,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mEntryScriptId = 0;
                     gModeMgr->StartScriptThread(a->mPlayerIndex, r, 0);
                     q = 1;
-                } else if (func_0201af48(gMissionData, func_ov002_021001a4_inline12(a->mMap), a->mNextRecordIndex,
-                                         &r) != 0 &&
+                } else if (FindMapArrivalScript(gMissionData, func_ov002_021001a4_inline12(a->mMap),
+                                                a->mNextRecordIndex, &r) != 0 &&
                            r != 0) {
                     gModeMgr->StartScriptThread(a->mPlayerIndex, r, 0);
                     q = 1;
@@ -6012,7 +6012,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             Player *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mPlayerIndex));
             Character *q;
             if (GetPartyRideKind(GetPartyAt(GetParties(GetGameData()), a->mPlayerIndex)) != 0) {
-                Vec3 *v = p->vfunc_08();
+                Vec3 *v = p->GetPosition();
                 StopPartyRide(a->mPlayerIndex, *v, 1, 0);
             }
             p->HoldInState12();
@@ -6944,7 +6944,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     p->StartPose(0);
                     a->mPrevHeading = p->GetHeading();
                     SetTurnControl(gCharacterMgr, p, 0x3244, 0x3244);
-                    Vec3 v = *p->vfunc_08();
+                    Vec3 v = *p->GetPosition();
                     MapObjectSpawnParams k;
                     v.y += 0x3000;
                     v.z += 0x200;
@@ -7981,7 +7981,7 @@ void FieldPlayer::ApplyCaptureResult() {
                             newMember.mPokemonFlags = 0;
                             newMember.mSpawnMapId = mMap->mMapId;
                             if (character != 0) {
-                                newMember.mPosition.mVec = *character->vfunc_08();
+                                newMember.mPosition.mVec = *character->GetPosition();
                                 newMember.mHeading = ((Pokemon *) character)->mHeading;
                                 newMember.mSpawnId =
                                     (mMap->mSpawnMgr != 0) ? (FindSpawnId(mMap->mSpawnMgr, character)) : (-1);
@@ -8171,7 +8171,7 @@ Map *FieldPlayer::CreateCaptureMap() {
                 mapParams.mSpawns[i].mSpecies = character->GetSpeciesId();
                 mapParams.mSpawns[i].mPokemonFlags = character->mPokemonFlags;
                 character->func_02002410();
-                CopyOffsetVec(&offset, character->vfunc_08());
+                CopyOffsetVec(&offset, character->GetPosition());
                 SubtractVec(&offset, k);
             } else {
                 mapParams.mSpawns[i].mSpecies = shiftedThis->mCaptureOwner.mPokemon.mEntries[0].mSpecies;
@@ -8275,7 +8275,7 @@ BOOL FieldPlayer::RequestMapChangeByEntry(s32 mapId, s32 recordIndex) {
     if (mNextMapId == 0) {
         u8 waitsScript;
         u32 scriptId;
-        if (func_0201ae9c(gMissionData, mapId, recordIndex, &scriptId, &waitsScript)) {
+        if (FindMapExitScript(gMissionData, mapId, recordIndex, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
@@ -8305,7 +8305,7 @@ BOOL FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 
         u32 scriptId;
         enum Unk020fe9e4B { Unk020fe9e4B_0 };
         Unk020fe9e4B currentMapId = (Unk020fe9e4B) mUnk_1cC->mMapId;
-        if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
+        if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
@@ -8349,7 +8349,7 @@ BOOL FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Character *character,
         u32 scriptId;
         enum Unk020fe8b8D { Unk020fe8b8D_0 };
         Unk020fe8b8D currentMapId = (Unk020fe8b8D) mUnk_1cC->mMapId;
-        if (func_0201ae9c(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
+        if (FindMapExitScript(gMissionData, currentMapId, 0, &scriptId, &waitsScript)) {
             if (scriptId != 0) {
                 if (waitsScript != 0) {
                     gModeMgr->StartScriptThread(mPlayerIndex, scriptId, 0);
@@ -8687,7 +8687,7 @@ void MapSnatch::NopTintEffectPokemon() {
     Pokemon *character = GetPokemonList()->mFirst;
     while (character != 0) {
         if (character->GetMemberIndex() == 255) {
-            character->vfunc_08();
+            character->GetPosition();
         }
         character = character->mNext;
     }
@@ -8697,7 +8697,7 @@ void MapSnatch::NopWaveEffectPokemon() {
     Pokemon *character = GetPokemonList()->mFirst;
     while (character != 0) {
         if (character->GetMemberIndex() == 255) {
-            character->vfunc_08();
+            character->GetPosition();
         }
         character = character->mNext;
     }
@@ -8773,7 +8773,7 @@ BOOL FieldPlayer::UpdateSoloAction() {
         }
     } else if (actionCode == 30) {
         if (mStep == 60) {
-            Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->vfunc_08();
+            Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[mPlayerIndex])->GetPosition();
             Unk0206a318C effect;
             SetEffectHandle(&effect, SpawnEffect(&mUnk_1cC->mEffectMgr, 0x10c, 0, &playerPos, 0, 0, 0xffff, 0, 0, 6));
         } else if (mStep == 90) {
@@ -8821,21 +8821,21 @@ void MoveCharacterNear(void *unused, Character *character, Character *anchor) {
     MapColl probe;
     s32 stepCount;
     s32 i;
-    offset = *character->vfunc_08();
-    anchorPos = *anchor->vfunc_08();
+    offset = *character->GetPosition();
+    anchorPos = *anchor->GetPosition();
     SubtractFromVec(&offset, anchorPos);
     if (GetVecLengthXZ(&offset) < 0x4000) {
-        destination = *character->vfunc_08();
+        destination = *character->GetPosition();
     } else {
         ResizeVec(&offset, 0x4000);
-        anchorPos2 = *anchor->vfunc_08();
+        anchorPos2 = *anchor->GetPosition();
         AddToVec(&offset, anchorPos2);
         destination = offset;
-        startPos = *character->vfunc_08();
+        startPos = *character->GetPosition();
         SubtractFromVec(&offset, startPos);
         stepCount = GetVecLengthXZ(&offset) / 0x2000 + 1;
         DivideVec(&offset, stepCount << 12);
-        sweepStart = *character->vfunc_08();
+        sweepStart = *character->GetPosition();
         sweepEnd = sweepStart;
         AddToVec(&sweepEnd, offset);
         probe = *character;
@@ -8860,7 +8860,7 @@ void MoveCharacterTo(void *unused, Character *character, Character *anchor) {
     CharacterMgr *characterMgr;
     character->mDisabled = 1;
     characterMgr = gCharacterMgr;
-    SetRunControl(characterMgr, character, anchor->vfunc_08());
+    SetRunControl(characterMgr, character, anchor->GetPosition());
 }
 
 // Position of the map record closest below the given one.
@@ -9422,7 +9422,7 @@ void FieldPlayer::UpdateHelpers() {
             memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
             for (i = 0; i < memberCount; i++) {
                 character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], i);
-                Vec3 memberPos = *character->vfunc_08();
+                Vec3 memberPos = *character->GetPosition();
                 memberPos.x = mJumpEndPos.x;
                 memberPos.z = mJumpEndPos.z;
                 character->SetPosition(&memberPos);
@@ -9461,7 +9461,7 @@ void FieldPlayer::UpdateHelpers() {
                     x = 0;
                 }
                 if (character != x) {
-                    Vec3 memberPos = *character->vfunc_08();
+                    Vec3 memberPos = *character->GetPosition();
                     memberPos.x = mJumpEndPos.x;
                     memberPos.z = mJumpEndPos.z;
                     character->SetPosition(&memberPos);
@@ -9793,7 +9793,7 @@ void FieldPlayer::AddLeavingMember(u32 memberIndex) {
             }
         }
         if (f != 0) {
-            StopPartyRide(mPlayerIndex, *GetPlayerCharacter(party)->vfunc_08(), 1, 1);
+            StopPartyRide(mPlayerIndex, *GetPlayerCharacter(party)->GetPosition(), 1, 1);
         } else {
             TryRemoveMember(memberIndex, 0);
             if (IsCharacterHandleValid(slot) != 0) {
@@ -9863,7 +9863,7 @@ BOOL FieldPlayer::PickRandomMember(s32 *removedIndex, s32 c) {
                     }
                     if (f != 0) {
                         parties = gGameData->mParties;
-                        StopPartyRide(mPlayerIndex, *GetPlayerCharacter(&parties[mPlayerIndex])->vfunc_08(), 1, 0);
+                        StopPartyRide(mPlayerIndex, *GetPlayerCharacter(&parties[mPlayerIndex])->GetPosition(), 1, 0);
                     } else if (IsAllowedCharacter(memberCharacter) != 0) {
                         if (GetRemovalPlayerParty(mPlayerIndex)->mMembers[i].mRecalled != 0) {
                             ReturnRecalledMember(&GetRemovalPlayerParty(mPlayerIndex)->mMembers[i],
@@ -10014,7 +10014,7 @@ Character *FieldPlayer::FindActionObject(s32 actionKind, s32 actionParam) {
             Vec3 offset;
             s32 x;
             s32 z;
-            offset = *object->vfunc_08();
+            offset = *object->GetPosition();
             SubtractFromVec(&offset, Unk020fbf24A(originX, originY, originZ));
             x = offset.x;
             if (x < 0) {
@@ -10390,7 +10390,7 @@ void CharacterJump::Start(Character *character, Vec3 *endPos, s16 jumpIndex) {
     mDone = 0;
     mJumpIndex = jumpIndex;
     mJumpFrames = -(jumpIndex * 10);
-    position = character->vfunc_08();
+    position = character->GetPosition();
     mStartPos.x = position->x;
     mStartPos.y = position->y;
     mStartPos.z = position->z;

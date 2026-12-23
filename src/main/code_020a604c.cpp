@@ -102,7 +102,7 @@ BOOL ApplyTrialConditions(Trial *trial) {
     return FALSE;
 }
 
-static inline BOOL func_020a6084_inline(CompressibleFile *compressibleFile) {
+static inline BOOL IsStreamSoundFileOpen(CompressibleFile *compressibleFile) {
     return (compressibleFile->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
@@ -238,11 +238,11 @@ s32 GetTrialTime(Trial *trial) {
     return 0;
 }
 
-s32 func_020a6954(Trial *trial, Pokemon *b) {
-    return trial->mMap->PickPokemon(b);
+s32 PickTrialPokemon(Trial *trial, Pokemon *pokemon) {
+    return trial->mMap->PickPokemon(pokemon);
 }
 
-void func_020a693c(Trial *trial) {
+void RequestTrialLineupToggle(Trial *trial) {
     trial->mMap->RequestLineupToggle();
 }
 
@@ -492,7 +492,7 @@ void DrawTrialArrow(Trial *trial) {
         MapCamera *camera = gMapMgr->mMainCamera;
         if (camera != NULL) {
             if (camera->SetupMapView(trial->mMap) != 0) {
-                Vec3 *position = trial->mArrow.vfunc_08();
+                Vec3 *position = trial->mArrow.GetPosition();
                 DrawOrAddZSort(trial->mArrow, position->z, 3);
                 camera->ReleaseMapView();
             }
@@ -611,7 +611,7 @@ StreamSound *InitStreamSound(StreamSound *stream) {
     stream->mVolume = 0x7f;
     stream->mSoundHeap = 0;
     InitStreamHeap(stream);
-    if (func_020a6084_inline(&file) != 0) {
+    if (IsStreamSoundFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
     return stream;

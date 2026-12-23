@@ -13,7 +13,7 @@
 #pragma push
 #pragma thumb off
 
-s32 func_02000ec0();
+s32 GetCommonDataWord();
 
 namespace HSN {
 
@@ -73,10 +73,10 @@ public:
     virtual s32 GetSize() {
         return mSize;
     }
-    virtual s32 func_v11() {
+    virtual s32 CountBlocks() {
         return CountTwoEndBlocks(&mTwoEndHeap);
     }
-    virtual s32 func_v12() {
+    virtual s32 GetFreeSize() {
         return GetTwoEndFreeSize(&mTwoEndHeap, mAlignment);
     }
     virtual u32 *AllocBytes(s32 size) {
@@ -85,7 +85,7 @@ public:
     virtual void FreeBytes(u32 *block) {
         FreeTwoEndBlock(&mTwoEndHeap, block);
     }
-    virtual void func_v15() {
+    virtual void WalkBlocks() {
         WalkTwoEndHeap(&mTwoEndHeap);
     }
 

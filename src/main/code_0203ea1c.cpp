@@ -81,7 +81,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (mFlying != 0) {
                 break;
             }
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 break;
             }
             time12 = GetHitTime(12);
@@ -115,7 +115,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (mFlying != 0) {
                 break;
             }
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 break;
             }
             time3 = GetHitTime(3);
@@ -258,7 +258,7 @@ void Pokemon::ApplyHit(u32 flags, HitArea *source) {
             if (mFlying != 0) {
                 break;
             }
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 break;
             }
             time13 = GetHitTime(13);

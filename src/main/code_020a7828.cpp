@@ -317,8 +317,8 @@ void SetupTrialMap(Trial *trial) {
         trial->mCharacters[k].mLeaving = FALSE;
         if (trial->mCharacters[k].mPinned != 0) {
             SetWaitControl(gCharacterMgr, character);
-            trial->mCharacters[k].mPinX = character->vfunc_08()->x;
-            trial->mCharacters[k].mPinZ = character->vfunc_08()->z;
+            trial->mCharacters[k].mPinX = character->GetPosition()->x;
+            trial->mCharacters[k].mPinZ = character->GetPosition()->z;
         }
         j++;
         character = character->mNext;

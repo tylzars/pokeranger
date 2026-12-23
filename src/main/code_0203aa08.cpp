@@ -95,7 +95,7 @@ void Pokemon::StartOthersCaptureReaction() {
         mCaptureFrames = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mCharacterFlags & 0x10) != 0) {
-                source = vfunc_08();
+                source = GetPosition();
                 position.x = source->x;
                 position.y = source->y;
                 position.z = source->z;
@@ -236,7 +236,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     mAttackStrength = mRecord->mAttackParams->mAttackStrength;
                     mHeading = angle;
                     SetFacing(GetPokemonHeadingQuadrant(angle));
-                    func_020426a4();
+                    SpawnOverheadEffect();
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
@@ -294,7 +294,7 @@ BOOL Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     if (distance > reach) {
                         reach = distance;
                     }
-                    source = vfunc_08();
+                    source = GetPosition();
                     point.x = source->x;
                     point.y = source->y;
                     point.z = source->z;
@@ -337,7 +337,7 @@ BOOL Pokemon::TryKind0Reaction(int turnToPlayer) {
         groundOrDistance = GetPlayerDistance();
         homeOrNear = 1;
         if (mIgnoresHomeArea == 0) {
-            source = vfunc_08();
+            source = GetPosition();
             position.x = source->x;
             position.y = source->y;
             position.z = source->z;
@@ -425,7 +425,7 @@ BOOL Pokemon::TryUrgentSightAction() {
             }
             break;
         case 33:
-            if (vfunc_08()->y == 0) {
+            if (GetPosition()->y == 0) {
                 if (mState != 25 && mState != 29) {
                     if (mNoActionTimer == 0) {
                         SetState(29);
@@ -567,7 +567,7 @@ BOOL Pokemon::TryHoldOrEnterRest() {
             break;
         default:
             state = GetRestState();
-            if (state == 5 || vfunc_08()->y == 0) {
+            if (state == 5 || GetPosition()->y == 0) {
                 SetState((u16) state);
                 return TRUE;
             }

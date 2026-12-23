@@ -12,7 +12,7 @@ void Pokemon::SpawnCondition2Effect() {
     Unk0206a318C smallHandle;
     Unk0206a318C middleHandle;
     SetVec(&offset, 0, 0, 8);
-    position = *vfunc_08();
+    position = *GetPosition();
     if (IsLargeSize() != 0) {
         SpawnPlainEffect(&largeHandle, this, 0x138, &position, 0, &offset, 0xffff);
     } else if (IsSmallSize() != 0) {

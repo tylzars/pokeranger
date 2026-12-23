@@ -85,7 +85,7 @@ struct ScriptThread {
     s32 ScriptExecObtainedItems(s32 b);
     s32 ScriptProcessCharacter(s32 b);
     s32 ScriptPushMidpoint(s32 b);
-    s32 func_0209e674(s32 b);
+    s32 ScriptExecMisc(s32 b);
     s32 ScriptExecPlayer(s32 b);
     s32 ScriptResetCameraToPlayer(s32 b);
     s32 ScriptExecSound(s32 b);
@@ -192,7 +192,7 @@ struct ScriptThread {
     s32 ScriptWaitMainScreenFade(s32 b);
     s32 ScriptFadeInMainScreenByParam(s32 b);
     s32 ScriptWaitScreenShake(s32 b);
-    s32 func_0209dfa0(s32 b);
+    s32 ScriptExecMission(s32 b);
     s32 NopScriptCommand56(s32 b);
     s32 ScriptWalkCharacterToPlayer(s32 b);
     s32 ScriptKeepPlayerTurnedToCharacter(s32 b);

@@ -3328,7 +3328,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
                         mClock = 0x14996ff;
                     }
                     if (d2 > 1) {
-                        mTimeBonusMgr->SpawnTimeBonus(r2->vfunc_08(), d2);
+                        mTimeBonusMgr->SpawnTimeBonus(r2->GetPosition(), d2);
                         j2 = j2 * d2;
                     }
                     if (j2 > 0) {

@@ -35,7 +35,7 @@ s32 Player::TryEnterState(s32 state) {
             break;
         case 41:
         case 42: {
-            Vec3 position = *vfunc_08();
+            Vec3 position = *GetPosition();
             SetupJumpDown();
             if (state == 41) {
                 EnterState41();
@@ -55,7 +55,7 @@ s32 Player::TryEnterState(s32 state) {
         case 43:
         case 44:
         case 45: {
-            Vec3 position = *vfunc_08();
+            Vec3 position = *GetPosition();
             SetupFall();
             SetCharacterHeading(this, 0x3244);
             if (state == 43) {
@@ -148,7 +148,7 @@ s32 Player::TryEnterState(s32 state) {
             accepted = TRUE;
             break;
         case 60:
-            EnterState60(this, vfunc_08(), 0, 0, 0);
+            EnterState60(this, GetPosition(), 0, 0, 0);
             accepted = TRUE;
             break;
         case 59:

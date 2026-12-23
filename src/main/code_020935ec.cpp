@@ -137,7 +137,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
     s32 j;
     s32 z;
     if (yakumono->mListEntry != 0 && yakumono->mListEntry->mExtraKind != 4 && yakumono->mListEntry->mExtraKind == 5) {
-        Vec3 start = *yakumono->vfunc_08();
+        Vec3 start = *yakumono->GetPosition();
         yakumono->mSegmentChain = new SegmentChain((Pokemon *) yakumono, 119);
         if (yakumono->mSegmentChain->mData != 0) {
             yakumono->mSegmentChain->mFlags |= 1;
@@ -172,7 +172,7 @@ void InitYakumonoSegmentChain(Yakumono *yakumono) {
 
 static inline Map *FindYakumonoMap(Yakumono *yakumono) {
     MapMgr *mapMgr = gMapMgr;
-    Vec3 *position = yakumono->vfunc_08();
+    Vec3 *position = yakumono->GetPosition();
     s32 i;
     for (i = 0; i < 4; i++) {
         if (mapMgr->mMaps[i] != 0) {
@@ -314,7 +314,7 @@ BOOL TryStartNearbyYakumonoAction(Yakumono *yakumono) {
                 offset.x = partyPosition->x;
                 offset.y = partyPosition->y;
                 offset.z = partyPosition->z;
-                source = yakumono->vfunc_08();
+                source = yakumono->GetPosition();
                 position.x = source->x;
                 position.y = source->y;
                 position.z = source->z;
@@ -363,7 +363,7 @@ void AdvanceYakumonoExtraSpawn(Yakumono *yakumono) {
                     billboard->mScale.x = scaleVec.x;
                     billboard->mScale.y = scaleVec.y;
                     billboard->mScale.z = scaleVec.z;
-                    Vec3 position = *yakumono->vfunc_08();
+                    Vec3 position = *yakumono->GetPosition();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x7fff) - 0x3fff;
                     SetBillboardPosition(*billboard, position);
@@ -383,7 +383,7 @@ void AdvanceYakumonoExtras(Yakumono *yakumono) {
             if (billboard != 0) {
                 AdvanceBillboardAnim(billboard);
                 if (IsAnimEnding(&billboard->mAnim, billboard->Billboard::mData) != 0) {
-                    Vec3 position = *yakumono->vfunc_08();
+                    Vec3 position = *yakumono->GetPosition();
                     position.x += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     position.z += NextRandomBelow(&gMapMgr->mRandom, 0x3fff) - 0x1fff;
                     SetBillboardPosition(*billboard, position);
@@ -441,7 +441,7 @@ enum Unk020935ecA { Unk020935ecA_0 = 10000 };
 
 // Volume falls off with the screen distance from the centre
 void SetYakumonoVolumeByDistance(Yakumono *yakumono) {
-    ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mUnk_00, yakumono->vfunc_08());
+    ScreenPoint screenPoint = GetMapScreenPosition(&yakumono->MapAccess::mUnk_00, yakumono->GetPosition());
     s32 x = screenPoint.mX - 128;
     s32 y;
     if (x < 0) {

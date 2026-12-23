@@ -20,7 +20,7 @@ void Character::UpdateCollisionPosition() {
     mCollisionPos.z = mPos.z + mBodyOffsetZ;
 }
 
-void Character::func_0200465c() {
+void Character::UpdateMovement() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -61,7 +61,7 @@ void Character::DrawCharacter() {
     if ((mCharacterFlags & 0xe000) == 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 0, mAlpha, 0);
         SetBillboardColor(*this, 0x7fff);
-        DrawOrAddZSort(*this, vfunc_08()->z, 3);
+        DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 

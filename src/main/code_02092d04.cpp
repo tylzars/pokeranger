@@ -167,7 +167,7 @@ void Yakumono::func_020023b8() {
                 }
                 mCharacterFlags = mCharacterFlags | 4;
                 s.mObjectId = mReaction->mReplacementYakumonoId;
-                Vec3 *v = vfunc_08();
+                Vec3 *v = GetPosition();
                 s.mPosition.x = v->x;
                 s.mPosition.y = v->y;
                 s.mPosition.z = v->z;
@@ -215,7 +215,7 @@ void Yakumono::func_020023b8() {
                 if (!(mObjectData != 0 && mObjectData->mSpawnSlotId != -1 &&
                       GetSpawnedCharacter(spawnManager, mObjectData->mSpawnSlotId) != 0) &&
                     pokemonId != 0) {
-                    Vec3 w = *vfunc_08();
+                    Vec3 w = *GetPosition();
                     w.x = w.x + (mReaction->mSpawnOffsetX << 9);
                     w.y = w.y + (mReaction->mSpawnOffsetY << 9);
                     w.z = w.z + (mReaction->mSpawnOffsetZ << 9);
@@ -241,7 +241,7 @@ void Yakumono::func_020023b8() {
                     if (IsTriggeredByPlayer() != 0) {
                         if (mReaction->mUnk_1f != 0) {
                             ModeMgr *g = gModeMgr;
-                            CaptureRequest e = g->MakeCaptureRequest(vfunc_08(), newPokemon);
+                            CaptureRequest e = g->MakeCaptureRequest(GetPosition(), newPokemon);
                             e.mPartyIndex = mPlayerIndex;
                             if (e.mPokemonCount < 7) {
                                 e.mPokemon.mEntries[e.mPokemonCount].mSpecies = pokemonId;

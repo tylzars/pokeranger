@@ -40,7 +40,7 @@ Game::~Game() {
 s32 UpdateGameSystem(Game *system) {
     u16 input[6];
     u16 *copy;
-    gController->func_v0();
+    gController->UpdateController();
     input[2] = gController->mHeldKeys;
     input[0] = GetTouchSamplerX(&gController->mTouchSampler);
     input[1] = GetTouchSamplerY(&gController->mTouchSampler);

@@ -400,8 +400,8 @@ ScriptStepFunc gScriptCommandTable[234] = {&ScriptThread::ScriptAdd,
                                            &ScriptThread::ScriptExecCapture,
                                            &ScriptThread::ScriptSetMessagePosition,
                                            &ScriptThread::ScriptExecCharacterScript,
-                                           &ScriptThread::func_0209e674,
-                                           &ScriptThread::func_0209dfa0,
+                                           &ScriptThread::ScriptExecMisc,
+                                           &ScriptThread::ScriptExecMission,
                                            &ScriptThread::ScriptExecMap,
                                            &ScriptThread::ScriptExecPlayer,
                                            &ScriptThread::ScriptSpawnItem,
@@ -501,7 +501,7 @@ s32 GetScriptPlayStat(s32 stat) {
 }
 
 // The three kind tests cannot all hold for one value
-void func_020a5320(s32 party, s32 enable) {
+void SetPartyMembersFlag(s32 party, s32 enable) {
     s32 memberCount = gGameData->mParties[party].mMemberCount;
     s32 i;
     for (i = 0; i < memberCount; i++) {
@@ -1259,7 +1259,7 @@ s32 ScriptThread::ScriptWalkTowardHeading(s32) {
             angle = -angle;
         }
         offset.z = -gSinCosTable[(((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 position = *character->vfunc_08();
+        Vec3 position = *character->GetPosition();
         position.x = position.x + MUL_FIXED12_ROUNDED(offset.x, 0x2000);
         position.z = position.z + MUL_FIXED12_ROUNDED(offset.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &position);
@@ -1307,7 +1307,7 @@ s32 ScriptThread::ScriptWalkCharacterBack(s32) {
             heading = -heading;
         }
         direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 goal = *character->vfunc_08();
+        Vec3 goal = *character->GetPosition();
         goal.x = goal.x + MUL_FIXED12_ROUNDED(direction.x, 0x2000);
         goal.z = goal.z + MUL_FIXED12_ROUNDED(direction.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &goal);
@@ -1334,7 +1334,7 @@ s32 ScriptThread::ScriptWalkCharacterAhead(s32) {
             heading = -heading;
         }
         direction.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 goal = *character->vfunc_08();
+        Vec3 goal = *character->GetPosition();
         goal.x = goal.x + MUL_FIXED12_ROUNDED(direction.x, 0x2000);
         goal.z = goal.z + MUL_FIXED12_ROUNDED(direction.z, 0x2000);
         SetWalkControl(gCharacterMgr, character, &goal);
@@ -1403,7 +1403,7 @@ s32 ScriptThread::ScriptIsCharacterOnScreen(s32) {
     Character *character = FindCharacter(gCharacterMgr, characterId);
     if (character != 0 && (character->mCharacterFlags & 0xe000) == 0) {
         Map *map = character->mUnk_00;
-        Vec3 *position = character->vfunc_08();
+        Vec3 *position = character->GetPosition();
         SetFlagIfOnScreen(MakeScreenPixel((Unk020a3c78B) (((position->z - map->mLookAtInMap.z - map->mOrigin.z) >> 9) -
                                                           ((position->y - map->mLookAtInMap.y - map->mOrigin.y) >> 9)),
                                           ((position->x - map->mLookAtInMap.x - map->mOrigin.x) >> 9)),
@@ -1435,7 +1435,7 @@ s32 ScriptThread::ScriptSetCharacterEffect(s32) {
                     SetEffectHandle(&pointEffect,
                                     SpawnEffect(effects, effectId, character, NULL, NULL, &point, duration, 0, 0, 6));
                 } else {
-                    Vec3 position = *character->vfunc_08();
+                    Vec3 position = *character->GetPosition();
                     Vec3 offset = character->func_02002434();
                     Unk0206a318C positionEffect;
                     SetEffectHandle(&positionEffect, SpawnEffect(effects, effectId, character, &position, NULL, &offset,
@@ -1533,8 +1533,8 @@ s32 ScriptThread::ScriptWaitCharactersNear(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *other = FindCharacter(gCharacterMgr, otherIndex);
     if (character != NULL && other != NULL) {
-        Vec3 position = *character->vfunc_08();
-        Vec3 otherPosition = *other->vfunc_08();
+        Vec3 position = *character->GetPosition();
+        Vec3 otherPosition = *other->GetPosition();
         if (VEC_Distance(&position, &otherPosition) >> 9 <= limit) {
             return 3;
         } else {
@@ -1551,8 +1551,8 @@ s32 ScriptThread::ScriptWaitCharactersApart(s32) {
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     Character *other = FindCharacter(gCharacterMgr, otherIndex);
     if (character != NULL && other != NULL) {
-        Vec3 position = *character->vfunc_08();
-        Vec3 otherPosition = *other->vfunc_08();
+        Vec3 position = *character->GetPosition();
+        Vec3 otherPosition = *other->GetPosition();
         if (VEC_Distance(&position, &otherPosition) >> 9 >= limit) {
             return 3;
         } else {
@@ -1706,12 +1706,12 @@ s32 ScriptThread::ScriptSetPlayerHeadingToNpc(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 *source = player->vfunc_08();
+        Vec3 *source = player->GetPosition();
         Vec3 playerPosition;
         playerPosition.x = source->x;
         playerPosition.y = source->y;
         playerPosition.z = source->z;
-        source = npc->vfunc_08();
+        source = npc->GetPosition();
         Vec3 npcPosition;
         npcPosition.x = source->x;
         npcPosition.y = source->y;
@@ -1750,7 +1750,7 @@ s32 ScriptThread::ScriptWalkPlayerInDirection(s32) {
             heading = -heading;
         }
         forward.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.x = point.x + MUL_FIXED12_ROUNDED(forward.x, 0x2000);
         point.z = point.z + MUL_FIXED12_ROUNDED(forward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
@@ -1776,7 +1776,7 @@ s32 ScriptThread::ScriptWalkPlayerBack(s32) {
             heading = -heading;
         }
         backward.z = -gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.x = point.x + MUL_FIXED12_ROUNDED(backward.x, 0x2000);
         point.z = point.z + MUL_FIXED12_ROUNDED(backward.z, 0x2000);
         SetWalkControl(gCharacterMgr, player, &point);
@@ -2038,7 +2038,7 @@ s32 ScriptThread::ScriptCameraToPlayer(s32) {
     s32 frameCount = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (player != NULL) {
-        Vec3 position = *player->vfunc_08();
+        Vec3 position = *player->GetPosition();
         gModeMgr->GetCamera(mPartyIndex)->LookAtPoint(&position, frameCount);
     }
     return 3;
@@ -2050,7 +2050,7 @@ s32 ScriptThread::ScriptCameraToNpc(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (npc != NULL) {
-        Vec3 position = *npc->vfunc_08();
+        Vec3 position = *npc->GetPosition();
         gModeMgr->GetCamera(mPartyIndex)->LookAtPoint(&position, frameCount);
     }
     return 3;
@@ -2105,8 +2105,8 @@ s32 ScriptThread::ScriptPlaceNpcsBelowPlayer(s32) {
     CharacterMgr *secondMgr = gCharacterMgr;
     Character *second = FindCharacter(secondMgr, FindKind2Character(secondMgr, secondId));
     if (player != NULL && first != NULL && second != NULL) {
-        Vec3 firstPoint = *player->vfunc_08();
-        Vec3 secondPoint = *player->vfunc_08();
+        Vec3 firstPoint = *player->GetPosition();
+        Vec3 secondPoint = *player->GetPosition();
         firstPoint.x = firstPoint.x - 0x4000;
         firstPoint.z = firstPoint.z + 0x10000;
         secondPoint.x = secondPoint.x + 0x2000;
@@ -2126,8 +2126,8 @@ s32 ScriptThread::ScriptWalkNpcsBelowPlayer(s32) {
     CharacterMgr *secondMgr = gCharacterMgr;
     Character *second = FindCharacter(secondMgr, FindKind2Character(secondMgr, secondId));
     if (player != NULL && first != NULL && second != NULL) {
-        Vec3 firstPoint = *player->vfunc_08();
-        Vec3 secondPoint = *player->vfunc_08();
+        Vec3 firstPoint = *player->GetPosition();
+        Vec3 secondPoint = *player->GetPosition();
         firstPoint.x = firstPoint.x - 0x4000;
         firstPoint.z = firstPoint.z + 0x6000;
         secondPoint.x = secondPoint.x + 0x2000;
@@ -2148,7 +2148,7 @@ s32 ScriptThread::ScriptPlaceNpcBelowPlayer(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.z = point.z + 0x10000;
         npc->SetPosition(&point);
     }
@@ -2161,7 +2161,7 @@ s32 ScriptThread::ScriptWalkNpcBelowPlayer(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.z = point.z + 0x6000;
         point.y = 0;
         SetWalkControl(gCharacterMgr, npc, &point);
@@ -2176,7 +2176,7 @@ s32 ScriptThread::ScriptPlaceNpcAboveRightOfPlayer(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.x = point.x + 0x2000;
         point.z = point.z - 0x2000;
         npc->SetPosition(&point);
@@ -2190,7 +2190,7 @@ s32 ScriptThread::ScriptPlaceNpcLeftOfPlayer(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.x = point.x - 0x10000;
         npc->SetPosition(&point);
     }
@@ -2203,7 +2203,7 @@ s32 ScriptThread::ScriptWalkNpcLeftOfPlayer(s32) {
     CharacterMgr *mgr = gCharacterMgr;
     Character *npc = FindCharacter(mgr, FindKind2Character(mgr, npcId));
     if (player != NULL && npc != NULL) {
-        Vec3 point = *player->vfunc_08();
+        Vec3 point = *player->GetPosition();
         point.x = point.x - 0x6000;
         point.y = 0;
         SetWalkControl(gCharacterMgr, npc, &point);
@@ -2227,7 +2227,7 @@ s32 ScriptThread::ScriptAddNpcMember(s32) {
 s32 ScriptThread::ScriptSpawnNpcMember(s32) {
     s32 npcId = mStack[mStackTop--];
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    Vec3 position = *player->vfunc_08();
+    Vec3 position = *player->GetPosition();
     Character *npc = FindCharacter(gCharacterMgr, SpawnKind2Character(gCharacterMgr, npcId, &position));
     npc->SetHeading(0);
     AddPlayerCharacter(&gGameData->mParties[mPartyIndex], npc, -1);
@@ -2425,7 +2425,7 @@ s32 ScriptThread::ScriptWalkCharacterToPlayer(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     Character *character = FindCharacter(gCharacterMgr, characterId);
     if (player != NULL && character != NULL) {
-        Vec3 position = *player->vfunc_08();
+        Vec3 position = *player->GetPosition();
         SetWalkControl(gCharacterMgr, character, &position);
         character->mCharacterFlags = character->mCharacterFlags | 2;
     }
@@ -2496,7 +2496,7 @@ s32 ScriptThread::ScriptSetCharacterHeadingToPoint(s32) {
     s32 pointId = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        Vec3 *positionPointer = character->vfunc_08();
+        Vec3 *positionPointer = character->GetPosition();
         Vec3 position;
         position.x = positionPointer->x;
         position.y = positionPointer->y;
@@ -2661,7 +2661,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
     Character *player = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     spawnData.mSpecies = species;
     spawnData.mPokemonFlags = 0;
-    spawnData.mPosition.mVec = *player->vfunc_08();
+    spawnData.mPosition.mVec = *player->GetPosition();
     spawnData.mSpawnMapId = 0;
     spawnData.mSpawnId = -1;
     spawnData.mUnk_2c = 0;
@@ -2817,7 +2817,7 @@ s32 ScriptThread::ScriptCameraToCharacter(s32) {
         if (isFollowing != 0) {
             camera->FollowCharacter(character, frames);
         } else {
-            Vec3 position = *character->vfunc_08();
+            Vec3 position = *character->GetPosition();
             camera->LookAtPoint(&position, frames);
         }
     }
@@ -2854,7 +2854,7 @@ s32 ScriptThread::ScriptUnfreezeWithLimitsRaised(s32) {
     gModeMgr->SetFreezeFlag4(FALSE);
     gModeMgr->SetAllPriorityLimitsRaised(TRUE);
     gModeMgr->SetHpGaugeShowNowRequested(0);
-    func_020a5320(mPartyIndex, TRUE);
+    SetPartyMembersFlag(mPartyIndex, TRUE);
     return 3;
 }
 
@@ -2882,7 +2882,7 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
     s32 offsetX = mStack[mStackTop--];
     Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
     if (character != NULL) {
-        Vec3 position = *character->vfunc_08();
+        Vec3 position = *character->GetPosition();
         if (character->mUnk_00 != NULL) {
             mStack[++mStackTop] =
                 PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY, character->mUnk_00->mMapId, mStack[74]);
@@ -3071,7 +3071,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
         case SCRIPT_POSITION_CHARACTER: {
             Character *character = FindCharacter(gCharacterMgr, targetId);
             if (character != NULL) {
-                Vec3 *position = character->vfunc_08();
+                Vec3 *position = character->GetPosition();
                 x = position->x;
                 y = position->y;
                 z = position->z;
@@ -3173,7 +3173,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 spawnData.mSpecies = character->GetCharacterId();
                 spawnData.mPokemonFlags = 0;
-                spawnData.mPosition.mVec = *character->vfunc_08();
+                spawnData.mPosition.mVec = *character->GetPosition();
                 spawnData.mSpawnMapId = character->GetSpawnMapId();
                 spawnData.mSpawnId = character->GetSpawnId();
                 spawnData.mUnk_2c = 0;
@@ -3215,8 +3215,8 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
         case 17: {
             Character *other = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL && other != NULL) {
-                fromPosition = *character->vfunc_08();
-                toPosition = *other->vfunc_08();
+                fromPosition = *character->GetPosition();
+                toPosition = *other->GetPosition();
                 s32 distance = VEC_Distance(&fromPosition, &toPosition) >> 9;
                 mStack[++mStackTop] = distance;
                 break;
@@ -3257,7 +3257,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 23:
-            position = *character->vfunc_08();
+            position = *character->GetPosition();
             position.y = mStack[mStackTop--] << 9;
             character->SetPosition(&position);
             mStack[++mStackTop] = 0;
@@ -3614,7 +3614,7 @@ s32 ScriptThread::ScriptExecCharacterScript(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_0209e674(s32 isResumed) {
+s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 v = gGameData->mParties[mPartyIndex].mMemberCount;
@@ -3933,7 +3933,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
     return 3;
 }
 
-s32 ScriptThread::func_0209dfa0(s32 isResumed) {
+s32 ScriptThread::ScriptExecMission(s32 isResumed) {
     switch (mStack[mStackTop--]) {
         case 0: {
             s32 x = mStack[mStackTop--];
@@ -4065,7 +4065,7 @@ s32 ScriptThread::func_0209dfa0(s32 isResumed) {
         }
         case 15: {
             PlayerRecord *record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex];
-            mStack[++mStackTop] = func_02018fcc(record) != 0x1000 ? 1 : 0;
+            mStack[++mStackTop] = FindFlaggedMissionByStatus(record) != 0x1000 ? 1 : 0;
             break;
         }
         case 16:
@@ -4438,7 +4438,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         }
         case 11: {
             s32 x = mStack[mStackTop--];
-            position = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->vfunc_08();
+            position = *GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->GetPosition();
             s32 y = mStack[mStackTop--];
             MissionState *moveEvent = gMissionState;
             moveEvent->mMoveEventId = x;
@@ -4492,7 +4492,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
         case 16: {
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                ((Player *) character)->StopRide(character->vfunc_08(), 0, 0);
+                ((Player *) character)->StopRide(character->GetPosition(), 0, 0);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4540,7 +4540,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
                     }
                 }
             } else {
-                func_020a5320(mPartyIndex, mStack[mStackTop--]);
+                SetPartyMembersFlag(mPartyIndex, mStack[mStackTop--]);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -5110,7 +5110,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
         Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
         request.mSpecies = mStack[mStackTop--];
         request.mPokemonFlags = 0;
-        request.mPosition = *leader->vfunc_08();
+        request.mPosition = *leader->GetPosition();
         request.mSpawnMapId = 0;
         request.mSpawnId = -1;
         request.mUnk_2c = 0;
@@ -5161,7 +5161,7 @@ s32 ScriptThread::ScriptProcessCharacter(s32) {
                 Player *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
                 request.mSpecies = character->GetCharacterId();
                 request.mPokemonFlags = 0;
-                request.mPosition = *character->vfunc_08();
+                request.mPosition = *character->GetPosition();
                 request.mSpawnMapId = character->GetSpawnMapId();
                 request.mSpawnId = character->GetSpawnId();
                 request.mUnk_2c = 0;
@@ -5225,11 +5225,11 @@ s32 ScriptThread::ScriptPushMidpoint(s32) {
     mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_00->mMapId;
     switch (command) {
         case 0: {
-            Vec3 *firstPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->vfunc_08();
+            Vec3 *firstPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->GetPosition();
             basePosition.x = firstPosition->x;
             basePosition.y = firstPosition->y;
             basePosition.z = firstPosition->z;
-            Vec3 *secondPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->vfunc_08();
+            Vec3 *secondPosition = FindCharacter(gCharacterMgr, mStack[mStackTop--])->GetPosition();
             s32 x = (secondPosition->x - basePosition.x) / 2;
             s32 z = (secondPosition->z - basePosition.z) / 2;
             mStack[++mStackTop] = PushMapPointAtPosition(gScriptMgr, basePosition, x >> 9, z >> 9, mapId, mStack[74]);

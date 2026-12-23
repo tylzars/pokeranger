@@ -116,7 +116,7 @@ void Pokemon::UpdateCirclingState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             SetAnimation(8);
-            func_020426a4();
+            SpawnOverheadEffect();
             PlaySpeciesStreamSound();
             const Vec3 &point = PickWanderPoint(this);
             mTarget.x = point.x;
@@ -270,8 +270,8 @@ void Pokemon::UpdateOutAndBackState(Vec3 *velocity) {
         case 0:
             SetAnimation(5);
             mAnim.mStepsPerCall = 2;
-            mStateValue = vfunc_08()->x;
-            mStateExtraValue = vfunc_08()->z;
+            mStateValue = GetPosition()->x;
+            mStateExtraValue = GetPosition()->z;
             mStateTimer = 180;
             mStep = 1;
             break;
@@ -315,7 +315,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
     u16 *p;
     switch (mStep) {
         case 0:
-            func_020426a4();
+            SpawnOverheadEffect();
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
             if (mAnimData10 != 0) {
                 SetAnimation(10);
@@ -353,7 +353,7 @@ void Pokemon::UpdateShakeState(Vec3 *velocity) {
             time = mStateTimer;
             if (time == 0) {
                 mStateTimer = 30;
-                func_02041e98();
+                SpawnGroundEffect();
             }
             break;
     }
@@ -366,7 +366,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
     switch (mStep) {
         case 0:
             mAttackStrength = mRecord->mAttackParams->mAttackStrength;
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 SetAnimation(13);
                 mAnim.mStepsPerCall = 2;
                 mVelocityY = GetJumpVelocity();
@@ -393,8 +393,8 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
             velocityY = &mVelocityY;
             *velocityY = *velocityY + mBaseFallAccel;
             velocity->y = *velocityY;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 StartMapShake(1);
                 PlayWazaSound(gWazaSound, 0x202b);
                 SetAnimation(5);
@@ -432,7 +432,7 @@ void Pokemon::UpdateDropShakeState(Vec3 *velocity) {
                 time = mStateTimer;
                 if (time == 0) {
                     mStateTimer = 30;
-                    func_02041e98();
+                    SpawnGroundEffect();
                 }
             }
             break;
@@ -457,7 +457,7 @@ void Pokemon::UpdatePulseKiriOnState(Vec3 *velocity) {
                 if (weather->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(weather, 1, 60);
                 }
-                position = *vfunc_08();
+                position = *GetPosition();
                 SpawnPlainEffect(&effect, this, 52, &position, 0, 0, 0xffff);
                 time = mNoActionTimer;
                 if (time < 720) {
@@ -655,14 +655,14 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
         case 0:
             ResetCaptureCount();
             FaceHeading();
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 mStep = 1;
             } else {
                 mStep = 2;
             }
             break;
         case 1:
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
                 PlayWazaSound(gWazaSound, 0x203f);
@@ -672,7 +672,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
             break;
         case 2:
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             SetAnimation(3);
             mStateTimer = mRecord->mAttackParams->mEffectDelayFrameCount;
             mStep = 3;
@@ -727,7 +727,7 @@ void Pokemon::UpdateRandomEffectState(Vec3 *velocity) {
                             break;
                     }
                 }
-                position = *vfunc_08();
+                position = *GetPosition();
                 SpawnKindFlagEffect(&effect, this, choice, &position, 0, 0xffff);
                 SetAnimation(0);
                 SetState(2);
@@ -815,7 +815,7 @@ void Pokemon::UpdateAimedEffectState(Vec3 *velocity) {
         case 0:
             SetAnimation(5);
             PlaySpeciesStreamSound();
-            func_020426a4();
+            SpawnOverheadEffect();
             direction = GetAngleVector(mHeading);
             Vec3 facingPos = GetFacingPointPosition(GetFacing());
             if (GetCharacterId() == 141) {
@@ -919,7 +919,7 @@ void Pokemon::UpdateTouchArea() {
         TPTarget::mUnk_24_w = t;
     }
     SetVec(&v, x, y, z);
-    w = *vfunc_08();
+    w = *GetPosition();
     AddToVec(&v, w);
     ScreenPoint r = GetMapScreenPosition(&this->MapAccess::mUnk_00, &v);
     TPTarget::mScreenX = r.mX;

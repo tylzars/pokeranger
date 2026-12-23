@@ -351,7 +351,7 @@ CommuCharCtrl::CommuChar::~CommuChar() {
 
 void CommuCharCtrl::CommuChar::func_ov013_02106c2c() {
     if (mUnk_2e9 != 0) {
-        Vec3 v = *vfunc_08();
+        Vec3 v = *GetPosition();
         if (v.x > mUnk_2d8) {
             v.x -= mUnk_2e0;
             if (v.x <= mUnk_2d8) {
@@ -386,7 +386,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106be8() {
     reg_G3_DIF_AMB = 0x7fffffff;
     reg_G3_SPE_EMI = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x151e00c0;
-    DrawOrAddZSort(*this, -vfunc_08()->y, 3);
+    DrawOrAddZSort(*this, -GetPosition()->y, 3);
 }
 
 void CommuCharCtrl::CommuChar::func_ov013_02106bc0(s8 a) {
@@ -396,7 +396,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106bc0(s8 a) {
 }
 
 void CommuCharCtrl::CommuChar::func_ov013_02106b24(s32 b, s32 c, s32 d) {
-    Vec3 v = *vfunc_08();
+    Vec3 v = *GetPosition();
     if (v.x >= b) {
         func_ov013_02106b00(0);
     } else {
@@ -434,7 +434,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
 BOOL CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
     if (mUnk_2ea == 1) {
         if ((GetPressedKeys(&gInputMgr->mInput) & 0x4000) != 0) {
-            Vec3 v = *vfunc_08();
+            Vec3 v = *GetPosition();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
             if (a >= v.x - 16 && a <= v.x + 16 && b >= v.y - 48 && b <= v.y) {
@@ -591,15 +591,15 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->mUnk_2ea = 1;
             break;
         case 2:
-            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
             if (b == 0) {
                 f = mUnk_04[1]->mUnk_2d8;
                 g = mUnk_04[1]->mUnk_2dc;
-                CopyCommuCharPosition(&w, mUnk_04[1]->vfunc_08());
+                CopyCommuCharPosition(&w, mUnk_04[1]->GetPosition());
             } else {
                 f = mUnk_04[0]->mUnk_2d8;
                 g = mUnk_04[0]->mUnk_2dc;
-                CopyCommuCharPosition(&w, mUnk_04[0]->vfunc_08());
+                CopyCommuCharPosition(&w, mUnk_04[0]->GetPosition());
             }
             for (i = 0; i < 10; i++) {
                 h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
@@ -634,15 +634,15 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
                 mUnk_04[b]->mUnk_2e9 = 0;
                 mUnk_04[b]->func_ov013_02106bc0(3);
             } else {
-                CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
+                CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
                 if (b == 0) {
                     j = mUnk_04[1]->mUnk_2d8;
                     k = mUnk_04[1]->mUnk_2dc;
-                    CopyCommuCharPosition(&w, mUnk_04[1]->vfunc_08());
+                    CopyCommuCharPosition(&w, mUnk_04[1]->GetPosition());
                 } else {
                     j = mUnk_04[0]->mUnk_2d8;
                     k = mUnk_04[0]->mUnk_2dc;
-                    CopyCommuCharPosition(&w, mUnk_04[0]->vfunc_08());
+                    CopyCommuCharPosition(&w, mUnk_04[0]->GetPosition());
                 }
                 for (i = 0; i < 10; i++) {
                     h = (RandomBelow(mUnk_00, 5) * 44 - 96) << 5;
@@ -665,7 +665,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(4);
             break;
         case 6:
-            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
             if (b == 0) {
                 if (v.x != -0x700) {
                     mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 64);
@@ -684,7 +684,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(5);
             break;
         case 7:
-            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
             if (b == 0) {
                 if (v.x != -0x700) {
                     mUnk_04[b]->func_ov013_02106b24(-0x700, -0x400, 32);
@@ -713,7 +713,7 @@ void UnkStruct_02106a30::func_ov013_02106340(s32 a, s32 b) {
             mUnk_04[b]->func_ov013_02106bc0(8);
             break;
         case 10:
-            CopyCommuCharPosition(&v, mUnk_04[b]->vfunc_08());
+            CopyCommuCharPosition(&v, mUnk_04[b]->GetPosition());
             if (v.x < 0) {
                 h = -0x1000;
             } else {
@@ -843,7 +843,7 @@ CommuMachineCtrl::CommuMachine::~CommuMachine() {
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105f6c() {
     if (mUnk_2c5 != 0) {
-        Vec3 v = *vfunc_08();
+        Vec3 v = *GetPosition();
         if (v.y != mUnk_2bc) {
             if (mUnk_2c0 != 0xc0) {
                 mUnk_2c0 += 16;
@@ -972,7 +972,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105b1c() {
     func_ov013_02105858();
     AdvanceBillboardAnim(this);
     if (mUnk_305 != 0) {
-        Vec3 v = *vfunc_08();
+        Vec3 v = *GetPosition();
         if (v.y != mUnk_2cc) {
             if (v.y > mUnk_2cc) {
                 v.y -= mUnk_2d0;
@@ -1015,7 +1015,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105adc() {
     s32 a = mUnk_2e8 >> 12;
     if (a != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 21, a, 0);
-        DrawOrAddZSort(*this, vfunc_08()->z, 3);
+        DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
@@ -1384,7 +1384,7 @@ void CommuScrollBarCtrl::func_v0() {
         SetTouchObjArea(mUnk_20[0], TOUCH_AREA_AT_OBJ, -12, -8, 6, 8);
         mUnk_20[0]->mTouchEnabled = 1;
         SetTouchObjParked(mUnk_20[0], TRUE);
-        func_02029ee4(mUnk_20[0], 2);
+        SetObjPriority(mUnk_20[0], 2);
     }
     if (mUnk_20[1] == 0) {
         p = new CommuArrowObj(*mUnk_20[0]);
@@ -1406,7 +1406,7 @@ void CommuScrollBarCtrl::func_v0() {
         SetScrollArrowRestAnim(mUnk_20[3], 0);
         SetObjPosition(mUnk_20[3], 231, 29);
         SetTouchObjArea(mUnk_20[3], TOUCH_AREA_ON_SCREEN, 227, 42, 243, 131);
-        func_02029ee4(mUnk_20[3], 3);
+        SetObjPriority(mUnk_20[3], 3);
     }
     if (IsCommuScrollBarFileOpen(&d) != 0) {
         FS_CloseFile(&d);
@@ -1505,7 +1505,7 @@ UnkStruct_021048b0::UnkStruct_021048b0(u8 a) {
     q = FindDataFileEntry(&u, data_ov013_0210711c);
     mUnk_14 = new CommuSetString::CommuCursorSub(q);
     mUnk_18 = new CommuSetString::CommuCursorSub(q);
-    func_02029ee4(mUnk_18, 1);
+    SetObjPriority(mUnk_18, 1);
     mUnk_1c = new CommuSetString::CommuCursorSub(q);
     func_ov013_02104df8();
     mUnk_2a = 0;
@@ -1674,7 +1674,7 @@ void CommuSetString::CommuCursor::func_ov013_021049ec(s32 a) {
 void CommuSetString::CommuCursor::func_ov013_021049b0() {
     if (mUnk_2b8 != 0) {
         SetZSortPolygonAttr(*this, 0, 0, 3, 21, mUnk_2b8, 0);
-        DrawOrAddZSort(*this, vfunc_08()->z, 3);
+        DrawOrAddZSort(*this, GetPosition()->z, 3);
     }
 }
 
@@ -2442,7 +2442,7 @@ void ModeCommu::func_ov013_02102570() {
         q = new Obj(*mUnk_b648.mUnk_20[0]);
         mUnk_b604[i] = q;
         SetObjAnim(mUnk_b604[i], 2);
-        func_02029ee4(mUnk_b604[i], 2);
+        SetObjPriority(mUnk_b604[i], 2);
         SetObjParked(mUnk_b604[i], 1);
     }
     OpenCompressibleFile(&f, "mainmenu/wireless_on.dat");
@@ -2454,7 +2454,7 @@ void ModeCommu::func_ov013_02102570() {
     mUnk_b620 = new Obj(0);
     SetObjDesc(mUnk_b620, t, 1, 1);
     SetObjAnim(mUnk_b620, 0);
-    func_02029ee4(mUnk_b620, 2);
+    SetObjPriority(mUnk_b620, 2);
     SetObjParked(mUnk_b620, 1);
     OpenCompressibleFile(&f, "mainmenu/wireless_strength.dat");
     mUnk_b5c8 = AllocBlock(GetCommuFileBufferSize(&f, 1));
@@ -2466,13 +2466,13 @@ void ModeCommu::func_ov013_02102570() {
     mUnk_b618 = r;
     SetObjDesc(mUnk_b618, t, 1, 1);
     SetObjAnim(mUnk_b618, 0);
-    func_02029ee4(mUnk_b618, 0);
+    SetObjPriority(mUnk_b618, 0);
     SetObjPosition(mUnk_b618, 0, 0xe0);
     r = new CommuAntennaObj(0);
     mUnk_b61c = r;
     SetObjDesc(mUnk_b61c, t, 1, 1);
     SetObjAnim(mUnk_b61c, 0);
-    func_02029ee4(mUnk_b61c, 0);
+    SetObjPriority(mUnk_b61c, 0);
     SetObjPosition(mUnk_b61c, 0, 0xe0);
     mUnk_b678.func_ov013_02106840(1);
     if (IsCommuFileOpen(&f) != 0) {
@@ -2632,7 +2632,7 @@ void ModeCommu::func_ov013_02101e78() {
     func_ov013_02101260();
     if (mUnk_b620 != 0) {
         SetObjParked(mUnk_b620, 0);
-        func_02029ee4(mUnk_b620, 1);
+        SetObjPriority(mUnk_b620, 1);
         func_0208e448(mUnk_b5fc, mUnk_b620, 31, 7);
     }
 }
@@ -2660,7 +2660,7 @@ void ModeCommu::func_ov013_02101d70() {
         SetObjDesc(mUnk_b624, mUnk_b640, 0, 1);
         SetObjPosition(mUnk_b624, 0xa1, 0x84 - mUnk_bd64);
         SetObjAnim(mUnk_b624, 0);
-        func_02029ee4(mUnk_b624, 1);
+        SetObjPriority(mUnk_b624, 1);
         SetObjParked(mUnk_b624, 0);
     }
     func_ov013_02100f94();
@@ -2689,7 +2689,7 @@ void ModeCommu::func_ov013_02101c6c() {
         SetObjDesc(mUnk_b628, mUnk_b644, 0, 1);
         SetObjPosition(mUnk_b628, 0x80 - mUnk_bd66, 0x7c);
         SetObjAnim(mUnk_b628, 0);
-        func_02029ee4(mUnk_b628, 0);
+        SetObjPriority(mUnk_b628, 0);
         SetObjParked(mUnk_b628, 0);
     }
 }
@@ -3596,7 +3596,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
                     SetObjParked(mUnk_b604[i], 1);
                 }
                 func_0208e448(mUnk_b5e4[i], mUnk_b604[i], f, g);
-                if (!func_02019824(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
+                if (!GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     func_0208df34(mUnk_b5e4[i], 1);
                 }
             }
@@ -3636,7 +3636,7 @@ FactoryBase *ModeCommu::func_ov013_020feab8(s32 b, s32 c) {
             }
             func_ov013_020fa848(b, c, mUnk_bd30);
             if (mUnk_bd5c != -1) {
-                if (func_02019824(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
+                if (GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     UnkStruct_0208e818 *p;
                     s32 r = (mUnk_bd7c + mUnk_bd5c) % 5;
                     func_0208df44(mUnk_b5e4[r], 0, 2, 2, 0, 0);
@@ -5892,7 +5892,7 @@ void ModeCommu::func_ov013_020fa788(s32 b) {
                   data_ov013_0210711c, 1);
     RewindObjAnim(mUnk_b62c);
     SetObjParked(mUnk_b62c, 0);
-    func_02029ee4(mUnk_b62c, 1);
+    SetObjPriority(mUnk_b62c, 1);
 }
 
 void ModeCommu::func_ov013_020fa758() {

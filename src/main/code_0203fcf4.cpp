@@ -15,7 +15,7 @@ s32 Pokemon::GetRestState() {
         case 16:
         case 21:
         case 22:
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 return 5;
             }
             break;

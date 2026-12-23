@@ -70,8 +70,8 @@ void Pokemon::UpdateFallState(Vec3 *velocity) {
         case 0:
             mVelocityY += mBaseFallAccel;
             velocity->y = mVelocityY;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
                 flags = mPokemonFlags;
@@ -130,8 +130,8 @@ void Pokemon::UpdateJumpState(Vec3 *velocity) {
             velocity->y = mVelocityY;
             AddHeadingStep(velocity, mStateValue, mHeading);
             mVelocityY += mFallAccel;
-            if (velocity->y + vfunc_08()->y < 0) {
-                velocity->y = -vfunc_08()->y;
+            if (velocity->y + GetPosition()->y < 0) {
+                velocity->y = -GetPosition()->y;
                 SetCollisionEnabled(1);
                 mUsesFlyingCollision = 0;
                 if (mState == 18) {

@@ -234,7 +234,7 @@ BOOL GetScreenPointAhead(s32 partyIndex, Unk020346f0D *outPoint, s32 distance) {
     } else {
         snapped = 0;
     }
-    Vec3 aheadPos = *character->vfunc_08();
+    Vec3 aheadPos = *character->GetPosition();
     sine = -LookupSin(snapped);
     aheadPos.x += distance * sine >> 12;
     if (snapped < 0) {

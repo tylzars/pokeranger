@@ -27,15 +27,15 @@ void SetMessageHighlightColor(MessageScript *runner) {
     SetMsgWindowTextColors(runner->mWindow, textColor, textColor + 1, 15);
 }
 
-static inline BOOL func_02096890_inline(Unk02001af4 *p) {
-    if ((GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0) {
+static inline BOOL IsTouchOrKeyHeld(Unk02001af4 *input) {
+    if ((GetHeldKeys(input) & GetTouchOrKeyMask(input)) != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_02096890_inline_b(Unk02001af4 *p) {
-    if ((GetPressedKeys(p) & GetTouchOrKeyMask(p)) != 0) {
+static inline BOOL IsTouchOrKeyPressed(Unk02001af4 *input) {
+    if ((GetPressedKeys(input) & GetTouchOrKeyMask(input)) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -53,9 +53,9 @@ void UpdateMessageScript(MessageScript *runner) {
         return;
     }
     if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
-        isHeld = func_02096890_inline(&gInputMgr->mInput);
+        isHeld = IsTouchOrKeyHeld(&gInputMgr->mInput);
     } else {
-        isHeld = func_02096890_inline(&gInputMgr->mDirectInput);
+        isHeld = IsTouchOrKeyHeld(&gInputMgr->mDirectInput);
     }
     if (isHeld != 0) {
         if (runner->mKeyDownFrames < MSG_SKIP_KEY_DOWN_FRAMES) {
@@ -69,9 +69,9 @@ void UpdateMessageScript(MessageScript *runner) {
         return;
     }
     if (runner->mUnk_2423 != 8 && runner->mUnk_2423 != 2) {
-        isPressed = func_02096890_inline_b(&gInputMgr->mInput);
+        isPressed = IsTouchOrKeyPressed(&gInputMgr->mInput);
     } else {
-        isPressed = func_02096890_inline_b(&gInputMgr->mDirectInput);
+        isPressed = IsTouchOrKeyPressed(&gInputMgr->mDirectInput);
     }
     switch (runner->mState) {
         case 1:

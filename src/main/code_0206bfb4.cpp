@@ -104,7 +104,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     if (effect->mDepthLayer != 1) {
         depth = GetLayerSortDepth(effect->mDepthLayer);
     } else {
-        depth = effect->vfunc_08()->z;
+        depth = effect->GetPosition()->z;
     }
     color = effect->mTintColor;
     StartDivide((tint & 31) * (color & 31), 31);

@@ -119,7 +119,7 @@ void GetNumberPosition(CaptureNumberMgr *mgr, Vec3 *outPos, Pokemon *character) 
     Vec3 *worldPos;
     if (character) {
         mapOrigin = GetNumberMapOrigin(gMapMgr->mViewMap);
-        worldPos = character->vfunc_08();
+        worldPos = character->GetPosition();
         outPos->x = worldPos->x;
         outPos->y = worldPos->y;
         outPos->z = worldPos->z;

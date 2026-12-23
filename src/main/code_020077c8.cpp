@@ -1,5 +1,5 @@
 #include "main/code_020077c8.h"
 
 Vec3 *GetCharacterHandlePosition(CharacterHandle *handle) {
-    return handle->mCharacter->vfunc_08();
+    return handle->mCharacter->GetPosition();
 }

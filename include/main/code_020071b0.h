@@ -31,7 +31,7 @@ void ClearPolygonAttr(PolygonAttr *attr);
 struct ZSort {
     ZSort();
     virtual ~ZSort();
-    virtual Vec3 *vfunc_08() = 0;
+    virtual Vec3 *GetPosition() = 0;
     virtual void Draw();
 
     /* 0x04 */ ZSort *mNext;

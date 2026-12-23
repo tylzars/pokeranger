@@ -17,7 +17,7 @@ void PlaceSegmentsAlongTrail(SegmentChain *chain) {
     u32 i;
 
     if ((chain->mFlags & 0x80) == 0) {
-        position = chain->mOwner->vfunc_08();
+        position = chain->mOwner->GetPosition();
         Vec3 ownerPosition = *position;
         chain->mHeadDistance = RecordTrailPoint(chain, &ownerPosition);
     }

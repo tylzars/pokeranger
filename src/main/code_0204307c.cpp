@@ -348,7 +348,7 @@ void Pokemon::ReactToLineBreak() {
             SetState(0x5f);
             return;
         case 0xdb:
-            if (vfunc_08()->y != 0) {
+            if (GetPosition()->y != 0) {
                 return;
             }
             mLineHitReaction = 0;
@@ -534,7 +534,7 @@ void Pokemon::RequestLineHitReaction() {
             return;
     }
     if (GetCharacterId() == 0xdb) {
-        if (vfunc_08()->y == 0) {
+        if (GetPosition()->y == 0) {
             return;
         }
     }
@@ -563,8 +563,8 @@ void Pokemon::GetStoredOrPlayerDirection(Vec3 *direction, s32 *scale) {
         direction->z = mAttackDirection.z;
         *scale = mAttackStrength;
     } else {
-        offsetX = vfunc_08()->x - GetPlayerPosition()->x;
-        offsetZ = vfunc_08()->z - GetPlayerPosition()->z;
+        offsetX = GetPosition()->x - GetPlayerPosition()->x;
+        offsetZ = GetPosition()->z - GetPlayerPosition()->z;
         SetVec(&toPlayer, -offsetX, 0, -offsetZ);
         NormalizeVec(&toPlayer);
         direction->x = toPlayer.x;
@@ -823,7 +823,7 @@ void Pokemon::StartState18Ahead(s32 angle) {
     s32 aheadZ;
     Vec3 *position;
     mVelocityY = 0;
-    position = vfunc_08();
+    position = GetPosition();
     aheadX = position->x;
     aheadY = position->y;
     selfZ = position->z;

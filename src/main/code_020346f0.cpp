@@ -93,7 +93,7 @@ void Pokemon::UpdateWarpState(Vec3 *velocity) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
                 Vec3 v;
-                Vec3 *r = vfunc_08();
+                Vec3 *r = GetPosition();
                 v.x = r->x;
                 v.y = r->y;
                 v.z = r->z;
@@ -162,9 +162,9 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             } else {
-                v.x = vfunc_08()->x;
-                v.y = vfunc_08()->y - 0x2000;
-                v.z = vfunc_08()->z + 1;
+                v.x = GetPosition()->x;
+                v.y = GetPosition()->y - 0x2000;
+                v.z = GetPosition()->z + 1;
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
             }
             break;
@@ -198,9 +198,9 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
                 ResetMoveState();
                 mStep = 2;
             } else {
-                v.x = vfunc_08()->x;
-                v.y = vfunc_08()->y - 0x2000;
-                v.z = vfunc_08()->z + 1;
+                v.x = GetPosition()->x;
+                v.y = GetPosition()->y - 0x2000;
+                v.z = GetPosition()->z + 1;
                 (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&v);
             }
             break;
@@ -228,14 +228,14 @@ void Pokemon::UpdateChaseLineTailState(Vec3 *velocity) {
                 mTarget.x = v.x;
                 mTarget.y = v.y;
                 mTarget.z = v.z;
-                Vec3 *q = vfunc_08();
-                Vec3 *r = vfunc_08();
+                Vec3 *q = GetPosition();
+                Vec3 *r = GetPosition();
                 int t;
                 if (ComputeLength2D(q->x - v.x, r->z - v.z) > 0) {
                     t = GetCirclingHeading();
                 } else {
-                    int a = vfunc_08()->z - v.z;
-                    t = WrapRadians(FX_Atan2(vfunc_08()->x - v.x, a));
+                    int a = GetPosition()->z - v.z;
+                    t = WrapRadians(FX_Atan2(GetPosition()->x - v.x, a));
                 }
                 mHeading = t;
                 mTargetHeading = mHeading;
@@ -409,7 +409,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
         }
         case 1:
             AdvanceMove(velocity, a);
-            if (vfunc_08()->y > 0) {
+            if (GetPosition()->y > 0) {
                 ApplyFall(velocity);
             } else {
                 mStep = 2;
@@ -428,7 +428,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
             const Vec3 &o2 = GetFocusPosition(this);
             s32 x = o2.x;
             x = (s64) x;
-            SetVec(&m, x, vfunc_08()->y, o2.z);
+            SetVec(&m, x, GetPosition()->y, o2.z);
             SetPosition(&m);
             switch (mStateValue) {
                 case 0:
@@ -451,7 +451,7 @@ void Pokemon::UpdateCenterEffectState(Vec3 *velocity) {
                     k = 0x1a1;
                     break;
             }
-            Vec3 *r = vfunc_08();
+            Vec3 *r = GetPosition();
             w.x = r->x;
             w.y = r->y;
             w.z = r->z;

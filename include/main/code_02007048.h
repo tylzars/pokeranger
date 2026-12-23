@@ -28,7 +28,7 @@ struct Billboard : public ZSort {
     Billboard();
     Billboard(ObjDescEntry *data);
     virtual void Draw();
-    inline virtual Vec3 *vfunc_08();
+    inline virtual Vec3 *GetPosition();
     inline virtual ~Billboard();
 
     /* 0x030 */ ObjDescEntry *mData;

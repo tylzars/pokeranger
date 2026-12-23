@@ -46,7 +46,7 @@ static inline s32 WrapHeading(s32 heading) {
 
 inline void SubtractCharacterPosition(Vec3 *vec, Character *character) {
     Vec3 position;
-    position = *character->vfunc_08();
+    position = *character->GetPosition();
     SubtractFromVec(vec, position);
 }
 
@@ -214,7 +214,7 @@ void ControlTurnChar::func_v2(Character *owner) {
     Vec3 position;
     Vec3 toTarget;
     if (IsCharacterHandleValid(&mTargetHandle) != 0) {
-        position = *owner->vfunc_08();
+        position = *owner->GetPosition();
         toTarget = *GetCharacterHandlePosition(&mTargetHandle);
         SubtractFromVec(&toTarget, position);
         if (IsZeroVec(&toTarget) == 0) {
@@ -294,7 +294,7 @@ void ControlMove::func_v2(Character *owner) {
         mMoveY = 0;
         if (mDone == 0) {
             Vec3 endPosition = mTargetPosition;
-            endPosition.y = owner->vfunc_08()->y;
+            endPosition.y = owner->GetPosition()->y;
             owner->SetPosition(&endPosition);
         }
         mDone = 1;

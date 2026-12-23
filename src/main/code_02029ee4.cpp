@@ -36,6 +36,7 @@ s32 GetObjY(Obj *obj) {
     return obj->mY;
 }
 
-void func_02029ee4(Obj *obj, s32 value) {
-    obj->mUnk_2c = value;
+// Sets the hardware priority the object is drawn with.
+void SetObjPriority(Obj *obj, s32 priority) {
+    obj->mPriority = priority;
 }

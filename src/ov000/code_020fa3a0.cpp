@@ -1126,7 +1126,7 @@ void MenuFileSelect::LoadIcons() {
                 mRankIcons[0] = new Obj(32);
                 SetObjDesc(mRankIcons[0], desc, 0, 1);
                 SetObjAnim(mRankIcons[0], 0);
-                func_02029ee4(mRankIcons[0], 2);
+                SetObjPriority(mRankIcons[0], 2);
                 SetObjPosition(mRankIcons[0], 0x44, 0x2e);
                 SetObjParked(mRankIcons[0], TRUE);
                 for (i = 1; i < mRankIconCount; i++) {
@@ -1148,7 +1148,7 @@ void MenuFileSelect::LoadIcons() {
             mWirelessIcon = new Obj(32);
             SetObjDesc(mWirelessIcon, desc, 1, 1);
             SetObjAnim(mWirelessIcon, 0);
-            func_02029ee4(mWirelessIcon, 2);
+            SetObjPriority(mWirelessIcon, 2);
             if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
                 SetObjPosition(mWirelessIcon, 0xe0, 0x30);
             } else if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
@@ -1170,7 +1170,7 @@ void MenuFileSelect::LoadIcons() {
                     mRnetIcon = new Obj(32);
                     SetObjDesc(mRnetIcon, desc, 2, 1);
                     SetObjAnim(mRnetIcon, 2);
-                    func_02029ee4(mRnetIcon, 2);
+                    SetObjPriority(mRnetIcon, 2);
                     if (mMenuKind == FILE_MENU_KIND_NEW_COMMU) {
                         SetObjPosition(mRnetIcon, 0xc0, 0x30);
                     } else if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU) {
@@ -1192,7 +1192,7 @@ void MenuFileSelect::LoadIcons() {
         mSaveIcon = new Obj(32);
         SetObjDesc(mSaveIcon, desc, 0, 1);
         SetObjAnim(mSaveIcon, 0);
-        func_02029ee4(mSaveIcon, 1);
+        SetObjPriority(mSaveIcon, 1);
         SetObjParked(mSaveIcon, TRUE);
         SetObjPosition(mSaveIcon, 0x80, 0x57);
     }
@@ -1206,7 +1206,7 @@ void MenuFileSelect::LoadIcons() {
         mSaveSelectIcon = new Obj(32);
         SetObjDesc(mSaveSelectIcon, desc, 0, 1);
         SetObjAnim(mSaveSelectIcon, 0);
-        func_02029ee4(mSaveSelectIcon, 1);
+        SetObjPriority(mSaveSelectIcon, 1);
         SetObjParked(mSaveSelectIcon, TRUE);
         SetObjPosition(mSaveSelectIcon, 0x80, 0x90);
         RewindObjAnim(mSaveSelectIcon);

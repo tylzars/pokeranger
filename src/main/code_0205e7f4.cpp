@@ -161,7 +161,7 @@ static inline s32 func_0205eab0_inline(MapArrow *arrow, s32 heading, s32 angleZe
 
 void UpdateMapArrowFacing(MapArrows *arrows) {
     Player *actor = GetPlayerCharacter(&gGameData->mParties[gGameData->mLocalPlayerIndex]);
-    Vec3 actorPos = *actor->vfunc_08();
+    Vec3 actorPos = *actor->GetPosition();
     s32 i = 0;
     s32 angleZero = 0;
     s32 turnedAway = 0;

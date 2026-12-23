@@ -284,7 +284,7 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     RefreshLevelStats(record);
     SyncStatusVariables(record);
     SetProgressVariable(record);
-    if (gGameData->func_020148d4() != 0) {
+    if (gGameData->IsSaveLoadedWithStatZero() != 0) {
         record->mVariables[0xd7] = 1;
     } else {
         record->mVariables[0xd7] = 0;
@@ -400,7 +400,7 @@ u32 GetMissionProgress(PlayerRecord *record) {
     return progress;
 }
 
-u32 func_02019824(PlayerRecord *record) {
+u32 GetStatMatchedVariable(PlayerRecord *record) {
     u32 value = record->mVariables[0x67];
     if (value != GetStat(gPlayStats, 0x1100001c)) {
         value = 0;
@@ -792,7 +792,7 @@ s32 GetLeadingClearedTrialCount(PlayerRecord *record) {
     return GetFirstUnclearedTrial(record) - 1;
 }
 
-s32 func_02018fcc(PlayerRecord *record) {
+s32 FindFlaggedMissionByStatus(PlayerRecord *record) {
     s32 i;
     if (gMissionState != NULL && GetVariable(gMissionState, 0x1000d1) == 0x1000) {
         return 0x1000;
@@ -1380,7 +1380,7 @@ void SaveMemberState(PartyMember *member) {
         }
         if (character != NULL) {
             if (member->mKind == 2) {
-                Vec3 *position = character->vfunc_08();
+                Vec3 *position = character->GetPosition();
                 Unk020175a8B copy;
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mUnk_00B.mPosition.mVec.y = position->y;
@@ -1395,7 +1395,7 @@ void SaveMemberState(PartyMember *member) {
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[4] = copy.mValues[4];
                 member->mData.mRecord.mUnk_00B.mStatusValues.mValues[5] = copy.mValues[5];
             } else if (member->mKind == 1) {
-                Vec3 *position = character->vfunc_08();
+                Vec3 *position = character->GetPosition();
                 member->mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
                 member->mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
                 member->mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
@@ -2750,7 +2750,7 @@ void UpdateFollowSpacing(Party *party) {
                 if (map) {
                     s32 radius = character->mViewExtent + 8;
                     s32 margin = -radius;
-                    if (IsBoxInMapView(map, character->vfunc_08(), margin, margin) == 0) {
+                    if (IsBoxInMapView(map, character->GetPosition(), margin, margin) == 0) {
                         offscreenIndex = i;
                         offscreenRadius = radius;
                     }
@@ -2792,7 +2792,7 @@ BOOL AreFollowerControlsDone(Party *party) {
                 w.x = (s32) v1;
                 w.y = (s32) v2;
                 w.z = (s32) v3;
-                p = o->vfunc_08();
+                p = o->GetPosition();
                 q.x = p->x;
                 q.y = p->y;
                 q.z = p->z;
@@ -2852,7 +2852,7 @@ void StartFollowerRunsToPosition(Party *party, s32 paceByDistance) {
                     w.x = target.x;
                     w.y = target.y;
                     w.z = target.z;
-                    p = memberCharacter->vfunc_08();
+                    p = memberCharacter->GetPosition();
                     q.x = p->x;
                     q.y = p->y;
                     q.z = p->z;
@@ -2886,7 +2886,7 @@ void ReturnRecalledFollowers(Party *party) {
     Player *leader = GetMemberCharacter(party, 0);
     Vec3 *p;
     if (leader != 0) {
-        p = leader->vfunc_08();
+        p = leader->GetPosition();
         leaderPos.x = p->x;
         leaderPos.y = p->y;
         leaderPos.z = p->z;
@@ -3002,7 +3002,7 @@ void BuildSaveData(GameData *game, SaveData *save) {
 
 void BuildCommonData(GameData *game, GameData *destination) {
     MI_CpuCopy8(game, destination, 0x260c);
-    destination->mUnk_0004 = func_02000ec0();
+    destination->mUnk_0004 = GetCommonDataWord();
 }
 
 void SetCommonData(GameData *game, GameData *source) {
@@ -3642,7 +3642,7 @@ s32 ComputeLineLengthLimit(LevelRow *a) {
     return a->mLineLength * 43 / 100;
 }
 
-BOOL GameData::func_020148d4() {
+BOOL GameData::IsSaveLoadedWithStatZero() {
     if (mSaveDataLoaded == 0) {
         return FALSE;
     }

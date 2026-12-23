@@ -137,7 +137,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
             break;
         case 2:
             if (mKind == 0 && mIgnoresHomeArea == 0) {
-                position = *vfunc_08();
+                position = *GetPosition();
                 if (IsInHomeArea(&position) == 0) {
                     i = 1;
                 }
@@ -146,7 +146,7 @@ void Pokemon::UpdateRetreatState(Vec3 *move) {
                 mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                 mStep = 3;
             } else if (mStateTimer == 0) {
-                if (mFlying != 0 || vfunc_08()->y == 0) {
+                if (mFlying != 0 || GetPosition()->y == 0) {
                     mTurnHeading = WrapRadians(mTurnHeading + 0x3244);
                     mStep = 3;
                 }

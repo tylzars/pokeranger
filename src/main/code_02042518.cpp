@@ -18,7 +18,7 @@ void Pokemon::SpawnTimeLimitEffect() {
         height = GetEffectHeight();
     }
     SetVec(&offset, 0, height, 4);
-    source = vfunc_08();
+    source = GetPosition();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;
@@ -31,7 +31,7 @@ void Pokemon::SpawnSlowedEffect() {
     Unk0206a318C handle;
     Vec3 *source;
     SetVec(&offset, 0, GetEffectHeight(), 8);
-    source = vfunc_08();
+    source = GetPosition();
     position.x = source->x;
     position.y = source->y;
     position.z = source->z;

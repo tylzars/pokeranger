@@ -6,9 +6,9 @@
 #pragma thumb on
 
 void Pokemon::SpawnSizedEffectfb() {
-    Vec3 *posX = vfunc_08();
-    Vec3 *posY = vfunc_08();
-    Vec3 *posZ = vfunc_08();
+    Vec3 *posX = GetPosition();
+    Vec3 *posY = GetPosition();
+    Vec3 *posZ = GetPosition();
     Vec3 spawnPos;
     Unk0206a318C effectLarge;
     Unk0206a318C effectSmall;
