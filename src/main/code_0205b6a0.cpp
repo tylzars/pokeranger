@@ -757,7 +757,7 @@ void MapSpecialDragonFire::ApplyFireState(s32 fire) {
             if (fire == mEntries[i].mGroup) {
                 if (IsCharacterHandleValid(&mEntryHandles[i]) != 0) {
                     CharacterHandle *handle = &mEntryHandles[i];
-                    Character *object = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
+                    Character *object = handle->GetCharacter();
                     TryStartYakumonoAnim((Yakumono *) object, 1, anim);
                 }
             }
@@ -1522,10 +1522,7 @@ static inline BOOL ShouldSpawnZero1Yakumono() {
 
 Character *MapSpecialZero1::FindOrSpawnYakumono() {
     if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
-        if (IsCharacterHandleValid(&mYakumonoHandle) != 0) {
-            return mYakumonoHandle.mCharacter;
-        }
-        return NULL;
+        return mYakumonoHandle.GetCharacter();
     }
     if (ShouldSpawnZero1Yakumono()) {
         Vec3 place;

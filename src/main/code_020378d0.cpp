@@ -105,8 +105,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 SpawnRecordEffect(&mRecordEffect, GetFacing(), NULL, &spawnPos);
                 if (mApproachActionRequested != 0 && mApproachCancelled == 0 &&
                     IsCharacterHandleValid(&mApproachTarget) != 0) {
-                    Pokemon *other =
-                        IsCharacterHandleValid(&mApproachTarget) ? (Pokemon *) mApproachTarget.mCharacter : NULL;
+                    Pokemon *other = (Pokemon *) mApproachTarget.GetCharacter();
                     const Vec3 &otherPoint = other->GetReactionPoint(GetWazaKind());
                     otherPos = otherPoint;
                     if (IsEffectAlive(&mRecordEffect) != 0) {

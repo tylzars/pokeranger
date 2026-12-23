@@ -222,8 +222,7 @@ public:
     /* 5f4 */ s32 mSpawnHeading;
     /* 5f8 */ Vec3 mHomePosition;
     /* 604 */ s32 mBaseFallAccel;
-    /* 608 */ Pokemon *mOtherObject;
-    /* 60c */ u8 mUnk_60c[0x4];
+    /* 608 */ CharacterHandle mOtherObject;
     /* 610 */ PolygonEffectRef mPolygonEffect;
     /* 618 */ u16 mState;
     /* 61a */ u16 mStep;

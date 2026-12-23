@@ -35,7 +35,7 @@ void Player::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Character *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
+                Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
                     if ((area->mTargetMask & 0x10) != 0) {
                         RefreshCollisionShape(*this);
@@ -51,7 +51,7 @@ void Player::CollideWithHitAreas() {
         HitArea *area;
         for (area = hitAreas->mHead; area != NULL; area = GetNextHitArea(area)) {
             if ((area->mFlags & 1) != 0) {
-                Character *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
+                Character *owner = area->mOwner.GetCharacter();
                 if (owner != this) {
                     if ((area->mTargetMask & 0x20) != 0) {
                         RefreshCollisionShape(*this);

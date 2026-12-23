@@ -10,11 +10,7 @@ void StopAllEffectsByOwner(EffectMgr *manager, Character *owner) {
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         Character *ownerRef;
-        if (IsCharacterHandleValid(&effect->mOwner) != 0) {
-            ownerRef = effect->mOwner.mCharacter;
-        } else {
-            ownerRef = 0;
-        }
+        ownerRef = effect->mOwner.GetCharacter();
         if (ownerRef == owner) {
             StopActiveEffect(effect);
         }

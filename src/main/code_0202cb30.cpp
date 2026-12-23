@@ -191,7 +191,7 @@ Pokemon::Pokemon(PokemonSpawnParams *spawn, Map *map)
     self->mOrbitEffectCount = 0;
     self->mSpawnHeading = 0;
     self->mBaseFallAccel = -409;
-    self->mOtherObject = NULL;
+    self->mOtherObject.mCharacter = NULL;
     self->mPolygonEffect.mEffect = 0;
     self->mPolygonEffect.mId = 0;
     self->mState = 0;

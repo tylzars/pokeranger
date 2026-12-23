@@ -175,7 +175,7 @@ EffectControl *SpawnEmitterEffect(Unk0206a944 *manager, EffectEmitter *emitter) 
             if (emitter->mUseAngle != 0) {
                 SetEffectAnimByHeading(effect, emitter->mAngle);
             } else if (IsCharacterHandleValid(&emitter->mOwner) != 0) {
-                Character *character = IsCharacterHandleValid(&emitter->mOwner) != 0 ? emitter->mOwner.mCharacter : 0;
+                Character *character = emitter->mOwner.GetCharacter();
                 SetEffectAnimByOwnerAnim(effect, character->mAnim.mAnimIndex, character->mFacingMode);
             }
             if (emitter->mHidden != 0) {

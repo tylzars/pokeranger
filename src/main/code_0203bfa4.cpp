@@ -178,8 +178,7 @@ void UpdateAfterState(Pokemon *pokemon) {
     if ((pokemon->mCharacterFlags & 0x10) != 0) {
         if (pokemon->mHiddenInObject != 0 && pokemon->mState != 31) {
             if (IsCharacterHandleValid(&pokemon->mOtherObject) == 0 ||
-                ((IsCharacterHandleValid(&pokemon->mOtherObject) != 0 ? pokemon->mOtherObject : NULL)->mCharacterFlags &
-                 0x10) == 0) {
+                (pokemon->mOtherObject.GetCharacter()->mCharacterFlags & 0x10) == 0) {
                 pokemon->StartFadeOut();
             }
         }

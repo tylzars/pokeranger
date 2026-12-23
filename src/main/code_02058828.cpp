@@ -279,7 +279,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         MapSpawnSlot *slot = &mgr->mObjectSlots[j];
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
-            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noObject;
+            character = handle->GetCharacter();
             if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[j], character) != 0) {
                 count++;
             }
@@ -289,7 +289,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         MapSpawnSlot *slot = &mgr->mObjectSlots[k];
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
-            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
+            character = handle->GetCharacter();
             if (TrySaveCharacter(mgr, saved, count, &mgr->mObjectSlots[k], character) != 0) {
                 count++;
             }
@@ -299,7 +299,7 @@ void SaveMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         MapSpawnSlot *slot = &mgr->mCharacterSlots[charIndex];
         if (slot->mEnabled != 0) {
             CharacterHandle *handle = &slot->mCharacter;
-            character = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : noCharacter;
+            character = handle->GetCharacter();
             if (TrySaveCharacter(mgr, saved, count, &mgr->mCharacterSlots[charIndex], character) != 0) {
                 count++;
             }
@@ -391,7 +391,7 @@ void RestoreCharacter(SaveData *saved, u32 entryIndex, Character *character) {
 }
 
 void RestoreSlotCharacter(MapSpawnSlot *slot, SaveData *saved, u32 entryIndex, Map *map) {
-    Character *character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+    Character *character = slot->mCharacter.GetCharacter();
     if (character != NULL) {
         RestoreCharacter(saved, entryIndex, character);
     }
@@ -488,7 +488,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
         } else if (spawnId < SPAWN_ID_CHARACTER_BASE) {
             if (spawnId < mgr->mObjectSpawnCount) {
                 slot = &mgr->mObjectSlots[spawnId];
-                character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
+                character = slot->mCharacter.GetCharacter();
                 if (character != NULL) {
                     delete character;
                 }
@@ -501,8 +501,7 @@ void RestoreMapCharacters(MapSpawnMgr *mgr, SaveData *saved, Map *map) {
             for (j = 0; j < mgr->mCharacterSlotCount; j++) {
                 if (spawnId == mgr->mCharacterSlots[j].mSpawnId) {
                     slot = &mgr->mCharacterSlots[j];
-                    character =
-                        IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : noCharacter;
+                    character = slot->mCharacter.GetCharacter();
                     if (character != NULL) {
                         delete character;
                     }
@@ -586,16 +585,14 @@ s32 FindSpawnId(MapSpawnMgr *mgr, Character *character) {
     Character *noCharacter = NULL;
     for (i = 0; i < mgr->mUsedObjectSlotCount; i++) {
         MapSpawnSlot *objectSlot = &mgr->mObjectSlots[i];
-        Character *held =
-            IsCharacterHandleValid(&objectSlot->mCharacter) != 0 ? objectSlot->mCharacter.mCharacter : noCharacter;
+        Character *held = objectSlot->mCharacter.GetCharacter();
         if (character == held) {
             return i;
         }
     }
     for (j = 0; j < mgr->mCharacterSlotCount; j++) {
         MapSpawnSlot *characterSlot = &mgr->mCharacterSlots[j];
-        Character *held = IsCharacterHandleValid(&characterSlot->mCharacter) != 0 ? characterSlot->mCharacter.mCharacter
-                                                                                  : noCharacter;
+        Character *held = characterSlot->mCharacter.GetCharacter();
         if (character == held) {
             MapSpawnSlot *found = &mgr->mCharacterSlots[j];
             PlayerSpawn *playerSpawn = mgr->mCharacterSlots[j].mPlayerSpawn;
@@ -620,11 +617,7 @@ Character *GetSpawnedCharacter(MapSpawnMgr *mgr, s32 spawnId) {
         character = NULL;
     } else if (spawnId < SPAWN_ID_CHARACTER_BASE) {
         MapSpawnSlot *objectSlot = &mgr->mObjectSlots[spawnId];
-        if (IsCharacterHandleValid(&objectSlot->mCharacter) != 0) {
-            character = objectSlot->mCharacter.mCharacter;
-        } else {
-            character = NULL;
-        }
+        character = objectSlot->mCharacter.GetCharacter();
     } else {
         character = NULL;
         i = 0;

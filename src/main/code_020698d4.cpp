@@ -107,7 +107,7 @@ void StopOwnerEffectsByIds(EffectMgr *manager, s32 id0, s32 id1, s32 id2, s32 id
 
     while (node != NULL) {
         if (node->mState == EFFECT_STATE_ACTIVE) {
-            Character *nodeOwner = IsCharacterHandleValid(&node->mOwner) ? node->mOwner.mCharacter : 0;
+            Character *nodeOwner = node->mOwner.GetCharacter();
             if (nodeOwner == owner) {
                 s32 nodeId = node->mEffectId;
                 if (nodeId == id0 || nodeId == id1 || nodeId == id2 || nodeId == id3 || nodeId == id4) {

@@ -901,7 +901,7 @@ s32 ScriptThread::ScriptSetThreadScript(s32) {
 
 s32 ScriptThread::ScriptStartThread(s32) {
     s32 scriptId = mStack[mStackTop--];
-    Character *owner = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
+    Character *owner = mOwner.GetCharacter();
     mStack[++mStackTop] = StartPartyScriptThread(mScriptMgr, scriptId, mPartyIndex, owner);
     return 3;
 }
@@ -3039,9 +3039,9 @@ s32 ScriptThread::ScriptGetPartnerSpecies(s32) {
 }
 
 s32 ScriptThread::ScriptGetOwnerIndex(s32) {
-    Character *owner = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
+    Character *owner = mOwner.GetCharacter();
     if (owner != 0) {
-        Character *ownerAgain = IsCharacterHandleValid(&mOwner) ? mOwner.mCharacter : 0;
+        Character *ownerAgain = mOwner.GetCharacter();
         mStack[++mStackTop] = FindOrAddCharacterHandle(gCharacterMgr, ownerAgain);
     } else {
         mStack[++mStackTop] = -1;

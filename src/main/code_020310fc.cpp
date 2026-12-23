@@ -175,10 +175,10 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
         case 1:
             SetMoveAnimation();
             if (IsCharacterHandleValid(&mOtherObject) != 0 &&
-                (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
+                ((Pokemon *) mOtherObject.GetCharacter())->mLeadsGroup != 0) {
                 if (mStateTimer == 0) {
                     mStateTimer = 120;
-                    Vec3 point = *GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
+                    Vec3 point = *GetCharacterHandlePosition(&mOtherObject);
                     point.x += MapRandomSigned(spacing);
                     point.z += MapRandomSigned(spacing);
                     mTarget.x = point.x;
@@ -190,15 +190,15 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mStep = 2;
                 }
             } else {
-                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+                SetCharacterHandle(&mOtherObject, NULL);
                 SetState(3);
             }
             break;
         case 2:
             SetAnimation(0);
             if (IsCharacterHandleValid(&mOtherObject) != 0 &&
-                (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mLeadsGroup != 0) {
-                Vec3 point2 = *GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
+                ((Pokemon *) mOtherObject.GetCharacter())->mLeadsGroup != 0) {
+                Vec3 point2 = *GetCharacterHandlePosition(&mOtherObject);
                 position = GetPosition();
                 if (ComputeLength2D(position->x - point2.x, GetPosition()->z - point2.z) > spacing) {
                     point2.x += MapRandomSigned(spacing);
@@ -208,14 +208,13 @@ void Pokemon::UpdateFollowLeaderState(Vec3 *velocity) {
                     mTarget.z = point2.z;
                     mStep = 1;
                     if (GetIdleAction() == 9 && mActionEffectTimer == 0) {
-                        if ((IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->mActionEffectTimer !=
-                            0) {
+                        if (((Pokemon *) mOtherObject.GetCharacter())->mActionEffectTimer != 0) {
                             SetState(35);
                         }
                     }
                 }
             } else {
-                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+                SetCharacterHandle(&mOtherObject, NULL);
                 SetState(4);
             }
             break;

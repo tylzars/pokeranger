@@ -247,8 +247,7 @@ void Pokemon::UpdateTransformState(Vec3 *velocity) {
         case 1:
             if (IsAnimEnding(&mAnim, mData) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
-                    SetPokemonSpecies(
-                        this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->GetCharacterId());
+                    SetPokemonSpecies(this, mOtherObject.GetCharacter()->GetCharacterId());
                     SetAnimation(0);
                     mTransformed = 1;
                     time = mNoActionTimer;

@@ -187,7 +187,7 @@ MapSpawnSlot *InitObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapO
     } else if (spawn->mKind == SPAWN_KIND_ITEM) {
         SpawnItem(slot, spawn->mId, spawn->mX, spawn->mZ, map, slotId);
     }
-    character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+    character = slot->mCharacter.GetCharacter();
     if (character != NULL) {
         if (spawn->mCharacterId != 0) {
             character->mSpawnCharacterId = spawn->mCharacterId;
@@ -324,7 +324,7 @@ MapSpawnSlot *InitCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, C
 MapSpawnSlot::~MapSpawnSlot() {
     Character *character;
     if (IsCharacterHandleValid(&mCharacter) != 0) {
-        character = IsCharacterHandleValid(&mCharacter) != 0 ? mCharacter.mCharacter : NULL;
+        character = mCharacter.GetCharacter();
         delete character;
     }
 }
@@ -683,9 +683,9 @@ Character *UpdatePlayerSpawnSlot(MapSpawnSlot *slot, Map *map, s32 slotId) {
         }
     } else if (allMet == 0) {
         if (IsCharacterHandleValid(&slot->mCharacter) != 0) {
-            character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+            character = slot->mCharacter.GetCharacter();
             if (character->GetCharacterPartyIndex() == -1) {
-                character = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+                character = slot->mCharacter.GetCharacter();
                 delete character;
                 SetCharacterHandle(&slot->mCharacter, NULL);
             }

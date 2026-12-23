@@ -151,7 +151,7 @@ int Pokemon::PickFollowerTargetState() {
     if (mState != 0x4b) {
         Pokemon *follower = FindNearestFollower();
         if (follower != NULL) {
-            SetCharacterHandle((CharacterHandle *) &mOtherObject, follower);
+            SetCharacterHandle(&mOtherObject, follower);
             return 0x4b;
         }
     }
@@ -187,7 +187,7 @@ Pokemon *Pokemon::FindNearestFollower() {
 
 void Pokemon::HideInObject(Pokemon *object) {
     mHiddenInObject = 1;
-    SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
+    SetCharacterHandle(&mOtherObject, object);
     if (GetNoInKind() == 0x83) {
         mHiddenInObjectTimer = 0x1770;
     } else {

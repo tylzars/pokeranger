@@ -1523,21 +1523,9 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
         isDarkTint = startsDrag;
     }
     if (player->IsHelpIdle() != 0) {
-        if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            nextPressedCharacter = player->mPressedCharacter.mCharacter;
-        } else {
-            nextPressedCharacter = 0;
-        }
-        if (IsCharacterHandleValid(&player->mActionObject) != 0) {
-            nextActionObject = player->mActionObject.mCharacter;
-        } else {
-            nextActionObject = 0;
-        }
-        if (IsCharacterHandleValid(&player->mSelectedMember) != 0) {
-            nextSelectedMember = player->mSelectedMember.mCharacter;
-        } else {
-            nextSelectedMember = 0;
-        }
+        nextPressedCharacter = player->mPressedCharacter.GetCharacter();
+        nextActionObject = player->mActionObject.GetCharacter();
+        nextSelectedMember = player->mSelectedMember.GetCharacter();
         player->mSelectionTimer = 240;
         if (touched != 0) {
             touchedCharacter = touched->func_v3();
@@ -1659,32 +1647,20 @@ s32 ModeField::StartTouchState1(s32 playerIndex, Unk020346f0D *touchPos, TPTarge
             }
             UpdateInputStateEmpty(&gInputMgr->mPlayerPadInputs[gGameData->mPlayerInputIndices[playerIndex]]);
         }
-        if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            oldCharacter = player->mPressedCharacter.mCharacter;
-        } else {
-            oldCharacter = 0;
-        }
+        oldCharacter = player->mPressedCharacter.GetCharacter();
         if (oldCharacter != nextPressedCharacter) {
             SetCharacterKindOutline(&player->mPressedCharacter, 0);
             SetCharacterHandle(&player->mPressedCharacter, nextPressedCharacter);
         }
         SetCharacterKindOutline(&player->mPressedCharacter, 1);
-        if (IsCharacterHandleValid(&player->mSelectedMember) != 0) {
-            oldCharacter = player->mSelectedMember.mCharacter;
-        } else {
-            oldCharacter = 0;
-        }
+        oldCharacter = player->mSelectedMember.GetCharacter();
         if (oldCharacter != nextSelectedMember) {
             SetCharacterKindOutline(&player->mSelectedMember, 0);
             SetCharacterOrangeOutline(&player->mSelectedMember, 0);
             SetCharacterHandle(&player->mSelectedMember, nextSelectedMember);
         }
         SetCharacterKindOutline(&player->mSelectedMember, 1);
-        if (IsCharacterHandleValid(&player->mActionObject) != 0) {
-            oldCharacter = player->mActionObject.mCharacter;
-        } else {
-            oldCharacter = 0;
-        }
+        oldCharacter = player->mActionObject.GetCharacter();
         if (oldCharacter != nextActionObject) {
             SetCharacterKindOutline(&player->mActionObject, 0);
             SetCharacterOrangeOutline(&player->mActionObject, 0);
@@ -1797,34 +1773,14 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
         isDarkTint = isSoloWazaDrag;
     }
     if (player->IsHelpIdle() != 0) {
-        if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            nextCharacter = player->mPressedCharacter.mCharacter;
-        } else {
-            nextCharacter = 0;
-        }
-        if (IsCharacterHandleValid(&player->mActionObject) != 0) {
-            nextActionObject = player->mActionObject.mCharacter;
-        } else {
-            nextActionObject = 0;
-        }
-        if (IsCharacterHandleValid(&player->mSelectedMember) != 0) {
-            nextSelectedMember = player->mSelectedMember.mCharacter;
-        } else {
-            nextSelectedMember = 0;
-        }
-        if (IsCharacterHandleValid(&player->mPointedCharacter) != 0) {
-            nextPointedCharacter = player->mPointedCharacter.mCharacter;
-        } else {
-            nextPointedCharacter = 0;
-        }
+        nextCharacter = player->mPressedCharacter.GetCharacter();
+        nextActionObject = player->mActionObject.GetCharacter();
+        nextSelectedMember = player->mSelectedMember.GetCharacter();
+        nextPointedCharacter = player->mPointedCharacter.GetCharacter();
         prevPointed.mCharacter = player->mPointedCharacter.mCharacter;
         prevPointed.mSerial = player->mPointedCharacter.mSerial;
         player->mSelectionTimer = 240;
-        if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            heldCharacter = player->mPressedCharacter.mCharacter;
-        } else {
-            heldCharacter = 0;
-        }
+        heldCharacter = player->mPressedCharacter.GetCharacter();
         if (touched != 0) {
             touchedCharacter = touched->func_v3();
         } else {
@@ -1923,43 +1879,27 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
                 }
             }
         }
-        if (IsCharacterHandleValid(&player->mPressedCharacter) != 0) {
-            heldCharacter = player->mPressedCharacter.mCharacter;
-        } else {
-            heldCharacter = 0;
-        }
+        heldCharacter = player->mPressedCharacter.GetCharacter();
         if (heldCharacter != nextCharacter) {
             SetCharacterKindOutline(&player->mPressedCharacter, 0);
             SetCharacterHandle(&player->mPressedCharacter, nextCharacter);
         }
         SetCharacterKindOutline(&player->mPressedCharacter, 1);
-        if (IsCharacterHandleValid(&player->mSelectedMember) != 0) {
-            heldCharacter = player->mSelectedMember.mCharacter;
-        } else {
-            heldCharacter = 0;
-        }
+        heldCharacter = player->mSelectedMember.GetCharacter();
         if (heldCharacter != nextSelectedMember) {
             SetCharacterKindOutline(&player->mSelectedMember, 0);
             SetCharacterOrangeOutline(&player->mSelectedMember, 0);
             SetCharacterHandle(&player->mSelectedMember, nextSelectedMember);
         }
         SetCharacterKindOutline(&player->mSelectedMember, 1);
-        if (IsCharacterHandleValid(&player->mActionObject) != 0) {
-            heldCharacter = player->mActionObject.mCharacter;
-        } else {
-            heldCharacter = 0;
-        }
+        heldCharacter = player->mActionObject.GetCharacter();
         if (heldCharacter != nextActionObject) {
             SetCharacterKindOutline(&player->mActionObject, 0);
             SetCharacterOrangeOutline(&player->mActionObject, 0);
             SetCharacterHandle(&player->mActionObject, nextActionObject);
         }
         SetCharacterKindOutline(&player->mActionObject, 1);
-        if (IsCharacterHandleValid(&player->mPointedCharacter) != 0) {
-            heldCharacter = player->mPointedCharacter.mCharacter;
-        } else {
-            heldCharacter = 0;
-        }
+        heldCharacter = player->mPointedCharacter.GetCharacter();
         if (heldCharacter != nextPointedCharacter) {
             SetCharacterKindOutline(&player->mPointedCharacter, 0);
             SetCharacterHandle(&player->mPointedCharacter, nextPointedCharacter);
@@ -1980,16 +1920,8 @@ s32 ModeField::UpdateTouchState1(s32 playerIndex, TPTarget *touched) {
             SetCharacterOrangeOutline(&player->mActionObject, 0);
         }
         if (IsCharacterHandleValid(&player->mPointedCharacter) != 0 || isSoloWazaDrag != 0) {
-            if (IsCharacterHandleValid(&prevPointed) != 0) {
-                heldCharacter = prevPointed.mCharacter;
-            } else {
-                heldCharacter = 0;
-            }
-            if (IsCharacterHandleValid(&player->mPointedCharacter) != 0) {
-                nextCharacter = player->mPointedCharacter.mCharacter;
-            } else {
-                nextCharacter = 0;
-            }
+            heldCharacter = prevPointed.GetCharacter();
+            nextCharacter = player->mPointedCharacter.GetCharacter();
             if (nextCharacter != heldCharacter) {
                 player->mFgmHandle.Play(35);
             }
@@ -2006,16 +1938,14 @@ s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
     Character *pressedCharacter;
     Character *releasedCharacter;
     if (player->IsHelpIdle() != 0) {
-        nextActionObject = IsCharacterHandleValid(&player->mActionObject) ? player->mActionObject.mCharacter : 0;
-        nextSelectedMember = IsCharacterHandleValid(&player->mSelectedMember) ? player->mSelectedMember.mCharacter : 0;
-        pressedCharacter =
-            IsCharacterHandleValid(&player->mPressedCharacter) ? player->mPressedCharacter.mCharacter : 0;
+        nextActionObject = player->mActionObject.GetCharacter();
+        nextSelectedMember = player->mSelectedMember.GetCharacter();
+        pressedCharacter = player->mPressedCharacter.GetCharacter();
         releasedCharacter = touched != 0 ? touched->func_v3() : 0;
         if (pressedCharacter != 0) {
             if (releasedCharacter == 0) {
                 if (pressedCharacter->GetCharacterKind() == 4) {
-                    if ((IsCharacterHandleValid(&player->mPointedCharacter) ? player->mPointedCharacter.mCharacter
-                                                                            : 0) == releasedCharacter) {
+                    if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                         if (player->AddHelper(releasedCharacter) != -1) {
                             result = 1;
                         }
@@ -2025,8 +1955,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
                 if (pressedCharacter == releasedCharacter) {
                     nextActionObject = releasedCharacter;
                     nextSelectedMember = 0;
-                } else if ((IsCharacterHandleValid(&player->mPointedCharacter) ? player->mPointedCharacter.mCharacter
-                                                                               : 0) == releasedCharacter) {
+                } else if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                     RemoveActionControl(gCharacterMgr, releasedCharacter);
                     if (player->AddHelper(releasedCharacter) != -1) {
                         result = 1;
@@ -2051,8 +1980,7 @@ s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
                 if (pressedCharacter == releasedCharacter) {
                     nextActionObject = releasedCharacter;
                     nextSelectedMember = 0;
-                } else if ((IsCharacterHandleValid(&player->mPointedCharacter) ? player->mPointedCharacter.mCharacter
-                                                                               : 0) == releasedCharacter) {
+                } else if (player->mPointedCharacter.GetCharacter() == releasedCharacter) {
                     SetDragLocked((gGameData->mPlayerRecordIndices + 1)[player->mPlayerIndex], 1);
                     result = 1;
                 }
@@ -2062,15 +1990,13 @@ s32 ModeField::StopTouchState1(s32 playerIndex, TPTarget *touched) {
             SetCharacterKindOutline(&player->mPointedCharacter, 0);
             SetCharacterHandle(&player->mPointedCharacter, 0);
             SetCharacterKindOutline(&player->mPressedCharacter, 0);
-            if ((IsCharacterHandleValid(&player->mActionObject) ? player->mActionObject.mCharacter : 0) !=
-                nextActionObject) {
+            if (player->mActionObject.GetCharacter() != nextActionObject) {
                 SetCharacterKindOutline(&player->mActionObject, 0);
                 SetCharacterOrangeOutline(&player->mActionObject, 0);
                 SetCharacterHandle(&player->mActionObject, nextActionObject);
             }
             SetCharacterKindOutline(&player->mActionObject, 1);
-            if ((IsCharacterHandleValid(&player->mSelectedMember) ? player->mSelectedMember.mCharacter : 0) !=
-                nextSelectedMember) {
+            if (player->mSelectedMember.GetCharacter() != nextSelectedMember) {
                 SetCharacterKindOutline(&player->mSelectedMember, 0);
                 SetCharacterOrangeOutline(&player->mSelectedMember, 0);
                 SetCharacterHandle(&player->mSelectedMember, nextSelectedMember);
@@ -4380,7 +4306,7 @@ inline BOOL IsSoloMemberReady(CharacterHandle *handle) {
     if (IsCharacterHandleValid(handle) != 0) {
         character = handle->mCharacter;
     } else {
-        character = NULL;
+        character = 0;
     }
     if (character == NULL) {
         return FALSE;
@@ -4630,11 +4556,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                     Player *p = GetMemberCharacter(GetFieldParty(gGameData, a->mPlayerIndex), 0);
                     Character *q;
                     p->HoldInState12();
-                    if (IsCharacterHandleValid(&a->mCarriedCharacter) != 0) {
-                        q = a->mCarriedCharacter.mCharacter;
-                    } else {
-                        q = NULL;
-                    }
+                    q = a->mCarriedCharacter.GetCharacter();
                     RemoveActionControl(gCharacterMgr, q);
                     q->mCharacterFlags |= 2;
                     q->SetState102AtObject(p);
@@ -4661,11 +4583,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 a->SetEnabledFlag4(0);
                 if (IsCharacterHandleValid(&a->mCarriedCharacter) != 0) {
                     Character *p;
-                    if (IsCharacterHandleValid(&a->mCarriedCharacter) != 0) {
-                        p = a->mCarriedCharacter.mCharacter;
-                    } else {
-                        p = NULL;
-                    }
+                    p = a->mCarriedCharacter.GetCharacter();
                     RemoveMemberCharacter(GetFieldParty(gGameData, a->mPlayerIndex), p);
                     if (AreMapsInSameGroup(gMapMgr, a->mMap->mMapId, a->mNextMapId) == 0 &&
                         CountRemovableMembers(GetFieldParty(gGameData, a->mPlayerIndex)) != 0) {
@@ -4822,11 +4740,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 }
                 a->ClearSelections(1);
                 SetCharacterHandle(&a->mSoloMember, NULL);
-                if (IsCharacterHandleValid(&a->mTalkCharacter) != 0) {
-                    c = a->mTalkCharacter.mCharacter;
-                } else {
-                    c = NULL;
-                }
+                c = a->mTalkCharacter.GetCharacter();
                 if (c != NULL) {
                     q = GetPlayerCharacter(GetFieldParty(gGameData, a->mPlayerIndex));
                     SetCharacterHandle(&a->mTalkPlayerCharacter, q);
@@ -4868,11 +4782,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 }
                 if (h != 0) {
                     Character *q;
-                    if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                        q = a->mSoloMember.mCharacter;
-                    } else {
-                        q = NULL;
-                    }
+                    q = a->mSoloMember.GetCharacter();
                     if (q == NULL) {
                         h = 0;
                     } else if (q->GetCharacterKind() != 4) {
@@ -5373,11 +5283,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             }
             if (a->mCaptureOwner.mForcedCapture != 0 && (u32) (a->mCaptureResults.mEndKind - 1) <= 2) {
                 Character *q;
-                if (IsCharacterHandleValid(&a->mCaptureResults.mResults[0].mUnk_08B) != 0) {
-                    q = a->mCaptureResults.mResults[0].mUnk_08B.mCharacter;
-                } else {
-                    q = NULL;
-                }
+                q = a->mCaptureResults.mResults[0].mUnk_08B.GetCharacter();
                 if (q != NULL) {
                     Player *r = GetPlayerCharacter(GetFieldParty(gGameData, a->mPlayerIndex));
                     if (q->StartRiseAwayState(r) != 0) {
@@ -5775,16 +5681,8 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 a->mStep = a->mStep + 1;
                 break;
             }
-            if (IsCharacterHandleValid(&a->mTalkCharacter) != 0) {
-                p = a->mTalkCharacter.mCharacter;
-            } else {
-                p = NULL;
-            }
-            if (IsCharacterHandleValid(&a->mTalkPlayerCharacter) != 0) {
-                q = a->mTalkPlayerCharacter.mCharacter;
-            } else {
-                q = NULL;
-            }
+            p = a->mTalkCharacter.GetCharacter();
+            q = a->mTalkPlayerCharacter.GetCharacter();
             if ((p != NULL && p->IsControlDone() == 0 && p->GetCharacterKind() != 3) ||
                 (q != NULL && q->IsControlDone() == 0)) {
                 a->mStep = a->mStep + 1;
@@ -6045,11 +5943,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 }
                 {
                     Character *q;
-                    if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                        q = a->mSoloMember.mCharacter;
-                    } else {
-                        q = NULL;
-                    }
+                    q = a->mSoloMember.GetCharacter();
                     if (q == NULL) {
                         h = 0;
                     } else if (q->GetCharacterKind() != 4) {
@@ -6089,18 +5983,10 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 StartCharacterApproach(&a->mSoloMember, a->mSoloActionObject, 0);
                 SetMapDim(a->mMap, 1, 0);
                 if (k == FIELD_ACTION_HEAL) {
-                    if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                        p = a->mSoloMember.mCharacter;
-                    } else {
-                        p = NULL;
-                    }
+                    p = a->mSoloMember.GetCharacter();
                     a->SetOtherCharactersHidden(1, NULL, p, 0, 0);
                 } else {
-                    if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                        p = a->mSoloMember.mCharacter;
-                    } else {
-                        p = NULL;
-                    }
+                    p = a->mSoloMember.GetCharacter();
                     a->SetOtherCharactersHidden(1, NULL, p, 0, 1);
                 }
                 SetWeatherLayersHidden(a->mMap, 1);
@@ -6172,11 +6058,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             SetCharacterOrangeOutline(&a->mSoloMember, 0);
             StartCharacterForcedLeave(&a->mSoloMember);
             AddStat(GetPlayStats(), 0x11000011, 1);
-            if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                p = a->mSoloMember.mCharacter;
-            } else {
-                p = NULL;
-            }
+            p = a->mSoloMember.GetCharacter();
             TurnPlayerTo(a->mPlayerIndex, p);
             (ShowMessageWithArgs(3, 0x12e0041, GetCharacterSpeciesNo(&a->mSoloMember), 0, 0, 0))->SetSize(1, 0);
             a->mState = FIELD_PLAYER_STATE_SOLO_LEAVE;
@@ -6188,17 +6070,9 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             if (HasCharacterFinishedForcedLeave(&a->mSoloMember) == 0) {
                 break;
             }
-            if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                p = a->mSoloMember.mCharacter;
-            } else {
-                p = NULL;
-            }
+            p = a->mSoloMember.GetCharacter();
             RemoveMemberCharacter(GetFieldParty(gGameData, a->mPlayerIndex), p);
-            if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                q = a->mSoloMember.mCharacter;
-            } else {
-                q = NULL;
-            }
+            q = a->mSoloMember.GetCharacter();
             delete q;
             delete a->mSoloActionObject;
             a->mSoloActionObject = NULL;
@@ -6223,11 +6097,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 StopPartyRide(a->mPlayerIndex, *v, 1, 0);
             }
             p->HoldInState12();
-            if (IsCharacterHandleValid(&a->mSoloMember) != 0) {
-                q = a->mSoloMember.mCharacter;
-            } else {
-                q = NULL;
-            }
+            q = a->mSoloMember.GetCharacter();
             RemoveActionControl(gCharacterMgr, q);
             q->SetState102AtObject(p);
             SetMapDim(a->mMap, 1, 0);
@@ -7884,11 +7754,7 @@ BOOL FieldPlayer::StartCapturePokemon() {
         Character *noCharacter = NULL;
         for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
             Character *x;
-            if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                x = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-            } else {
-                x = noCharacter;
-            }
+            x = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
             if (x != NULL) {
                 x->StartCaptureReaction();
             }
@@ -7909,11 +7775,7 @@ void FieldPlayer::EndCapturePokemon(s32 captureResult) {
     Character *noCharacter = NULL;
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         Character *character;
-        if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-            character = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-        } else {
-            character = noCharacter;
-        }
+        character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
         if (character != NULL) {
             character->StopCaptureReaction(captureResult);
         }
@@ -7957,11 +7819,7 @@ void FieldPlayer::StartEncountWipe() {
         wipeParams.mPokemonId = mCaptureOwner.mEncountPokemonId;
     } else {
         Character *x;
-        if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[0].mHandle) != 0) {
-            x = mCaptureOwner.mPokemon.mEntries[0].mHandle.mCharacter;
-        } else {
-            x = NULL;
-        }
+        x = mCaptureOwner.mPokemon.mEntries[0].mHandle.GetCharacter();
         if (x != NULL) {
             wipeParams.mPokemonId = x->GetSpeciesNo();
         } else {
@@ -8155,11 +8013,7 @@ void FieldPlayer::ApplyCaptureResult() {
                 if (speciesNo == pokemon->GetNoInKind()) {
                     pokemon->IsCaptured();
                     AddStat(gPlayStats, 0x11000002, 1);
-                    if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                        character = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-                    } else {
-                        character = NULL;
-                    }
+                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
                     mCaptureResults.mResults[i].mPokemonId = pokemonId;
                     mCaptureResults.mResults[i].mCaptured = 1;
                     SetCharacterHandle(&mCaptureResults.mResults[i].mUnk_08B, NULL);
@@ -8221,11 +8075,7 @@ void FieldPlayer::ApplyCaptureResult() {
             } else {
                 if (speciesNo == pokemon->GetNoInKind()) {
                     AddStat(gPlayStats, 0x11000003, 1);
-                    if (IsCharacterHandleValid(&mCaptureOwner.mPokemon.mEntries[i].mHandle) != 0) {
-                        character = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-                    } else {
-                        character = NULL;
-                    }
+                    character = mCaptureOwner.mPokemon.mEntries[i].mHandle.GetCharacter();
                     mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
                     mCaptureResults.mResults[i].mCaptured = 0;
                     mCaptureResults.mResults[i].mUnk_08B.mCharacter =
@@ -8290,11 +8140,7 @@ void FieldPlayer::ApplyCaptureResult() {
         CharacterHandle *slot = &doomed[k];
         if (IsCharacterHandleValid(slot) != NULL) {
             Character *doomedCharacter;
-            if (IsCharacterHandleValid(slot) != 0) {
-                doomedCharacter = slot->mCharacter;
-            } else {
-                doomedCharacter = 0;
-            }
+            doomedCharacter = slot->GetCharacter();
             delete doomedCharacter;
         }
     }
@@ -9349,63 +9195,30 @@ void FieldPlayer::UpdateHelpers() {
                 mHelpState = FIELD_HELP_END;
             } else {
                 mHelpDoneRequested = 0;
-                mActionYakumono =
-                    IsCharacterHandleValid(&mActionObject) != 0 ? (Yakumono *) mActionObject.mCharacter : NULL;
+                mActionYakumono = (Yakumono *) mActionObject.GetCharacter();
                 if (GetHelpActionKind() == FIELD_ACTION_JUMP_TWO) {
                     Character *object;
                     Character *member;
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        object = mActionObject.mCharacter;
-                    } else {
-                        object = NULL;
-                    }
-                    if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                        member = mSelectedMember.mCharacter;
-                    } else {
-                        member = NULL;
-                    }
+                    object = mActionObject.GetCharacter();
+                    member = mSelectedMember.GetCharacter();
                     MoveCharacterNear(this, member, object);
                     SetMapDim(mMap, 1, 0);
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        object = mActionObject.mCharacter;
-                    } else {
-                        object = NULL;
-                    }
+                    object = mActionObject.GetCharacter();
                     SetOtherCharactersHidden(1, object, NULL, 0, 0);
-                    if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                        member = mSelectedMember.mCharacter;
-                    } else {
-                        member = NULL;
-                    }
+                    member = mSelectedMember.GetCharacter();
                     TurnPlayerTo(mPlayerIndex, member);
                     mHelpSucceeded = 1;
                     mHelpState = FIELD_HELP_JUMP_TWO_APPROACH;
                 } else if (GetHelpActionKind() == FIELD_ACTION_JUMP_ONE) {
                     Character *object;
                     Character *member;
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        object = mActionObject.mCharacter;
-                    } else {
-                        object = NULL;
-                    }
-                    if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                        member = mSelectedMember.mCharacter;
-                    } else {
-                        member = NULL;
-                    }
+                    object = mActionObject.GetCharacter();
+                    member = mSelectedMember.GetCharacter();
                     MoveCharacterTo(this, member, object);
                     SetMapDim(mMap, 1, 0);
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        object = mActionObject.mCharacter;
-                    } else {
-                        object = NULL;
-                    }
+                    object = mActionObject.GetCharacter();
                     SetOtherCharactersHidden(1, object, NULL, 0, 0);
-                    if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                        member = mSelectedMember.mCharacter;
-                    } else {
-                        member = NULL;
-                    }
+                    member = mSelectedMember.GetCharacter();
                     TurnPlayerTo(mPlayerIndex, member);
                     mHelpSucceeded = 1;
                     mHelpState = FIELD_HELP_JUMP_ONE_APPROACH;
@@ -9413,26 +9226,14 @@ void FieldPlayer::UpdateHelpers() {
                     ClearYakumonoTotals(mActionYakumono);
                     for (i = 0; i < FIELD_HELPER_MAX; i++) {
                         if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                            if (IsCharacterHandleValid(&mActionObject) != 0) {
-                                x = mActionObject.mCharacter;
-                            } else {
-                                x = NULL;
-                            }
+                            x = mActionObject.GetCharacter();
                             StartCharacterApproach(&mHelpers[i].mUnk_00, x, i);
                         }
                     }
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        x = mActionObject.mCharacter;
-                    } else {
-                        x = NULL;
-                    }
+                    x = mActionObject.GetCharacter();
                     RemoveActionControl(gCharacterMgr, x);
                     SetMapDim(mMap, 1, 0);
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        x = mActionObject.mCharacter;
-                    } else {
-                        x = NULL;
-                    }
+                    x = mActionObject.GetCharacter();
                     SetOtherCharactersHidden(1, x, NULL, GetHelpActionKind(), 1);
                     mHelpState = FIELD_HELP_ACTING;
                 }
@@ -9498,11 +9299,7 @@ void FieldPlayer::UpdateHelpers() {
                         }
                         allDone = 0;
                     } else if (HasCharacterFinishedApproachAction(&mHelpers[i].mUnk_00) != 0) {
-                        if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                            x = mHelpers[i].mUnk_00.mCharacter;
-                        } else {
-                            x = NULL;
-                        }
+                        x = mHelpers[i].mUnk_00.GetCharacter();
                         SetWaitControl(gCharacterMgr, x);
                     } else {
                         allDone = 0;
@@ -9562,11 +9359,7 @@ void FieldPlayer::UpdateHelpers() {
         }
     }
     if (mHelpState == FIELD_HELP_JUMP_ONE_APPROACH && IsCharacterControlDone(&mSelectedMember) != 0) {
-        if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-            x = mSelectedMember.mCharacter;
-        } else {
-            x = NULL;
-        }
+        x = mSelectedMember.GetCharacter();
         Vec3 startPos = ((Pokemon *) x)->InitPokemonYakumonoAbility(mActionYakumono);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
         if (character != NULL) {
@@ -9579,11 +9372,7 @@ void FieldPlayer::UpdateHelpers() {
     }
     if (mHelpState == FIELD_HELP_JUMP_TWO_APPROACH && IsCharacterControlDone(&mSelectedMember) != 0) {
         GetCharacterHandlePosition(&mActionObject);
-        if (IsCharacterHandleValid(&mActionObject) != 0) {
-            x = mActionObject.mCharacter;
-        } else {
-            x = NULL;
-        }
+        x = mActionObject.GetCharacter();
         StartCharacterApproach(&mSelectedMember, x, 0);
         StartCharacterApproachAction(&mSelectedMember);
         character = GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]);
@@ -9608,11 +9397,7 @@ void FieldPlayer::UpdateHelpers() {
         characterPos = GetCharacterHandlePosition(&mSelectedMember);
         objectPos = GetCharacterHandlePosition(&mActionObject);
         mJumpEndPos = FindFreePosBeside(mMap, characterPos, objectPos);
-        if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-            x = mSelectedMember.mCharacter;
-        } else {
-            x = NULL;
-        }
+        x = mSelectedMember.GetCharacter();
         mJumps[0].Start(x, &mJumpEndPos, 0);
         mJumps[1].Start(GetPlayerCharacter(&gGameData->mParties[mPlayerIndex]), &mJumpEndPos, 1);
         mHelpState = FIELD_HELP_JUMP_TWO;
@@ -9655,20 +9440,12 @@ void FieldPlayer::UpdateHelpers() {
         mJumps[0].Update();
         if (mJumps[0].mDone != 0) {
             RecordPlayerYakumonoReaction(mActionYakumono, mPlayerIndex);
-            if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                x = mSelectedMember.mCharacter;
-            } else {
-                x = NULL;
-            }
+            x = mSelectedMember.GetCharacter();
             ((Pokemon *) x)->ReleasePokemonYakumonoAbility(mActionYakumono);
             memberCount = gGameData->mParties[mPlayerIndex].mMemberCount;
             for (i = 0; i < memberCount; i++) {
                 character = GetMemberCharacter(&gGameData->mParties[mPlayerIndex], i);
-                if (IsCharacterHandleValid(&mSelectedMember) != 0) {
-                    x = mSelectedMember.mCharacter;
-                } else {
-                    x = NULL;
-                }
+                x = mSelectedMember.GetCharacter();
                 if (character != x) {
                     Vec3 memberPos = *character->GetPosition();
                     memberPos.x = mJumpEndPos.x;
@@ -9700,11 +9477,7 @@ void FieldPlayer::UpdateHelpers() {
             noCharacter = NULL;
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
                 if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                    if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                        x = mHelpers[i].mUnk_00.mCharacter;
-                    } else {
-                        x = noCharacter;
-                    }
+                    x = mHelpers[i].mUnk_00.GetCharacter();
                     RemoveActionControl(gCharacterMgr, x);
                 }
             }
@@ -9719,11 +9492,7 @@ void FieldPlayer::UpdateHelpers() {
                         SetCharacterOrangeOutline(&mHelpers[i].mUnk_00, 0);
                         AddStat(gPlayStats, 0x11000011, 1);
                         if (helperCount == 0) {
-                            if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                                x = mHelpers[i].mUnk_00.mCharacter;
-                            } else {
-                                x = NULL;
-                            }
+                            x = mHelpers[i].mUnk_00.GetCharacter();
                             TurnPlayerTo(mPlayerIndex, x);
                         }
                         helperCount++;
@@ -9732,11 +9501,7 @@ void FieldPlayer::UpdateHelpers() {
                 if (IsCharacterHandleValid(&mModeField->mMessageCharacter) != 0) {
                     CharacterHandle *handle = &mModeField->mMessageCharacter;
                     Character *messageCharacter;
-                    if (IsCharacterHandleValid(handle) != 0) {
-                        messageCharacter = handle->mCharacter;
-                    } else {
-                        messageCharacter = 0;
-                    }
+                    messageCharacter = handle->GetCharacter();
                     s32 characterIndex = FindOrAddCharacterHandle(gCharacterMgr, messageCharacter);
                     gMessageWindowMgr->mPokemonId1 = GetCharacterSpeciesNo(&mSelectedMember);
                     ShowCharacterMessage(1, characterIndex, 0x012e0041);
@@ -9762,17 +9527,9 @@ void FieldPlayer::UpdateHelpers() {
             for (i = 0; i < FIELD_HELPER_MAX; i++) {
                 if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
                     if (HasCharacterFinishedForcedLeave(&mHelpers[i].mUnk_00) != 0) {
-                        if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                            x = mHelpers[i].mUnk_00.mCharacter;
-                        } else {
-                            x = NULL;
-                        }
+                        x = mHelpers[i].mUnk_00.GetCharacter();
                         RemoveMemberCharacter(&gGameData->mParties[mPlayerIndex], x);
-                        if (IsCharacterHandleValid(&mHelpers[i].mUnk_00) != 0) {
-                            x = mHelpers[i].mUnk_00.mCharacter;
-                        } else {
-                            x = NULL;
-                        }
+                        x = mHelpers[i].mUnk_00.GetCharacter();
                         delete x;
                     }
                     allDone = 0;
@@ -9852,11 +9609,7 @@ s32 FieldPlayer::AddHelper(Character *character) {
                 mHelpers[i].mStartDelay = 20;
                 if (mHelpState == FIELD_HELP_ACTING) {
                     Character *x;
-                    if (IsCharacterHandleValid(&mActionObject) != 0) {
-                        x = mActionObject.mCharacter;
-                    } else {
-                        x = NULL;
-                    }
+                    x = mActionObject.GetCharacter();
                     character->StartApproach(x, i);
                 }
                 return i;
@@ -10007,11 +9760,7 @@ void FieldPlayer::AddLeavingMember(u32 memberIndex) {
             TryRemoveMember(memberIndex, 0);
             if (IsCharacterHandleValid(slot) != 0) {
                 Character *x;
-                if (IsCharacterHandleValid(slot) != 0) {
-                    x = slot->mCharacter;
-                } else {
-                    x = NULL;
-                }
+                x = slot->GetCharacter();
                 TurnPlayerTo(mPlayerIndex, x);
             }
         }

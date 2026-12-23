@@ -86,7 +86,7 @@ void Pokemon::UpdateJumpSpinState(Vec3 *velocity) {
                 }
                 SetFacing(facing);
             } else {
-                SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+                SetCharacterHandle(&mOtherObject, NULL);
                 SetState(2);
             }
             break;
@@ -133,16 +133,15 @@ void Pokemon::UpdateState76(Vec3 *velocity) {
                         FaceHeading();
                         if (IsCharacterHandleValid(&mOtherObject) != 0) {
                             Vec3 point = GetFacingPointPosition(GetFacing());
-                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)->SetPosition(&point);
+                            mOtherObject.GetCharacter()->SetPosition(&point);
                             Vec3 position;
                             targetPoint = &mTarget;
                             position.x = targetPoint->x;
                             position.y = targetPoint->y;
                             position.z = targetPoint->z;
-                            (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL)
-                                ->StartLaunchToward(&position);
+                            ((Pokemon *) mOtherObject.GetCharacter())->StartLaunchToward(&position);
                         }
-                        SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+                        SetCharacterHandle(&mOtherObject, NULL);
                         mFgmHandle[0].Play(63);
                         if (mAnimData11 != 0) {
                             SetAnimation(11);
@@ -191,7 +190,7 @@ void Pokemon::UpdateRunToPlayerState(Vec3 *velocity) {
 
 // Rises out of view, taking the target along.
 void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
-    Pokemon *target = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
+    Pokemon *target = (Pokemon *) mOtherObject.GetCharacter();
     Pokemon *released;
     target->SetPosition(GetPosition());
     velocity->y += 0x400;
@@ -200,10 +199,10 @@ void Pokemon::UpdateRiseAwayState(Vec3 *velocity) {
         mCharacterFlags &= ~0x10;
         SetState(115);
         if (IsCharacterHandleValid(&mOtherObject) != 0) {
-            released = IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : NULL;
+            released = (Pokemon *) mOtherObject.GetCharacter();
             released->RequestSpawnMapChange(GetSpawnId());
         }
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+        SetCharacterHandle(&mOtherObject, NULL);
     }
 }
 

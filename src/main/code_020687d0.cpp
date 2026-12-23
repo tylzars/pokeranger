@@ -183,7 +183,7 @@ void DrawParticleEffect(PolygonEffect *effect) {
     outline2 = (cosSpin >> 7) * (cosTilt2 >> 6);
     for (index = 0; index < EFFECT_PARTICLE_COUNT; index++) {
         reg_G3_MTX_PUSH = 0;
-        target = IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL;
+        target = effect->mCharacter.GetCharacter();
         Vec3 position = *target->GetPosition();
         WriteParticleTranslate(position.x + (params->mParticles[index].mOffsetX << 4),
                                position.y + (params->mParticles[index].mOffsetY << 4), position.z + 1);

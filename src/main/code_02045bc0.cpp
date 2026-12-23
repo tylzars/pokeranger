@@ -340,7 +340,7 @@ int DispatchTouch(TPTargetMgr *mgr, s32 player, Unk020346f0D *point, u32 pressed
             }
             CharacterHandle *handle = &mgr->mPlayerStates[player].mPressedHandle;
             if (IsCharacterHandleValid(handle) != 0) {
-                Character *pressedObject = IsCharacterHandleValid(handle) != 0 ? handle->mCharacter : NULL;
+                Character *pressedObject = handle->GetCharacter();
                 Vec3 objectPos;
                 originPoint.mX = pressedObject->mScreenX;
                 originPoint.mY = pressedObject->mScreenY;

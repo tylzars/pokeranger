@@ -536,7 +536,7 @@ void Player::UpdateCurrentState() {
             mTerrainEnabled = TRUE;
             mVerticalVelocity = 0;
             ClearVelocity();
-            Character *ridden = IsCharacterHandleValid(&mRideHandle) != 0 ? mRideHandle.mCharacter : NULL;
+            Character *ridden = mRideHandle.GetCharacter();
             if (ridden != NULL && ridden->IsControlDone() == 0 && mStateFrames <= 300) {
                 break;
             }
@@ -550,7 +550,7 @@ void Player::UpdateCurrentState() {
         case 24:
             mTerrainEnabled = FALSE;
             if (UpdateJump() != 0) {
-                Character *ridden = IsCharacterHandleValid(&mRideHandle) != 0 ? mRideHandle.mCharacter : NULL;
+                Character *ridden = mRideHandle.GetCharacter();
                 if (ridden != NULL) {
                     ridden->EnterState115();
                     ridden->mCharacterFlags = ridden->mCharacterFlags | 0x200000;

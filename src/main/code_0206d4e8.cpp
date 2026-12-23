@@ -189,7 +189,7 @@ void AddEffectAnimOffset(EffectControl *effect, Character *owner, Vec3 *pos) {
 }
 
 void AdvanceEffectFollowOwner(EffectControl *effect) {
-    Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+    Character *owner = effect->mOwner.GetCharacter();
     if (owner != NULL) {
         Vec3 pos = *owner->GetPosition();
         pos.x += effect->mOffset.x;
@@ -202,7 +202,7 @@ void AdvanceEffectFollowOwner(EffectControl *effect) {
 }
 
 void AdvanceEffectFollowOwnerXz(EffectControl *effect) {
-    Character *owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+    Character *owner = effect->mOwner.GetCharacter();
     if (owner != NULL) {
         Vec3 pos = *effect->GetPosition();
         Vec3 target = *owner->GetPosition();

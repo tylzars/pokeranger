@@ -488,12 +488,12 @@ void Pokemon::UpdateState42(Vec3 *velocity) {
 void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
     if (mStopFollowingRequested) {
         if (IsCharacterHandleValid(&mOtherObject)) {
-            (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->ClearFollowerTarget();
+            ((Pokemon *) mOtherObject.GetCharacter())->ClearFollowerTarget();
         }
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
+        SetCharacterHandle(&mOtherObject, 0);
     }
     if (IsCharacterHandleValid(&mOtherObject) == 0) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
+        SetCharacterHandle(&mOtherObject, 0);
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }
@@ -507,17 +507,17 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             mStep = 1;
             break;
         case 1: {
-            Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
+            Pokemon *follower = (Pokemon *) mOtherObject.GetCharacter();
             if (follower->mClaimed) {
-                SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
+                SetCharacterHandle(&mOtherObject, 0);
                 return;
             }
-            Vec3 *followerPosition = GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
+            Vec3 *followerPosition = GetCharacterHandlePosition(&mOtherObject);
             mTarget.x = followerPosition->x;
             mTarget.y = followerPosition->y;
             mTarget.z = followerPosition->z;
             if (GetTargetDistance() < (mRecord->mBodyRadius << 9) + 0x1000) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->StartFollowerJumpSpin(this);
+                ((Pokemon *) mOtherObject.GetCharacter())->StartFollowerJumpSpin(this);
                 SetAnimation(3);
                 PlaySpeciesStreamSound();
                 mStateTimer = 300;
@@ -534,7 +534,7 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
             break;
         case 3:
             if (IsCharacterHandleValid(&mOtherObject)) {
-                Vec3 *followerPosition = GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
+                Vec3 *followerPosition = GetCharacterHandlePosition(&mOtherObject);
                 s32 y = followerPosition->y;
                 s32 z = followerPosition->z;
                 s32 x = followerPosition->x;
@@ -542,12 +542,12 @@ void Pokemon::UpdateFollowerTargetState(Vec3 *velocity) {
                 mTarget.y = y;
                 mTarget.z = z + 0x1000;
                 if (AdvanceMove(velocity, GetRunSpeed())) {
-                    Pokemon *follower = IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL;
+                    Pokemon *follower = (Pokemon *) mOtherObject.GetCharacter();
                     ModeMgr *modeMgr = gModeMgr;
                     modeMgr->AddMessagePair(GetCharacterPartyIndex(), this, follower);
                     PlayWazaSound(gWazaSound, 0x2056);
-                    (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : NULL)->DismissFollower(0);
-                    SetCharacterHandle((CharacterHandle *) &mOtherObject, 0);
+                    ((Pokemon *) mOtherObject.GetCharacter())->DismissFollower(0);
+                    SetCharacterHandle(&mOtherObject, 0);
                     StartFadeOut();
                 }
             }

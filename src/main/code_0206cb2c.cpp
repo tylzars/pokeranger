@@ -145,7 +145,7 @@ void SpawnTrailEffect(EffectControl *effect) {
             Vec3 pos = *effect->GetPosition();
             pos.x += RandomSigned(effect->mMgr->mRandom, 0x1000);
             pos.z += RandomSigned(effect->mMgr->mRandom, 0x1000);
-            owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+            owner = effect->mOwner.GetCharacter();
             SpawnEffect(effect->mMgr, effect->mTrailEffectId, owner, &pos, NULL, NULL, 0x14, 0, 0, 6);
         }
     }
@@ -157,7 +157,7 @@ void SpawnEffectAtObject(EffectControl *effect, u32 effectId, u16 targetMask) {
     Vec3 pos = *effect->GetPosition();
     Vec3 direction;
     GetQuadrantDirection(&direction, effect->mAnimId);
-    owner = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+    owner = effect->mOwner.GetCharacter();
     child = SpawnEffect(effect->mMgr, effectId, owner, &pos, &direction, NULL, 0xffff, targetMask, 0, 6);
     if (child != NULL) {
         if (effect->mEndEffectsScaled == 1) {

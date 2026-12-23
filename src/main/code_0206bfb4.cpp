@@ -69,7 +69,7 @@ void DrawEffect(EffectControl *effect, s32 tint) {
     ownerRefPtr = &ownerRef;
     ownerRef.mCharacter = effect->mOwner.mCharacter;
     ownerRef.mSerial = effect->mOwner.mSerial;
-    owner = IsCharacterHandleValid(ownerRefPtr) != 0 ? ownerRefPtr->mCharacter : 0;
+    owner = ownerRefPtr->GetCharacter();
     if (owner != 0) {
         s32 kind = owner->GetCharacterKind();
         if (kind == 3 || kind == 4) {

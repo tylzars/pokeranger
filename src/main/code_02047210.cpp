@@ -2739,11 +2739,7 @@ s32 MapSnatch::UpdateEffectsAndState() {
             break;
         case 7:
             mIsPlayingState = 0;
-            if (IsCharacterHandleValid(&mFlyingPokemon) != 0) {
-                p = (Pokemon *) mFlyingPokemon.mCharacter;
-            } else {
-                p = 0;
-            }
+            p = (Pokemon *) mFlyingPokemon.GetCharacter();
             if (p == 0 || p->IsOutOfPlay() != 0) {
                 mStep = mStep - 1;
                 if (mStep < 0) {

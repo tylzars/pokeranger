@@ -25,11 +25,7 @@ void RemoveEffectEmittersByOwner(EffectMgr *manager, Character *owner) {
     for (i = 0; i < manager->mEmitterCount; i++) {
         CharacterHandle *ownerWord = &manager->mEmitters[i].mOwner;
         Character *ownerRef;
-        if (IsCharacterHandleValid(ownerWord) != 0) {
-            ownerRef = ownerWord->mCharacter;
-        } else {
-            ownerRef = 0;
-        }
+        ownerRef = ownerWord->GetCharacter();
         if (ownerRef == owner) {
             ReleaseEffectEmitter(&manager->mEmitters[i]);
         }

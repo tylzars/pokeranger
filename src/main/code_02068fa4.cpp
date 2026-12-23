@@ -167,8 +167,7 @@ void UpdateRepeatingParticleEffect(PolygonEffect *effect) {
     effect->mRepeatFrames += 1;
     if (effect->mRepeatFrames == 20) {
         *frames = 0;
-        SpawnParticleEffect(&ref, gPolygonEffectMgr,
-                            IsCharacterHandleValid(&effect->mCharacter) ? effect->mCharacter.mCharacter : NULL, 300);
+        SpawnParticleEffect(&ref, gPolygonEffectMgr, effect->mCharacter.GetCharacter(), 300);
     }
 }
 

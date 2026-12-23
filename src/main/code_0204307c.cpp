@@ -649,7 +649,7 @@ int Pokemon::GetExperienceReward() {
 
 BOOL Pokemon::StartFollowerJumpSpin(Character *target) {
     if (mKind == 1) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
+        SetCharacterHandle(&mOtherObject, target);
         SetTouchable(0);
         mClaimed = 1;
         SetState(0x4f);
@@ -670,14 +670,14 @@ BOOL Pokemon::DismissFollower(s32 unused) {
 
 void Pokemon::ClearFollowerTarget() {
     if (mKind == 1) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, NULL);
+        SetCharacterHandle(&mOtherObject, NULL);
     }
 }
 
 void Pokemon::FollowGroupLeader(Character *leader) {
     if (mKind != 1) {
         mLeadsGroup = 0;
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, leader);
+        SetCharacterHandle(&mOtherObject, leader);
         if (mState != 0x1e) {
             SetState(0x1e);
         }
@@ -754,7 +754,7 @@ void Pokemon::RequestOtherKind2Leave() {
 }
 
 BOOL Pokemon::StartRiseAwayState(Character *target) {
-    SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
+    SetCharacterHandle(&mOtherObject, target);
     mHitKind = 0;
     SetAnimation(5);
     SetState(0x4e);
@@ -763,7 +763,7 @@ BOOL Pokemon::StartRiseAwayState(Character *target) {
 
 BOOL Pokemon::SetState76Step2(Character *target) {
     if (mState == 0x4c && mStep == 1) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, target);
+        SetCharacterHandle(&mOtherObject, target);
         mTarget = GetMapRecordOrCenter(&mAccessMap, GetSpawnId());
         mHitKind = 0;
         if (mAnimData10 != 0) {
@@ -1113,9 +1113,9 @@ s32 Pokemon::GetPercentAgainstKind(s32 kind) {
 void Pokemon::SetState102AtObject(Character *object) {
     Vec3 *position;
     if (mState != 0x66) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
+        SetCharacterHandle(&mOtherObject, object);
         Vec3 copy;
-        position = GetCharacterHandlePosition((CharacterHandle *) &mOtherObject);
+        position = GetCharacterHandlePosition(&mOtherObject);
         copy = *position;
         mTargetHeight = copy.y;
         mTarget.x = copy.x;
@@ -1127,7 +1127,7 @@ void Pokemon::SetState102AtObject(Character *object) {
 
 void Pokemon::SetState103WithTarget(Character *object, Vec3 *position) {
     if (mState != 0x67) {
-        SetCharacterHandle((CharacterHandle *) &mOtherObject, object);
+        SetCharacterHandle(&mOtherObject, object);
         mTarget.x = position->x;
         mTarget.y = position->y;
         mTarget.z = position->z;

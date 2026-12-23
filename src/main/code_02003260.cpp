@@ -313,11 +313,7 @@ s32 FindOrAddCharacterHandle(CharacterMgr *mgr, Character *character) {
     for (; i < mgr->mCharacterCount; i++, handle++) {
         if (IsCharacterHandleValid(handle) != 0) {
             Character *other;
-            if (IsCharacterHandleValid(handle) != 0) {
-                other = handle->mCharacter;
-            } else {
-                other = none;
-            }
+            other = handle->GetCharacter();
             if (other == character) {
                 return i;
             }
@@ -344,10 +340,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
         handle = mgr->mIdCacheHandles;
         for (i = 0; i < 8; i++) {
             if (IsCharacterHandleValid(handle) != 0 && characterId == GetCharacterHandleCharacterId(handle)) {
-                if (IsCharacterHandleValid(handle) != 0) {
-                    return handle->mCharacter;
-                }
-                return NULL;
+                return handle->GetCharacter();
             }
         }
         for (character = mgr->mUsedHead; character != 0; character = character->mMgrNext) {
@@ -366,10 +359,7 @@ Character *FindCharacter(CharacterMgr *mgr, u32 characterId) {
     }
     if (IsCharacterHandleValid(&mgr->mCharacterHandles[characterId]) != 0) {
         handle = &mgr->mCharacterHandles[characterId];
-        if (IsCharacterHandleValid(handle) != 0) {
-            return handle->mCharacter;
-        }
-        return NULL;
+        return handle->GetCharacter();
     }
     return NULL;
 }

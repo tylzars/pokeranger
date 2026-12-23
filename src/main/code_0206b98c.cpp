@@ -12,7 +12,7 @@ void RequestEffectFinishByIdOwner(EffectMgr *manager, s32 effectId, Character *o
     EffectControl *effect = manager->mActiveList;
     while (effect != NULL) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+            Character *ownerRef = effect->mOwner.GetCharacter();
             if (ownerRef == owner) {
                 effect->mFinishRequested = EFFECT_FINISH_REQUESTED;
             }
@@ -39,7 +39,7 @@ void SetEffectAlphaMaxByIdOwner(EffectMgr *manager, s32 effectId, Character *own
     }
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+            ownerRef = effect->mOwner.GetCharacter();
             if (ownerRef == owner) {
                 effect->mAlphaMax = (u8) alpha;
             }
@@ -51,7 +51,7 @@ EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, Charac
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+            Character *ownerRef = effect->mOwner.GetCharacter();
             if (ownerRef == owner) {
                 manager->mFindMatchIndex = 1;
                 return effect;
@@ -66,7 +66,7 @@ EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, Charact
     EffectControl *effect;
     for (effect = manager->mActiveList; effect != NULL; effect = effect->mNextEffect) {
         if (effect->mState != EFFECT_STATE_FREE && effect->mEffectId == effectId) {
-            Character *ownerRef = IsCharacterHandleValid(&effect->mOwner) != 0 ? effect->mOwner.mCharacter : 0;
+            Character *ownerRef = effect->mOwner.GetCharacter();
             if (ownerRef == owner) {
                 if (matches++ == manager->mFindMatchIndex) {
                     manager->mFindMatchIndex = manager->mFindMatchIndex + 1;

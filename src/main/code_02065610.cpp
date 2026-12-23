@@ -3,7 +3,7 @@
 #pragma thumb off
 
 void CallOwnerOnHit(HitArea *area, Character *target) {
-    Character *owner = IsCharacterHandleValid(&area->mOwner) ? area->mOwner.mCharacter : NULL;
+    Character *owner = area->mOwner.GetCharacter();
     if (owner != NULL) {
         owner->RunTowardHitSource(area, target);
     }

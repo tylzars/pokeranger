@@ -193,7 +193,7 @@ void Pokemon::PickApproachPoint() {
     Vec3 sideMinXCorner;
     Vec3 sideMaxXCorner;
     point = *GetCharacterHandlePosition(&mApproachTarget);
-    Character *character = IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0;
+    Character *character = mApproachTarget.GetCharacter();
     switch (character->GetReactionValue(GetWazaKind())) {
         case 1:
             mTarget.x = point.x;
@@ -201,8 +201,7 @@ void Pokemon::PickApproachPoint() {
             mTarget.z = point.z;
             break;
         case 2: {
-            minXCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(1);
+            minXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXCorner.x - 0x3000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -210,8 +209,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 3: {
-            maxXCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(2);
+            maxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             point.x = point.x + (maxXCorner.x + 0x4000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -219,8 +217,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 4: {
-            minZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(1);
+            minZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.z = point.z + (minZCorner.z - 0x3000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -228,8 +225,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 5: {
-            maxZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(0);
+            maxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
             point.z = point.z + (maxZCorner.z + 0x4000);
             mTarget.x = point.x;
             mTarget.y = point.y;
@@ -237,8 +233,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 6: {
-            minXMinZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(1);
+            minXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (minXMinZCorner.x - 0x3000);
             point.z = point.z + (minXMinZCorner.z - 0x3000);
             mTarget.x = point.x;
@@ -247,8 +242,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 7: {
-            maxXMinZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(2);
+            maxXMinZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             point.x = point.x + (maxXMinZCorner.x + 0x4000);
             point.z = point.z + (maxXMinZCorner.z - 0x3000);
             mTarget.x = point.x;
@@ -257,8 +251,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 8: {
-            minXMaxZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(0);
+            minXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(0);
             point.x = point.x + (minXMaxZCorner.x - 0x3000);
             point.z = point.z + (minXMaxZCorner.z + 0x4000);
             mTarget.x = point.x;
@@ -267,8 +260,7 @@ void Pokemon::PickApproachPoint() {
             break;
         }
         case 9: {
-            maxXMaxZCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(3);
+            maxXMaxZCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(3);
             point.x = point.x + (maxXMaxZCorner.x + 0x4000);
             point.z = point.z + (maxXMaxZCorner.z + 0x4000);
             mTarget.x = point.x;
@@ -278,12 +270,10 @@ void Pokemon::PickApproachPoint() {
         }
         case 10: {
             otherPoint = point;
-            sideMinXCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(1);
+            sideMinXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(1);
             point.x = point.x + (sideMinXCorner.x - 0x3000);
             s32 distance = GetPointDistance(&point);
-            sideMaxXCorner =
-                (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : 0)->GetCellRectCorner(2);
+            sideMaxXCorner = mApproachTarget.GetCharacter()->GetCellRectCorner(2);
             otherPoint.x = otherPoint.x + (sideMaxXCorner.x + 0x4000);
             if (distance <= GetPointDistance(&otherPoint)) {
                 mTarget.x = point.x;
@@ -353,8 +343,7 @@ BOOL Pokemon::FindSidePointNearPlayer(Vec3 *point, s32 flags) {
     flags = flags & 2;
     for (i = 0; i < 4; i++) {
         if (isFromPoint == 0) {
-            corner = (IsCharacterHandleValid(&mApproachTarget) != 0 ? mApproachTarget.mCharacter : noCharacter)
-                         ->GetCellRectCorner(i & 3);
+            corner = mApproachTarget.GetCharacter()->GetCellRectCorner(i & 3);
             cornerIndex = i & 3;
             cornerCopy = corner;
             m = i * 12;

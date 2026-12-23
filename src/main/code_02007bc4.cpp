@@ -101,11 +101,7 @@ BOOL Player::StartRide(Character *pokemon) {
 
 Character *Player::PlaceRidePokemon() {
     Character *pokemon;
-    if (IsCharacterHandleValid(&mRideHandle) != 0) {
-        pokemon = mRideHandle.mCharacter;
-    } else {
-        pokemon = NULL;
-    }
+    pokemon = mRideHandle.GetCharacter();
     if (pokemon) {
         s32 index = FindMemberIndex(&gGameData->mParties[mPartyIndex], pokemon);
         Party *party = &gGameData->mParties[mPartyIndex];

@@ -119,7 +119,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         } else if (spawn->mKind == 5) {
             SpawnItem(slot, spawn->mId, spawn->mX, spawn->mZ, map, slot->mSpawnId);
         }
-        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+        object = slot->mCharacter.GetCharacter();
         if (object == NULL) {
             return;
         }
@@ -147,7 +147,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         if (GetCharacterHandleKind(&slot->mCharacter) == 4) {
             return;
         }
-        object = IsCharacterHandleValid(&slot->mCharacter) != 0 ? slot->mCharacter.mCharacter : NULL;
+        object = slot->mCharacter.GetCharacter();
         delete object;
         SetCharacterHandle(&slot->mCharacter, NULL);
         slot->mRespawnTimer = 0;

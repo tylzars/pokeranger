@@ -142,7 +142,7 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->HoldInState13();
+                ((Pokemon *) mOtherObject.GetCharacter())->HoldInState13();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -158,14 +158,14 @@ void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHold(this);
+                ((Pokemon *) mOtherObject.GetCharacter())->EndStateHold(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             } else {
                 position.x = GetPosition()->x;
                 position.y = GetPosition()->y - 0x2000;
                 position.z = GetPosition()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&position);
+                mOtherObject.GetCharacter()->SetPosition(&position);
             }
             break;
     }
@@ -185,7 +185,7 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
             break;
         case 1:
             if (AdvanceMove(velocity, 0x600)) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->StopAndEnterState14();
+                ((Pokemon *) mOtherObject.GetCharacter())->StopAndEnterState14();
                 Vec3 *playerPosition = GetPlayerPosition();
                 position.x = playerPosition->x;
                 position.y = playerPosition->y;
@@ -201,12 +201,12 @@ void Pokemon::UpdateDeliverState(Vec3 *velocity) {
                 position.x = GetPosition()->x;
                 position.y = GetPosition()->y - 0x2000;
                 position.z = GetPosition()->z + 1;
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->SetPosition(&position);
+                mOtherObject.GetCharacter()->SetPosition(&position);
             }
             break;
         case 2:
             if (AdvanceMove(velocity, 0x600) || !IsInView()) {
-                (IsCharacterHandleValid(&mOtherObject) ? mOtherObject : 0)->EndStateHoldAndRemove(this);
+                ((Pokemon *) mOtherObject.GetCharacter())->EndStateHoldAndRemove(this);
                 mCharacterFlags &= ~0x10;
                 SetState(115);
             }
