@@ -12,7 +12,7 @@
 #include "main/code_020075cc.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_02058828.h"
-#include "main/code_02022808.h"
+#include "main/code_02021cc0.h"
 #include "main/code_02059db8.h"
 #include "main/code_020027b8.h"
 #include "main/code_02007bc4.h"
@@ -49,7 +49,6 @@
 #include "main/code_0209b0fc.h"
 #include "main/code_0202c42c.h"
 #include "main/code_0201f8d4.h"
-#include "main/code_02028004.h"
 #include "main/code_02064440.h"
 #include "main/code_02064824.h"
 #include "main/code_0202cb30.h"
@@ -57,7 +56,6 @@
 #include "main/code_02007818.h"
 #include "main/code_02028da8.h"
 #include "main/code_02001afc.h"
-#include "main/code_02027124.h"
 #include "main/code_0209aaf8.h"
 #include "main/code_02098a3c.h"
 #include "main/code_0201a3d8.h"
@@ -75,7 +73,6 @@
 #include "types.h"
 #include "main/code_0201a5c8.h"
 #include "main/code_0201a2f0.h"
-#include "main/code_02021cc0.h"
 #include "itcm/code_01ffb4f0.h"
 #include "main/code_02002e00.h"
 #include "main/code_02002e6c.h"
@@ -95,7 +92,6 @@
 #include "main/code_0201c424.h"
 #include "main/code_02003e88.h"
 #include "main/code_0200db4c.h"
-#include "main/code_02026f58.h"
 
 #pragma thumb off
 

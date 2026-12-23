@@ -1,6 +1,5 @@
 #include "main/code_02021460.h"
 #include "main/code_02021cc0.h"
-#include "main/code_02023760.h"
 #include "main/code_02020ea8.h"
 #include "main/code_02040018.h"
 #include "registers.h"

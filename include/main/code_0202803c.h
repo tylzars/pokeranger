@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-
-class Anchor;
-class LineFlash;
 #include "main/code_02007048.h"
 #include "main/code_0206fa70.h"
 #include "main/code_020346f0.h"
@@ -11,7 +8,6 @@ class LineFlash;
 #include "main/code_020071b0.h"
 #include "main/code_020020d4.h"
 #include "main/code_020021e8.h"
-#include "main/code_02027124.h"
 #include "main/code_0204307c.h"
 #include "main/code_020b1064.h"
 
@@ -20,7 +16,6 @@ class TimeBonusMgr;
 class CaptureEffect : public Billboard {
 public:
     CaptureEffect();
-    virtual ~CaptureEffect();
 };
 
 #define CAPTURE_NUMBER_VISIBLE 1
@@ -29,7 +24,7 @@ public:
 // One popup of a CaptureNumberMgr: decimal digits over a character, or the OK mark.
 struct CaptureNumber {
     CaptureNumber();
-    ~CaptureNumber();
+    ~CaptureNumber() {}
 
     /* 0x000 */ s32 mOwnerSerial;
     /* 0x004 */ Pokemon *mOwner;

@@ -15,7 +15,7 @@
 #include "main/code_02044aa0.h"
 #include "main/code_0204487c.h"
 #include "main/code_020a5c54.h"
-#include "main/code_02027124.h"
+#include "main/code_02021cc0.h"
 #include "main/code_02041bf4.h"
 #include "main/code_02003260.h"
 #include "main/code_02041ce8.h"
@@ -40,7 +40,6 @@
 #include "main/code_02044934.h"
 #include "main/code_020b132c.h"
 #include "code_020c1b28.h"
-#include "main/code_02022808.h"
 #include "main/code_02047210.h"
 
 #pragma thumb on

@@ -23,7 +23,6 @@ DoublesAreOrdered
 NopStartupReturnZero
 _Z14FormatToWriterPFiPvPhiES_S0_S0_
 _ZTV9PlayerPad
-_ZN10EffectBaseC1EPc
 _ZN10EffectBaseC1Ev
 _Z11DrawPokemonP7Pokemon
 _Z18RunTowardHitSourceP7PokemonP11Unk020655e0S0_
