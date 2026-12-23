@@ -562,11 +562,11 @@ public:
     /* b5cc */ void *mWirelessOnFile;
     /* b5d0 */ void *mRnet5File;
     /* b5d4 */ void *mRnet9UpFile;
-    /* b5d8 */ CursorObjBase *mMenuButtons[3];
-    /* b5e4 */ CursorObjBase *mListButtons[5];
-    /* b5f8 */ CursorObjBase *mConfirmButton;
-    /* b5fc */ CursorObjBase *mStartButton;
-    /* b600 */ CursorObjBase *mBackButton;
+    /* b5d8 */ WhitePaletteCursorObj *mMenuButtons[3];
+    /* b5e4 */ WhitePaletteCursorObj *mListButtons[5];
+    /* b5f8 */ WhitePaletteCursorObj *mConfirmButton;
+    /* b5fc */ WhitePaletteCursorObj *mStartButton;
+    /* b600 */ WhitePaletteCursorObj *mBackButton;
     /* b604 */ Obj *mNewMarks[5];
     /* b618 */ CommuAntennaObj *mAntennaIcon;
     /* b61c */ CommuAntennaObj *mWeakLinkIcon;

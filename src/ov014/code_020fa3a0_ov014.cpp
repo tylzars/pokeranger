@@ -170,16 +170,13 @@ ModeDictionary::ModeDictionary()
 // Frees the buttons, marks and every file the dictionary loaded.
 ModeDictionary::~ModeDictionary() {
     s32 i;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     reg_G2_BG2OFS = 0;
     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
         button = mRowButtons[i];
         if (button != NULL) {
-            if (button != NULL) {
-                DestructWhitePaletteCursorObj(button);
-                ::operator delete(button);
-            }
+            delete button;
             mRowButtons[i] = NULL;
         }
         if (mUnreadMarks[i] != NULL) {
@@ -189,10 +186,7 @@ ModeDictionary::~ModeDictionary() {
     }
     button = mBackButton;
     if (button != NULL) {
-        if (button != NULL) {
-            DestructWhitePaletteCursorObj(button);
-            ::operator delete(button);
-        }
+        delete button;
     }
     if (mZitenFrameObj != NULL) {
         delete mZitenFrameObj;
@@ -391,7 +385,7 @@ void ModeDictionary::LoadListObjs() {
     s32 i;
     s32 buttonX;
     s32 markX;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     Obj *mark;
     ClearDataFile(&pack);
     InitFile(&file);
@@ -412,24 +406,24 @@ void ModeDictionary::LoadListObjs() {
         mRowButtonDesc = FindDataFileEntry(&pack, "standObjDesc");
     }
     if (mRowButtons[0] == NULL) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mRowButtons[0] = button;
         InitCursorObjWithWhitePalette(mRowButtons[0], mRowButtonDesc, 0, 0, 2, 1, 0);
-        SetCursorObjPosition(mRowButtons[0], buttonX, 49);
-        SetCursorObjAnim(mRowButtons[0], 0);
-        SetCursorObjPriority(mRowButtons[0], 3, 1);
-        SetTouchObjArea(mRowButtons[0], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
-        mRowButtons[0]->mTouchEnabled = TRUE;
+        SetCursorObjPosition(&mRowButtons[0]->mCursorObj, buttonX, 49);
+        SetCursorObjAnim(&mRowButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&mRowButtons[0]->mCursorObj, 3, 1);
+        SetTouchObjArea(&mRowButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+        mRowButtons[0]->mCursorObj.mTouchEnabled = TRUE;
     }
     for (i = 1; i < DICTIONARY_ROW_COUNT; i++) {
         if (mRowButtons[i] == NULL) {
-            button = &(new WhitePaletteCursorObj(*mRowButtons[0]))->mCursorObj;
+            button = new WhitePaletteCursorObj(mRowButtons[0]->mCursorObj);
             mRowButtons[i] = button;
-            SetCursorObjPosition(mRowButtons[i], buttonX, i * 30 + 49);
-            SetCursorObjAnim(mRowButtons[i], i);
-            SetCursorObjPriority(mRowButtons[i], 3, 1);
-            SetTouchObjArea(mRowButtons[i], TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
-            mRowButtons[i]->mTouchEnabled = TRUE;
+            SetCursorObjPosition(&mRowButtons[i]->mCursorObj, buttonX, i * 30 + 49);
+            SetCursorObjAnim(&mRowButtons[i]->mCursorObj, i);
+            SetCursorObjPriority(&mRowButtons[i]->mCursorObj, 3, 1);
+            SetTouchObjArea(&mRowButtons[i]->mCursorObj, TOUCH_AREA_AT_OBJ, -100, -16, 100, 16);
+            mRowButtons[i]->mCursorObj.mTouchEnabled = TRUE;
         }
     }
     if (mUnreadMarkFile == NULL) {
@@ -463,14 +457,14 @@ void ModeDictionary::LoadListObjs() {
         mBackButtonDesc = FindDataFileEntry(&pack, "standObjDesc");
     }
     if (mBackButton == NULL) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mBackButton = button;
         InitCursorObjWithWhitePalette(mBackButton, mBackButtonDesc, 0, 2, 2, 1, 1);
-        SetCursorObjPosition(mBackButton, 215, 20);
-        SetCursorObjAnim(mBackButton, 0);
-        SetCursorObjPriority(mBackButton, 0, 1);
-        SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-        mBackButton->mTouchEnabled = TRUE;
+        SetCursorObjPosition(&mBackButton->mCursorObj, 215, 20);
+        SetCursorObjAnim(&mBackButton->mCursorObj, 0);
+        SetCursorObjPriority(&mBackButton->mCursorObj, 0, 1);
+        SetTouchObjArea(&mBackButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        mBackButton->mCursorObj.mTouchEnabled = TRUE;
     }
     PrintBackLabel();
     mScrollBar.InitArrows();
@@ -634,7 +628,7 @@ void ModeDictionary::PrintBackLabel() {
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mBackButton->mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
+                      mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x400, mTextPrinter.mPixelsSize);
 }
 
 void ModeDictionary::PrintRowName(s32 row, u16 *name) {
@@ -656,9 +650,9 @@ void ModeDictionary::PrintRowName(s32 row, u16 *name) {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     if (row != 0) {
         offset = (row * 46 + 88) * 32;
-        dest = offset + mRowButtons[0]->mCharsVram->mBlock->mStart;
+        dest = offset + mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart;
     } else {
-        dest = mRowButtons[0]->mCharsVram->mBlock->mStart + 0x580;
+        dest = mRowButtons[0]->mCursorObj.mCharsVram->mBlock->mStart + 0x580;
     }
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels, dest,
                       mTextPrinter.mPixelsSize);
@@ -670,7 +664,8 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     row = -1;
     for (i = 0; i < 5; i++) {
         if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-            if (IsPointInTouchArea(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != FALSE) {
+            if (IsPointInTouchArea(&mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT]->mCursorObj, touchX, touchY) !=
+                FALSE) {
                 row = i;
             }
         }
@@ -680,7 +675,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
 
 BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
     if ((GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) != 0) {
-        if (IsPointInTouchArea(mBackButton, touchX, touchY) != FALSE) {
+        if (IsPointInTouchArea(&mBackButton->mCursorObj, touchX, touchY) != FALSE) {
             return TRUE;
         }
     } else if ((GetPressedKeys(&gInputMgr->mInput) & KEY_B) != 0 ||
@@ -705,8 +700,9 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                 button = (rowButton + i) % DICTIONARY_ROW_COUNT;
                 PrintRowName(button, GetKindText(gMessageTextMgr, 18, mParamTable[mEntryIds[mScroll + i]].mNameId));
-                SetCursorObjParked(mRowButtons[button], FALSE);
-                SetCursorObjPosition(mRowButtons[button], GetObjX(mRowButtons[0]), i * 30 + 49);
+                SetCursorObjParked(&mRowButtons[button]->mCursorObj, FALSE);
+                SetCursorObjPosition(&mRowButtons[button]->mCursorObj, GetObjX(&mRowButtons[0]->mCursorObj),
+                                     i * 30 + 49);
                 SetObjParked(mUnreadMarks[button],
                              IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                      mEntryIds[mScroll + i]) == FALSE
@@ -738,10 +734,10 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             // Ignore the scroll bar until the rows have stopped sliding.
             if (mScrolling == TRUE) {
                 for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-                    if (mRowButtons[i]->mDelayed != 0) {
+                    if (mRowButtons[i]->mCursorObj.mDelayed != 0) {
                         break;
                     }
-                    if (mRowButtons[i]->mMoving != 0) {
+                    if (mRowButtons[i]->mCursorObj.mMoving != 0) {
                         break;
                     }
                 }
@@ -762,10 +758,11 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
-                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
-                                SetCursorObjPosition(mRowButtons[rowButton], GetObjX(mRowButtons[0]), i * 30 + 49);
-                                StartCursorObjMove(mRowButtons[rowButton], GetObjX(mRowButtons[i]), (i - 1) * 30 + 49,
-                                                   0, 10);
+                                SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
+                                SetCursorObjPosition(&mRowButtons[rowButton]->mCursorObj,
+                                                     GetObjX(&mRowButtons[0]->mCursorObj), i * 30 + 49);
+                                StartCursorObjMove(&mRowButtons[rowButton]->mCursorObj,
+                                                   GetObjX(&mRowButtons[i]->mCursorObj), (i - 1) * 30 + 49, 0, 10);
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
@@ -781,13 +778,14 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
                                                         mEntryIds[mScroll + 5]) == FALSE);
-                            coord = GetObjX(mRowButtons[0]);
-                            SetCursorObjPosition(mRowButtons[button], (s16) coord, 199);
+                            coord = GetObjX(&mRowButtons[0]->mCursorObj);
+                            SetCursorObjPosition(&mRowButtons[button]->mCursorObj, (s16) coord, 199);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
-                                coord = GetObjX(mRowButtons[i]);
-                                StartCursorObjMove(mRowButtons[rowButton], coord, (i - 1) * 30 + 49, 0, 10);
-                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
+                                coord = GetObjX(&mRowButtons[i]->mCursorObj);
+                                StartCursorObjMove(&mRowButtons[rowButton]->mCursorObj, coord, (i - 1) * 30 + 49, 0,
+                                                   10);
+                                SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
                                 if (button != rowButton) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
@@ -806,10 +804,11 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
                                 PrintRowName(rowButton, GetKindText(gMessageTextMgr, 18,
                                                                     mParamTable[mEntryIds[mScroll + i]].mNameId));
-                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
-                                SetCursorObjPosition(mRowButtons[rowButton], GetObjX(mRowButtons[0]),
-                                                     (i - 1) * 30 + 49);
-                                StartCursorObjMove(mRowButtons[rowButton], GetObjX(mRowButtons[i]), i * 30 + 49, 0, 10);
+                                SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
+                                SetCursorObjPosition(&mRowButtons[rowButton]->mCursorObj,
+                                                     GetObjX(&mRowButtons[0]->mCursorObj), (i - 1) * 30 + 49);
+                                StartCursorObjMove(&mRowButtons[rowButton]->mCursorObj,
+                                                   GetObjX(&mRowButtons[i]->mCursorObj), i * 30 + 49, 0, 10);
                                 SetObjParked(mUnreadMarks[rowButton],
                                              IsDictionaryEntryUnread(gGameData->mPlayerRecords +
                                                                          gGameData->mPlayerRecordIndices[0],
@@ -820,8 +819,8 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                         } else {
                             PrintRowName(button, GetKindText(gMessageTextMgr, 18,
                                                              mParamTable[mEntryIds[oldScroll - 1]].mNameId));
-                            coord = GetObjX(mRowButtons[0]);
-                            SetCursorObjPosition(mRowButtons[button], (s16) coord, 19);
+                            coord = GetObjX(&mRowButtons[0]->mCursorObj);
+                            SetCursorObjPosition(&mRowButtons[button]->mCursorObj, (s16) coord, 19);
                             SetObjParked(
                                 mUnreadMarks[button],
                                 IsDictionaryEntryUnread(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0],
@@ -830,10 +829,10 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                                     : FALSE);
                             for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
                                 rowButton = (mScroll + i) % DICTIONARY_ROW_COUNT;
-                                coord = GetObjX(mRowButtons[i]);
-                                StartCursorObjMove(mRowButtons[rowButton], coord,
+                                coord = GetObjX(&mRowButtons[i]->mCursorObj);
+                                StartCursorObjMove(&mRowButtons[rowButton]->mCursorObj, coord,
                                                    ((i + 1) % DICTIONARY_ROW_COUNT) * 30 + 49, 0, 10);
-                                SetCursorObjParked(mRowButtons[rowButton], FALSE);
+                                SetCursorObjParked(&mRowButtons[rowButton]->mCursorObj, FALSE);
                                 if (button != rowButton) {
                                     SetObjParked(mUnreadMarks[rowButton],
                                                  IsDictionaryEntryUnread(gGameData->mPlayerRecords +
@@ -855,21 +854,21 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
                 }
             }
             if (mTappedRow != -1) {
-                PressCursorObj(mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT], 0, 0, 1, 0, 0);
+                PressCursorObj(&mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mCursorObj, 0, 0, 1, 0, 0);
                 mEntryIndex = mEntryIds[mScroll + mTappedRow];
                 SetDictionaryEntryRead(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], mEntryIndex);
                 mSoundPlayer.Play(29);
                 mStep = DICTIONARY_STEP_PICKED;
             } else {
                 if (IsBackPressed(touchX, touchY) != FALSE) {
-                    PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                    PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                     mSoundPlayer.Play(32);
                     mStep = DICTIONARY_STEP_LEAVE;
                 }
             }
             break;
         case DICTIONARY_STEP_PICKED:
-            if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mPressTimer == 0) {
+            if (mRowButtons[(mScroll + mTappedRow) % DICTIONARY_ROW_COUNT]->mCursorObj.mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_TO_DETAIL;
@@ -879,7 +878,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             if (IsMainScreenFadeDone(this) != FALSE) {
                 if (IsSubScreenFadeDone(this) != FALSE) {
                     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-                        SetCursorObjParked(mRowButtons[i], TRUE);
+                        SetCursorObjParked(&mRowButtons[i]->mCursorObj, TRUE);
                         SetObjParked(mUnreadMarks[i], TRUE);
                     }
                     mScrollBar.SetParked(TRUE);
@@ -888,7 +887,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 StopCurrentSoundSeq(30);
@@ -905,7 +904,7 @@ FactoryBase *ModeDictionary::UpdateList(s32 touchX, s32 touchY) {
     }
     // The unread marks follow their rows.
     for (i = 0; i < DICTIONARY_ROW_COUNT; i++) {
-        coord = GetObjY(mRowButtons[i]);
+        coord = GetObjY(&mRowButtons[i]->mCursorObj);
         SetObjPosition(mUnreadMarks[i], GetObjX(mUnreadMarks[i]), coord);
     }
     return NULL;
@@ -933,13 +932,13 @@ FactoryBase *ModeDictionary::UpdateDetailState1() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
@@ -978,13 +977,13 @@ FactoryBase *ModeDictionary::UpdateDetailState2() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;
@@ -1025,13 +1024,13 @@ FactoryBase *ModeDictionary::UpdateDetailState3() {
             break;
         case DICTIONARY_STEP_INPUT:
             if (IsBackPressed(touchX, touchY) != FALSE) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mSoundPlayer.Play(37);
                 mStep = DICTIONARY_STEP_LEAVE;
             }
             break;
         case DICTIONARY_STEP_LEAVE:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainScreenFadeToWhite(this, 10);
                 StartSubScreenFadeToWhite(this, 10);
                 mStep = DICTIONARY_STEP_WAIT_LEAVE;

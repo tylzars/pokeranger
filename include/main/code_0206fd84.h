@@ -1984,8 +1984,12 @@ public:
     void UpdateContestRemovedDisplay();
     void UpdateContestScoreDisplay();
     void UpdateContestTimeDisplay();
+    u32 *GetLabelPixels() {
+        return mLabelPixels;
+    }
 
-    /* 0042 */ u8 pad_0042[0xac2];
+    /* 0042 */ u8 pad_0042[0x2];
+    /* 0044 */ u32 mLabelPixels[0x2b0];
     /* 0b04 */ TextPrinter mTextPrinter;
     /* 0b28 */ u32 mScreenMap;
     /* 0b2c */ u8 pad_0b2c[0x7fc];
@@ -2022,12 +2026,11 @@ void CreateCursorObjShadow(CursorObjBase *cursor, s32 shadowOffsetX, s32 shadowO
 void SetCursorObjParked(CursorObjBase *cursor, s32 parked);
 void InitCursorObj(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY, s32 paletteCount, u8 upload,
                    u8 hasShadow);
-void InitCursorObjWithWhitePalette(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY,
+void InitCursorObjWithWhitePalette(WhitePaletteCursorObj *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY,
                                    s32 paletteCount, u8 upload, u8 hasShadow);
 void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, s32 offsetShadowPriority);
 void SetCursorObjPosition(CursorObjBase *cursor, s32 x, s32 y);
 void SetCursorObjAnim(CursorObjBase *cursor, s32 animId);
-CursorObjBase *DestructWhitePaletteCursorObj(CursorObjBase *a);
 void PressZukanIcon(ZukanIcon *icon, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
                     signed char returnFrameCount);
 void InitZukanIcon(ZukanIcon *icon, u8 *desc, s32 paletteCount);
@@ -2195,8 +2198,8 @@ public:
     /* 74c0 */ Bg mViewBg;
     /* 74e8 */ Bg mZitenBg;
     /* 7510 */ Bg mPictureBg;
-    /* 7538 */ void *mListBgDesc;
-    /* 753c */ void *mEntryBgDesc;
+    /* 7538 */ BgDesc *mListBgDesc;
+    /* 753c */ BgDesc *mEntryBgDesc;
     /* 7540 */ void *mRowButtonFile;
     /* 7544 */ void *mRowMarkFile;
     /* 7548 */ void *mCloseButtonFile;

@@ -293,7 +293,7 @@ CommuCharCtrl::CommuChar::CommuChar(s32 charIndex) {
 }
 
 CommuCharCtrl::CommuChar::~CommuChar() {
-    if (mFile != 0) {
+    if (mFile != NULL) {
         FreeBlock(mFile);
     }
 }
@@ -597,8 +597,8 @@ void UnkStruct_02106a30::SetState(s32 state, s32 index) {
                 for (i = 0; i < 10; i++) {
                     endX = (RandomBelow(mRandom, 5) * 44 - 96) << 5;
                     endY = (RandomBelow(mRandom, 4) * 24 - 44) << 5;
-                    if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y,
-                                 lookOtherEndX, lookOtherEndY) == FALSE) {
+                    if (DoPathsCross(pos.x, pos.y, endX, endY, otherPos.x, pos.y, lookOtherEndX, lookOtherEndY) ==
+                        FALSE) {
                         break;
                     }
                 }
@@ -787,7 +787,7 @@ CommuMachineCtrl::CommuMachine::CommuMachine(s32 machineKind) {
 }
 
 CommuMachineCtrl::CommuMachine::~CommuMachine() {
-    if (mFile != 0) {
+    if (mFile != NULL) {
         FreeBlock(mFile);
     }
 }
@@ -1124,7 +1124,7 @@ UnkStruct_02105784::~UnkStruct_02105784() {
             delete mEggs[i];
         }
     }
-    if (mFile != 0) {
+    if (mFile != NULL) {
         FreeBlock(mFile);
     }
 }
@@ -1272,7 +1272,7 @@ CommuScrollBarCtrl::~CommuScrollBarCtrl() {
             delete mArrowObjs[i];
         }
     }
-    if (mFile != 0) {
+    if (mFile != NULL) {
         FreeBlock(mFile);
     }
 }
@@ -1309,7 +1309,7 @@ void CommuScrollBarCtrl::InitArrows() {
     ClearDataFile(&data);
     InitFile(&file);
     OpenCompressibleFile(&file, "mainmenu/icon_rnet_obj.dat");
-    if (mFile == 0) {
+    if (mFile == NULL) {
         mFile = AllocBlock(GetFileBufferSize(&file, 1));
     }
     ReadFileData(&file, mFile, 0);
@@ -1468,10 +1468,10 @@ UnkStruct_021048b0::~UnkStruct_021048b0() {
     if (mTextObj != 0) {
         delete mTextObj;
     }
-    if (mCursorFile != 0) {
+    if (mCursorFile != NULL) {
         FreeBlock(mCursorFile);
     }
-    if (mPasswordCursorFile != 0) {
+    if (mPasswordCursorFile != NULL) {
         FreeBlock(mPasswordCursorFile);
     }
 }
@@ -1907,7 +1907,7 @@ ModeCommu::ModeCommu()
 
 // Frees what the connection screen loaded, turns sleep and reset on again, unloads an overlay.
 ModeCommu::~ModeCommu() {
-    CursorObjBase *backButton;
+    WhitePaletteCursorObj *backButton;
     Obj *obj;
     EffectMgr *effectMgr;
     s32 i;
@@ -1946,10 +1946,7 @@ ModeCommu::~ModeCommu() {
     }
     backButton = mBackButton;
     if (backButton != 0) {
-        if (backButton != 0) {
-            DestructWhitePaletteCursorObj(backButton);
-            ::operator delete(backButton);
-        }
+        delete backButton;
     }
     obj = mWeakLinkIcon;
     if (obj != 0) {
@@ -1982,40 +1979,40 @@ ModeCommu::~ModeCommu() {
     if (mSubBg1Palettes != 0) {
         FreeBlock(mSubBg1Palettes);
     }
-    if (mWirelessOnFile != 0) {
+    if (mWirelessOnFile != NULL) {
         FreeBlock(mWirelessOnFile);
     }
-    if (mWirelessStrengthFile != 0) {
+    if (mWirelessStrengthFile != NULL) {
         FreeBlock(mWirelessStrengthFile);
     }
-    if (mRnetBase2File != 0) {
+    if (mRnetBase2File != NULL) {
         FreeBlock(mRnetBase2File);
     }
-    if (mRnetBase1File != 0) {
+    if (mRnetBase1File != NULL) {
         FreeBlock(mRnetBase1File);
     }
-    if (mRnetBase3File != 0) {
+    if (mRnetBase3File != NULL) {
         FreeBlock(mRnetBase3File);
     }
-    if (mMainBg1File != 0) {
+    if (mMainBg1File != NULL) {
         FreeBlock(mMainBg1File);
     }
-    if (mMainBg2File != 0) {
+    if (mMainBg2File != NULL) {
         FreeBlock(mMainBg2File);
     }
-    if (mMainBg3File != 0) {
+    if (mMainBg3File != NULL) {
         FreeBlock(mMainBg3File);
     }
-    if (mSubBg0File != 0) {
+    if (mSubBg0File != NULL) {
         FreeBlock(mSubBg0File);
     }
-    if (mSubBg1File != 0) {
+    if (mSubBg1File != NULL) {
         FreeBlock(mSubBg1File);
     }
-    if (mSubBg2File != 0) {
+    if (mSubBg2File != NULL) {
         FreeBlock(mSubBg2File);
     }
-    if (mSubBg3File != 0) {
+    if (mSubBg3File != NULL) {
         FreeBlock(mSubBg3File);
     }
     if (mRandom != 0) {
@@ -2343,7 +2340,7 @@ void ModeCommu::QueueSubBgPalettes(s32 row) {
 void ModeCommu::InitIcons() {
     DataFile data;
     CompressibleFile file;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     Obj *obj;
     CommuAntennaObj *antennaIcon;
     u8 *desc;
@@ -2368,13 +2365,13 @@ void ModeCommu::InitIcons() {
     DC_FlushRange(mRnetBase3File, 4);
     LoadDataFileData(&data, mRnetBase3File, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
-    button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+    button = new WhitePaletteCursorObj(0x800);
     mBackButton = button;
     InitCursorObjWithWhitePalette(mBackButton, desc, 0, 2, 2, 1, 1);
-    SetCursorObjPosition(mBackButton, 210, 13);
-    SetTouchObjArea(mBackButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-    mBackButton->mTouchEnabled = 1;
-    SetCursorObjPriority(mBackButton, 0, 0);
+    SetCursorObjPosition(&mBackButton->mCursorObj, 210, 13);
+    SetTouchObjArea(&mBackButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+    mBackButton->mCursorObj.mTouchEnabled = 1;
+    SetCursorObjPriority(&mBackButton->mCursorObj, 0, 0);
     PrintBackButtonText(0x00d50015);
     mScrollBar.InitArrows();
     for (i = 0; i < 5; i++) {
@@ -2420,29 +2417,29 @@ void ModeCommu::InitIcons() {
 }
 
 void ModeCommu::InitMenuButtons() {
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     if (mMenuButtons[0] == 0) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mMenuButtons[0] = button;
         InitCursorObjWithWhitePalette(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
-        SetCursorObjPosition(mMenuButtons[0], 0xd2, 13);
-        SetCursorObjAnim(mMenuButtons[0], 0);
-        SetCursorObjPriority(mMenuButtons[0], 2, 1);
-        SetTouchObjArea(mMenuButtons[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mMenuButtons[0]->mTouchEnabled = 1;
-        SetCursorObjParked(mMenuButtons[0], 1);
+        SetCursorObjPosition(&mMenuButtons[0]->mCursorObj, 0xd2, 13);
+        SetCursorObjAnim(&mMenuButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&mMenuButtons[0]->mCursorObj, 2, 1);
+        SetTouchObjArea(&mMenuButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[0]->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mMenuButtons[0]->mCursorObj, 1);
         PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
     if (mPasswordUnlocked != 0 && IsStampUndated(gGameData) != FALSE && IsStampStateSet(gGameData) == FALSE) {
         if (mMenuButtons[1] == 0) {
-            button = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+            button = new WhitePaletteCursorObj(mMenuButtons[0]->mCursorObj);
             mMenuButtons[1] = button;
-            SetCursorObjPosition(mMenuButtons[1], 0, 0xe0);
-            SetCursorObjAnim(mMenuButtons[1], 1);
-            SetCursorObjPriority(mMenuButtons[1], 2, 1);
-            SetTouchObjArea(mMenuButtons[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-            mMenuButtons[1]->mTouchEnabled = 1;
-            SetCursorObjParked(mMenuButtons[1], 1);
+            SetCursorObjPosition(&mMenuButtons[1]->mCursorObj, 0, 0xe0);
+            SetCursorObjAnim(&mMenuButtons[1]->mCursorObj, 1);
+            SetCursorObjPriority(&mMenuButtons[1]->mCursorObj, 2, 1);
+            SetTouchObjArea(&mMenuButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+            mMenuButtons[1]->mCursorObj.mTouchEnabled = 1;
+            SetCursorObjParked(&mMenuButtons[1]->mCursorObj, 1);
             PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, 0x00d5004d), 0);
         }
     } else {
@@ -2452,28 +2449,28 @@ void ModeCommu::InitMenuButtons() {
 }
 
 void ModeCommu::InitEggMenuButtons() {
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     if (mMenuButtons[0] == 0) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mMenuButtons[0] = button;
         InitCursorObjWithWhitePalette(mMenuButtons[0], mRnetBase1Desc, 0, 0, 3, 1, 0);
-        SetCursorObjPosition(mMenuButtons[0], 0xd2, 13);
-        SetCursorObjAnim(mMenuButtons[0], 0);
-        SetCursorObjPriority(mMenuButtons[0], 2, 1);
-        SetTouchObjArea(mMenuButtons[0], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mMenuButtons[0]->mTouchEnabled = 1;
-        SetCursorObjParked(mMenuButtons[0], 1);
+        SetCursorObjPosition(&mMenuButtons[0]->mCursorObj, 0xd2, 13);
+        SetCursorObjAnim(&mMenuButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&mMenuButtons[0]->mCursorObj, 2, 1);
+        SetTouchObjArea(&mMenuButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[0]->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mMenuButtons[0]->mCursorObj, 1);
         PrintMenuButtonText(0, GetKindText(gMessageTextMgr, 17, 0x00d50002), 0);
     }
     if (mMenuButtons[1] == 0) {
-        button = &(new WhitePaletteCursorObj(*mMenuButtons[0]))->mCursorObj;
+        button = new WhitePaletteCursorObj(mMenuButtons[0]->mCursorObj);
         mMenuButtons[1] = button;
-        SetCursorObjPosition(mMenuButtons[1], 0, 0xe0);
-        SetCursorObjAnim(mMenuButtons[1], 1);
-        SetCursorObjPriority(mMenuButtons[1], 2, 1);
-        SetTouchObjArea(mMenuButtons[1], TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
-        mMenuButtons[1]->mTouchEnabled = 1;
-        SetCursorObjParked(mMenuButtons[1], 1);
+        SetCursorObjPosition(&mMenuButtons[1]->mCursorObj, 0, 0xe0);
+        SetCursorObjAnim(&mMenuButtons[1]->mCursorObj, 1);
+        SetCursorObjPriority(&mMenuButtons[1]->mCursorObj, 2, 1);
+        SetTouchObjArea(&mMenuButtons[1]->mCursorObj, TOUCH_AREA_AT_OBJ, -112, -16, 112, 16);
+        mMenuButtons[1]->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mMenuButtons[1]->mCursorObj, 1);
         PrintMenuButtonText(1, GetKindText(gMessageTextMgr, 17, 0x00d5001b), 0);
     }
     mMenuButtons[2] = 0;
@@ -2481,28 +2478,28 @@ void ModeCommu::InitEggMenuButtons() {
 
 void ModeCommu::InitListButtons() {
     s32 i;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     if (mListButtons[0] == 0) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mListButtons[0] = button;
         InitCursorObjWithWhitePalette(mListButtons[0], mRnetBase2Desc, 0, 0, 3, 1, 0);
-        SetCursorObjPosition(mListButtons[0], 0xd2, 13);
-        SetCursorObjAnim(mListButtons[0], 0);
-        SetCursorObjPriority(mListButtons[0], 2, 1);
-        SetTouchObjArea(mListButtons[0], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
-        mListButtons[0]->mTouchEnabled = 1;
-        SetCursorObjParked(mListButtons[0], 1);
+        SetCursorObjPosition(&mListButtons[0]->mCursorObj, 0xd2, 13);
+        SetCursorObjAnim(&mListButtons[0]->mCursorObj, 0);
+        SetCursorObjPriority(&mListButtons[0]->mCursorObj, 2, 1);
+        SetTouchObjArea(&mListButtons[0]->mCursorObj, TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+        mListButtons[0]->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mListButtons[0]->mCursorObj, 1);
     }
     for (i = 1; i < 5; i++) {
         if (mListButtons[i] == 0) {
-            button = &(new WhitePaletteCursorObj(*mListButtons[0]))->mCursorObj;
+            button = new WhitePaletteCursorObj(mListButtons[0]->mCursorObj);
             mListButtons[i] = button;
-            SetCursorObjPosition(mListButtons[i], 0, 0xe0);
-            SetCursorObjAnim(mListButtons[i], i);
-            SetCursorObjPriority(mListButtons[i], 2, 1);
-            SetTouchObjArea(mListButtons[i], TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
-            mListButtons[i]->mTouchEnabled = 1;
-            SetCursorObjParked(mListButtons[i], 1);
+            SetCursorObjPosition(&mListButtons[i]->mCursorObj, 0, 0xe0);
+            SetCursorObjAnim(&mListButtons[i]->mCursorObj, i);
+            SetCursorObjPriority(&mListButtons[i]->mCursorObj, 2, 1);
+            SetTouchObjArea(&mListButtons[i]->mCursorObj, TOUCH_AREA_AT_OBJ, -104, -10, 104, 10);
+            mListButtons[i]->mCursorObj.mTouchEnabled = 1;
+            SetCursorObjParked(&mListButtons[i]->mCursorObj, 1);
         }
     }
 }
@@ -2510,7 +2507,7 @@ void ModeCommu::InitListButtons() {
 void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
     DataFile data;
     CompressibleFile file;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     if (mRnetBase4File == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
@@ -2525,16 +2522,16 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
         }
     }
     if (mConfirmButton == NULL) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mConfirmButton = button;
         InitCursorObjWithWhitePalette(mConfirmButton, mRnetBase4Desc, 0, 2, 2, 1, 1);
-        CreateCursorObjShadow(mConfirmButton, 2, 2, -1);
-        SetCursorObjPosition(mConfirmButton, x, y);
-        SetCursorObjAnim(mConfirmButton, 0);
-        SetCursorObjPriority(mConfirmButton, priority, 0);
-        SetTouchObjArea(mConfirmButton, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
-        mConfirmButton->mTouchEnabled = 1;
-        SetCursorObjParked(mConfirmButton, 0);
+        CreateCursorObjShadow(&mConfirmButton->mCursorObj, 2, 2, -1);
+        SetCursorObjPosition(&mConfirmButton->mCursorObj, x, y);
+        SetCursorObjAnim(&mConfirmButton->mCursorObj, 0);
+        SetCursorObjPriority(&mConfirmButton->mCursorObj, priority, 0);
+        SetTouchObjArea(&mConfirmButton->mCursorObj, TOUCH_AREA_AT_OBJ, -40, -10, 40, 10);
+        mConfirmButton->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mConfirmButton->mCursorObj, 0);
     }
     PrintConfirmButtonText(textId);
 }
@@ -2542,7 +2539,7 @@ void ModeCommu::InitConfirmButton(u32 textId, s32 x, s32 y, u32 priority) {
 void ModeCommu::InitStartButton() {
     DataFile data;
     CompressibleFile file;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     if (mRnet6File == NULL) {
         ClearDataFile(&data);
         InitFile(&file);
@@ -2557,22 +2554,22 @@ void ModeCommu::InitStartButton() {
         }
     }
     if (mStartButton == NULL) {
-        button = &(new WhitePaletteCursorObj(0x800))->mCursorObj;
+        button = new WhitePaletteCursorObj(0x800);
         mStartButton = button;
         InitCursorObjWithWhitePalette(mStartButton, mRnet6Desc, 0, 2, 2, 1, 1);
-        CreateCursorObjShadow(mStartButton, 2, 2, -1);
-        SetCursorObjPosition(mStartButton, 0x80, 0x58 - mMainScrollY);
-        SetCursorObjAnim(mStartButton, 0);
-        SetCursorObjPriority(mStartButton, 1, 0);
-        SetTouchObjArea(mStartButton, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
-        mStartButton->mTouchEnabled = 1;
-        SetCursorObjParked(mStartButton, 0);
+        CreateCursorObjShadow(&mStartButton->mCursorObj, 2, 2, -1);
+        SetCursorObjPosition(&mStartButton->mCursorObj, 0x80, 0x58 - mMainScrollY);
+        SetCursorObjAnim(&mStartButton->mCursorObj, 0);
+        SetCursorObjPriority(&mStartButton->mCursorObj, 1, 0);
+        SetTouchObjArea(&mStartButton->mCursorObj, TOUCH_AREA_AT_OBJ, -48, -24, 48, 24);
+        mStartButton->mCursorObj.mTouchEnabled = 1;
+        SetCursorObjParked(&mStartButton->mCursorObj, 0);
     }
     PrintStartButtonText();
     if (mWirelessOnIcon != NULL) {
         SetObjParked(mWirelessOnIcon, 0);
         SetObjPriority(mWirelessOnIcon, 1);
-        SetCursorObjFollowObj(mStartButton, mWirelessOnIcon, 31, 7);
+        SetCursorObjFollowObj(&mStartButton->mCursorObj, mWirelessOnIcon, 31, 7);
     }
 }
 
@@ -2634,7 +2631,7 @@ void ModeCommu::InitRnet9UpObj() {
 }
 
 void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
-    CursorObjBase *button = mConfirmButton;
+    WhitePaletteCursorObj *button = mConfirmButton;
     if (button != NULL) {
         y = y - mMainScrollY;
         if (y < 0) {
@@ -2643,19 +2640,19 @@ void ModeCommu::PlaceConfirmButton(s32 x, s32 y) {
         if (y > 0xc0) {
             y = 0xc0;
         }
-        SetCursorObjPosition(button, x, y);
+        SetCursorObjPosition(&button->mCursorObj, x, y);
     }
 }
 
 void ModeCommu::PlaceStartButton() {
-    CursorObjBase *button = mStartButton;
+    WhitePaletteCursorObj *button = mStartButton;
     s32 y;
     if (button != NULL) {
         y = 0x58 - mMainScrollY;
         if (y < 0) {
             y += 0x200;
         }
-        SetCursorObjPosition(button, 0x80, y);
+        SetCursorObjPosition(&button->mCursorObj, 0x80, y);
     }
 }
 
@@ -2700,14 +2697,11 @@ void ModeCommu::PlaceAntennaIcon() {
 
 void ModeCommu::ReleaseMenuButtons() {
     s32 i;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     for (i = 0; i < 3; i++) {
         button = mMenuButtons[i];
         if (button != NULL) {
-            if (button != NULL) {
-                DestructWhitePaletteCursorObj(button);
-                ::operator delete(button);
-            }
+            delete button;
             mMenuButtons[i] = 0;
         }
     }
@@ -2715,26 +2709,20 @@ void ModeCommu::ReleaseMenuButtons() {
 
 void ModeCommu::ReleaseListButtons() {
     s32 i;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     for (i = 0; i < 5; i++) {
         button = mListButtons[i];
         if (button != NULL) {
-            if (button != NULL) {
-                DestructWhitePaletteCursorObj(button);
-                ::operator delete(button);
-            }
+            delete button;
             mListButtons[i] = 0;
         }
     }
 }
 
 void ModeCommu::ReleaseConfirmButton() {
-    CursorObjBase *button = mConfirmButton;
+    WhitePaletteCursorObj *button = mConfirmButton;
     if (button != NULL) {
-        if (button != NULL) {
-            DestructWhitePaletteCursorObj(button);
-            ::operator delete(button);
-        }
+        delete button;
         mConfirmButton = NULL;
     }
     if (mRnetBase4File != NULL) {
@@ -2744,12 +2732,9 @@ void ModeCommu::ReleaseConfirmButton() {
 }
 
 void ModeCommu::ReleaseStartButton() {
-    CursorObjBase *button = mStartButton;
+    WhitePaletteCursorObj *button = mStartButton;
     if (button != NULL) {
-        if (button != NULL) {
-            DestructWhitePaletteCursorObj(button);
-            ::operator delete(button);
-        }
+        delete button;
         mStartButton = NULL;
     }
     if (mRnet6File != NULL) {
@@ -2790,7 +2775,7 @@ void ModeCommu::PrintBackButtonText(u32 textId) {
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mBackButton->mCharsVram->mBlock->mStart + 0x3c0, mTextPrinter.mPixelsSize);
+                      mBackButton->mCursorObj.mCharsVram->mBlock->mStart + 0x3c0, mTextPrinter.mPixelsSize);
 }
 
 void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
@@ -2807,8 +2792,8 @@ void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      index != 2 ? index * 0xe60 + mMenuButtons[index]->mCharsVram->mBlock->mStart
-                                 : mMenuButtons[index]->mCharsVram->mBlock->mStart + 0x14a0,
+                      index != 2 ? index * 0xe60 + mMenuButtons[index]->mCursorObj.mCharsVram->mBlock->mStart
+                                 : mMenuButtons[index]->mCursorObj.mCharsVram->mBlock->mStart + 0x14a0,
                       mTextPrinter.mPixelsSize);
 }
 
@@ -2822,7 +2807,7 @@ void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
     PrintText(&mTextPrinter, text);
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      ((index * 0x26 + 0x40) << 5) + mListButtons[index]->mCharsVram->mBlock->mStart,
+                      ((index * 0x26 + 0x40) << 5) + mListButtons[index]->mCursorObj.mCharsVram->mBlock->mStart,
                       mTextPrinter.mPixelsSize);
 }
 
@@ -2836,7 +2821,7 @@ void ModeCommu::PrintConfirmButtonText(u32 textId) {
     PrintTextCentered(&mTextPrinter, GetKindText(gMessageTextMgr, 17, textId));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mConfirmButton->mCharsVram->mBlock->mStart + 0x600, mTextPrinter.mPixelsSize);
+                      mConfirmButton->mCursorObj.mCharsVram->mBlock->mStart + 0x600, mTextPrinter.mPixelsSize);
 }
 
 void ModeCommu::PrintStartButtonText() {
@@ -2849,7 +2834,7 @@ void ModeCommu::PrintStartButtonText() {
     PrintText(&mTextPrinter, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GX_LoadOBJ, (s32) mTextPrinter.mPixels,
-                      mStartButton->mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
+                      mStartButton->mCursorObj.mCharsVram->mBlock->mStart + 0x900, mTextPrinter.mPixelsSize);
 }
 
 void ModeCommu::PrintDayCountText() {
@@ -3139,7 +3124,7 @@ s32 ModeCommu::GetTouchedMenuButton(s32 touchX, s32 touchY) {
     s32 i;
     if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
         for (i = 0; i < 3; i++) {
-            if (mMenuButtons[i] != 0 && IsPointInTouchArea(mMenuButtons[i], touchX, touchY)) {
+            if (mMenuButtons[i] != 0 && IsPointInTouchArea(&mMenuButtons[i]->mCursorObj, touchX, touchY)) {
                 button = i;
             }
         }
@@ -3152,7 +3137,7 @@ s32 ModeCommu::GetTouchedListButton(s32 touchX, s32 touchY) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-            if (IsPointInTouchArea(mListButtons[(mScroll + i) % 5], touchX, touchY)) {
+            if (IsPointInTouchArea(&mListButtons[(mScroll + i) % 5]->mCursorObj, touchX, touchY)) {
                 row = i;
             }
         }
@@ -3162,7 +3147,7 @@ s32 ModeCommu::GetTouchedListButton(s32 touchX, s32 touchY) {
 
 BOOL ModeCommu::IsBackPressed(s32 touchX, s32 touchY) {
     if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-        if (IsPointInTouchArea(mBackButton, touchX, touchY)) {
+        if (IsPointInTouchArea(&mBackButton->mCursorObj, touchX, touchY)) {
             return TRUE;
         }
     }
@@ -3251,9 +3236,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         InitEggMenuButtons();
                         for (i = 0; i < 2; i++) {
                             s32 k = i * 56;
-                            SetCursorObjPosition(mMenuButtons[i], 0x80, (s16) (k - 52));
-                            StartCursorObjMove(mMenuButtons[i], 0x80, k + 60, z, 8);
-                            SetCursorObjParked(mMenuButtons[i], y);
+                            SetCursorObjPosition(&mMenuButtons[i]->mCursorObj, 0x80, (s16) (k - 52));
+                            StartCursorObjMove(&mMenuButtons[i]->mCursorObj, 0x80, k + 60, z, 8);
+                            SetCursorObjParked(&mMenuButtons[i]->mCursorObj, y);
                         }
                     } else {
                         s32 z = 0;
@@ -3262,14 +3247,14 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         for (i = 0; i < 2; i++) {
                             if (mMenuButtons[i] != 0) {
                                 s32 k = i * 56;
-                                SetCursorObjPosition(mMenuButtons[i], 0x80, (s16) (k - 52));
-                                StartCursorObjMove(mMenuButtons[i], 0x80, k + 60, z, 8);
-                                SetCursorObjParked(mMenuButtons[i], y);
+                                SetCursorObjPosition(&mMenuButtons[i]->mCursorObj, 0x80, (s16) (k - 52));
+                                StartCursorObjMove(&mMenuButtons[i]->mCursorObj, 0x80, k + 60, z, 8);
+                                SetCursorObjParked(&mMenuButtons[i]->mCursorObj, y);
                             }
                         }
                     }
                     if (mHasAnyDelivery == 0) {
-                        SetCursorObjPaletteOffset(mMenuButtons[0], 1);
+                        SetCursorObjPaletteOffset(&mMenuButtons[0]->mCursorObj, 1);
                     }
                     PrintBackButtonText(0x00d50015);
                     PrintGuideText(GetKindText(gMessageTextMgr, 17, 0x00d50004));
@@ -3280,9 +3265,9 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         // Wait until the buttons stop moving.
         case 1:
             for (i = 0; i < 3; i++) {
-                CursorObjBase *button = mMenuButtons[i];
+                WhitePaletteCursorObj *button = mMenuButtons[i];
                 if (button != NULL) {
-                    if (button->mDelayed != 0 || button->mMoving != 0) {
+                    if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != FALSE) {
                         break;
                     }
                 }
@@ -3324,7 +3309,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                         mTimer = 90;
                     }
                 } else {
-                    PressCursorObj(mMenuButtons[mEntryIndex], 0, 2, 2, 0, 0);
+                    PressCursorObj(&mMenuButtons[mEntryIndex]->mCursorObj, 0, 2, 2, 0, 0);
                     mStep = 8;
                     mFgmHandle.Play(29);
                     if (mEntryIndex == 1) {
@@ -3336,24 +3321,24 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                     }
                 }
             } else if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             }
             break;
         case 8:
-            if (mMenuButtons[mEntryIndex]->mPressTimer == 0) {
+            if (mMenuButtons[mEntryIndex]->mCursorObj.mPressTimer == 0) {
                 s32 z = 0;
                 if (mDayCount != 0) {
                     for (i = 0; i < 2; i++) {
                         if (mMenuButtons[i] != 0) {
-                            StartCursorObjMove(mMenuButtons[i], 0x80, i * 56 + 172, z, 8);
+                            StartCursorObjMove(&mMenuButtons[i]->mCursorObj, 0x80, i * 56 + 172, z, 8);
                         }
                     }
                 } else {
                     for (i = 0; i < 2; i++) {
                         if (mMenuButtons[i] != 0) {
-                            StartCursorObjMove(mMenuButtons[i], 0x80, i * 56 + 172, z, 8);
+                            StartCursorObjMove(&mMenuButtons[i]->mCursorObj, 0x80, i * 56 + 172, z, 8);
                         }
                     }
                 }
@@ -3364,12 +3349,12 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         case 9: {
             s32 parked = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *button = mMenuButtons[i];
+                WhitePaletteCursorObj *button = mMenuButtons[i];
                 if (button != NULL) {
-                    if (button->mDelayed != 0 || button->mMoving != 0) {
+                    if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != FALSE) {
                         break;
                     }
-                    SetCursorObjParked(button, parked);
+                    SetCursorObjParked(&button->mCursorObj, parked);
                 }
             }
             if (i == 3) {
@@ -3397,7 +3382,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
             break;
         }
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 StopCurrentSoundSeq(60);
@@ -3479,7 +3464,7 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
                     if (mMenuButtons[i] != 0) {
-                        StartCursorObjMove(mMenuButtons[i], 0x80, i * 56 + 172, 0, 8);
+                        StartCursorObjMove(&mMenuButtons[i]->mCursorObj, 0x80, i * 56 + 172, 0, 8);
                     }
                 }
                 mStep = 17;
@@ -3488,12 +3473,12 @@ FactoryBase *ModeCommu::UpdateTopMenuState(s32 touchX, s32 touchY) {
         case 17: {
             s32 parked = 1;
             for (i = 0; i < 3; i++) {
-                CursorObjBase *button = mMenuButtons[i];
+                WhitePaletteCursorObj *button = mMenuButtons[i];
                 if (button != NULL) {
-                    if (button->mDelayed != 0 || button->mMoving != 0) {
+                    if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != FALSE) {
                         break;
                     }
-                    SetCursorObjParked(button, parked);
+                    SetCursorObjParked(&button->mCursorObj, parked);
                 }
             }
             if (i == 3) {
@@ -3548,9 +3533,9 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 } else {
                     SetObjParked(mNewMarks[i], 1);
                 }
-                SetCursorObjFollowObj(mListButtons[i], mNewMarks[i], offsetX, offsetY);
+                SetCursorObjFollowObj(&mListButtons[i]->mCursorObj, mNewMarks[i], offsetX, offsetY);
                 if (!GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
-                    SetCursorObjPaletteOffset(mListButtons[i], 1);
+                    SetCursorObjPaletteOffset(&mListButtons[i]->mCursorObj, 1);
                 }
             }
             mStep = 1;
@@ -3559,8 +3544,8 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
         case 1: {
             s32 i;
             for (i = 0; i < 4; i++) {
-                CursorObjBase *button = mListButtons[i];
-                if (button->mDelayed != 0 || button->mMoving != 0) {
+                WhitePaletteCursorObj *button = mListButtons[i];
+                if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != 0) {
                     rowsStill = 0;
                 }
             }
@@ -3593,7 +3578,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 if (GetStatMatchedVariable(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]])) {
                     MenuTitleIcon *icon;
                     s32 buttonIndex = (mScroll + mEntryIndex) % 5;
-                    PressCursorObj(mListButtons[buttonIndex], 0, 2, 2, 0, 0);
+                    PressCursorObj(&mListButtons[buttonIndex]->mCursorObj, 0, 2, 2, 0, 0);
                     mFgmHandle.Play(0x23);
                     PrintDeliveryDetail(mDeliveryIndices[mScroll + mEntryIndex]);
                     ShowCharacterObj(mDeliveryIndices[mScroll + mEntryIndex]);
@@ -3609,14 +3594,14 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     mTimer = 90;
                 }
             } else if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             }
             break;
         case 8: {
             s32 buttonIndex = (mScroll + mEntryIndex) % 5;
-            if (mListButtons[buttonIndex]->mPressTimer == 0) {
+            if (mListButtons[buttonIndex]->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000c));
                 ShowTextWindow(1, 24, 49, 232, 134);
@@ -3638,7 +3623,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             break;
         // Going back: slide the rows out, then free everything the list made.
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 s32 i;
                 s32 visibleCount = 4;
                 s32 z = 0;
@@ -3646,10 +3631,10 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     visibleCount = mListCount;
                 }
                 for (i = 0; i < visibleCount; i++) {
-                    s32 buttonX = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 156, z, 8);
+                    s32 buttonX = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, i * 28 + 156, z, 8);
                 }
-                SetCursorObjParked(mListButtons[(mScroll + 4) % 5], 1);
+                SetCursorObjParked(&mListButtons[(mScroll + 4) % 5]->mCursorObj, 1);
                 mScrollBar.SetParked(1);
                 mStep = 11;
             }
@@ -3659,15 +3644,15 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
             s32 firstRow = mScroll;
             s32 z = 0;
             for (; i < 4; i++) {
-                CursorObjBase *button = mListButtons[(firstRow + i) % 5];
-                if (button->mDelayed != 0 || button->mMoving != 0) {
+                WhitePaletteCursorObj *button = mListButtons[(firstRow + i) % 5];
+                if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != 0) {
                     rowsStill = z;
                 }
             }
             if (rowsStill == 1) {
                 for (i = 0; i < 5; i++) {
-                    SetCursorObjFollowObj(mListButtons[i], 0, 0, 0);
-                    SetCursorObjParked(mListButtons[i], 1);
+                    SetCursorObjFollowObj(&mListButtons[i]->mCursorObj, 0, 0, 0);
+                    SetCursorObjParked(&mListButtons[i]->mCursorObj, 1);
                     SetObjParked(mNewMarks[i], 1);
                 }
                 ReleaseListButtons();
@@ -3725,7 +3710,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else if (mTimer == 0) {
@@ -3752,7 +3737,7 @@ FactoryBase *ModeCommu::UpdateBeaconSearchState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 0x11, 0xd5000e));
                 ShowTextWindow(1, 24, 49, 232, 134);
@@ -3803,7 +3788,7 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                 if (info != NULL) {
                     PrintMessageText(info->mDeliveryText);
                 }
-                SetCursorObjParked(mConfirmButton, 0);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
                 mStep = 4;
@@ -3811,20 +3796,20 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
-                    PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
+                if (IsPointInTouchArea(&mConfirmButton->mCursorObj, touchX, touchY)) {
+                    PressCursorObj(&mConfirmButton->mCursorObj, 0, 2, 1, 0, 0);
                     mFgmHandle.Play(29);
                     mStep = 5;
                 }
             }
             break;
         case 5:
-            if (mConfirmButton->mPressTimer == 0) {
-                SetCursorObjParked(mConfirmButton, 1);
+            if (mConfirmButton->mCursorObj.mPressTimer == 0) {
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 // A delivery already unlocked is asked about once more first.
                 if (IsDeliveryMissionUnlocked(gGameData, ParseDeliveryIndex(info->mDeliveryNumberText) +
                                                              DELIVERY_MISSION_FIRST_ID)) {
@@ -3856,16 +3841,16 @@ FactoryBase *ModeCommu::UpdateBeaconInfoState(s32 touchX, s32 touchY) {
                 HideTextWindow();
                 mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
-                SetCursorObjParked(mConfirmButton, 1);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 SetState(COMMU_STATE_DOWNLOAD);
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 ShowTextWindow(1, 24, 49, 232, 134);
-                SetCursorObjParked(mConfirmButton, 1);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 mStep = 11;
             }
             break;
@@ -3919,7 +3904,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else {
@@ -3957,7 +3942,7 @@ FactoryBase *ModeCommu::UpdateDownloadState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 ShowTextWindow(1, 24, 49, 232, 134);
@@ -4047,7 +4032,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             if (IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(mDeliveryText);
-                SetCursorObjParked(mConfirmButton, 0);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 0);
                 reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffff1fff;
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
                 mStep = 4;
@@ -4055,20 +4040,20 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
-                    PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
+                if (IsPointInTouchArea(&mConfirmButton->mCursorObj, touchX, touchY)) {
+                    PressCursorObj(&mConfirmButton->mCursorObj, 0, 2, 1, 0, 0);
                     mFgmHandle.Play(29);
                     mStep = 5;
                 }
             }
             break;
         case 5:
-            if (mConfirmButton->mPressTimer == 0) {
-                SetCursorObjParked(mConfirmButton, 1);
+            if (mConfirmButton->mCursorObj.mPressTimer == 0) {
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 // A delivery already unlocked is asked about once more first.
                 if (mHasCartridgeDelivery != 0) {
                     PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d50013));
@@ -4096,7 +4081,7 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
                 HideTextWindow();
                 mStep = 9;
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
-                SetCursorObjParked(mConfirmButton, 1);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 if (ReadCartridgeData(mDataBuffer, 0)) {
                     SetState(COMMU_STATE_CARTRIDGE_GAUGE);
                 } else {
@@ -4105,11 +4090,11 @@ FactoryBase *ModeCommu::UpdateCartridgeReadState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 ShowTextWindow(1, 24, 49, 232, 134);
-                SetCursorObjParked(mConfirmButton, 1);
+                SetCursorObjParked(&mConfirmButton->mCursorObj, 1);
                 mStep = 11;
             }
             break;
@@ -4172,7 +4157,7 @@ FactoryBase *ModeCommu::UpdateCartridgeGaugeState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 LoadMainBg1(gMenuRnet1DatName, 0, 7);
                 PrintMessageText(GetKindText(gMessageTextMgr, 17, 0x00d5000e));
                 ShowTextWindow(1, 24, 49, 232, 134);
@@ -4381,7 +4366,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
                 break;
             }
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mFgmHandle.Play(0x20);
                 mStep = 10;
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
@@ -4390,7 +4375,7 @@ FactoryBase *ModeCommu::UpdateErrorState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 StartMainFadeToBlack(this, 60);
                 StartSubFadeToBlack(this, 60);
                 StopCurrentSoundSeq(60);
@@ -4495,7 +4480,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
             break;
         case 4:
             if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mEggs.SetAllStates(8);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
@@ -4516,7 +4501,7 @@ FactoryBase *ModeCommu::UpdateEggReportState(s32 touchX, s32 touchY) {
             }
             break;
         case 11:
-            if (mBackButton->mPressTimer == 0 && mSubScrollState == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0 && mSubScrollState == 0) {
                 ReleaseDayCountObj();
                 ReturnToTopMenu();
             }
@@ -4561,14 +4546,14 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
                     break;
                 }
                 if (IsBackPressed(touchX, touchY)) {
-                    PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                    PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                     mMainScrollState = SCROLL_STATE_OUT;
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
                     mFgmHandle.Play(0x20);
                 } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                    if (IsPointInTouchArea(mStartButton, touchX, touchY)) {
-                        PressCursorObj(mStartButton, 0, 2, 1, 0, 0);
+                    if (IsPointInTouchArea(&mStartButton->mCursorObj, touchX, touchY)) {
+                        PressCursorObj(&mStartButton->mCursorObj, 0, 2, 1, 0, 0);
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 5;
                         mFgmHandle.Play(29);
@@ -4577,7 +4562,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
             }
             break;
         case 5:
-            if (mStartButton->mPressTimer == 0) {
+            if (mStartButton->mCursorObj.mPressTimer == 0) {
                 if (mSubScrollState == 0) {
                     ReleaseStartButton();
                     SetObjParked(mWirelessOnIcon, 1);
@@ -4609,7 +4594,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
         case 7:
             if (IsBackPressed(touchX, touchY)) {
                 if (mSubScrollState == 0) {
-                    PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                    PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                     mMainScrollState = SCROLL_STATE_OUT;
                     mSubScrollState = SCROLL_STATE_OUT;
                     mStep = 10;
@@ -4731,7 +4716,7 @@ FactoryBase *ModeCommu::UpdatePeerSearchState(s32 touchX, s32 touchY) {
             mStep = 11;
             break;
         case 11:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 if (mSubScrollState == 0) {
                     ReleaseStartButton();
                     SetObjParked(mWirelessOnIcon, 1);
@@ -4753,7 +4738,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
     vu16 fillValue;
     u8 delayTimer;
     u16 *idText;
-    CursorObjBase *button;
+    WhitePaletteCursorObj *button;
     PlaceAntennaIcon();
     switch (mStep) {
         case 0:
@@ -4806,11 +4791,11 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             if (mEntryIndex != -1) {
                 mPeerCount = mScroll + mEntryIndex;
                 DisconnectOtherPeers(mPeerIds[mPeerCount]);
-                PressCursorObj(mListButtons[(mScroll + mEntryIndex) % 5], 0, 2, 2, 0, 0);
+                PressCursorObj(&mListButtons[(mScroll + mEntryIndex) % 5]->mCursorObj, 0, 2, 2, 0, 0);
                 mStep = 5;
                 mFgmHandle.Play(0x23);
             } else if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, rowsStill, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, rowsStill, 0, 0);
                 mSubScrollState = rowsStill;
                 mStep = 10;
                 mFgmHandle.Play(0x20);
@@ -4824,17 +4809,17 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             break;
         // After the press animation, slide the rows away.
         case 8:
-            if (mListButtons[(mScroll + mEntryIndex) % 5]->mPressTimer == 0) {
+            if (mListButtons[(mScroll + mEntryIndex) % 5]->mCursorObj.mPressTimer == 0) {
                 visibleCount = 4;
                 if (mListCount < 5) {
                     visibleCount = mListCount;
                 }
                 delayTimer = 0;
                 for (i = 0; i < visibleCount; i++) {
-                    j = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
+                    j = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, j, i * 28 + 156, delayTimer, 8);
                 }
-                SetCursorObjParked(mListButtons[(mScroll + 4) % 5], 1);
+                SetCursorObjParked(&mListButtons[(mScroll + 4) % 5]->mCursorObj, 1);
                 mScrollBar.SetParked(1);
                 mStep = 9;
             }
@@ -4844,7 +4829,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             firstRow = mScroll;
             for (; i < 4; i++) {
                 button = mListButtons[(firstRow + i) % 5];
-                if (button->mDelayed != 0 || button->mMoving != 0) {
+                if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != 0) {
                     rowsStill = 0;
                 }
             }
@@ -4865,7 +4850,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
@@ -4875,10 +4860,10 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 }
                 delayTimer = 0;
                 for (i = 0; i < visibleCount; i++) {
-                    j = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], j, i * 28 + 156, delayTimer, 8);
+                    j = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, j, i * 28 + 156, delayTimer, 8);
                 }
-                SetCursorObjParked(mListButtons[(mScroll + 4) % 5], 1);
+                SetCursorObjParked(&mListButtons[(mScroll + 4) % 5]->mCursorObj, 1);
                 mScrollBar.SetParked(1);
                 mStep = 11;
             }
@@ -4889,7 +4874,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 if (mListButtons != NULL) {
                     button = mListButtons[(mScroll + i) % 5];
                     if (button != NULL) {
-                        if (button->mDelayed != 0 || button->mMoving != 0) {
+                        if (button->mCursorObj.mDelayed != 0 || button->mCursorObj.mMoving != FALSE) {
                             rowsStill = firstRow;
                         }
                     } else {
@@ -4922,7 +4907,7 @@ FactoryBase *ModeCommu::UpdatePeerListState(s32 touchX, s32 touchY) {
                 if (mTimer != 0) {
                     mTimer--;
                 } else if (IsBackPressed(touchX, touchY)) {
-                    PressCursorObj(mBackButton, 0, 2, rowsStill, 0, 0);
+                    PressCursorObj(&mBackButton->mCursorObj, 0, 2, rowsStill, 0, 0);
                     mFgmHandle.Play(0x20);
                     mMainScrollState = rowsStill;
                     if (mSubScrollX != 0x100) {
@@ -5008,19 +4993,19 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 mMainScrollState = SCROLL_STATE_OUT;
                 mStep = 18;
             } else if (IsBackPressed(touchX, touchY)) {
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mStep = 10;
                 mFgmHandle.Play(0x20);
             } else if (GetPressedKeys(&gInputMgr->mInput) & KEY_TOUCH) {
-                if (IsPointInTouchArea(mConfirmButton, touchX, touchY)) {
-                    PressCursorObj(mConfirmButton, 0, 2, 1, 0, 0);
+                if (IsPointInTouchArea(&mConfirmButton->mCursorObj, touchX, touchY)) {
+                    PressCursorObj(&mConfirmButton->mCursorObj, 0, 2, 1, 0, 0);
                     mStep = 5;
                     mFgmHandle.Play(0x1d);
                 }
             }
             break;
         case 5:
-            if (mConfirmButton->mPressTimer == 0) {
+            if (mConfirmButton->mCursorObj.mPressTimer == 0) {
                 // Ask yes or no over a dimmed screen.
                 mStep = 8;
                 PrintGuideText(GetKindText(gMessageTextMgr, 0x11, 0xd5003e));
@@ -5072,7 +5057,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 if (mTimer != 0) {
                     mTimer--;
                 } else if (IsBackPressed(touchX, touchY)) {
-                    PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                    PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                     mFgmHandle.Play(0x20);
                     mMainScrollState = SCROLL_STATE_OUT;
                     if (mSubScrollX != 0x100) {
@@ -5130,7 +5115,7 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
             }
             break;
         case 10:
-            if (mBackButton->mPressTimer == 0 && IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
+            if (mBackButton->mCursorObj.mPressTimer == 0 && IsAnyMenuIconUsed(&mPromptButtons) == FALSE) {
                 if (mWirelessRunning != 0) {
                     RequestWirelessEnd();
                 }
@@ -5335,7 +5320,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 } else {
                     if (IsBackPressed(touchX, touchY)) {
                         mFgmHandle.Play(0x20);
-                        PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                        PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                         mMainScrollState = SCROLL_STATE_OUT;
                         mSubScrollState = SCROLL_STATE_OUT;
                         mStep = 11;
@@ -5362,7 +5347,7 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
                 } else {
                     if (IsBackPressed(touchX, touchY)) {
                         mFgmHandle.Play(0x20);
-                        PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                        PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                         StartMainFadeToBlack(this, 60);
                         StartSubFadeToBlack(this, 60);
                         StopCurrentSoundSeq(60);
@@ -5378,14 +5363,14 @@ FactoryBase *ModeCommu::UpdatePeerSendState(s32 touchX, s32 touchY) {
             }
             break;
         case 11:
-            if (mBackButton->mPressTimer == 0 && mMainScrollState == 0 && mSubScrollState == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0 && mMainScrollState == 0 && mSubScrollState == 0) {
                 ReleaseDayCountObj();
                 ReleaseRnet9UpObj();
                 ReturnToTopMenu();
             }
             break;
         case 21:
-            if (mBackButton->mPressTimer == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0) {
                 if (IsMainScreenFadeDone(this)) {
                     if (IsSubScreenFadeDone(this)) {
                         return gFactoryModeTitle;
@@ -5439,7 +5424,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
         case 4:
             if (IsBackPressed(touchX, touchY)) {
                 mPasswordKeys->mEnabled = 0;
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
@@ -5465,7 +5450,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
         case 5:
             if (IsBackPressed(touchX, touchY)) {
                 mPasswordKeys->mEnabled = 0;
-                PressCursorObj(mBackButton, 0, 2, 1, 0, 0);
+                PressCursorObj(&mBackButton->mCursorObj, 0, 2, 1, 0, 0);
                 mMainScrollState = SCROLL_STATE_OUT;
                 mSubScrollState = SCROLL_STATE_OUT;
                 mStep = 11;
@@ -5494,7 +5479,7 @@ FactoryBase *ModeCommu::UpdatePasswordEntryState(s32 touchX, s32 touchY) {
             }
             break;
         case 11:
-            if (mBackButton->mPressTimer == 0 && mSubScrollState == 0) {
+            if (mBackButton->mCursorObj.mPressTimer == 0 && mSubScrollState == 0) {
                 delete mPasswordKeys;
                 mPasswordKeys = NULL;
                 FreeBlock(mPassword);
@@ -5762,13 +5747,13 @@ void ModeCommu::SetupList(u32 count, u16 **names) {
     y = 0;
     for (i = 0; i < shown; i++) {
         PrintListButtonText(i, names[i]);
-        SetCursorObjPosition(mListButtons[i], 116, (s16) (i * 28 - 68));
-        StartCursorObjMove(mListButtons[i], 116, i * 28 + 44, z, 8);
-        SetCursorObjParked(mListButtons[i], y);
+        SetCursorObjPosition(&mListButtons[i]->mCursorObj, 116, (s16) (i * 28 - 68));
+        StartCursorObjMove(&mListButtons[i]->mCursorObj, 116, i * 28 + 44, z, 8);
+        SetCursorObjParked(&mListButtons[i]->mCursorObj, y);
     }
     for (; i < 5; i++) {
-        SetCursorObjPosition(mListButtons[i], 116, -68);
-        SetCursorObjParked(mListButtons[i], 0);
+        SetCursorObjPosition(&mListButtons[i]->mCursorObj, 116, -68);
+        SetCursorObjParked(&mListButtons[i]->mCursorObj, 0);
     }
     mScroll = 0;
     mListMoving = 0;
@@ -5786,7 +5771,7 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
     UpdateScrollBar(&mScrollBar, touchX, touchY);
     if (mListMoving == 1) {
         for (i = 0; i < 5; i++) {
-            if (mListButtons[i]->mDelayed != 0 || mListButtons[i]->mMoving != 0) {
+            if (mListButtons[i]->mCursorObj.mDelayed != 0 || mListButtons[i]->mCursorObj.mMoving != 0) {
                 pos = 0;
             }
         }
@@ -5809,22 +5794,22 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
                 y = 0;
                 for (i = 0; i < 5; i++) {
                     PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
-                    SetCursorObjParked(mListButtons[(mScroll + i) % 5], z);
-                    buttonX = GetObjX(mListButtons[0]);
-                    SetCursorObjPosition(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 44);
-                    buttonX = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44, y, 8);
+                    SetCursorObjParked(&mListButtons[(mScroll + i) % 5]->mCursorObj, z);
+                    buttonX = GetObjX(&mListButtons[0]->mCursorObj);
+                    SetCursorObjPosition(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, i * 28 + 44);
+                    buttonX = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, (i - 1) * 28 + 44, y, 8);
                 }
             } else {
-                buttonX = GetObjX(mListButtons[0]);
-                SetCursorObjPosition(mListButtons[edgeRow], (s16) buttonX, 156);
+                buttonX = GetObjX(&mListButtons[0]->mCursorObj);
+                SetCursorObjPosition(&mListButtons[edgeRow]->mCursorObj, (s16) buttonX, 156);
                 PrintListButtonText(edgeRow, names[mScroll + 4]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    buttonX = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44, z, 8);
-                    SetCursorObjParked(mListButtons[(mScroll + i) % 5], y);
+                    buttonX = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, (i - 1) * 28 + 44, z, 8);
+                    SetCursorObjParked(&mListButtons[(mScroll + i) % 5]->mCursorObj, y);
                 }
             }
             mScroll++;
@@ -5835,22 +5820,23 @@ void ModeCommu::UpdateList(s32 touchX, s32 touchY, u16 **names) {
                 y = 0;
                 for (i = 0; i < 5; i++) {
                     PrintListButtonText((mScroll + i) % 5, names[mScroll + i]);
-                    SetCursorObjParked(mListButtons[(mScroll + i) % 5], z);
-                    buttonX = GetObjX(mListButtons[0]);
-                    SetCursorObjPosition(mListButtons[(mScroll + i) % 5], buttonX, (i - 1) * 28 + 44);
-                    buttonX = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], buttonX, i * 28 + 44, y, 8);
+                    SetCursorObjParked(&mListButtons[(mScroll + i) % 5]->mCursorObj, z);
+                    buttonX = GetObjX(&mListButtons[0]->mCursorObj);
+                    SetCursorObjPosition(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, (i - 1) * 28 + 44);
+                    buttonX = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, i * 28 + 44, y, 8);
                 }
             } else {
-                buttonX = GetObjX(mListButtons[0]);
-                SetCursorObjPosition(mListButtons[edgeRow], (s16) buttonX, 16);
+                buttonX = GetObjX(&mListButtons[0]->mCursorObj);
+                SetCursorObjPosition(&mListButtons[edgeRow]->mCursorObj, (s16) buttonX, 16);
                 PrintListButtonText(edgeRow, names[mScroll - 1]);
                 z = 0;
                 y = 0;
                 for (i = 0; i < 5; i++) {
-                    buttonX = GetObjX(mListButtons[i]);
-                    StartCursorObjMove(mListButtons[(mScroll + i) % 5], buttonX, ((i + 1) % 5) * 28 + 44, z, 8);
-                    SetCursorObjParked(mListButtons[(mScroll + i) % 5], y);
+                    buttonX = GetObjX(&mListButtons[i]->mCursorObj);
+                    StartCursorObjMove(&mListButtons[(mScroll + i) % 5]->mCursorObj, buttonX, ((i + 1) % 5) * 28 + 44,
+                                       z, 8);
+                    SetCursorObjParked(&mListButtons[(mScroll + i) % 5]->mCursorObj, y);
                 }
                 mScroll--;
             }

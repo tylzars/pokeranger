@@ -1810,20 +1810,20 @@ void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, s32 offsetShadowP
     }
 }
 
-void InitCursorObjWithWhitePalette(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY,
+void InitCursorObjWithWhitePalette(WhitePaletteCursorObj *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY,
                                    s32 paletteCount, u8 upload, u8 hasShadow) {
     s32 i;
-    InitCursorObj(cursor, desc, shadowOffsetX, shadowOffsetY, paletteCount, upload, hasShadow);
+    InitCursorObj(&cursor->mCursorObj, desc, shadowOffsetX, shadowOffsetY, paletteCount, upload, hasShadow);
     for (i = 0; i < 16; i++) {
-        OFFSET_PTR(u16, cursor, 0x84)[i] = 0x7fff;
+        cursor->mWhitePalette[i] = 0x7fff;
     }
-    DC_FlushRange(OFFSET_PTR(u16, cursor, 0x84), 32);
-    if ((cursor->mDesc != NULL && (cursor->mFlags & OBJ_FLAG_SUB_SCREEN) != 0 ? 1 : 0) == 0) {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) OFFSET_PTR(u16, cursor, 0x84),
-                           ((paletteCount - 1) << 5) + cursor->mPaletteVram->mEntry->mBlock->mStart, 32);
+    DC_FlushRange(cursor->mWhitePalette, 32);
+    if ((cursor->mCursorObj.mDesc != NULL && (cursor->mCursorObj.mFlags & OBJ_FLAG_SUB_SCREEN) != 0 ? 1 : 0) == 0) {
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_MAIN_OBJ_PALETTE, (s32) cursor->mWhitePalette,
+                           ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
     } else {
-        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) OFFSET_PTR(u16, cursor, 0x84),
-                           ((paletteCount - 1) << 5) + cursor->mPaletteVram->mEntry->mBlock->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, QUEUED_CALL_UPLOAD_SUB_OBJ_PALETTE, (s32) cursor->mWhitePalette,
+                           ((paletteCount - 1) << 5) + cursor->mCursorObj.mPaletteVram->mEntry->mBlock->mStart, 32);
     }
 }
 
@@ -5722,7 +5722,8 @@ void MenuRankingBase::StartMenuClose() {
 }
 
 BOOL MenuRankingBase::IsMenuCloseDone() {
-    if (::IsMainScreenFadeDone(this) != FALSE && ::IsSubScreenFadeDone(this) != FALSE && IsAnyMenuIconUsed(&mMenuIcons) == 0) {
+    if (::IsMainScreenFadeDone(this) != FALSE && ::IsSubScreenFadeDone(this) != FALSE &&
+        IsAnyMenuIconUsed(&mMenuIcons) == 0) {
         return TRUE;
     }
     return FALSE;
@@ -5964,7 +5965,7 @@ BOOL MenuSetUpBase::IsMenuCloseDone() {
 }
 
 void MenuSetUpBase::QueueMessageWindowStyleSample() {
-    s32 styleIndex = *OFFSET_PTR(u8, gGameData, 2) - 1;
+    s32 styleIndex = (u8) gGameData->mMessageWindowStyle - 1;
     QueueBgCharsWrapper(&mSampleBg, mSampleBgIndex, mSampleBgDesc->mChars->mData + (styleIndex << 8), 0x100, 0);
     QueueBgPaletteWrapper(&mSampleBg, mSampleBgIndex, mSampleBgDesc->mPalette->mData + (styleIndex << 5), 0x20);
 }
@@ -6100,7 +6101,7 @@ void MenuSetUpBase::CreateButtons() {
         button = new WhitePaletteCursorObj(mObjFlags | 0x800);
         buttonSlot = &mButtonObjs[0];
         *buttonSlot = button;
-        InitCursorObjWithWhitePalette(&(*buttonSlot)->mCursorObj, desc, 2, 2, 4, 1, 0);
+        InitCursorObjWithWhitePalette(*buttonSlot, desc, 2, 2, 4, 1, 0);
         SetCursorObjParked(&(*buttonSlot)->mCursorObj, 0);
         SetCursorObjAnim(&(*buttonSlot)->mCursorObj, 3);
         SetCursorObjPosition(&(*buttonSlot)->mCursorObj, 102, 56);
@@ -7332,7 +7333,7 @@ s32 MenuPokemonTap::UpdateScreen() {
 void MenuPokemonTap::LoadBgs() {
     DataFile data;
     CompressibleFile file;
-    u8 *bgDesc;
+    BgDesc *bgDesc;
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
@@ -7341,32 +7342,32 @@ void MenuPokemonTap::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
-    SetupBg(&mMesBg, (BgDesc *) bgDesc, 4, 0, 0);
+    SetupBg(&mMesBg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/poke_menu.dat");
     mListBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "poke_menuDesc");
-    ((BgDesc *) bgDesc)->mChars->mSize = 0xfa0;
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "poke_menuDesc");
+    bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 5, 0x3c00, 0x40, 0x800);
-    SetupBg(&mListBg, (BgDesc *) bgDesc, 5, 0, 0);
+    SetupBg(&mListBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_back.dat");
     mBackBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
-    SetupBg(&mBackBg, (BgDesc *) bgDesc, 6, 0, 0);
+    SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -7708,7 +7709,7 @@ MenuPokemonNewEntry::~MenuPokemonNewEntry() {
 void MenuPokemonNewEntry::LoadBgs() {
     DataFile data;
     CompressibleFile file;
-    u8 *bgDesc;
+    BgDesc *bgDesc;
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
@@ -7717,32 +7718,32 @@ void MenuPokemonNewEntry::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
-    SetupBg(&mMesBg, (BgDesc *) bgDesc, 4, 0, 0);
+    SetupBg(&mMesBg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/poke_menu.dat");
     mListBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "poke_menuDesc");
-    ((BgDesc *) bgDesc)->mChars->mSize = 0xfa0;
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "poke_menuDesc");
+    bgDesc->mChars->mSize = 0xfa0;
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 5, 0x3c00, 0x40, 0x800);
-    SetupBg(&mListBg, (BgDesc *) bgDesc, 5, 0, 0);
+    SetupBg(&mListBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_back.dat");
     mBackBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
-    SetupBg(&mBackBg, (BgDesc *) bgDesc, 6, 0, 0);
+    SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -7975,7 +7976,7 @@ s32 MenuYakumono::UpdateScreen() {
 void MenuYakumono::LoadBgs() {
     DataFile data;
     CompressibleFile file;
-    u8 *bgDesc;
+    BgDesc *bgDesc;
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
@@ -7984,31 +7985,31 @@ void MenuYakumono::LoadBgs() {
     ReadFileData(&file, mMesBgFile, 0);
     DC_FlushRange(mMesBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mMesBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_mes3xDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_mes3xDesc");
     SetBgScreenEntryCount(&mMesBg, 0x400);
     SetBgScreenMap(&mMesBg, mMesScreenMap);
     InitBg(&mMesBg, 4, 0x4000, 0x20, 0x400);
-    SetupBg(&mMesBg, (BgDesc *) bgDesc, 4, 0, 0);
+    SetupBg(&mMesBg, bgDesc, 4, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_yaku.dat");
     mListBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_yakuDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_yakuDesc");
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 5, 0x3c00, 0x40, 0x800);
-    SetupBg(&mListBg, (BgDesc *) bgDesc, 5, 0, 0);
+    SetupBg(&mListBg, bgDesc, 5, 0, 0);
     OpenCompressibleFile(&file, "menubg/menu_back.dat");
     mBackBgFile = AllocBlock((((GetFileDataSize(&file) >> 2) + 1) << 2) * count);
     ReadFileData(&file, mBackBgFile, 0);
     DC_FlushRange(mBackBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mBackBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_backDesc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_backDesc");
     SetBgScreenEntryCount(&mBackBg, 0x400);
     SetBgScreenMap(&mBackBg, mBackScreenMap);
     InitBg(&mBackBg, 6, 0x400, 0x80, 0x400);
-    SetupBg(&mBackBg, (BgDesc *) bgDesc, 6, 0, 0);
+    SetupBg(&mBackBg, bgDesc, 6, 0, 0);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
     }
@@ -8457,7 +8458,7 @@ s32 MenuFile::GetMenuPick(s32 x, s32 y) {
 void MenuFile::vfunc_2() {
     DataFile data;
     CompressibleFile file;
-    u8 *bgDesc;
+    BgDesc *bgDesc;
     s32 count = 1;
     ClearDataFile(&data);
     InitFile(&file);
@@ -8470,11 +8471,11 @@ void MenuFile::vfunc_2() {
     ReadFileData(&file, mListBgFile, 0);
     DC_FlushRange(mListBgFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mListBgFile, GetFileDataSize(&file));
-    bgDesc = FindDataFileEntry(&data, "menu_zukan3Desc");
+    bgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_zukan3Desc");
     SetBgScreenEntryCount(&mListBg, 0x800);
     SetBgScreenMap(&mListBg, mListScreenMap);
     InitBg(&mListBg, 2, 0x2c00, 32, 0x800);
-    SetupBg(&mListBg, (BgDesc *) bgDesc, 2, 0, 0);
+    SetupBg(&mListBg, bgDesc, 2, 0, 0);
     QueueCallOneArg(gCallQueue, QUEUED_CALL_SET_MAIN_BG2_PRIORITY, 3);
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
@@ -12795,7 +12796,7 @@ void LoadContestObjs(MenuContest *owner) {
 void PrintContestLabels(MenuContest *menu) {
     FontHolder *holder;
     u32 dest;
-    SetTextBuffer(&menu->mTextPrinter, 12, 2, OFFSET_PTR(u32, menu, 0x44));
+    SetTextBuffer(&menu->mTextPrinter, 12, 2, menu->GetLabelPixels());
     holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
@@ -12808,28 +12809,28 @@ void PrintContestLabels(MenuContest *menu) {
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1280;
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       dest, menu->mTextPrinter.mPixelsSize);
-    SetTextBuffer(&menu->mTextPrinter, 8, 2, OFFSET_PTR(u32, menu, 0x44) + 0xc0);
+    SetTextBuffer(&menu->mTextPrinter, 8, 2, menu->GetLabelPixels() + 0xc0);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd40029));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1580;
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       dest, menu->mTextPrinter.mPixelsSize);
-    SetTextBuffer(&menu->mTextPrinter, 5, 2, OFFSET_PTR(u32, menu, 0x44) + 0x140);
+    SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x140);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002a));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x1780;
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       dest, menu->mTextPrinter.mPixelsSize);
-    SetTextBuffer(&menu->mTextPrinter, 13, 2, OFFSET_PTR(u32, menu, 0x44) + 0x190);
+    SetTextBuffer(&menu->mTextPrinter, 13, 2, menu->GetLabelPixels() + 0x190);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002b));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
     dest = menu->mLabelObj->mCharsVram->mBlock->mStart + 0x18c0;
     QueueCallFourArgs(gCallQueue, QUEUED_CALL_FUNCTION_THREE_ARGS, (s32) GXS_LoadOBJ, (s32) menu->mTextPrinter.mPixels,
                       dest, menu->mTextPrinter.mPixelsSize);
-    SetTextBuffer(&menu->mTextPrinter, 5, 2, OFFSET_PTR(u32, menu, 0x44) + 0x260);
+    SetTextBuffer(&menu->mTextPrinter, 5, 2, menu->GetLabelPixels() + 0x260);
     ClearTextBuffer(&menu->mTextPrinter);
     PrintTextCentered(&menu->mTextPrinter, GetKindText(gMessageTextMgr, 22, 0xd4002c));
     DC_FlushRange(menu->mTextPrinter.mPixels, menu->mTextPrinter.mPixelsSize);
@@ -13253,7 +13254,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
         desc = GetDataFileEntry(&data, 0);
         cursor = new WhitePaletteCursorObj(0x800);
         owner->mCloseButton = cursor;
-        InitCursorObjWithWhitePalette(&owner->mCloseButton->mCursorObj, desc, 0, 1, 2, 1, 1);
+        InitCursorObjWithWhitePalette(owner->mCloseButton, desc, 0, 1, 2, 1, 1);
         SetCursorObjPosition(&owner->mCloseButton->mCursorObj, 204, 24);
         SetCursorObjAnim(&owner->mCloseButton->mCursorObj, 0);
         SetTouchObjArea(&owner->mCloseButton->mCursorObj, TOUCH_AREA_AT_OBJ, -32, -12, 32, 8);
@@ -13268,7 +13269,7 @@ void LoadClearCheckerIcons(MenuClearChecker *owner) {
         desc = GetDataFileEntry(&data, 0);
         cursor = new WhitePaletteCursorObj(0x800);
         owner->mRowObjs[0] = cursor;
-        InitCursorObjWithWhitePalette(&owner->mRowObjs[0]->mCursorObj, desc, 0, 0, 2, 1, 0);
+        InitCursorObjWithWhitePalette(owner->mRowObjs[0], desc, 0, 0, 2, 1, 0);
         SetCursorObjPosition(&owner->mRowObjs[0]->mCursorObj, 112, 64);
         SetCursorObjAnim(&owner->mRowObjs[0]->mCursorObj, 0);
         SetCursorObjPriority(&owner->mRowObjs[0]->mCursorObj, 1, 1);
@@ -13685,7 +13686,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         ReadFileData(&file, menu->mListBgFile, 0);
         DC_FlushRange(menu->mListBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mListBgFile, GetFileDataSize(&file));
-        menu->mListBgDesc = FindDataFileEntry(&data, "menu_rangerdict2Desc");
+        menu->mListBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict2Desc");
     }
     if (menu->mEntryBgFile == NULL) {
         OpenCompressibleFile(&file, "mainmenu/menu_rangerdict3.dat");
@@ -13693,7 +13694,7 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
         ReadFileData(&file, menu->mEntryBgFile, 0);
         DC_FlushRange(menu->mEntryBgFile, GetFileDataSize(&file));
         LoadDataFileData(&data, menu->mEntryBgFile, GetFileDataSize(&file));
-        menu->mEntryBgDesc = FindDataFileEntry(&data, "menu_rangerdict3Desc");
+        menu->mEntryBgDesc = (BgDesc *) FindDataFileEntry(&data, "menu_rangerdict3Desc");
     }
     ActivateBgHandle(*menu);
     if (IsFileOpen(&file) != 0) {
@@ -13702,11 +13703,11 @@ void LoadDictionaryBgs(MenuDictionary *menu) {
 }
 
 void SetupDictionaryListBg(MenuDictionary *menu) {
-    SetupBg(&menu->mViewBg, (BgDesc *) menu->mListBgDesc, 2, 0, 0);
+    SetupBg(&menu->mViewBg, menu->mListBgDesc, 2, 0, 0);
 }
 
 void SetupDictionaryEntryBg(MenuDictionary *menu) {
-    SetupBg(&menu->mViewBg, (BgDesc *) menu->mEntryBgDesc, 2, 0, 0);
+    SetupBg(&menu->mViewBg, menu->mEntryBgDesc, 2, 0, 0);
 }
 
 void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex) {
@@ -13771,7 +13772,7 @@ void LoadDictionaryIcons(MenuDictionary *menu) {
     if (menu->mCloseButton == NULL) {
         cursor = new WhitePaletteCursorObj(0x800);
         menu->mCloseButton = cursor;
-        InitCursorObjWithWhitePalette(&menu->mCloseButton->mCursorObj, menu->mCloseButtonObjDesc, 0, 2, 2, 1, 1);
+        InitCursorObjWithWhitePalette(menu->mCloseButton, menu->mCloseButtonObjDesc, 0, 2, 2, 1, 1);
         SetCursorObjPosition(&menu->mCloseButton->mCursorObj, 0xd7, 0x14);
         SetCursorObjAnim(&menu->mCloseButton->mCursorObj, 0);
         SetCursorObjPriority(&menu->mCloseButton->mCursorObj, 0, 1);
@@ -13805,7 +13806,7 @@ void CreateDictionaryRowButtons(MenuDictionary *menu) {
     if (menu->mRowButtons[0] == 0) {
         cursor = new WhitePaletteCursorObj(0x800);
         menu->mRowButtons[0] = cursor;
-        InitCursorObjWithWhitePalette(&menu->mRowButtons[0]->mCursorObj, menu->mRowButtonObjDesc, 0, 0, 2, 1, 0);
+        InitCursorObjWithWhitePalette(menu->mRowButtons[0], menu->mRowButtonObjDesc, 0, 0, 2, 1, 0);
         SetCursorObjPosition(&menu->mRowButtons[0]->mCursorObj, 0x73, 0x31);
         SetCursorObjAnim(&menu->mRowButtons[0]->mCursorObj, 0);
         SetCursorObjPriority(&menu->mRowButtons[0]->mCursorObj, 3, 1);
@@ -13849,7 +13850,7 @@ void CreateDictionaryArrows(MenuDictionary *menu) {
     if (menu->mArrowButtons[0] == 0) {
         cursor = new WhitePaletteCursorObj(0x800);
         menu->mArrowButtons[0] = cursor;
-        InitCursorObjWithWhitePalette(&menu->mArrowButtons[0]->mCursorObj, menu->mArrowButtonObjDesc, 0, 2, 2, 1, 0);
+        InitCursorObjWithWhitePalette(menu->mArrowButtons[0], menu->mArrowButtonObjDesc, 0, 2, 2, 1, 0);
         CreateCursorObjShadow(&menu->mArrowButtons[0]->mCursorObj, 0, 2, 1);
         SetCursorObjPosition(&menu->mArrowButtons[0]->mCursorObj, 234, 176);
         SetCursorObjAnim(&menu->mArrowButtons[0]->mCursorObj, 0);

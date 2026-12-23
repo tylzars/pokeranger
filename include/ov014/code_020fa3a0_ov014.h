@@ -100,9 +100,9 @@ public:
     /* 9bac */ u8 *mBackButtonDesc;
     /* 9bb0 */ u8 *mZitenFrameDesc;
     /* 9bb4 */ u8 *mZitenICNDesc;
-    /* 9bb8 */ CursorObjBase *mRowButtons[DICTIONARY_ROW_COUNT];
+    /* 9bb8 */ WhitePaletteCursorObj *mRowButtons[DICTIONARY_ROW_COUNT];
     /* 9bd0 */ Obj *mUnreadMarks[DICTIONARY_ROW_COUNT];
-    /* 9be8 */ CursorObjBase *mBackButton;
+    /* 9be8 */ WhitePaletteCursorObj *mBackButton;
     /* 9bec */ Obj *mZitenFrameObj;
     /* 9bf0 */ Obj *mZitenICNObj;
     /* 9bf4 */ DictionaryScrollBarCtrl mScrollBar;
