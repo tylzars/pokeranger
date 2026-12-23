@@ -30,6 +30,13 @@ struct ScrollPathSet {
 };
 
 struct ScrollPath {
+    ScrollPath(Map *map);
+    void AdvanceScrollPathPoint(s32 growth);
+    ScrollPathNode *FindNextScrollPathNode();
+    Vec3 *ComputeScrollPathPosition();
+    void AdvanceScrollPath(s32 distance);
+    void SetScrollPathFocus(Vec3 *focus);
+
     /* 00 */ ScrollPathSet *mPathSet;
     /* 04 */ ScrollPathNode *mNode;
     /* 08 */ ScrollPathPoint *mPoints;
@@ -47,12 +54,6 @@ struct ScrollPath {
     /* 38 */ Vec3 mPosition;
 };
 
-void AdvanceScrollPathPoint(ScrollPath *path, s32 growth);
-ScrollPathNode *FindNextScrollPathNode(ScrollPath *path);
-Vec3 *ComputeScrollPathPosition(ScrollPath *path);
-void AdvanceScrollPath(ScrollPath *path, s32 distance);
-void SetScrollPathFocus(ScrollPath *path, Vec3 *focus);
-ScrollPath *InitScrollPath(ScrollPath *path, Map *map);
 void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 fraction, Vec3 *position);
 void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathPoint *control);
 void RebaseScrollPaths(ScrollPathSet *paths, Map *map);

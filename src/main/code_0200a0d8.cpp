@@ -1,3 +1,5 @@
+#pragma thumb off
+
 #include "main/code_0200a0d8.h"
 #include "main/code_0200f410.h"
 #include "code_020c1734.h"
@@ -18,7 +20,6 @@
 
 // Input length that separates no movement from movement.
 #define PLAYER_INPUT_MIN_LENGTH 0x2aa
-#pragma thumb off
 
 struct PlayerVec3 : public Vec3 {
     PlayerVec3(const Vec3 &a) {

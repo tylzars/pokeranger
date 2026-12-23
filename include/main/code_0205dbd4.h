@@ -7,12 +7,12 @@ struct MapSpecialTimedState {
     /* 04 */ s32 mTimer;
 };
 
-struct Unk0205dbd4C {
+struct FlowKind {
     /* 00 */ s32 mSpeed;
     /* 04 */ s32 mMode;
     /* 08 */ u8 mLock;
     /* 09 */ u8 mCentering;
-    /* 0a */ u8 pad_0a[0x2];
+    /* 0a */ u8 pad_0a[2];
 };
 
 struct StoredMapSpecial {
@@ -27,9 +27,24 @@ struct StoredMapSpecial {
     /* 14 */ s32 mBaseFlowZ;
     /* 18 */ s32 mBaseFlowSpeed;
     /* 1c */ s32 mBaseFlowMode;
-    /* 20 */ Unk0205dbd4C mFlowKinds[4];
-    /* 50 */ s16 mKindValue;
-    /* 52 */ u8 mKindSecondValue;
-    /* 53 */ u8 pad_53[0x1];
-    /* 54 */ MapSpecialTimedState mKindData[4];
+    /* 20 */ FlowKind mFlowKinds[4];
+    union {
+        struct {
+            /* 50 */ s16 mKindValue;
+            /* 52 */ u8 mKindSecondValue;
+            /* 53 */ u8 pad_53[0x1];
+            /* 54 */ MapSpecialTimedState mKindData[4];
+        };
+        /* 50 */ u8 mUnk_50B;
+        struct {
+            /* 50 */ u16 mUnk_50C;
+            /* 52 */ u16 mUnk_52C;
+            /* 54 */ s32 mUnk_54C;
+            /* 58 */ u16 mUnk_58C;
+        };
+        struct {
+            /* 50 */ u16 mUnk_50D[3];
+            /* 56 */ u16 mUnk_56D[9];
+        };
+    };
 };

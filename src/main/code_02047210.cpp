@@ -1,3 +1,5 @@
+#pragma thumb off
+
 #include "main/code_02047210.h"
 #include "main/code_02003260.h"
 #include "main/code_0205a898.h"
@@ -93,8 +95,6 @@
 #include "main/code_02003e88.h"
 #include "main/code_0200db4c.h"
 
-#pragma thumb off
-
 inline Unk02048accH::Unk02048accH() {
     u32 t = OS_GetTick() | 1;
     mSeed = t;
@@ -119,10 +119,6 @@ static const MapFgmSequenceParams gMapFgmSequences[7] = {
 
 GlobalCollisionList gCollisionList;
 MapMgr *gMapMgr = 0;
-
-inline void MapSpecial::SetFlowKindSpeed(s32 a, s32 b) {
-    mFlowKinds[a].mSpeed = b;
-}
 
 static inline s32 IsMapParamsArrowsOff(MapParams *a) {
     if (a != 0) {
@@ -857,8 +853,6 @@ void Map::SetSecondMapBgScroll(s32 a, s32 b) {
     s32 y = ((d * 8 - 192) << 12) / (mBgParts[0].mMapHeight * 8 - 192);
     SetMapBgScroll(p, (((a - 128) * x) >> 12) + 128, (((b - 96) * y) >> 12) + 96);
 }
-
-void MapSpecial::UpdateWeather() {}
 
 void Map::DrawAll(MapCamera *a) {
     s32 d = mLookAtInMap.x >> 9;
@@ -4802,10 +4796,6 @@ Vec3 *Map::GetLookAt() {
 void Map::SetLookAt(const Vec3 &a) {
     mLookAt = a;
     VEC_Subtract(&mLookAt, &mOrigin, &mLookAtInMap);
-}
-
-s32 MapSpecial::TryFollowWithCamera(MapCamera *a, s32 b) {
-    return 0;
 }
 
 s32 Map::TryMapFollowWithCamera(MapCamera *a, s32 b) {

@@ -4,11 +4,17 @@
 #include "main/code_02047210.h"
 #include "main/code_0201c184.h"
 #include "main/code_020027b8.h"
+#include "main/code_02058450.h"
+#include "main/code_020b132c.h"
 
 class Map;
 struct Yakumono;
+class Pokemon;
 struct DragonFireEntry;
-class MapSpecialFgmPoint;
+struct ScrollPath;
+struct MapObjectRecord;
+
+extern MapObjectRecord *gMapObjectRecords;
 
 struct MapFgmPoint {
     /* 00 */ s32 mX;
@@ -28,73 +34,6 @@ struct MapScriptFgm {
     ~MapScriptFgm() {}
     /* 00 */ s32 mFgmId;
     /* 04 */ MapFgmHandle mFgmHandle;
-};
-
-// Behaviour owned by a Map: flow and placed sounds; some maps get a subclass that adds more.
-class MapSpecial {
-public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
-    }
-    MapSpecial();
-    MapSpecial(Map *a);
-    virtual ~MapSpecial();
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
-    virtual void Update();
-    virtual void UpdateWeather();
-    virtual void SetDisabled(s32 a);
-    virtual void SetPaused(s32 a);
-    virtual void SetSunlightPaused(s32 a);
-    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
-    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
-    virtual void SetBaseFlowDirection(Vec3 *a);
-    virtual void SetBaseFlowSpeed(s32 a);
-    virtual Vec3 *GetBaseFlowDirection();
-    virtual s32 GetBaseFlowSpeed();
-    virtual s32 GetBaseFlowMode();
-    virtual s32 GetFlowKindSpeed(s32 a);
-    virtual void SetFlowKindSpeed(s32 a, s32 b);
-    virtual void ResetFlowKindSpeed(s32 a);
-    virtual s32 GetFlowKindMode(s32 a);
-    virtual s32 GetFlowKindLock(s32 a);
-    virtual s32 GetFlowKindCentering(s32 a);
-    virtual Vec3 GetTidePoint(const Vec3 *a);
-    virtual s32 IsTideKind0();
-    virtual s32 IsTideKind1();
-    virtual s32 IsTideKind2();
-    virtual Character *FindOrSpawnYakumono();
-    virtual void SpeedUpScroll(s32 a) {}
-    virtual void SlowDownScroll(s32 a);
-    virtual void ShowKiriWhite(s32 a);
-    virtual void HideKiriWhite(s32 a);
-    virtual void ShowKiriBlack(s32 a);
-    virtual void HideKiriBlack(s32 a);
-    void UpdateScriptFgm();
-    void StopScriptFgm(s32 a, s32 b);
-    void AddScriptFgm(s32 a);
-
-    /* 04 */ u8 mDisabled;
-    /* 05 */ u8 mPaused;
-    /* 06 */ u8 mSunlightPaused;
-    /* 07 */ u8 pad_07[0x1];
-    /* 08 */ Map *mMap;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ MapSpecialFgmPoint *mFgmPoints;
-    /* 18 */ MapScriptFgm mScriptFgms[1];
-    /* 3c */ Vec3 mBaseFlowX;
-    /* 48 */ s32 mBaseFlowSpeed;
-    /* 4c */ s32 mBaseFlowMode;
-    /* 50 */ Unk0205dbd4C mFlowKinds[4];
-};
-
-MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap);
-
-class MapSpecialLaplace {
-public:
-    MapSpecialLaplace(Map *a, s32 b);
-    virtual ~MapSpecialLaplace();
 };
 
 struct MapFgmPointParams {
@@ -124,6 +63,191 @@ public:
     /* 0c */ MapFgmPoint *mPoints;
     /* 10 */ s16 mPointCount;
     /* 12 */ s16 mVolumeScale;
+};
+
+// Behaviour owned by a Map: flow and placed sounds; some maps get a subclass that adds more.
+class MapSpecial {
+public:
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+    MapSpecial(Map *a);
+    virtual ~MapSpecial();
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void Update();
+    virtual void UpdateWeather() {}
+    virtual void SetDisabled(s32 a) {
+        mDisabled = a;
+    }
+    virtual void SetPaused(s32 a) {
+        mPaused = a;
+    }
+    virtual void SetSunlightPaused(s32 a) {
+        mSunlightPaused = a;
+    }
+    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b) {
+        return 0;
+    }
+    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a) {
+        Vec3 velocity;
+        velocity.x = mBaseFlowX.x;
+        velocity.y = mBaseFlowX.y;
+        velocity.z = mBaseFlowX.z;
+        ScaleVec(&velocity, mBaseFlowSpeed);
+        return velocity;
+    }
+    virtual void SetBaseFlowDirection(Vec3 *a) {
+        mBaseFlowX.x = a->x;
+        mBaseFlowX.y = a->y;
+        mBaseFlowX.z = a->z;
+    }
+    virtual void SetBaseFlowSpeed(s32 a) {
+        mBaseFlowSpeed = a;
+    }
+    virtual Vec3 *GetBaseFlowDirection() {
+        return &mBaseFlowX;
+    }
+    virtual s32 GetBaseFlowSpeed() {
+        return mBaseFlowSpeed;
+    }
+    virtual s32 GetBaseFlowMode() {
+        return mBaseFlowMode;
+    }
+    virtual s32 GetFlowKindSpeed(s32 a) {
+        return mFlowKinds[a].mSpeed;
+    }
+    virtual void SetFlowKindSpeed(s32 a, s32 b) {
+        mFlowKinds[a].mSpeed = b;
+    }
+    virtual void ResetFlowKindSpeed(s32 a);
+    virtual s32 GetFlowKindMode(s32 a) {
+        return mFlowKinds[a].mMode;
+    }
+    virtual s32 GetFlowKindLock(s32 a) {
+        return mFlowKinds[a].mLock;
+    }
+    virtual s32 GetFlowKindCentering(s32 a) {
+        return mFlowKinds[a].mCentering;
+    }
+    virtual Vec3 GetTidePoint(const Vec3 *a) {
+        return *a;
+    }
+    virtual s32 IsTideKind0() {
+        return 0;
+    }
+    virtual s32 IsTideKind1() {
+        return 0;
+    }
+    virtual s32 IsTideKind2() {
+        return 0;
+    }
+    virtual Character *FindOrSpawnYakumono() {
+        return NULL;
+    }
+    virtual void SpeedUpScroll(s32 a) {}
+    virtual void SlowDownScroll(s32 a) {}
+    virtual void ShowKiriWhite(s32 a) {}
+    virtual void HideKiriWhite(s32 a) {}
+    virtual void ShowKiriBlack(s32 a) {}
+    virtual void HideKiriBlack(s32 a) {}
+    void UpdateScriptFgm();
+    void StopScriptFgm(s32 a, s32 b);
+    void AddScriptFgm(s32 a);
+
+    /* 04 */ u8 mDisabled;
+    /* 05 */ u8 mPaused;
+    /* 06 */ u8 mSunlightPaused;
+    /* 07 */ u8 pad_07[0x1];
+    /* 08 */ Map *mMap;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ MapSpecialFgmPoint *mFgmPoints;
+    /* 18 */ MapScriptFgm mScriptFgms[1];
+    /* 3c */ Vec3 mBaseFlowX;
+    /* 48 */ s32 mBaseFlowSpeed;
+    /* 4c */ s32 mBaseFlowMode;
+    /* 50 */ FlowKind mFlowKinds[4];
+};
+
+class MapSpecialDragonWind : public MapSpecial {
+public:
+    MapSpecialDragonWind(Map *a);
+    virtual ~MapSpecialDragonWind();
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void Update();
+    virtual void UpdateWeather();
+    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
+    void ResetWind();
+
+    /* 80 */ s32 mState;
+    /* 84 */ u16 mDirectionIndex;
+    /* 86 */ u16 mStateFrames;
+    /* 88 */ s32 mWindLevel;
+};
+
+class MapSpecialDragonFire : public MapSpecial {
+public:
+    MapSpecialDragonFire(Map *a, const DragonFireEntry *b, s32 c);
+    virtual ~MapSpecialDragonFire();
+    void ApplyFireState(s32 a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void Update();
+    virtual void UpdateWeather();
+
+    /* 80 */ s32 mEntryCount;
+    /* 84 */ const DragonFireEntry *mEntries;
+    /* 88 */ Unk02003ca0 *mEntryHandles;
+    /* 8c */ MapSpecialTimedState mFires[9];
+};
+
+struct SunlightSpot {
+    /* 00 */ s32 mOuterExtent;
+    /* 04 */ s32 mInnerExtent;
+    /* 08 */ s32 mX;
+    /* 0c */ s32 mY;
+    /* 10 */ s32 mZ;
+};
+
+class MapSpecialForestSunlight : public MapSpecial {
+public:
+    MapSpecialForestSunlight(Map *a);
+    virtual ~MapSpecialForestSunlight();
+    virtual void Update();
+    virtual void UpdateWeather();
+
+    /* 80 */ SunlightSpot *mSpots;
+    /* 84 */ s32 mSpotCount;
+};
+
+class MapSpecialForest2 : public MapSpecial {
+public:
+    MapSpecialForest2(Map *a);
+    virtual ~MapSpecialForest2();
+    virtual void Update();
+    virtual void UpdateWeather();
+    virtual void ShowKiriBlack(s32 a);
+    virtual void HideKiriBlack(s32 a);
+
+    /* 80 */ s32 mState;
+    /* 84 */ u16 mFadeFrames;
+    /* 86 */ u16 mFadeFrameCount;
+};
+
+class MapSpecialMountain : public MapSpecial {
+public:
+    MapSpecialMountain(Map *a);
+    virtual ~MapSpecialMountain();
+    virtual void Update();
+    virtual void UpdateWeather();
+    virtual void ShowKiriWhite(s32 a);
+    virtual void HideKiriWhite(s32 a);
+
+    /* 80 */ s32 mState;
+    /* 84 */ u16 mFadeFrames;
+    /* 86 */ u16 mFadeFrameCount;
 };
 
 class MapSpecialEnemybaseSensor : public MapSpecial {
@@ -181,6 +305,12 @@ public:
     /* 88 */ s32 mTideKind;
 };
 
+class MapSpecialLaplace {
+public:
+    MapSpecialLaplace(Map *a, s32 b);
+    virtual ~MapSpecialLaplace();
+};
+
 class MapSpecialZero1 : public MapSpecial {
 public:
     MapSpecialZero1(Map *a);
@@ -190,37 +320,11 @@ public:
     /* 80 */ CharacterHandle mYakumonoHandle;
 };
 
-class MapSpecialDragonFire : public MapSpecial {
+class MapSpecialHarbor : public MapSpecial, public MapSpecialLaplace {
 public:
-    MapSpecialDragonFire(Map *a, const DragonFireEntry *b, s32 c);
-    virtual ~MapSpecialDragonFire();
-    void ApplyFireState(s32 a);
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
+    MapSpecialHarbor(Map *a);
+    virtual ~MapSpecialHarbor() {}
     virtual void Update();
-    virtual void UpdateWeather();
-
-    /* 80 */ s32 mEntryCount;
-    /* 84 */ const DragonFireEntry *mEntries;
-    /* 88 */ Unk02003ca0 *mEntryHandles;
-    /* 8c */ MapSpecialTimedState mFires[9];
-};
-
-class MapSpecialDragonWind : public MapSpecial {
-public:
-    MapSpecialDragonWind(Map *a);
-    virtual ~MapSpecialDragonWind();
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
-    virtual void Update();
-    virtual void UpdateWeather();
-    virtual Vec3 GetBaseFlowVelocity(const Vec3 *a);
-    void ResetWind();
-
-    /* 80 */ s32 mState;
-    /* 84 */ u16 mDirectionIndex;
-    /* 86 */ u16 mStateFrames;
-    /* 88 */ s32 mWindLevel;
 };
 
 class MapSpecialSouth : public MapSpecialZero1, public MapSpecialLaplace {
@@ -229,11 +333,42 @@ public:
     virtual ~MapSpecialSouth() {}
 };
 
-struct ScrollPath;
-class Pokemon;
+class MapSpecialScroll : public MapSpecial {
+public:
+    MapSpecialScroll(Map *a, s32 b, s32 c);
+    virtual ~MapSpecialScroll();
+    void UpdatePathPosition();
+    void StartPath(s32 a);
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void Update();
+    virtual void UpdateWeather();
+    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
+    virtual void SpeedUpScroll(s32 a);
+    virtual void SlowDownScroll(s32 a);
 
-struct MapObjectRecord;
-extern MapObjectRecord *gMapObjectRecords;
+    /* 80 */ u8 mScrolling;
+    /* 81 */ u8 pad_81[0x3];
+    /* 84 */ s32 mScrollSpeed;
+    /* 88 */ s32 mScrollDistance;
+    /* 8c */ Vec3 mPathX;
+    /* 98 */ ScrollPath *mPath;
+};
+
+class MapSpecialSubmarine : public MapSpecialScroll {
+public:
+    MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d);
+    virtual ~MapSpecialSubmarine() {}
+    virtual void SaveState(StoredMapSpecial *a);
+    virtual void RestoreState(StoredMapSpecial *a);
+    virtual void Update();
+    virtual void UpdateWeather();
+
+    /* 9c */ u8 mKiriZentaiOn;
+    /* 9d */ u8 pad_9d[0x3];
+    /* a0 */ s32 mUnk_a0;
+    /* a4 */ s32 mEffectTimer;
+};
 
 struct EnemybaseSensorRow {
     /* 00 */ u16 mCharacterId;
@@ -267,100 +402,7 @@ struct DragonFireTiming {
     /* 08 */ u16 mState4FrameCount;
 };
 
+MapSpecial *CreateMapSpecial(Map *map, SaveData *savedMap);
 Yakumono *SpawnZero1Yakumono(Map *map, Vec3 *position);
 Pokemon *SpawnOrMoveLaplace(Map *map, Vec3 *position);
-
-struct SunlightSpot {
-    /* 00 */ s32 mOuterExtent;
-    /* 04 */ s32 mInnerExtent;
-    /* 08 */ s32 mX;
-    /* 0c */ s32 mY;
-    /* 10 */ s32 mZ;
-};
-
 s32 ComputeSunlightLevel(Vec3 *position, SunlightSpot *spots, s32 count, Vec3 *offset);
-
-class MapSpecialForest2 : public MapSpecial {
-public:
-    MapSpecialForest2(Map *a);
-    virtual ~MapSpecialForest2();
-    virtual void Update();
-    virtual void UpdateWeather();
-    virtual void ShowKiriBlack(s32 a);
-    virtual void HideKiriBlack(s32 a);
-
-    /* 80 */ s32 mState;
-    /* 84 */ u16 mFadeFrames;
-    /* 86 */ u16 mFadeFrameCount;
-};
-
-class MapSpecialMountain : public MapSpecial {
-public:
-    MapSpecialMountain(Map *a);
-    virtual ~MapSpecialMountain();
-    virtual void Update();
-    virtual void UpdateWeather();
-    virtual void ShowKiriWhite(s32 a);
-    virtual void HideKiriWhite(s32 a);
-
-    /* 80 */ s32 mState;
-    /* 84 */ u16 mFadeFrames;
-    /* 86 */ u16 mFadeFrameCount;
-};
-
-class MapSpecialForestSunlight : public MapSpecial {
-public:
-    MapSpecialForestSunlight(Map *a);
-    virtual ~MapSpecialForestSunlight();
-    virtual void Update();
-    virtual void UpdateWeather();
-
-    /* 80 */ SunlightSpot *mSpots;
-    /* 84 */ s32 mSpotCount;
-};
-
-class MapSpecialHarbor : public MapSpecial, public MapSpecialLaplace {
-public:
-    MapSpecialHarbor(Map *a);
-    virtual ~MapSpecialHarbor() {}
-    virtual void Update();
-};
-
-class MapSpecialScroll : public MapSpecial {
-public:
-    MapSpecialScroll(Map *a, s32 b, s32 c);
-    virtual ~MapSpecialScroll();
-    void UpdatePathPosition();
-    void StartPath(s32 a);
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
-    virtual void Update();
-    virtual void UpdateWeather();
-    virtual s32 TryFollowWithCamera(MapCamera *a, s32 b);
-    virtual void SpeedUpScroll(s32 a);
-    virtual void SlowDownScroll(s32 a);
-
-    /* 80 */ u8 mScrolling;
-    /* 81 */ u8 pad_81[0x3];
-    /* 84 */ s32 mScrollSpeed;
-    /* 88 */ s32 mScrollDistance;
-    /* 8c */ s32 mPathX;
-    /* 90 */ s32 mPathY;
-    /* 94 */ s32 mPathZ;
-    /* 98 */ ScrollPath *mPath;
-};
-
-class MapSpecialSubmarine : public MapSpecialScroll {
-public:
-    MapSpecialSubmarine(Map *a, s32 b, s32 c, u8 d);
-    virtual ~MapSpecialSubmarine() {}
-    virtual void SaveState(StoredMapSpecial *a);
-    virtual void RestoreState(StoredMapSpecial *a);
-    virtual void Update();
-    virtual void UpdateWeather();
-
-    /* 9c */ u8 mKiriZentaiOn;
-    /* 9d */ u8 pad_9d[0x3];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mEffectTimer;
-};

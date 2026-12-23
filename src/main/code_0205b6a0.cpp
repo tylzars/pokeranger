@@ -461,8 +461,8 @@ void MapSpecial::StopScriptFgm(s32 fgmId, s32 fadeFrames) {
 
 void MapSpecial::UpdateScriptFgm() {
     if (mMap != NULL) {
-        s32 g = (s32) gMapMgr->mCurrentMap;
-        if (g == 0) {
+        Map *g = gMapMgr->mCurrentMap;
+        if (g == NULL) {
             mMap->BindFgmList();
         }
         if (mScriptFgms[0].mFgmId != 0) {
@@ -471,7 +471,7 @@ void MapSpecial::UpdateScriptFgm() {
                 handle->Play(mScriptFgms[0].mFgmId);
             }
         }
-        if (g == 0) {
+        if (g == NULL) {
             mMap->UnbindFgmList();
         }
     }
@@ -496,18 +496,18 @@ MapSpecialDragonWind::~MapSpecialDragonWind() {}
 
 void MapSpecialDragonWind::SaveState(StoredMapSpecial *saved) {
     MapSpecial::SaveState(saved);
-    saved->mKindValue = mState;
-    ((u16 *) saved)[0x29] = mDirectionIndex;
-    ((u16 *) saved)[0x2c] = mStateFrames;
-    saved->mKindData[0].mState = mWindLevel;
+    saved->mUnk_50C = mState;
+    saved->mUnk_52C = mDirectionIndex;
+    saved->mUnk_58C = mStateFrames;
+    saved->mUnk_54C = mWindLevel;
 }
 
 void MapSpecialDragonWind::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
-    mState = ((u16 *) saved)[0x28];
-    mDirectionIndex = ((u16 *) saved)[0x29];
-    mStateFrames = ((u16 *) saved)[0x2c];
-    mWindLevel = saved->mKindData[0].mState;
+    mState = saved->mUnk_50C;
+    mDirectionIndex = saved->mUnk_52C;
+    mStateFrames = saved->mUnk_58C;
+    mWindLevel = saved->mUnk_54C;
 }
 
 void MapSpecialDragonWind::Update() {
@@ -658,9 +658,6 @@ Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
     Vec3 origin = mMap->mOrigin;
     Vec3 ramped;
     Vec3 still;
-    Vec3 copy;
-    Vec3 flow;
-    Vec3 fullFlow;
     s32 minX = origin.x + 0x24400;
     s32 maxX = origin.x + 0x32000;
     s32 zoneStart = origin.z + 0x19000;
@@ -679,23 +676,12 @@ Vec3 MapSpecialDragonWind::GetBaseFlowVelocity(const Vec3 *position) {
             } else if (ratio > 0x1000) {
                 ratio = 0x1000;
             }
-            fullFlow.x = mBaseFlowX.x;
-            fullFlow.y = mBaseFlowX.y;
-            fullFlow.z = mBaseFlowX.z;
-            ScaleVec(&fullFlow, mBaseFlowSpeed);
-            *(Unk02040480A *) &copy = *(Unk02040480A *) &fullFlow;
-            ramped.x = copy.x;
-            ramped.y = copy.y;
-            ramped.z = copy.z;
+            ramped = MapSpecial::GetBaseFlowVelocity(position);
             ScaleVec(&ramped, ratio);
             return ramped;
         }
     }
-    flow.x = mBaseFlowX.x;
-    flow.y = mBaseFlowX.y;
-    flow.z = mBaseFlowX.z;
-    ScaleVec(&flow, mBaseFlowSpeed);
-    return flow;
+    return MapSpecial::GetBaseFlowVelocity(position);
 }
 
 MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entries, s32 count) : MapSpecial(map) {
@@ -737,10 +723,8 @@ void MapSpecialDragonFire::SaveState(StoredMapSpecial *saved) {
     s32 i;
     MapSpecial::SaveState(saved);
     for (i = 0; i < 9; i++) {
-        u8 *fire = (u8 *) this + i * 8;
-        u8 *slot = (u8 *) saved + i * 2;
-        *(u16 *) (slot + 0x50) = *(s32 *) (fire + 0x90);
-        *(u16 *) (slot + 0x56) = *(s32 *) (fire + 0x8c);
+        saved->mUnk_50D[i] = mFires[i].mTimer;
+        saved->mUnk_56D[i] = mFires[i].mState;
     }
 }
 
@@ -748,9 +732,8 @@ void MapSpecialDragonFire::RestoreState(StoredMapSpecial *saved) {
     s32 i;
     MapSpecial::RestoreState(saved);
     for (i = 0; i < 9; i++) {
-        u8 *slot = (u8 *) saved + i * 2;
-        mFires[i].mTimer = *(u16 *) (slot + 0x50);
-        mFires[i].mState = *(u16 *) (slot + 0x56);
+        mFires[i].mTimer = saved->mUnk_50D[i];
+        mFires[i].mState = saved->mUnk_56D[i];
         ApplyFireState(i);
     }
 }
@@ -1360,7 +1343,7 @@ Vec3 MapSpecialSeaTide::GetTidePoint(const Vec3 *position) {
     return point;
 }
 
-MapSpecialSeaTide::MapSpecialSeaTide(Map *map) {
+MapSpecialSeaTide::MapSpecialSeaTide(Map *map) : MapSpecial(map) {
     s32 freeMode = gMissionState->mIsFreeMode;
     s32 rows = 0;
     enum Unk0205c24cA { Unk0205c24cA_0 } i;
@@ -1577,13 +1560,8 @@ void MapSpecialHarbor::Update() {
 MapSpecialSouth::MapSpecialSouth(Map *map) : MapSpecialZero1(map), MapSpecialLaplace(map, 1) {}
 
 MapSpecialScroll::MapSpecialScroll(Map *map, s32 rootIndex, s32 speed) : MapSpecial(map) {
-    ScrollPath *path;
     mScrolling = FALSE;
-    path = (ScrollPath *) ::operator new(0x44);
-    if (path != NULL) {
-        path = InitScrollPath(path, map);
-    }
-    mPath = path;
+    mPath = new ScrollPath(map);
     StartPath(rootIndex);
     UpdatePathPosition();
     mScrollSpeed = speed;
@@ -1597,29 +1575,29 @@ MapSpecialScroll::~MapSpecialScroll() {
 
 void MapSpecialScroll::SaveState(StoredMapSpecial *saved) {
     MapSpecial::SaveState(saved);
-    *((u8 *) saved + 0x50) = mScrolling;
+    saved->mUnk_50B = mScrolling;
     saved->mKindData[0].mState = mScrollSpeed;
     saved->mKindData[0].mTimer = mScrollDistance;
-    saved->mKindData[1].mState = mPathX;
-    saved->mKindData[1].mTimer = mPathY;
-    saved->mKindData[2].mState = mPathZ;
+    saved->mKindData[1].mState = mPathX.x;
+    saved->mKindData[1].mTimer = mPathX.y;
+    saved->mKindData[2].mState = mPathX.z;
 }
 
 void MapSpecialScroll::RestoreState(StoredMapSpecial *saved) {
     MapSpecial::RestoreState(saved);
-    mScrolling = *((u8 *) saved + 0x50);
+    mScrolling = saved->mUnk_50B;
     mScrollSpeed = saved->mKindData[0].mState;
     mScrollDistance = saved->mKindData[0].mTimer;
-    mPathX = saved->mKindData[1].mState;
-    mPathY = saved->mKindData[1].mTimer;
-    mPathZ = saved->mKindData[2].mState;
+    mPathX.x = saved->mKindData[1].mState;
+    mPathX.y = saved->mKindData[1].mTimer;
+    mPathX.z = saved->mKindData[2].mState;
 }
 
 s32 MapSpecialScroll::TryFollowWithCamera(MapCamera *camera, s32 frames) {
     if (mScrolling != 0) {
-        AdvanceScrollPath(mPath, mScrollDistance);
+        mPath->AdvanceScrollPath(mScrollDistance);
         UpdatePathPosition();
-        camera->FollowPoint((s32) &mPathX, frames);
+        camera->FollowPoint(&mPathX, frames);
         return TRUE;
     }
     return FALSE;
@@ -1652,15 +1630,15 @@ void MapSpecialScroll::StartPath(s32 rootIndex) {
 
 void MapSpecialScroll::UpdatePathPosition() {
     Vec3 point = mMap->mOrigin;
-    Vec3 pathPos = *ComputeScrollPathPosition(mPath);
+    Vec3 pathPos = *mPath->ComputeScrollPathPosition();
     Vec3 focus;
     Vec3 originCopy;
     Party *party;
     point.x += pathPos.x;
     point.z += pathPos.y;
-    mPathX = point.x;
-    mPathY = point.y;
-    mPathZ = point.z;
+    mPathX.x = point.x;
+    mPathX.y = point.y;
+    mPathX.z = point.z;
     party = &gGameData->mParties[gGameData->mLocalPlayerIndex];
     Vec3 *partyPos = &party->mPosition;
     focus.x = party->mPosition.x;
@@ -1671,14 +1649,14 @@ void MapSpecialScroll::UpdatePathPosition() {
     originCopy.y = origin.y;
     originCopy.z = origin.z;
     SubtractFromVec(&focus, originCopy);
-    SetScrollPathFocus(mPath, &focus);
+    mPath->SetScrollPathFocus(&focus);
 }
 
 void MapSpecialScroll::Update() {
     MapSpecial::Update();
     if (mPaused == 0 && mDisabled == 0 && mScrolling != 0) {
         mScrollDistance = mScrollDistance + mScrollSpeed;
-        AdvanceScrollPath(mPath, mScrollDistance);
+        mPath->AdvanceScrollPath(mScrollDistance);
         UpdatePathPosition();
         if ((mPath->mFlags & SCROLL_PATH_FINISHED) != 0) {
             mScrolling = FALSE;
@@ -1716,13 +1694,13 @@ MapSpecialSubmarine::MapSpecialSubmarine(Map *map, s32 rootIndex, s32 speed, u8 
 
 void MapSpecialSubmarine::SaveState(StoredMapSpecial *saved) {
     MapSpecialScroll::SaveState(saved);
-    *((u8 *) saved + 0x50) = mKiriZentaiOn;
+    saved->mUnk_50B = mKiriZentaiOn;
     saved->mKindData[0].mState = mUnk_a0;
 }
 
 void MapSpecialSubmarine::RestoreState(StoredMapSpecial *saved) {
     MapSpecialScroll::RestoreState(saved);
-    mKiriZentaiOn = *((u8 *) saved + 0x50);
+    mKiriZentaiOn = saved->mUnk_50B;
     mUnk_a0 = saved->mKindData[0].mState;
     u8 kiriOn = mKiriZentaiOn;
     MapWeatherSet *weather = &mMap->mWeather;
@@ -1761,46 +1739,4 @@ void MapSpecialSubmarine::Update() {
 
 void MapSpecialSubmarine::UpdateWeather() {
     MapSpecialScroll::UpdateWeather();
-}
-
-void MapSpecial::HideKiriBlack(s32 a) {}
-
-void MapSpecial::ShowKiriBlack(s32 a) {}
-
-void MapSpecial::HideKiriWhite(s32 a) {}
-
-void MapSpecial::ShowKiriWhite(s32 a) {}
-
-Character *MapSpecial::FindOrSpawnYakumono() {
-    return NULL;
-}
-
-s32 MapSpecial::GetBaseFlowSpeed() {
-    return mBaseFlowSpeed;
-}
-
-Vec3 *MapSpecial::GetBaseFlowDirection() {
-    return &mBaseFlowX;
-}
-
-void MapSpecial::SetBaseFlowSpeed(s32 speed) {
-    mBaseFlowSpeed = speed;
-}
-
-void MapSpecial::SetBaseFlowDirection(Vec3 *direction) {
-    mBaseFlowX.x = direction->x;
-    mBaseFlowX.y = direction->y;
-    mBaseFlowX.z = direction->z;
-}
-
-void MapSpecial::SetSunlightPaused(s32 paused) {
-    mSunlightPaused = paused;
-}
-
-void MapSpecial::SetPaused(s32 paused) {
-    mPaused = paused;
-}
-
-void MapSpecial::SetDisabled(s32 disabled) {
-    mDisabled = disabled;
 }

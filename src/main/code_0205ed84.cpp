@@ -82,100 +82,99 @@ void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 frac
     }
 }
 
-ScrollPath *InitScrollPath(ScrollPath *path, Map *map) {
-    path->mPoints = NULL;
-    path->mMap = map;
-    path->mRootIndex = 0;
-    path->mUnk_14 = 0;
-    path->mDistance = 0;
-    path->mSegmentDistance = 0;
-    path->mSegmentLength = 0;
-    path->mUnk_24 = 0;
-    path->mPointIndex = 0;
-    path->mFlags = 0;
-    path->mFocusX = 0;
-    path->mFocusZ = 0;
-    path->mPathSet = GetScrollPathSet();
-    if (path->mPathSet != NULL) {
-        RebaseScrollPaths(path->mPathSet, path->mMap);
-        path->mRootIndex = 0;
-        path->mNode = path->mPathSet->mRoots[path->mRootIndex];
-        path->mPoints = path->mNode->mPoints;
-        path->mFlags = 0;
-        path->mPosition.x = path->mPoints->mX;
-        path->mPosition.y = path->mPoints->mY;
-        path->mPosition.z = 0;
+ScrollPath::ScrollPath(Map *map) {
+    mPoints = NULL;
+    mMap = map;
+    mRootIndex = 0;
+    mUnk_14 = 0;
+    mDistance = 0;
+    mSegmentDistance = 0;
+    mSegmentLength = 0;
+    mUnk_24 = 0;
+    mPointIndex = 0;
+    mFlags = 0;
+    mFocusX = 0;
+    mFocusZ = 0;
+    mPathSet = GetScrollPathSet();
+    if (mPathSet != NULL) {
+        RebaseScrollPaths(mPathSet, mMap);
+        mRootIndex = 0;
+        mNode = mPathSet->mRoots[mRootIndex];
+        mPoints = mNode->mPoints;
+        mFlags = 0;
+        mPosition.x = mPoints->mX;
+        mPosition.y = mPoints->mY;
+        mPosition.z = 0;
     }
-    return path;
 }
 
-void SetScrollPathFocus(ScrollPath *path, Vec3 *focus) {
-    path->mFocusX = focus->x;
-    path->mFocusZ = focus->z;
+void ScrollPath::SetScrollPathFocus(Vec3 *focus) {
+    mFocusX = focus->x;
+    mFocusZ = focus->z;
 }
 
-void AdvanceScrollPath(ScrollPath *path, s32 distance) {
+void ScrollPath::AdvanceScrollPath(s32 distance) {
     ScrollPathNode *next;
-    s32 growth = distance - path->mDistance;
+    s32 growth = distance - mDistance;
     s32 position;
 
-    path->mSegmentLength = DivideFixed(0x40000, path->mPoints->mSpeed);
-    position = path->mSegmentDistance + growth;
-    if (position > path->mSegmentLength) {
-        if ((path->mFlags & 2) != 0) {
-            if ((path->mPoints + path->mPointIndex)[1].mSpeed == 0) {
-                path->mSegmentDistance = path->mSegmentLength;
-                path->mFlags |= 1;
+    mSegmentLength = DivideFixed(0x40000, mPoints->mSpeed);
+    position = mSegmentDistance + growth;
+    if (position > mSegmentLength) {
+        if ((mFlags & 2) != 0) {
+            if ((mPoints + mPointIndex)[1].mSpeed == 0) {
+                mSegmentDistance = mSegmentLength;
+                mFlags |= 1;
             } else {
-                AdvanceScrollPathPoint(path, growth);
+                AdvanceScrollPathPoint(growth);
             }
-        } else if ((path->mPoints + path->mPointIndex)[4].mSpeed != 0) {
-            AdvanceScrollPathPoint(path, growth);
+        } else if ((mPoints + mPointIndex)[4].mSpeed != 0) {
+            AdvanceScrollPathPoint(growth);
         } else {
-            next = FindNextScrollPathNode(path);
+            next = FindNextScrollPathNode();
             if (next != NULL) {
-                path->mNode = next;
-                path->mPointIndex = 0;
-                path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
-                path->mPoints = path->mNode->mPoints;
+                mNode = next;
+                mPointIndex = 0;
+                mSegmentDistance = mSegmentDistance + growth - mSegmentLength;
+                mPoints = mNode->mPoints;
             } else {
-                AdvanceScrollPathPoint(path, growth);
-                path->mFlags |= 2;
+                AdvanceScrollPathPoint(growth);
+                mFlags |= 2;
             }
         }
     } else {
-        path->mSegmentDistance = position;
+        mSegmentDistance = position;
     }
-    path->mDistance = distance;
+    mDistance = distance;
 }
 
-Vec3 *ComputeScrollPathPosition(ScrollPath *path) {
+Vec3 *ScrollPath::ComputeScrollPathPosition() {
     ScrollPathPointsHolder points;
-    s32 fraction = DivideFixed(path->mSegmentDistance, path->mSegmentLength);
-    Vec3 previous = path->mPosition;
+    s32 fraction = DivideFixed(mSegmentDistance, mSegmentLength);
+    Vec3 previous = mPosition;
 
-    points.mPoints = path->mPoints;
-    EvaluateScrollPathCurve(&points, path->mPointIndex, fraction, &path->mPosition);
-    VEC_Distance(&previous, &path->mPosition);
-    return &path->mPosition;
+    points.mPoints = mPoints;
+    EvaluateScrollPathCurve(&points, mPointIndex, fraction, &mPosition);
+    VEC_Distance(&previous, &mPosition);
+    return &mPosition;
 }
 
-ScrollPathNode *FindNextScrollPathNode(ScrollPath *path) {
+ScrollPathNode *ScrollPath::FindNextScrollPathNode() {
     s32 distZ;
-    ScrollPathNode *node = path->mNode->mNext;
+    ScrollPathNode *node = mNode->mNext;
     s32 distance;
     s32 distX;
     s32 best;
     s32 focusZ;
     if (node != NULL) {
-        focusZ = path->mFocusZ;
+        focusZ = mFocusZ;
         distance = node->mPoints[4].mY - focusZ;
         if (distance < 0) {
             distance = -distance;
         }
-        distX = node->mPoints[4].mX - path->mFocusX;
+        distX = node->mPoints[4].mX - mFocusX;
         if (distX < 0) {
-            distX = -(node->mPoints[4].mX - path->mFocusX);
+            distX = -(node->mPoints[4].mX - mFocusX);
         }
         best = distX + distance;
         while (node->mSibling != NULL) {
@@ -184,7 +183,7 @@ ScrollPathNode *FindNextScrollPathNode(ScrollPath *path) {
             if (distZ < 0) {
                 distZ = -distZ;
             }
-            distance = sibling->mPoints[4].mX - path->mFocusX;
+            distance = sibling->mPoints[4].mX - mFocusX;
             if (distance < 0) {
                 distance = -distance;
             }
@@ -198,7 +197,7 @@ ScrollPathNode *FindNextScrollPathNode(ScrollPath *path) {
     return node;
 }
 
-void AdvanceScrollPathPoint(ScrollPath *path, s32 growth) {
-    path->mPointIndex++;
-    path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
+void ScrollPath::AdvanceScrollPathPoint(s32 growth) {
+    mPointIndex++;
+    mSegmentDistance = mSegmentDistance + growth - mSegmentLength;
 }

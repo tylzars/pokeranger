@@ -21,7 +21,7 @@ public:
     ~MapCamera();
     void FollowCharacter(Character *a, s32 b);
     void FollowParty(s32 a, s32 b);
-    void FollowPoint(s32 a, s32 b);
+    void FollowPoint(Vec3 *a, s32 b);
     void LookAtPoint(Vec3 *a, s32 b);
     void FollowLocalParty(s32 a);
     void ReleaseMapView();
@@ -44,7 +44,10 @@ public:
     /* 9c */ s32 mUnk_9c;
     /* a0 */ s32 mUnk_a0;
     /* a4 */ s32 mGoalKind;
-    /* a8 */ s32 mSourceOrGoalX;
+    union {
+        /* a8 */ s32 mSourceOrGoalX;
+        /* a8 */ Vec3 *mUnk_a8B;
+    };
     /* ac */ s32 mGoalY;
     /* b0 */ s32 mGoalZ;
     /* b4 */ CharacterHandle mGoalCharacter;

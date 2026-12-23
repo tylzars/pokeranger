@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_0205dbd4.h"
 
 #define MAP_CELL_OVERRIDE 0x8000
 #define MAP_CELL_OVERRIDE_INDEX 0x7fff
@@ -34,14 +35,6 @@ struct MapCollHeader {
     /* 18 */ s32 mRecordCount;
 };
 
-struct FlowKind {
-    /* 00 */ s32 mSpeed;
-    /* 04 */ s32 mMode;
-    /* 08 */ u8 mLock;
-    /* 09 */ u8 mCentering;
-    /* 0a */ u8 pad_0a[2];
-};
-
 class MapColl {
 public:
     MapColl() {}
@@ -67,12 +60,6 @@ public:
     }
 
     /* 00 */ Map *mUnk_00;
-};
-
-struct Unk02058450E {
-    /* 00 */ u8 pad_00[0x4c];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ FlowKind mUnk_50[1];
 };
 
 s32 GetCellTerrain(MapColl &probe, MapCellAttr *cell);

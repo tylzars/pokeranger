@@ -1,3 +1,5 @@
+#pragma thumb off
+
 #include "main/code_02057214.h"
 #include "main/code_02008c90.h"
 #include "main/code_02057ffc.h"
@@ -7,8 +9,6 @@
 #include "main/code_02058084.h"
 #include "main/code_02058510.h"
 #include "main/code_020586a8.h"
-
-#pragma thumb off
 
 static inline s32 GetProbeFlowBits(MapColl &probe, Vec3 *pos) {
     s32 collision = GetProbeCollisionBitsAt(probe, pos, (MAP_ATTR_FLOW | MAP_ATTR_FLOW_KIND | MAP_ATTR_FLOW_DIR));
@@ -323,31 +323,6 @@ s32 MoveAndStopAtHit(MapColl &probe, Vec3 *pos, Vec3 *target, Vec3 *result) {
     return blocked;
 }
 
-s32 GetBaseFlowMode(Unk02058450E *mapSpecial) {
-    return mapSpecial->mUnk_4c;
-}
-
-Vec3 GetBaseFlowVelocity(Unk02057214B *mapSpecial) {
-    Vec3 velocity;
-    velocity.x = mapSpecial->mBaseFlowX;
-    velocity.y = mapSpecial->mBaseFlowY;
-    velocity.z = mapSpecial->mBaseFlowZ;
-    ScaleVec(&velocity, mapSpecial->mBaseFlowSpeed);
-    return velocity;
-}
-
-s32 GetFlowKindMode(Unk02058450E *mapSpecial, s32 kind) {
-    return mapSpecial->mUnk_50[kind].mMode;
-}
-
-s32 GetFlowKindSpeed(Unk02058450E *mapSpecial, s32 kind) {
-    return mapSpecial->mUnk_50[kind].mSpeed;
-}
-
-u8 GetFlowKindCentering(Unk02058450E *mapSpecial, s32 kind) {
-    return mapSpecial->mUnk_50[kind].mCentering;
-}
-
 Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
     Vec3 push;
     Vec3 cellPush;
@@ -429,10 +404,6 @@ Vec3Result GetFlowPushAt(MapColl &probe, Vec3 *pos, s32 applyAll) {
         }
     }
     return (Vec3Result &) push;
-}
-
-u8 GetFlowKindLock(Unk02058450E *mapSpecial, s32 kind) {
-    return mapSpecial->mUnk_50[kind].mLock;
 }
 
 s32 IsFlowLockedAt(MapColl &probe, Vec3 *pos) {

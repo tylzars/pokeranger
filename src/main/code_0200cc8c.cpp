@@ -39,10 +39,3 @@ void SetPlayerVecDifference(Vec3 *dest, Vec3 *from, Vec3 *amount) {
 s32 GetPlayerVecLength(Vec3 *vector) {
     return VEC_Mag(vector);
 }
-
-void NopMapSpecialSlowDownScroll() {}
-
-// Tide point of a map that does not move it: the position itself.
-Vec3 GetUnchangedTidePoint(void *mapSpecial, Vec3 *position) {
-    return *position;
-}

@@ -153,18 +153,6 @@ GeneConditions *InitGeneConditions(GeneConditions *geneState) {
 
 void NopGeneConditions(GeneConditions *geneState) {}
 
-s32 NopIsTideKind2() {
-    return 0;
-}
-
-s32 NopIsTideKind1() {
-    return 0;
-}
-
-s32 NopIsTideKind0() {
-    return 0;
-}
-
 // A gene list row whose conditions hold long enough takes effect and blocks or revokes the rows it names
 void AdvanceGeneConditions(GeneConditions *geneState, Map *map) {
     GeneListEntry *row;
