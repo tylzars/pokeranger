@@ -1471,7 +1471,7 @@ void func_0204f5b4(Map *a) {
 
 s32 func_0204f568(s32 a) {
     GameData *g = gGameData;
-    u16 t = g->mPlayerRecords[g->mPlayerRecordIndices[a]].mUnk_9ee;
+    u16 t = g->mPlayerRecords[g->mPlayerRecordIndices[a]].mPokemonMax;
     return CountPokemonTowardLimit(&g->mParties[a]) - t;
 }
 
@@ -1623,19 +1623,19 @@ void func_0204eb94(MapSnatch *a) {
             if (a->mUnk_2021 == 3) {
                 if (a->mUnk_2022 != 0) {
                     MessageWindow *r = ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
-                    r->mUnk_f4 = 0;
-                    r->mUnk_f6 = 0;
+                    r->mKeyWaitFgmNumber = 0;
+                    r->mEndFgmNumber = 0;
                 } else {
                     ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
                 }
             } else if (a->mUnk_2021 == 1) {
                 if (a->mUnk_2022 != 0) {
                     MessageWindow *r = ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0);
-                    r->func_02099b80(1, 0);
-                    r->mUnk_f4 = 0;
-                    r->mUnk_f6 = 0;
+                    r->SetSize(1, 0);
+                    r->mKeyWaitFgmNumber = 0;
+                    r->mEndFgmNumber = 0;
                 } else {
-                    (ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0))->func_02099b80(1, 0);
+                    (ShowMessageWithArgs(3, a->mUnk_2024, a->mUnk_2028, 0, 0, 0))->SetSize(1, 0);
                 }
             }
         }

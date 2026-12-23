@@ -329,8 +329,8 @@ u8 UpdateQuitPrompt(Trial *trial) {
             }
             if (trial->mQuitStateFrames++ > 10) {
                 MessageWindow *window = ShowMessageWithArgs(3, 0xda0015, 0, 0, 0, 0);
-                window->mUnk_f4 = 0;
-                window->mUnk_f6 = 0;
+                window->mKeyWaitFgmNumber = 0;
+                window->mEndFgmNumber = 0;
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
                 SetVolumeLimit(gModeMgr, 30);
                 trial->mQuitState = QUIT_STATE_ASKING;

@@ -11,7 +11,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
     index = statId & STAT_INDEX_MASK;
     type = statId & STAT_TYPE_MASK;
     mode = statId & STAT_KEEP_MASK;
-    if (type == 0x20000000) {
+    if (type == STAT_TYPE_2) {
         slot = &(&stats->mUnk_ac[entry])[index];
         current = *slot;
         value = value + current;
@@ -19,7 +19,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
             *slot = value;
             UpdateTotalStats(stats, statId, entry);
         }
-    } else if (type == 0x30000000) {
+    } else if (type == STAT_TYPE_ZUKAN) {
         slot = &(&stats->mZukanStats[entry])[index];
         current = *slot;
         value = value + current;
@@ -27,7 +27,7 @@ void AddStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
             *slot = value;
             UpdateTotalStats(stats, statId, entry);
         }
-    } else if (type == 0x40000000) {
+    } else if (type == STAT_TYPE_4) {
         slot = &(&stats->mUnk_450[entry])[index];
         current = *slot;
         value = value + current;

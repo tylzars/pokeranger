@@ -5,85 +5,92 @@
 #include "main/code_02097f4c.h"
 #include "main/code_02097e70.h"
 #include "main/code_020b7ac8.h"
+#define MESSAGE_WINDOW_DIRTY 1
+#define MESSAGE_WINDOW_HIDDEN 2
+#define MESSAGE_WINDOW_DELETE 4
+#define MESSAGE_WINDOW_STOPPED 8
+#define MESSAGE_WINDOW_HAS_VRAM 0x10
+#define MESSAGE_WINDOW_FORCE_DRAW 0x40
+#define MESSAGE_WINDOW_CLOSE 7
 #include "main/code_02096248.h"
 
 struct RegionBlock;
 
-struct Unk020f4754;
+struct MessageWindowMgr;
 class MessageWindow;
 
-s32 func_02098a3c(Unk020f4754 *a, MessageWindow *b);
-void func_02098a58(Unk020f4754 *a, s32 b);
+BOOL IsMessageWindowAdded(MessageWindowMgr *mgr, MessageWindow *window);
+void RequestMessageForceDraw(MessageWindowMgr *mgr, s32 bgNum);
 
-extern Unk020f4754 *data_020f4754;
+extern MessageWindowMgr *gMessageWindowMgr;
 
-MessageWindow *func_02098a8c(Unk020f4754 *a, u8 b);
-void func_02098ab4(Unk020f4754 *a, MessageWindow *b);
+MessageWindow *FindMessageWindowByKind(MessageWindowMgr *mgr, u8 kind);
+void RemoveMessageWindow(MessageWindowMgr *mgr, MessageWindow *window);
 
-struct Unk0209a610B;
+struct MessageColors;
 struct HeapBlock;
 
-typedef void (*Unk020eda40)(s32 a, s32 b, s32 c);
+typedef void (*BgLoadFunc)(s32 a, s32 b, s32 c);
 
-struct Unk020eda80 {
-    /* 00 */ char *mUnk_00;
-    /* 04 */ char *mUnk_04;
-    /* 08 */ char *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct MessageWindowStyle {
+    /* 00 */ char *mCharsFileName;
+    /* 04 */ char *mFirstPaletteFileName;
+    /* 08 */ char *mSecondPaletteFileName;
+    /* 0c */ s32 mPaletteIndex;
 };
 
-u32 func_02098ad4(Unk020f4754 *a, u32 b, s32 c);
-void func_02098b48(Unk020f4754 *a);
-void func_02098d1c(Unk020f4754 *a, s32 b, u32 c);
-HeapBlock **func_02098d78(Unk020f4754 *a, u32 b);
-void *func_02098da8(Unk020f4754 *a, s32 b);
-void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c);
-Unk020f4754 *func_02098f18(Unk020f4754 *a);
-Unk020f4754 *func_02098fac(Unk020f4754 *a);
-void func_02098ffc(MessageWindow *a, u16 *b);
-void func_02099104(MessageWindow *a, u32 b);
-void func_02099128(MessageWindow *a, u16 *b);
-void func_020991c4(MessageWindow *a);
-void func_02099220(MessageWindow *a);
-void func_02099278(MessageWindow *a);
-void func_02099388(MessageWindow *a);
-void func_02099390(MessageWindow *a, u16 **b);
+u32 FindOrLoadFontPaletteNumber(MessageWindowMgr *mgr, u32 bgNum, s32 useFirst);
+void UpdateMessageWindows(MessageWindowMgr *mgr);
+void UploadNonBlankCells(MessageWindowMgr *mgr, s32 bgNum, u32 blankTile);
+HeapBlock **AllocFontPaletteBlock(MessageWindowMgr *mgr, u32 bgNum);
+void *FindOrLoadFontPalette(MessageWindowMgr *mgr, s32 useFirst);
+void AddMessageWindow(MessageWindowMgr *mgr, MessageWindow *window, s32 isAdded);
+MessageWindowMgr *ReleaseMessageWindowMgr(MessageWindowMgr *mgr);
+MessageWindowMgr *InitMessageWindowMgr(MessageWindowMgr *mgr);
+void WriteMessageBorderCells(MessageWindow *window, u16 *screenMap);
+void SetMessageWindowStyle(MessageWindow *window, u32 style);
+void WriteMessageTextCells(MessageWindow *window, u16 *screenMap);
+void UploadMessageChars(MessageWindow *window);
+void UpdateMessageWindow(MessageWindow *window);
+void UpdateMessageBlink(MessageWindow *window);
+void StopMessageBlink(MessageWindow *window);
+void ReadBlinkText(MessageWindow *window, u16 **source);
 
-void func_02099b40(MessageWindow *a, u32 b);
+void SetupMessageWindowBg(MessageWindow *window, u32 bgNum);
 
 class MessageWindowObject;
 
-struct Unk0209a610B {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+struct MessageColors {
+    /* 00 */ u32 mTextColor;
+    /* 04 */ u32 mSecondColor;
+    /* 08 */ u32 mBackColor;
 };
 
-void func_02099c90(MessageWindow *a, u8 b, u8 c);
+void SetMessageTextOrigin(MessageWindow *window, u8 textX, u8 textY);
 
-void func_02099e20(MessageWindow *a, s32 b);
-void func_02099e3c(MessageWindow *a, u16 *b);
+void StartMessageTextById(MessageWindow *window, s32 textId);
+void RestartMessageWithText(MessageWindow *window, u16 *text);
 
-void func_0209a054(MessageWindow *a, s32 b);
+void SetMessageWindowPalette(MessageWindow *window, s32 useFirst);
 
-struct Unk0209a3a8 {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ Unk0209a610B mUnk_14;
-    /* 0x20 */ Unk0209a610B mUnk_20;
-    /* 0x2c */ s32 mUnk_2c;
-    /* 0x30 */ s32 mUnk_30;
+struct MessageWindowParams {
+    /* 0x00 */ s32 mBgNumber;
+    /* 0x04 */ s32 mCol;
+    /* 0x08 */ s32 mRow;
+    /* 0x0c */ s32 mWidth;
+    /* 0x10 */ s32 mHeight;
+    /* 0x14 */ MessageColors mTextColors;
+    /* 0x20 */ MessageColors mHighlightColors;
+    /* 0x2c */ s32 mFontId;
+    /* 0x30 */ s32 mStyle;
 };
 
-struct Unk0209a3a8B {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ const char *mUnk_04;
-    /* 0x08 */ const char *mUnk_08;
-    /* 0x0c */ u8 mUnk_0c;
-    /* 0x0d */ u8 mUnk_0d;
+struct MessageFontEntry {
+    /* 0x00 */ u32 mFontId;
+    /* 0x04 */ const char *mGlyphFileName;
+    /* 0x08 */ const char *mWidthFileName;
+    /* 0x0c */ u8 mCellWidth;
+    /* 0x0d */ u8 mGlyphHeight;
     /* 0x0e */ u8 pad_0e[0x2];
 };
 
@@ -97,32 +104,32 @@ public:
         return ::operator new(a);
     }
 
-    /* 4c */ MessageWindowObject *mUnk_4c;
-    /* 50 */ s32 mUnk_50;
-    /* 54 */ void *mUnk_54;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 mUnk_59;
+    /* 4c */ MessageWindowObject *mNext;
+    /* 50 */ s32 mKind;
+    /* 54 */ void *mFileData;
+    /* 58 */ u8 mPaletteCount;
+    /* 59 */ u8 mOwnsVram;
     /* 5a */ u8 pad_5a[0x2];
-    /* 5c */ u8 *mUnk_5c;
+    /* 5c */ u8 *mDesc;
 };
 
-MessageWindowObject *func_0209a818(MessageWindowObject *a, s32 b);
-void func_0209a830(Obj *a, s32 b, s32 c);
-void func_0209aaa0(s32 a, void *b, u32 c, s32 d);
+MessageWindowObject *FindMessageObjectByKind(MessageWindowObject *object, s32 kind);
+void SetMessageObjectPosition(Obj *object, s32 x, s32 y);
+void QueueMessagePlttLoad(s32 bgNumber, void *source, u32 offset, s32 size);
 
 class MessageString {
 public:
     MessageString() {
-        ResetMessageArgs(&mUnk_1c);
+        ResetMessageArgs(&mArgs);
     }
 
-    /* 00 */ MessageArgs mUnk_1c;
+    /* 00 */ MessageArgs mArgs;
 };
 
 class MessageWindow : public MessageString, public MessageBitmap {
 public:
     MessageWindow(s32 b, s32 c, s32 d, s32 e, s32 f);
-    MessageWindow(Unk0209a3a8 *b);
+    MessageWindow(MessageWindowParams *b);
 
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -130,76 +137,76 @@ public:
     ~MessageWindow();
     virtual void Reset();
     virtual s32 GetPixelsSize();
-    void func_02099e88(MessageWindowObject *b);
-    void func_02099bd8(s32 b);
-    void func_02099cc0();
-    void func_02099d5c(s32 b, s32 c);
-    void func_02099df4(s32 b);
-    void func_02099e68(u16 *b);
-    void func_02099ea4(s32 b, s32 c, s32 d, s32 e);
-    MessageWindowObject *func_02099f18(s32 b, s32 c, s32 d);
-    void func_02099f88(s32 b);
-    void func_0209a0ac();
-    void func_0209a2b0(s32 b);
-    void func_0209a314(s32 b, s32 c);
-    void func_0209a350();
-    void func_0209a3a8(Unk0209a3a8 *b);
-    void func_02099b80(s32 b, s32 c);
-    void func_02099404();
+    void DeleteObjects(MessageWindowObject *b);
+    void SetHighlightColors(s32 b);
+    void PrintNewline();
+    void PrintGlyph(s32 b, s32 c);
+    void RestartWithTextId(s32 b);
+    void StartText(u16 *b);
+    void ShowObject(s32 b, s32 c, s32 d, s32 e);
+    MessageWindowObject *CreateObject(s32 b, s32 c, s32 d);
+    void LoadIconFile(s32 b);
+    void LoadStyle();
+    void ReleaseVram(s32 b);
+    void InitTextVram(s32 b, s32 c);
+    void ResetFlagsAndArgs();
+    void InitWindow(MessageWindowParams *b);
+    void SetSize(s32 b, s32 c);
+    void ExecCodes();
 
-    /* 48 */ u16 *mUnk_48;
-    /* 4c */ u8 mUnk_4c;
-    /* 4d */ u8 mUnk_4d;
-    /* 4e */ u8 mUnk_4e;
-    /* 4f */ u8 mUnk_4f;
-    /* 50 */ u8 mUnk_50;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
-    /* 53 */ u8 mUnk_53;
-    /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 mUnk_55;
-    /* 56 */ u8 mUnk_56;
-    /* 57 */ u8 mUnk_57;
-    /* 58 */ u8 mUnk_58;
-    /* 59 */ u8 mUnk_59;
-    /* 5a */ u8 mUnk_5a;
-    /* 5b */ u8 mUnk_5b;
-    /* 5c */ void *mUnk_5c;
-    /* 60 */ u8 *mUnk_60;
-    /* 64 */ RegionBlock *mUnk_64;
-    /* 68 */ RegionBlock *mUnk_68;
-    /* 6c */ void *mUnk_6c;
-    /* 70 */ u32 mUnk_70;
-    /* 74 */ void *mUnk_74;
-    /* 78 */ void *mUnk_78;
-    /* 7c */ void *mUnk_7c;
-    /* 80 */ RegionBlock *mUnk_80;
-    /* 84 */ HeapBlock **mUnk_84;
-    /* 88 */ u16 *mUnk_88;
-    /* 8c */ u16 mUnk_8c;
-    /* 8e */ u16 mUnk_8e;
-    /* 90 */ u16 mUnk_90;
-    /* 92 */ u16 mUnk_92;
-    /* 94 */ Unk0209a610B mUnk_94;
-    /* a0 */ Unk0209a610B mUnk_a0;
-    /* ac */ u16 mUnk_ac[0x16];
-    /* d8 */ u16 mUnk_d8;
-    /* da */ u8 mUnk_da;
-    /* db */ u8 mUnk_db;
-    /* dc */ u8 mUnk_dc;
-    /* dd */ u8 mUnk_dd;
+    /* 48 */ u16 *mTextBuffer;
+    /* 4c */ u8 mKind;
+    /* 4d */ u8 mWindowFlags;
+    /* 4e */ u8 mBgNumber;
+    /* 4f */ u8 mTextX;
+    /* 50 */ u8 mTextY;
+    /* 51 */ u8 mCol;
+    /* 52 */ u8 mRow;
+    /* 53 */ u8 mWidth;
+    /* 54 */ u8 mHeight;
+    /* 55 */ u8 mWidthMax;
+    /* 56 */ u8 mHeightMax;
+    /* 57 */ u8 mCharSpacing;
+    /* 58 */ u8 mLineSpacing;
+    /* 59 */ u8 mUseFirstPalette;
+    /* 5a */ u8 mKeyDownFrames;
+    /* 5b */ u8 mKeyDownEnabled;
+    /* 5c */ void *mIconFile;
+    /* 60 */ u8 *mIconDesc;
+    /* 64 */ RegionBlock *mTextCharsBlock;
+    /* 68 */ RegionBlock *mBlankCharBlock;
+    /* 6c */ void *mBlankChar;
+    /* 70 */ u32 mStyle;
+    /* 74 */ void *mBorderCharsFile;
+    /* 78 */ void *mFirstPaletteData;
+    /* 7c */ void *mSecondPaletteData;
+    /* 80 */ RegionBlock *mBorderCharsBlock;
+    /* 84 */ HeapBlock **mBorderPaletteBlock;
+    /* 88 */ u16 *mNextCode;
+    /* 8c */ u16 mPrintTimer;
+    /* 8e */ u16 mCharDelay;
+    /* 90 */ u16 mNewlineDelay;
+    /* 92 */ u16 mSavedCharDelay;
+    /* 94 */ MessageColors mTextColors;
+    /* a0 */ MessageColors mHighlightColors;
+    /* ac */ u16 mBlinkCodes[0x16];
+    /* d8 */ u16 mBlinkCodeCount;
+    /* da */ u8 mBlinkTimer;
+    /* db */ u8 mBlinkFrameCount;
+    /* dc */ u8 mBlinkVisible;
+    /* dd */ u8 mBlinkEnabled;
     /* de */ u8 pad_de[0x2];
-    /* e0 */ s32 mUnk_e0;
-    /* e4 */ s32 mUnk_e4;
-    /* e8 */ MessageWindowObject *mUnk_e8;
-    /* ec */ MessageWindowObject *mUnk_ec;
-    /* f0 */ u8 mUnk_f0[0x4];
-    /* f4 */ u16 mUnk_f4;
-    /* f6 */ u16 mUnk_f6;
-    /* f8 */ HSN::FgmHandle mUnk_f8;
+    /* e0 */ s32 mBlinkX;
+    /* e4 */ s32 mBlinkY;
+    /* e8 */ MessageWindowObject *mObjects;
+    /* ec */ MessageWindowObject *mSourceObject;
+    /* f0 */ u8 mSavedPenPositions[0x4];
+    /* f4 */ u16 mKeyWaitFgmNumber;
+    /* f6 */ u16 mEndFgmNumber;
+    /* f8 */ HSN::FgmHandle mFgmHandle;
 };
 
-extern const Unk0209a610B data_020df1a8;
-extern const Unk0209a610B data_020df1b4;
-extern const Unk0209a610B data_020df1c0;
-extern const Unk0209a610B data_020df1cc;
+extern const MessageColors gMessageColorsFF01;
+extern const MessageColors gMessageColorsFF02;
+extern const MessageColors gMessageColorsFF03;
+extern const MessageColors gMessageColorsFF04;

@@ -88,10 +88,10 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
             if (gTextureVramMgr != NULL) {
                 FreeDelayedVramRefs(gTextureVramMgr);
             }
-            if (func_020014c0(system) != 0) {
+            if (UpdateGameSystem(system) != 0) {
                 break;
             }
-            func_02001494(system);
+            DrawGameSystem(system);
             enum Unk020011fcA { Unk020011fcA_0 };
             Unk020011fcA swapHighBit = (Unk020011fcA) system->mUnk_146e8;
             reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (swapHighBit << 1);
@@ -101,7 +101,7 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
             if (resetArmed != 0) {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
                      SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
-                    func_02001464(system) != 0) {
+                    IsResetAllowed(system) != 0) {
                     if (system->mResetCallback != NULL) {
                         system->mResetCallback();
                     }
@@ -116,7 +116,7 @@ template <class T> void MainLoop<T>::RunGameMainLoop() {
                 }
             }
             if (((((OSSystemWork *) 0x027ffc00)->mButtonXY & PAD_DETECT_FOLD_MASK) >> 15) != 0) {
-                if (func_02001434(system) != 0) {
+                if (IsSleepAllowed(system) != 0) {
                     PM_GoSleepMode(12, zeroSleepArg, zeroSleepArg);
                 } else {
                     PM_SetLCDPower(zeroPower);

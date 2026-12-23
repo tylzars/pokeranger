@@ -1972,7 +1972,7 @@ ModeCommu::~ModeCommu() {
     Obj *q;
     Unk020519ccH *r;
     s32 i;
-    if (func_02098a3c(data_020f4754, mUnk_627c) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c) != 0) {
         delete mUnk_627c;
     }
     func_ov013_02101b18();
@@ -3466,10 +3466,10 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             }
             break;
         case 12:
-            data_020f4754->mUnk_30 = 0x20;
+            gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
             mUnk_627c = SetupMessageWindow(7);
-            func_02099b40(mUnk_627c, 2);
-            func_02099e20(mUnk_627c, 0x012e0016);
+            SetupMessageWindowBg(mUnk_627c, 2);
+            StartMessageTextById(mUnk_627c, 0x012e0016);
             mUnk_bd6e = 13;
             mUnk_bd9c = 0;
             mUnk_bda0 = 0;
@@ -3500,8 +3500,8 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mUnk_4d |= 7;
-                    if (func_02098a3c(data_020f4754, mUnk_627c)) {
+                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
                         delete mUnk_627c;
                     }
                     if (mUnk_bd98 != 0) {
@@ -3551,7 +3551,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             break;
         }
     }
-    func_02098b48(&mUnk_6210);
+    UpdateMessageWindows(&mUnk_6210);
     return 0;
 }
 
@@ -4264,10 +4264,10 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
             if (mUnk_bd60 != 0) {
                 mUnk_bd60 -= 1;
             } else {
-                data_020f4754->mUnk_30 = 0x20;
+                gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
                 mUnk_627c = SetupMessageWindow(7);
-                func_02099b40(mUnk_627c, 2);
-                func_02099e20(mUnk_627c, 0x012e0016);
+                SetupMessageWindowBg(mUnk_627c, 2);
+                StartMessageTextById(mUnk_627c, 0x012e0016);
                 mUnk_bd6e = 13;
                 mUnk_bd9c = 0;
                 mUnk_bda0 = 0;
@@ -4311,8 +4311,8 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mUnk_4d |= 7;
-                    if (func_02098a3c(data_020f4754, mUnk_627c)) {
+                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
                         delete mUnk_627c;
                     }
                     if (mUnk_bd98 != 0) {
@@ -4333,16 +4333,16 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
             }
             break;
         case 10:
-            data_020f4754->mUnk_30 = 0x20;
+            gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
             mUnk_627c = SetupMessageWindow(7);
-            func_02099b40(mUnk_627c, 2);
-            func_02099e20(mUnk_627c, 0x012e001e);
+            SetupMessageWindowBg(mUnk_627c, 2);
+            StartMessageTextById(mUnk_627c, 0x012e001e);
             mUnk_bd6e = 21;
             break;
         case 21:
             break;
     }
-    func_02098b48(&mUnk_6210);
+    UpdateMessageWindows(&mUnk_6210);
     return 0;
 }
 
@@ -4439,7 +4439,7 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
         case 0:
             if (IsMainScreenFadeDone(this)) {
                 if (IsSubScreenFadeDone(this)) {
-                    if (func_02098a3c(data_020f4754, mUnk_627c)) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
                         delete mUnk_627c;
                         mUnk_627c = 0;
                     }
@@ -4453,17 +4453,17 @@ FactoryBase *ModeCommu::func_ov013_020fd3dc(s32 b, s32 c) {
             break;
         case 1:
             if (IsMainScreenFadeDone(this)) {
-                data_020f4754->mUnk_30 = 0x20;
+                gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
                 mUnk_627c = SetupMessageWindow(6);
-                func_02099b40(mUnk_627c, 1);
-                func_02099e20(mUnk_627c, 0x012e0069);
+                SetupMessageWindowBg(mUnk_627c, 1);
+                StartMessageTextById(mUnk_627c, 0x012e0069);
                 mUnk_bd6e = 4;
             }
             break;
         case 4:
             break;
     }
-    func_02098b48(&mUnk_6210);
+    UpdateMessageWindows(&mUnk_6210);
     return 0;
 }
 
@@ -5595,10 +5595,10 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             if (mUnk_bd60 != 0) {
                 mUnk_bd60--;
             } else {
-                data_020f4754->mUnk_30 = 0x20;
+                gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
                 mUnk_627c = SetupMessageWindow(7);
-                func_02099b40(mUnk_627c, 2);
-                func_02099e20(mUnk_627c, 0x012e0016);
+                SetupMessageWindowBg(mUnk_627c, 2);
+                StartMessageTextById(mUnk_627c, 0x012e0016);
                 mUnk_bd6e = 13;
                 mUnk_bd9c = 0;
                 mUnk_bda0 = 0;
@@ -5628,8 +5628,8 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
         case 14:
             switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
-                    mUnk_627c->mUnk_4d |= 7;
-                    if (func_02098a3c(data_020f4754, mUnk_627c)) {
+                    mUnk_627c->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_627c)) {
                         delete mUnk_627c;
                     }
                     if (mUnk_bd98 != 0) {
@@ -5650,16 +5650,16 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             }
             break;
         case 10:
-            data_020f4754->mUnk_30 = 0x20;
+            gMessageWindowMgr->mUploadNonBlankOnly = 0x20;
             mUnk_627c = SetupMessageWindow(7);
-            func_02099b40(mUnk_627c, 2);
-            func_02099e20(mUnk_627c, 0x012e001e);
+            SetupMessageWindowBg(mUnk_627c, 2);
+            StartMessageTextById(mUnk_627c, 0x012e001e);
             mUnk_bd6e = 21;
             break;
         case 21:
             break;
     }
-    func_02098b48(&mUnk_6210);
+    UpdateMessageWindows(&mUnk_6210);
     return 0;
 }
 

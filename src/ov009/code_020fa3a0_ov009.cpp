@@ -40,7 +40,7 @@ inline s32 Error::func_v2() {
 }
 
 inline s32 RengerNet::func_v2() {
-    if ((mMessage.mMessage->mWindow->mUnk_4d & 2) > 0) {
+    if ((mMessage.mMessage->mWindow->mWindowFlags & MESSAGE_WINDOW_HIDDEN) > 0) {
         return TRUE;
     }
     return FALSE;
@@ -63,7 +63,7 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
 ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
     GameData *d;
     GameData *e;
-    func_02098fac(&mWindowMgr);
+    InitMessageWindowMgr(&mWindowMgr);
     mUnk_e4 = 0;
     mSaveBuffer = (GameData *) ::operator new((sizeof(GameDataCopy) + sizeof(SaveDataCopy)));
     d = mSaveBuffer;
@@ -80,7 +80,7 @@ ModeSaveComplete::ModeSaveComplete() : mUnk_34(0), mUnk_38(0) {
 ModeSaveComplete::~ModeSaveComplete() {
     SetIntrHandler(1, NULL);
     ::operator delete(mSaveBuffer);
-    func_02098f18(&mWindowMgr);
+    ReleaseMessageWindowMgr(&mWindowMgr);
 }
 
 s32 ConfirmPrompt::UpdateConfirmPrompt() {
@@ -191,9 +191,9 @@ static inline void ShowSaveMessage(SaveMessage *message, s32 textId) {
         SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
         message->func_reset(window.func_release());
     }
-    func_02099b40(message->mWindow, 1);
+    SetupMessageWindowBg(message->mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
-    message->mWindow->mUnk_4d = message->mWindow->mUnk_4d & ~8;
+    message->mWindow->mWindowFlags = message->mWindow->mWindowFlags & ~MESSAGE_WINDOW_STOPPED;
 }
 
 inline Saving::Saving(GameData *saveBuffer) : mFailed(FALSE), mSaveRequestsDone(FALSE), mSaveFrames(0) {
@@ -217,7 +217,7 @@ inline SaveDialog1::SaveDialog1(s32 textId) : SaveDialog(textId) {}
 inline SaveDialog0::SaveDialog0(s32 textId) : SaveDialog(textId) {}
 
 FactoryBase *ModeSaveComplete::UpdateMode() {
-    func_02098b48(data_020f4754);
+    UpdateMessageWindows(gMessageWindowMgr);
     if (mUnk_e4B == NULL) {
         if (IsRengerNetUnlocked(gGameData) == FALSE) {
             mUnk_e4B = new RengerNet();

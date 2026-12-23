@@ -24,75 +24,75 @@ s32 *data_020f186c;
 HSN::Initialize *gInitialize;
 HeapMgr *gHeapMgr;
 HSN::MainLoop<Game> *gMainLoop;
-HSN::ControllerStd *data_020f1874;
+HSN::ControllerStd *gController;
 
 #pragma thumb on
 
 Game::~Game() {
     Unk020f500c *b = mSound;
-    if (b != 0) {
+    if (b != NULL) {
         ReleaseSound(b);
         ::operator delete(b);
     }
     FreeBlock(mUnk_146e0);
 }
 
-s32 func_020014c0(Game *c) {
-    u16 a[6];
-    u16 *b;
-    data_020f1874->func_v0();
-    a[2] = data_020f1874->mUnk_16;
-    a[0] = func_020b2948(&data_020f1874->mUnk_18);
-    a[1] = func_020b2940(&data_020f1874->mUnk_18);
-    if (func_020b2950(&data_020f1874->mUnk_18) != 0) {
-        a[2] |= 0x4000;
+s32 UpdateGameSystem(Game *system) {
+    u16 input[6];
+    u16 *copy;
+    gController->func_v0();
+    input[2] = gController->mHeldKeys;
+    input[0] = GetTouchSamplerX(&gController->mTouchSampler);
+    input[1] = GetTouchSamplerY(&gController->mTouchSampler);
+    if (IsTouchSamplerTouching(&gController->mTouchSampler) != 0) {
+        input[2] |= 0x4000;
     } else {
-        a[2] &= ~0x4000;
+        input[2] &= ~0x4000;
     }
-    b = &a[3];
-    b[0] = 0;
-    b[1] = 0;
-    b[2] = 0;
-    a[3] = a[0];
-    a[4] = a[1];
-    a[5] = a[2];
+    copy = &input[3];
+    copy[0] = 0;
+    copy[1] = 0;
+    copy[2] = 0;
+    input[3] = input[0];
+    input[4] = input[1];
+    input[5] = input[2];
     UpdateDemoPen(gInputMgr);
-    UpdateInputStates(gInputMgr, 30, a, &a[3]);
+    UpdateInputStates(gInputMgr, 30, input, &input[3]);
     Update(gModeMgr);
     return 0;
 }
 
 void Mode::DrawMode() {}
 
-void func_02001494(Game *a) {
-    if (a->mModeMgr.mCurrentMode != 0) {
-        a->mModeMgr.mCurrentMode->DrawMode();
+void DrawGameSystem(Game *system) {
+    if (system->mModeMgr.mCurrentMode != NULL) {
+        system->mModeMgr.mCurrentMode->DrawMode();
     }
-    DrawScreenFades(&a->mModeMgr);
+    DrawScreenFades(&system->mModeMgr);
 }
 
-s32 func_02001464(Game *a) {
-    if (gSaveFileMgr != 0) {
+BOOL IsResetAllowed(Game *system) {
+    if (gSaveFileMgr != NULL) {
         if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
-            return 0;
+            return FALSE;
         }
     }
-    if (a->mModeMgr.mResetEnabled == 0) {
-        return 0;
+    if (system->mModeMgr.mResetEnabled == 0) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-s32 func_02001434(Game *a) {
-    if (gSaveFileMgr != 0) {
+BOOL IsSleepAllowed(Game *system) {
+    if (gSaveFileMgr != NULL) {
         if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
-            return 0;
+            return FALSE;
         }
     }
-    if (a->mModeMgr.mSleepEnabled == 0) {
-        return 0;
+    if (system->mModeMgr.mSleepEnabled == 0) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 #pragma thumb off

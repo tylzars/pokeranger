@@ -21,6 +21,6 @@ void UpdateTotalStats(PlayStats *stats, u32 statId, u32 entry) {
         }
         SetStat(stats, 0x1100000a, total);
     } else if (statId == 0x13000000) {
-        stats->mUnk_00 = GetStat64(stats, 0x13000000);
+        stats->mPlayFrames = GetStat64(stats, 0x13000000);
     }
 }

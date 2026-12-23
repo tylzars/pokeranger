@@ -485,27 +485,27 @@ u16 *AppendText(void *args, u16 *dest, u16 *source) {
 
 s32 GetMessageCodeLength(void *args, s32 code) {
     switch (code) {
-        case 0xfff0:
+        case MSG_CODE_BLINK:
             return 4;
-        case 0xfff5:
+        case MSG_CODE_SET_VARIABLE:
             return 3;
-        case 6:
-        case 7:
+        case MSG_CODE_PAUSE:
+        case MSG_CODE_CHAR_FRAMES:
         case 8:
         case 9:
-        case 11:
+        case MSG_CODE_SOUND:
         case MESSAGE_TAG_POKEMON_ARG:
-        case 0xff08:
+        case MSG_CODE_SOUND_FF08:
         case 0xff09:
         case 0xff0a:
-        case 0xff0c:
-        case 0xff0d:
-        case 0xff10:
+        case MSG_CODE_ICON:
+        case MSG_CODE_STREAM_SOUND:
+        case MSG_CODE_STYLE:
         case MESSAGE_TAG_MAP_NAME:
         case MESSAGE_TAG_SCENARIO_NAME:
-        case 0xfff1:
-        case 0xfff2:
-        case 0xfff4:
+        case MSG_CODE_SAVE_PEN:
+        case MSG_CODE_RESTORE_PEN:
+        case MSG_CODE_DICTIONARY_ENTRY:
             return 2;
         default:
             return 1;
@@ -652,29 +652,29 @@ static inline s32 IsTextFileOpen(CompressibleFile *f) {
 
 u32 ReadMessageText(MessageArgs *args, u32 textId, u16 *dest) {
     CompressibleFile file;
-    Unk020982c0C buffer;
+    TextFileBuffer buffer;
     u32 size = 0;
     s32 opened;
     TextFile *loaded;
     if ((textId >> 16) != 1000) {
         InitFile(&file);
         const char *path = GetTextFilePath(textId);
-        buffer.mUnk_00 = 0;
+        buffer.mTableSize = 0;
         if (OpenCompressibleFile(&file, path) != 0) {
-            ReadFileData(&file, &buffer.mUnk_00, 4);
-            ReadFileData(&file, buffer.mUnk_04, buffer.mUnk_00);
+            ReadFileData(&file, &buffer.mTableSize, 4);
+            ReadFileData(&file, buffer.mOffsets, buffer.mTableSize);
             opened = 1;
         } else {
             opened = 0;
         }
         if (opened != 0) {
             u32 index = textId & 0xffff;
-            u32 offset = buffer.mUnk_04[index];
-            size = (buffer.mUnk_04[index + 1] - offset) << 2;
-            SeekFileFromStart(&file, buffer.mUnk_00 + (offset << 2) + 4);
+            u32 offset = buffer.mOffsets[index];
+            size = (buffer.mOffsets[index + 1] - offset) << 2;
+            SeekFileFromStart(&file, buffer.mTableSize + (offset << 2) + 4);
             ReadFileData(&file, dest, size);
         }
-        buffer.mUnk_00 = 0;
+        buffer.mTableSize = 0;
         if (IsTextFileOpen(&file) != 0) {
             FS_CloseFile(&file);
         }
@@ -726,7 +726,7 @@ u16 *ResolveMessageConditions(void *args, u16 *dest, u16 *source, ...) {
             case MESSAGE_IF_VARIABLE:
                 codePos = source;
                 source += 2;
-                value = GetVariable(gMissionState, codePos[1] | 0x100000);
+                value = GetVariable(gMissionState, codePos[1] | VARIABLE_SCOPE_RECORD);
                 break;
             case MESSAGE_IF_END:
                 source++;
@@ -836,7 +836,7 @@ void SkipMessageBranch(void *args, u16 **source) {
                 case MESSAGE_IF_VARIABLE:
                     *source += 4;
                     break;
-                case 0:
+                case MSG_CODE_END:
                 case MESSAGE_IF_END:
                     done = 1;
                     break;

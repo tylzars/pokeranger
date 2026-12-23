@@ -89,9 +89,9 @@ struct ScriptThread {
     s32 ScriptProcessCharacter(s32 b);
     s32 ScriptPushMidpoint(s32 b);
     s32 func_0209e674(s32 b);
-    s32 func_0209cfd4(s32 b);
+    s32 ScriptExecPlayer(s32 b);
     s32 ScriptResetCameraToPlayer(s32 b);
-    s32 func_0209cb24(s32 b);
+    s32 ScriptExecSound(s32 b);
     s32 ScriptShowCharacterMessage(s32 b);
     s32 NopScriptCommand60(s32 b);
     s32 ScriptWaitBothCharacterControls(s32 b);
@@ -99,7 +99,7 @@ struct ScriptThread {
     s32 ScriptProcessTargetCharacter(s32 b);
     s32 ScriptGetCoordinate(s32 b);
     s32 ScriptFindCharacterIndex(s32 b);
-    s32 func_0209ced4(s32 b);
+    s32 ScriptSpawnItem(s32 b);
     s32 ScriptGetPartnerSpecies(s32 b);
     s32 ScriptSpawnPokemonWithId(s32 b);
     s32 ScriptGetCharacterHeading(s32 b);
@@ -328,7 +328,7 @@ struct ScriptThread {
     s32 ScriptRandomBelow(s32 b);
     void ScriptAllocLocals();
     s32 ScriptRemoveKind1PokemonMember(s32 b);
-    s32 func_0209d900(s32 b);
+    s32 ScriptExecMap(s32 b);
     s32 ScriptDeletePokemon(s32 b);
     s32 ScriptSpawnPokemon(s32 b);
     s32 ScriptRequestCapture(s32 b);

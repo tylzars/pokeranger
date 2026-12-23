@@ -53,7 +53,7 @@ inline s32 State1::func_v2() {
         } else {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
         }
-        if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || data_020f1874->mUnk_10 != 0)) {
+        if (mUnk_04 > 90 && (mUnk_04 > 0xe10 || gController->mPressedKeys != 0)) {
             mUnk_08 = 1;
             StartSubScreenFadeToWhite(gModeMgr, 30);
         }
@@ -76,7 +76,7 @@ inline s32 State0::func_v2() {
         } else {
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x20;
         }
-        if (data_020f1874->mUnk_10 != 0) {
+        if (gController->mPressedKeys != 0) {
             mUnk_08 = 1;
             StartSubScreenFadeToWhite(gModeMgr, 30);
         }

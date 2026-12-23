@@ -2604,7 +2604,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
         FreeBlock(mUnk_585c);
     }
     QueueCallTwoArgs(gCallQueue, 129, 0, 0);
-    if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_59a4) != 0) {
         MessageWindow *p = mUnk_59a4;
         if (p != 0) {
             p->~MessageWindow();
@@ -2654,7 +2654,7 @@ s32 MenuMiniMapBase::func_v2() {
                 if (func_0208e8e8(&mUnk_592c) == 0) {
                     mUnk_59b0 = 2;
                     func_v10(29);
-                    if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_59a4) != 0) {
                         MessageWindow *p = mUnk_59a4;
                         if (p != 0) {
                             p->~MessageWindow();
@@ -2705,7 +2705,7 @@ s32 MenuMiniMapBase::func_v2() {
                 }
                 break;
             case 6:
-                if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_59a4) != 0) {
                     MessageWindow *p = mUnk_59a4;
                     if (p != 0) {
                         p->~MessageWindow();
@@ -3187,7 +3187,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
     } else {
         a1 = 0;
     }
-    if (a1 == func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0])) {
+    if (a1 == GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0])) {
         func_0208c9d4(this, 1);
     }
     for (i = 0; i < mUnk_59ac; i++) {
@@ -4019,7 +4019,7 @@ MenuPlayer::~MenuPlayer() {
     if (mUnk_4d44 != 0) {
         delete mUnk_4d44;
     }
-    if (func_02098a3c(data_020f4754, mUnk_4d48) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_4d48) != 0) {
         MessageWindow *p = mUnk_4d48;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
@@ -4179,16 +4179,16 @@ s32 MenuPlayer::func_v2() {
                 break;
             }
             case 9:
-                if (func_02098a3c(data_020f4754, mUnk_4d48) != 0) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_4d48) != 0) {
                     delete mUnk_4d48;
                 }
                 if (func_0208e8e8(&mUnk_4d4c) == 0) {
-                    mUnk_4d44 = new UnkStruct_02097b48(1);
+                    mUnk_4d44 = new SaveMessageTask(1);
                     mUnk_4dbc = 10;
                 }
                 break;
             case 10:
-                if (func_02097b48(mUnk_4d44) == 1) {
+                if (UpdateSaveMessageTask(mUnk_4d44) == 1) {
                     if (mUnk_4d44 != 0) {
                         delete mUnk_4d44;
                         mUnk_4d44 = 0;
@@ -4198,7 +4198,7 @@ s32 MenuPlayer::func_v2() {
                 break;
             case 11:
                 if (func_0208e8e8(&mUnk_4d4c) == 0) {
-                    if (func_02098a3c(data_020f4754, mUnk_4d48) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_4d48) != 0) {
                         delete mUnk_4d48;
                     }
                     func_02088a1c(this);
@@ -5131,7 +5131,7 @@ MenuMission::MenuMission(const Unk020737c8D &param_1) : MenuMissionQuestBase(par
 
 MenuMission::~MenuMission() {
     MessageWindow *p;
-    if (func_02098a3c(data_020f4754, mUnk_54f8) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_54f8) != 0) {
         p = mUnk_54f8;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
@@ -5147,7 +5147,7 @@ s32 MenuMission::func_v26() {
     switch (mUnk_54fc) {
         case 0:
             if (func_0208e8e8(&mUnk_4798) == 0) {
-                if (func_02098a3c(data_020f4754, mUnk_54f8) != 0) {
+                if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_54f8) != 0) {
                     p = mUnk_54f8;
                     if (p != 0) {
                         p->MessageWindow::~MessageWindow();
@@ -5228,7 +5228,7 @@ s32 MenuMission::func_v26() {
             }
             break;
         case 6:
-            if (func_02098a3c(data_020f4754, mUnk_54f8) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_54f8) != 0) {
                 p = mUnk_54f8;
                 if (p != 0) {
                     p->MessageWindow::~MessageWindow();
@@ -13841,7 +13841,7 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
                 break;
 
             case 0x02000000:
-                v = func_0201a2ec(gPlayStats, t);
+                v = NopGetStat(gPlayStats, t);
                 break;
         }
 

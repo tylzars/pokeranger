@@ -73,11 +73,11 @@ _ZN3HSN8ObjLinkMINS_8HeapBaseEE7func_v7EPNS2_3MgrE kind:function(thumb,size=0x22
 _ZN3HSN8ObjLinkMINS_8HeapBaseEE7func_v8Ev kind:function(thumb,size=0x50) addr:0x020013bc weak
 _Z12ExchangeWordIP8HeapViewET_PS2_S3_ kind:function(thumb,size=0xa) addr:0x0200140c weak
 _ZN3HSN8ObjLinkMINS_8HeapBaseEE7func_v2Ev kind:function(thumb,size=0x1c) addr:0x02001418 weak
-_Z13func_02001434P4Game kind:function(thumb,size=0x30) addr:0x02001434
-_Z13func_02001464P4Game kind:function(thumb,size=0x30) addr:0x02001464
-_Z13func_02001494P4Game kind:function(thumb,size=0x28) addr:0x02001494
+_Z14IsSleepAllowedP4Game kind:function(thumb,size=0x30) addr:0x02001434
+_Z14IsResetAllowedP4Game kind:function(thumb,size=0x30) addr:0x02001464
+_Z14DrawGameSystemP4Game kind:function(thumb,size=0x28) addr:0x02001494
 _ZN4Mode8DrawModeEv kind:function(thumb,size=0x2) addr:0x020014bc
-_Z13func_020014c0P4Game kind:function(thumb,size=0xa8) addr:0x020014c0
+_Z16UpdateGameSystemP4Game kind:function(thumb,size=0xa8) addr:0x020014c0
 _ZN4GameD1Ev kind:function(thumb,size=0x3c) addr:0x02001568
 _ZN4GameC1Ev kind:function(thumb,size=0xac) addr:0x020015a4
 _Z27ComputeRandomFromMacAndTimev kind:function(thumb,size=0x90) addr:0x02001650
@@ -842,7 +842,7 @@ _Z21CopyPartyFromSaveDataP5PartyP8SaveData kind:function(thumb,size=0x200) addr:
 _Z9SavePartyP5PartyP8SaveData kind:function(thumb,size=0x214) addr:0x020184c8
 _Z17SetupStartMembersP5Partyi kind:function(thumb,size=0x154) addr:0x020186dc
 _Z9InitPartyP5Partyi kind:function(thumb,size=0x34) addr:0x02018830
-_Z13func_02018864P12PlayerRecordi kind:function(thumb,size=0x768) addr:0x02018864
+_Z23CompleteEarlierMissionsP12PlayerRecordi kind:function(thumb,size=0x768) addr:0x02018864
 _Z13func_02018fccP12PlayerRecord kind:function(thumb,size=0xe0) addr:0x02018fcc
 _Z27GetLeadingClearedTrialCountP12PlayerRecord kind:function(thumb,size=0xe) addr:0x020190ac
 _Z22GetFirstUnclearedTrialP12PlayerRecord kind:function(thumb,size=0x20) addr:0x020190bc
@@ -868,7 +868,7 @@ _Z15SetItemObtainedP12PlayerRecordi kind:function(thumb,size=0x34) addr:0x020194
 _Z17ClearItemObtainedP12PlayerRecordi kind:function(thumb,size=0x34) addr:0x0201947c
 _ZN12PlayerRecord11GetItemFlagEj kind:function(thumb,size=0x24) addr:0x020194b0
 _ZN12PlayerRecord11SetItemFlagEjj kind:function(thumb,size=0x20) addr:0x020194d4
-_Z13func_020194f4P12PlayerRecord kind:function(thumb,size=0x16) addr:0x020194f4
+_Z17GetPartnerSpeciesP12PlayerRecord kind:function(thumb,size=0x16) addr:0x020194f4
 _Z19SetProgressVariableP12PlayerRecord kind:function(thumb,size=0x14) addr:0x0201950c
 _Z19SyncStatusVariablesP12PlayerRecord kind:function(thumb,size=0x30) addr:0x02019520
 _Z17RefreshLevelStatsP12PlayerRecord kind:function(thumb,size=0x114) addr:0x02019550
@@ -900,7 +900,7 @@ _Z15GetSignedStat64P9PlayStatsj kind:function(thumb,size=0x34) addr:0x0201a180
 _Z9AddStat64P9PlayStatsji kind:function(thumb,size=0x80) addr:0x0201a1b4
 _Z9SetStat64P9PlayStatsjy kind:function(thumb,size=0x88) addr:0x0201a234
 _Z9GetStat64P9PlayStatsj kind:function(thumb,size=0x30) addr:0x0201a2bc
-_Z13func_0201a2ecP9PlayStatsj kind:function(thumb,size=0x4) addr:0x0201a2ec
+_Z10NopGetStatP9PlayStatsj kind:function(thumb,size=0x4) addr:0x0201a2ec
 _Z12AddStatEntryP9PlayStatsjjj kind:function(thumb,size=0xe8) addr:0x0201a2f0
 _Z7AddStatP9PlayStatsjj kind:function(thumb,size=0x6c) addr:0x0201a3d8
 _Z12SetStatEntryP9PlayStatsjjj kind:function(thumb,size=0x120) addr:0x0201a444
@@ -4282,13 +4282,13 @@ _ZN9MsgWindowC1Ev kind:function(thumb,size=0x68) addr:0x02097a40
 _Z19SetKeyWaitObjParkedP10KeyWaitObji kind:function(thumb,size=0x2e) addr:0x02097aa8
 _ZN10KeyWaitObjC1Ev kind:function(thumb,size=0x5c) addr:0x02097ad8
 _ZN10KeyWaitObjD1Ev kind:function(thumb,size=0x14) addr:0x02097b34
-_Z13func_02097b48P18UnkStruct_02097b48 kind:function(arm,size=0xf0) addr:0x02097b48
-_ZN18UnkStruct_02097b48D1Ev kind:function(arm,size=0x4) addr:0x02097c38
-_ZN18UnkStruct_02097b48C1Ei kind:function(arm,size=0x10) addr:0x02097c3c
+_Z21UpdateSaveMessageTaskP15SaveMessageTask kind:function(arm,size=0xf0) addr:0x02097b48
+_ZN15SaveMessageTaskD1Ev kind:function(arm,size=0x4) addr:0x02097c38
+_ZN15SaveMessageTaskC1Ei kind:function(arm,size=0x10) addr:0x02097c3c
 _Z17ScrollMessageRowsP13MessageBitmapiiii kind:function(thumb,size=0xa8) addr:0x02097c4c
 _Z17EraseMessageGlyphP13MessageBitmapi kind:function(thumb,size=0x1a) addr:0x02097cf4
 _Z16DrawMessageGlyphP13MessageBitmapi kind:function(thumb,size=0x14c) addr:0x02097d10
-_Z16SetMessageColorsP13MessageBitmap12Unk0209a610B kind:function(thumb,size=0x12) addr:0x02097e5c
+_Z16SetMessageColorsP13MessageBitmap13MessageColors kind:function(thumb,size=0x12) addr:0x02097e5c
 _ZN13MessageBitmap13GetPixelsSizeEv kind:function(thumb,size=0xa) addr:0x02097e70
 _ZN13MessageBitmap5ResetEv kind:function(thumb,size=0x28) addr:0x02097e7c
 _Z17InitMessageBitmapP13MessageBitmapiiPh kind:function(thumb,size=0x32) addr:0x02097ea4
@@ -4319,62 +4319,62 @@ _Z13CopyAsciiTextPtPc kind:function(thumb,size=0x18) addr:0x02098974
 .L_02098978 kind:label(thumb) addr:0x02098978 local
 _Z15GetTextFilePathj kind:function(thumb,size=0x2c) addr:0x0209898c
 _Z11FixNameCasePt kind:function(thumb,size=0x84) addr:0x020989b8
-_Z13func_02098a3cP11Unk020f4754P13MessageWindow kind:function(thumb,size=0x1c) addr:0x02098a3c
+_Z20IsMessageWindowAddedP16MessageWindowMgrP13MessageWindow kind:function(thumb,size=0x1c) addr:0x02098a3c
 .L_02098a40 kind:label(thumb) addr:0x02098a40 local
-_Z13func_02098a58P11Unk020f4754i kind:function(thumb,size=0x32) addr:0x02098a58
-_Z13func_02098a8cP11Unk020f4754h kind:function(thumb,size=0x28) addr:0x02098a8c
-_Z13func_02098ab4P11Unk020f4754P13MessageWindow kind:function(thumb,size=0x1e) addr:0x02098ab4
-_Z13func_02098ad4P11Unk020f4754ji kind:function(thumb,size=0x72) addr:0x02098ad4
-_Z13func_02098b48P11Unk020f4754 kind:function(thumb,size=0x1d4) addr:0x02098b48
-_Z13func_02098d1cP11Unk020f4754ij kind:function(thumb,size=0x5c) addr:0x02098d1c
-_Z13func_02098d78P11Unk020f4754j kind:function(thumb,size=0x30) addr:0x02098d78
-_Z13func_02098da8P11Unk020f4754i kind:function(thumb,size=0xc8) addr:0x02098da8
-_Z13func_02098e70P11Unk020f4754P13MessageWindowi kind:function(thumb,size=0xa8) addr:0x02098e70
-_Z13func_02098f18P11Unk020f4754 kind:function(thumb,size=0x94) addr:0x02098f18
-_Z13func_02098facP11Unk020f4754 kind:function(thumb,size=0x50) addr:0x02098fac
-_Z13func_02098ffcP13MessageWindowPt kind:function(thumb,size=0x108) addr:0x02098ffc
-_Z13func_02099104P13MessageWindowj kind:function(thumb,size=0x22) addr:0x02099104
-_Z13func_02099128P13MessageWindowPt kind:function(thumb,size=0x9c) addr:0x02099128
-_Z13func_020991c4P13MessageWindow kind:function(thumb,size=0x5c) addr:0x020991c4
-_Z13func_02099220P13MessageWindow kind:function(thumb,size=0x56) addr:0x02099220
-_Z13func_02099278P13MessageWindow kind:function(thumb,size=0x110) addr:0x02099278
-_Z13func_02099388P13MessageWindow kind:function(thumb,size=0x8) addr:0x02099388
-_Z13func_02099390P13MessageWindowPPt kind:function(thumb,size=0x74) addr:0x02099390
-_ZN13MessageWindow13func_02099404Ev kind:function(thumb,size=0x73c) addr:0x02099404
-_Z13func_02099b40P13MessageWindowj kind:function(thumb,size=0x40) addr:0x02099b40
-_ZN13MessageWindow13func_02099b80Eii kind:function(thumb,size=0x56) addr:0x02099b80
-_ZN13MessageWindow13func_02099bd8Ei kind:function(thumb,size=0xb8) addr:0x02099bd8
-_Z13func_02099c90P13MessageWindowhh kind:function(thumb,size=0x2e) addr:0x02099c90
-_ZN13MessageWindow13func_02099cc0Ev kind:function(thumb,size=0x54) addr:0x02099cc0
+_Z23RequestMessageForceDrawP16MessageWindowMgri kind:function(thumb,size=0x32) addr:0x02098a58
+_Z23FindMessageWindowByKindP16MessageWindowMgrh kind:function(thumb,size=0x28) addr:0x02098a8c
+_Z19RemoveMessageWindowP16MessageWindowMgrP13MessageWindow kind:function(thumb,size=0x1e) addr:0x02098ab4
+_Z27FindOrLoadFontPaletteNumberP16MessageWindowMgrji kind:function(thumb,size=0x72) addr:0x02098ad4
+_Z20UpdateMessageWindowsP16MessageWindowMgr kind:function(thumb,size=0x1d4) addr:0x02098b48
+_Z19UploadNonBlankCellsP16MessageWindowMgrij kind:function(thumb,size=0x5c) addr:0x02098d1c
+_Z21AllocFontPaletteBlockP16MessageWindowMgrj kind:function(thumb,size=0x30) addr:0x02098d78
+_Z21FindOrLoadFontPaletteP16MessageWindowMgri kind:function(thumb,size=0xc8) addr:0x02098da8
+_Z16AddMessageWindowP16MessageWindowMgrP13MessageWindowi kind:function(thumb,size=0xa8) addr:0x02098e70
+_Z23ReleaseMessageWindowMgrP16MessageWindowMgr kind:function(thumb,size=0x94) addr:0x02098f18
+_Z20InitMessageWindowMgrP16MessageWindowMgr kind:function(thumb,size=0x50) addr:0x02098fac
+_Z23WriteMessageBorderCellsP13MessageWindowPt kind:function(thumb,size=0x108) addr:0x02098ffc
+_Z21SetMessageWindowStyleP13MessageWindowj kind:function(thumb,size=0x22) addr:0x02099104
+_Z21WriteMessageTextCellsP13MessageWindowPt kind:function(thumb,size=0x9c) addr:0x02099128
+_Z18UploadMessageCharsP13MessageWindow kind:function(thumb,size=0x5c) addr:0x020991c4
+_Z19UpdateMessageWindowP13MessageWindow kind:function(thumb,size=0x56) addr:0x02099220
+_Z18UpdateMessageBlinkP13MessageWindow kind:function(thumb,size=0x110) addr:0x02099278
+_Z16StopMessageBlinkP13MessageWindow kind:function(thumb,size=0x8) addr:0x02099388
+_Z13ReadBlinkTextP13MessageWindowPPt kind:function(thumb,size=0x74) addr:0x02099390
+_ZN13MessageWindow9ExecCodesEv kind:function(thumb,size=0x73c) addr:0x02099404
+_Z20SetupMessageWindowBgP13MessageWindowj kind:function(thumb,size=0x40) addr:0x02099b40
+_ZN13MessageWindow7SetSizeEii kind:function(thumb,size=0x56) addr:0x02099b80
+_ZN13MessageWindow18SetHighlightColorsEi kind:function(thumb,size=0xb8) addr:0x02099bd8
+_Z20SetMessageTextOriginP13MessageWindowhh kind:function(thumb,size=0x2e) addr:0x02099c90
+_ZN13MessageWindow12PrintNewlineEv kind:function(thumb,size=0x54) addr:0x02099cc0
 _ZN13MessageWindow5ResetEv kind:function(thumb,size=0x48) addr:0x02099d14
-_ZN13MessageWindow13func_02099d5cEii kind:function(thumb,size=0x98) addr:0x02099d5c
-_ZN13MessageWindow13func_02099df4Ei kind:function(thumb,size=0x2a) addr:0x02099df4
-_Z13func_02099e20P13MessageWindowi kind:function(thumb,size=0x1a) addr:0x02099e20
-_Z13func_02099e3cP13MessageWindowPt kind:function(thumb,size=0x2a) addr:0x02099e3c
-_ZN13MessageWindow13func_02099e68EPt kind:function(thumb,size=0x1e) addr:0x02099e68
-_ZN13MessageWindow13func_02099e88EP19MessageWindowObject kind:function(thumb,size=0x1c) addr:0x02099e88
-_ZN13MessageWindow13func_02099ea4Eiiii kind:function(thumb,size=0x74) addr:0x02099ea4
-_ZN13MessageWindow13func_02099f18Eiii kind:function(thumb,size=0x70) addr:0x02099f18
-_ZN13MessageWindow13func_02099f88Ei kind:function(thumb,size=0xcc) addr:0x02099f88
-_Z13func_0209a054P13MessageWindowi kind:function(thumb,size=0x56) addr:0x0209a054
-_ZN13MessageWindow13func_0209a0acEv kind:function(thumb,size=0x204) addr:0x0209a0ac
-_ZN13MessageWindow13func_0209a2b0Ei kind:function(thumb,size=0x64) addr:0x0209a2b0
-_ZN13MessageWindow13func_0209a314Eii kind:function(thumb,size=0x2c) addr:0x0209a314
+_ZN13MessageWindow10PrintGlyphEii kind:function(thumb,size=0x98) addr:0x02099d5c
+_ZN13MessageWindow17RestartWithTextIdEi kind:function(thumb,size=0x2a) addr:0x02099df4
+_Z20StartMessageTextByIdP13MessageWindowi kind:function(thumb,size=0x1a) addr:0x02099e20
+_Z22RestartMessageWithTextP13MessageWindowPt kind:function(thumb,size=0x2a) addr:0x02099e3c
+_ZN13MessageWindow9StartTextEPt kind:function(thumb,size=0x1e) addr:0x02099e68
+_ZN13MessageWindow13DeleteObjectsEP19MessageWindowObject kind:function(thumb,size=0x1c) addr:0x02099e88
+_ZN13MessageWindow10ShowObjectEiiii kind:function(thumb,size=0x74) addr:0x02099ea4
+_ZN13MessageWindow12CreateObjectEiii kind:function(thumb,size=0x70) addr:0x02099f18
+_ZN13MessageWindow12LoadIconFileEi kind:function(thumb,size=0xcc) addr:0x02099f88
+_Z23SetMessageWindowPaletteP13MessageWindowi kind:function(thumb,size=0x56) addr:0x0209a054
+_ZN13MessageWindow9LoadStyleEv kind:function(thumb,size=0x204) addr:0x0209a0ac
+_ZN13MessageWindow11ReleaseVramEi kind:function(thumb,size=0x64) addr:0x0209a2b0
+_ZN13MessageWindow12InitTextVramEii kind:function(thumb,size=0x2c) addr:0x0209a314
 _ZN13MessageWindow13GetPixelsSizeEv kind:function(thumb,size=0x10) addr:0x0209a340
-_ZN13MessageWindow13func_0209a350Ev kind:function(thumb,size=0x58) addr:0x0209a350
-_ZN13MessageWindow13func_0209a3a8EP11Unk0209a3a8 kind:function(thumb,size=0x268) addr:0x0209a3a8
+_ZN13MessageWindow17ResetFlagsAndArgsEv kind:function(thumb,size=0x58) addr:0x0209a350
+_ZN13MessageWindow10InitWindowEP19MessageWindowParams kind:function(thumb,size=0x268) addr:0x0209a3a8
 _ZN13MessageWindowD2Ev kind:function(thumb,size=0x7c) addr:0x0209a610
 _ZN13MessageWindowD1Ev kind:function(thumb,size=0x7c) addr:0x0209a68c
 _ZN13MessageWindowC1Eiiiii kind:function(thumb,size=0x98) addr:0x0209a708
-_ZN13MessageWindowC1EP11Unk0209a3a8 kind:function(thumb,size=0x3c) addr:0x0209a7a0
-_ZN13MessageWindowC2EP11Unk0209a3a8 kind:function(thumb,size=0x3c) addr:0x0209a7dc
-_Z13func_0209a818P19MessageWindowObjecti kind:function(thumb,size=0x18) addr:0x0209a818
-_Z13func_0209a830P3Objii kind:function(thumb,size=0x20) addr:0x0209a830
+_ZN13MessageWindowC1EP19MessageWindowParams kind:function(thumb,size=0x3c) addr:0x0209a7a0
+_ZN13MessageWindowC2EP19MessageWindowParams kind:function(thumb,size=0x3c) addr:0x0209a7dc
+_Z23FindMessageObjectByKindP19MessageWindowObjecti kind:function(thumb,size=0x18) addr:0x0209a818
+_Z24SetMessageObjectPositionP3Objii kind:function(thumb,size=0x20) addr:0x0209a830
 _ZN19MessageWindowObjectD0Ev kind:function(thumb,size=0x40) addr:0x0209a850
 _ZN19MessageWindowObjectD1Ev kind:function(thumb,size=0x3c) addr:0x0209a890
 _ZN19MessageWindowObjectC1ER3Objiii kind:function(thumb,size=0x44) addr:0x0209a8cc
 _ZN19MessageWindowObjectC1EiiiPh kind:function(thumb,size=0x190) addr:0x0209a910
-_Z13func_0209aaa0iPvji kind:function(thumb,size=0x58) addr:0x0209aaa0
+_Z20QueueMessagePlttLoadiPvji kind:function(thumb,size=0x58) addr:0x0209aaa0
 _Z16FreeBgCharsBlockjPP9HeapBlock kind:function(thumb,size=0x44) addr:0x0209aaf8
 _Z17AllocBgCharsBlockjj kind:function(thumb,size=0x54) addr:0x0209ab3c
 _Z14IsMainScreenBgj kind:function(thumb,size=0x30) addr:0x0209ab90
@@ -4428,12 +4428,12 @@ _ZN12ScriptThread18ScriptRequestCompeEi kind:function(thumb,size=0x3c) addr:0x02
 _ZN12ScriptThread20ScriptRequestMissionEi kind:function(thumb,size=0x34) addr:0x0209c4d4
 _ZN12ScriptThread15ScriptExecTrialEi kind:function(thumb,size=0x31c) addr:0x0209c508
 _ZN12ScriptThread20ScriptProcessMessageEi kind:function(thumb,size=0x300) addr:0x0209c824
-_ZN12ScriptThread13func_0209cb24Ei kind:function(thumb,size=0x3b0) addr:0x0209cb24
-_ZN12ScriptThread13func_0209ced4Ei kind:function(thumb,size=0x84) addr:0x0209ced4
-_Z13func_0209cf58iii kind:function(thumb,size=0x7c) addr:0x0209cf58
-_ZN12ScriptThread13func_0209cfd4Ei kind:function(thumb,size=0x92c) addr:0x0209cfd4
+_ZN12ScriptThread15ScriptExecSoundEi kind:function(thumb,size=0x3b0) addr:0x0209cb24
+_ZN12ScriptThread15ScriptSpawnItemEi kind:function(thumb,size=0x84) addr:0x0209ced4
+_Z21ReloadSoundForBaseSeqiii kind:function(thumb,size=0x7c) addr:0x0209cf58
+_ZN12ScriptThread16ScriptExecPlayerEi kind:function(thumb,size=0x92c) addr:0x0209cfd4
 .L_0209d8da kind:label(thumb) addr:0x0209d8da local
-_ZN12ScriptThread13func_0209d900Ei kind:function(thumb,size=0x6a0) addr:0x0209d900
+_ZN12ScriptThread13ScriptExecMapEi kind:function(thumb,size=0x6a0) addr:0x0209d900
 _ZN12ScriptThread13func_0209dfa0Ei kind:function(thumb,size=0x6d4) addr:0x0209dfa0
 _ZN12ScriptThread13func_0209e674Ei kind:function(thumb,size=0xb34) addr:0x0209e674
 .L_0209f16a kind:label(thumb) addr:0x0209f16a
@@ -4957,15 +4957,15 @@ _Z18FindContainingHeapPvjjP8HeapView kind:function(arm,size=0xb0) addr:0x020b26b
 _ZN3HSN8HeapBaseC2EPji kind:function(arm,size=0x7c) addr:0x020b2760
 _ZN3HSN10Controller7func_v2Etz kind:function(thumb,size=0x1c) addr:0x020b27dc
 _ZN3HSN10Controller7func_v1Ev kind:function(thumb,size=0x8) addr:0x020b27f8
-_ZN3HSN13ControllerStd13func_020b2800Et kind:function(thumb,size=0x62) addr:0x020b2800
+_ZN3HSN13ControllerStd10UpdateKeysEt kind:function(thumb,size=0x62) addr:0x020b2800
 _ZN3HSN13ControllerStd7func_v0Ev kind:function(thumb,size=0x74) addr:0x020b2864
 _ZN3HSN13ControllerStdC1Ev kind:function(thumb,size=0x3c) addr:0x020b28d8
 _ZN3HSN10Controller7func_v0Ev kind:function(thumb,size=0x2c) addr:0x020b2914
-_Z13func_020b2940P12Unk020f1874B kind:function(thumb,size=0x8) addr:0x020b2940
-_Z13func_020b2948P12Unk020f1874B kind:function(thumb,size=0x8) addr:0x020b2948
-_Z13func_020b2950P12Unk020f1874B kind:function(thumb,size=0x12) addr:0x020b2950
-_Z13func_020b2964P12Unk020f1874B kind:function(thumb,size=0x186) addr:0x020b2964
-_Z13func_020b2aecP12Unk020f1874Bjz kind:function(thumb,size=0xcc) addr:0x020b2aec
+_Z16GetTouchSamplerYP12TouchSampler kind:function(thumb,size=0x8) addr:0x020b2940
+_Z16GetTouchSamplerXP12TouchSampler kind:function(thumb,size=0x8) addr:0x020b2948
+_Z22IsTouchSamplerTouchingP12TouchSampler kind:function(thumb,size=0x12) addr:0x020b2950
+_Z18UpdateTouchSamplerP12TouchSampler kind:function(thumb,size=0x186) addr:0x020b2964
+_Z16InitTouchSamplerP12TouchSamplerjz kind:function(thumb,size=0xcc) addr:0x020b2aec
 _Z12RandomSignedP11RandomStateiz kind:function(thumb,size=0x1c) addr:0x020b2bb8
 _Z11RandomBelowP11RandomStatejz kind:function(thumb,size=0x28) addr:0x020b2bd4
 _Z10NextRandomP11RandomState kind:function(thumb,size=0x20) addr:0x020b2bfc
@@ -6328,18 +6328,18 @@ gSpreadNibbleBits kind:data(any) addr:0x020dea88 local
 @4164 kind:data(any) addr:0x020deab8 local
 gTextKindTable kind:data(any) addr:0x020deac8 local
 gTextFileTable kind:data(any) addr:0x020debe8 local
-data_020df148 kind:data(any) addr:0x020df148 local
-data_020df154 kind:data(any) addr:0x020df154 local
-data_020df160 kind:data(any) addr:0x020df160 local
-data_020df16c kind:data(any) addr:0x020df16c local
-data_020df178 kind:data(any) addr:0x020df178 local
-data_020df184 kind:data(any) addr:0x020df184 local
-data_020df190 kind:data(any) addr:0x020df190 local
-data_020df19c kind:data(any) addr:0x020df19c local
-data_020df1a8 kind:data(any) addr:0x020df1a8
-data_020df1b4 kind:data(any) addr:0x020df1b4
-data_020df1c0 kind:data(any) addr:0x020df1c0
-data_020df1cc kind:data(any) addr:0x020df1cc
+gHighlightColorsFF07 kind:data(any) addr:0x020df148 local
+gHighlightColorsFF06 kind:data(any) addr:0x020df154 local
+gHighlightColorsKind1 kind:data(any) addr:0x020df160 local
+gDefaultHighlightColors kind:data(any) addr:0x020df16c local
+gHighlightColorsKind0 kind:data(any) addr:0x020df178 local
+gDefaultTextColors kind:data(any) addr:0x020df184 local
+gHighlightColorsKind2 kind:data(any) addr:0x020df190 local
+gDefaultKindHighlightColors kind:data(any) addr:0x020df19c local
+gMessageColorsFF01 kind:data(any) addr:0x020df1a8
+gMessageColorsFF02 kind:data(any) addr:0x020df1b4
+gMessageColorsFF03 kind:data(any) addr:0x020df1c0
+gMessageColorsFF04 kind:data(any) addr:0x020df1cc
 gWindowPresets kind:data(any) addr:0x020df1d8
 gScriptEffectIds kind:data(any) addr:0x020df228 local
 gItemObjDescNames kind:data(any) addr:0x020df250 local
@@ -7873,58 +7873,58 @@ gMessageFreenpcsouthDatName kind:data(any) addr:0x020ed570 local
 gLetterCasePairs kind:data(any) addr:0x020ed594 local
 @4445 kind:data(any) addr:0x020ed600 local
 @4446 kind:data(any) addr:0x020ed604 local
-data_020ed60c kind:data(any) addr:0x020ed60c local
+gEmptyStyleFileName kind:data(any) addr:0x020ed60c local
 _ZTI13MessageString kind:data(any) addr:0x020ed610 weak
 _ZTI19MessageWindowObject kind:data(any) addr:0x020ed618 weak
-data_020ed624 kind:data(any) addr:0x020ed624 local
-data_020ed634 kind:data(any) addr:0x020ed634 local
+gFont10x11DatName kind:data(any) addr:0x020ed624 local
+gPtbl10x11DatName kind:data(any) addr:0x020ed634 local
 _ZTV13MessageWindow kind:data(any) addr:0x020ed644
 data_020ed64c kind:data(any) addr:0x020ed64c
 _ZTS13MessageWindow kind:data(any) addr:0x020ed654 weak
-data_020ed664 kind:data(any) addr:0x020ed664 local
+gMessageFonts kind:data(any) addr:0x020ed664 local
 _ZTS13MessageString kind:data(any) addr:0x020ed674 weak
-data_020ed684 kind:data(any) addr:0x020ed684 local
-data_020ed69c kind:data(any) addr:0x020ed69c local
-data_020ed6b4 kind:data(any) addr:0x020ed6b4 local
-data_020ed6cc kind:data(any) addr:0x020ed6cc local
-data_020ed6e4 kind:data(any) addr:0x020ed6e4 local
-data_020ed6fc kind:data(any) addr:0x020ed6fc local
-data_020ed714 kind:data(any) addr:0x020ed714 local
-data_020ed72c kind:data(any) addr:0x020ed72c local
-data_020ed744 kind:data(any) addr:0x020ed744 local
-data_020ed75c kind:data(any) addr:0x020ed75c local
-data_020ed774 kind:data(any) addr:0x020ed774 local
-data_020ed78c kind:data(any) addr:0x020ed78c local
-data_020ed7a4 kind:data(any) addr:0x020ed7a4 local
-data_020ed7bc kind:data(any) addr:0x020ed7bc local
-data_020ed7d4 kind:data(any) addr:0x020ed7d4 local
-data_020ed7ec kind:data(any) addr:0x020ed7ec local
-data_020ed804 kind:data(any) addr:0x020ed804 local
-data_020ed81c kind:data(any) addr:0x020ed81c local
-data_020ed834 kind:data(any) addr:0x020ed834 local
+gMsgwin9ClDatName kind:data(any) addr:0x020ed684 local
+gMsgwin0CgDatName kind:data(any) addr:0x020ed69c local
+gMsgwin0ClDatName kind:data(any) addr:0x020ed6b4 local
+gMsgwin1CgDatName kind:data(any) addr:0x020ed6cc local
+gMsgwin1ClDatName kind:data(any) addr:0x020ed6e4 local
+gMsgwin2CgDatName kind:data(any) addr:0x020ed6fc local
+gMsgwin2ClDatName kind:data(any) addr:0x020ed714 local
+gMsgwin3CgDatName kind:data(any) addr:0x020ed72c local
+gMsgwin3ClDatName kind:data(any) addr:0x020ed744 local
+gMsgwin4CgDatName kind:data(any) addr:0x020ed75c local
+gMsgwin4ClDatName kind:data(any) addr:0x020ed774 local
+gMsgwin5CgDatName kind:data(any) addr:0x020ed78c local
+gMsgwin5ClDatName kind:data(any) addr:0x020ed7a4 local
+gMsgwin6CgDatName kind:data(any) addr:0x020ed7bc local
+gMsgwin6ClDatName kind:data(any) addr:0x020ed7d4 local
+gMsgwin7CgDatName kind:data(any) addr:0x020ed7ec local
+gMsgwin7ClDatName kind:data(any) addr:0x020ed804 local
+gMsgwin8CgDatName kind:data(any) addr:0x020ed81c local
+gMsgwin8ClDatName kind:data(any) addr:0x020ed834 local
 _ZTS19MessageWindowObject kind:data(any) addr:0x020ed84c weak
-data_020ed864 kind:data(any) addr:0x020ed864 local
-data_020ed87c kind:data(any) addr:0x020ed87c local
-data_020ed894 kind:data(any) addr:0x020ed894 local
-data_020ed8ac kind:data(any) addr:0x020ed8ac local
-data_020ed8c4 kind:data(any) addr:0x020ed8c4 local
-data_020ed8dc kind:data(any) addr:0x020ed8dc local
-data_020ed8f4 kind:data(any) addr:0x020ed8f4 local
-data_020ed90c kind:data(any) addr:0x020ed90c local
-data_020ed924 kind:data(any) addr:0x020ed924 local
-data_020ed93c kind:data(any) addr:0x020ed93c local
-data_020ed954 kind:data(any) addr:0x020ed954 local
-data_020ed96c kind:data(any) addr:0x020ed96c local
-data_020ed984 kind:data(any) addr:0x020ed984 local
-data_020ed99c kind:data(any) addr:0x020ed99c local
-data_020ed9b4 kind:data(any) addr:0x020ed9b4 local
-data_020ed9cc kind:data(any) addr:0x020ed9cc local
-data_020ed9e8 kind:data(any) addr:0x020ed9e8 local
+gMsgwin9CgDatName kind:data(any) addr:0x020ed864 local
+gMsgwin10CgDatName kind:data(any) addr:0x020ed87c local
+gMsgwin10ClDatName kind:data(any) addr:0x020ed894 local
+gMsgwin11CgDatName kind:data(any) addr:0x020ed8ac local
+gMsgwin11ClDatName kind:data(any) addr:0x020ed8c4 local
+gMsgwin9BClDatName kind:data(any) addr:0x020ed8dc local
+gMsgwin0BClDatName kind:data(any) addr:0x020ed8f4 local
+gMsgwin1BClDatName kind:data(any) addr:0x020ed90c local
+gMsgwin2BClDatName kind:data(any) addr:0x020ed924 local
+gMsgwin3BClDatName kind:data(any) addr:0x020ed93c local
+gMsgwin4BClDatName kind:data(any) addr:0x020ed954 local
+gMsgwin5BClDatName kind:data(any) addr:0x020ed96c local
+gMsgwin6BClDatName kind:data(any) addr:0x020ed984 local
+gMsgwin7BClDatName kind:data(any) addr:0x020ed99c local
+gMsgwin8BClDatName kind:data(any) addr:0x020ed9b4 local
+gMsgwin10BClDatName kind:data(any) addr:0x020ed9cc local
+gMsgwin11BClDatName kind:data(any) addr:0x020ed9e8 local
 _ZTV19MessageWindowObject kind:data(any) addr:0x020eda04
 data_020eda0c kind:data(any) addr:0x020eda0c
 _ZTI13MessageWindow kind:data(any) addr:0x020eda20 weak
-data_020eda40 kind:data(any) addr:0x020eda40 local
-data_020eda80 kind:data(any) addr:0x020eda80 local
+gMessageBgLoadFuncs kind:data(any) addr:0x020eda40 local
+gMessageWindowStyles kind:data(any) addr:0x020eda80 local
 @6684 kind:data(any) addr:0x020edb90 local
 @6685 kind:data(any) addr:0x020edbac local
 @7248 kind:data(any) addr:0x020edbc8 local
@@ -8481,7 +8481,7 @@ _ZTVN3HSN13ControllerStdE kind:data(any) addr:0x020f10b0
 data_020f10b8 kind:data(any) addr:0x020f10b8
 _ZTSN3HSN10ControllerE kind:data(any) addr:0x020f10bc weak
 _ZTVN3HSN10ControllerE kind:data(any) addr:0x020f10d0
-data_020f10d8 kind:data(any) addr:0x020f10d8
+gPadKeysFuncs kind:data(any) addr:0x020f10d8
 _ZTSN3HSN13ControllerStdE kind:data(any) addr:0x020f10e4 weak
 _ZTSN3HSN9SingletonINS_13ControllerStdEEE kind:data(any) addr:0x020f10fc weak
 @6079 kind:data(any) addr:0x020f1124 local
@@ -8591,7 +8591,7 @@ gHeapMgr kind:bss addr:0x020f1864
 gInitialize kind:bss addr:0x020f1868
 data_020f186c kind:bss addr:0x020f186c
 gArenaHeaps kind:bss addr:0x020f1870
-data_020f1874 kind:bss addr:0x020f1874
+gController kind:bss addr:0x020f1874
 gInputMgr kind:bss addr:0x020f1878
 gSaveFileMgr kind:bss addr:0x020f187c
 data_020f1880 kind:bss addr:0x020f1880
@@ -8680,8 +8680,8 @@ gObjPlttVramSubMgr kind:bss addr:0x020f4740
 gMsgWindowMgr kind:bss addr:0x020f4744
 gMessageBitmap kind:bss addr:0x020f4748
 gMessageTextMgr kind:bss addr:0x020f474c
-data_020f4750 kind:bss addr:0x020f4750 local
-data_020f4754 kind:bss addr:0x020f4754
+gMessageWindow kind:bss addr:0x020f4750 local
+gMessageWindowMgr kind:bss addr:0x020f4754
 gCurrentWindowPreset kind:bss addr:0x020f4758
 gScriptMgr kind:bss addr:0x020f475c
 gScriptOpcodeTable kind:bss addr:0x020f4760

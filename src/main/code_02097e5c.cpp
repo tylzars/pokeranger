@@ -4,10 +4,10 @@
 
 #pragma thumb on
 
-void SetMessageColors(MessageBitmap *bitmap, Unk0209a610B colors) {
-    bitmap->mTextColor = colors.mUnk_00;
-    bitmap->mSecondColor = colors.mUnk_04;
-    bitmap->mBackColor = colors.mUnk_08;
+void SetMessageColors(MessageBitmap *bitmap, MessageColors colors) {
+    bitmap->mTextColor = colors.mTextColor;
+    bitmap->mSecondColor = colors.mSecondColor;
+    bitmap->mBackColor = colors.mBackColor;
 }
 
 #pragma thumb off

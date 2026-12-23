@@ -630,7 +630,7 @@ FactoryBase *ModeNameselect::UpdateMode() {
     HeapView *b;
     HeapView *c;
     s32 d;
-    func_02098b48(&mUnk_ec);
+    UpdateMessageWindows(&mUnk_ec);
     b = (HeapView *) &mUnk_158;
     a = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
     d = mUnk_190->func_v2();
@@ -882,28 +882,28 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     vu16 z = 0;
     MIi_CpuClear16(z, mUnk_112e, 32);
     func_ov005_020fadd4(0);
-    Unk0209a3a8 s;
-    s.mUnk_00 = 2;
-    s.mUnk_04 = 12;
-    s.mUnk_08 = 5;
-    s.mUnk_0c = 10;
-    s.mUnk_10 = 2;
-    Unk0209a610B t = {1, 5, 15};
-    s.mUnk_14 = t;
-    Unk0209a610B u = {3, 5, 15};
-    s.mUnk_20 = u;
-    s.mUnk_2c = 0;
-    s.mUnk_30 = 0;
+    MessageWindowParams s;
+    s.mBgNumber = 2;
+    s.mCol = 12;
+    s.mRow = 5;
+    s.mWidth = 10;
+    s.mHeight = 2;
+    MessageColors t = {1, 5, 15};
+    s.mTextColors = t;
+    MessageColors u = {3, 5, 15};
+    s.mHighlightColors = u;
+    s.mFontId = 0;
+    s.mStyle = 0;
     mUnk_109c = ::new (::operator new(0x10c)) MessageWindow(&s);
-    func_02099c90(mUnk_109c, 1, 0);
+    SetMessageTextOrigin(mUnk_109c, 1, 0);
     MessageWindow *p = mUnk_109c;
-    p->mUnk_57 = 1;
-    p->mUnk_58 = 0;
-    mUnk_109c->mUnk_8e = 0;
+    p->mCharSpacing = 1;
+    p->mLineSpacing = 0;
+    mUnk_109c->mCharDelay = 0;
     MessageWindow *q = mUnk_109c;
-    q->mUnk_f4 = 0;
-    q->mUnk_f6 = 0;
-    SetMessageColors(mUnk_109c, (Unk0209a610B){1, 7, 0});
+    q->mKeyWaitFgmNumber = 0;
+    q->mEndFgmNumber = 0;
+    SetMessageColors(mUnk_109c, (MessageColors){1, 7, 0});
     mUnk_109c->Reset();
     SetMessageProportional(mUnk_109c, 0);
     mUnk_10c8.mProjectionMode = CAMERA_PROJECTION_ORTHO;
@@ -934,7 +934,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
 static Unk020fd6c4 data_ov005_020fd6c4[] = {{"mainmenu/charmake_eisuu.dat", "charmake_eisuuDesc"}};
 
 MenuNameselectInput::~MenuNameselectInput() {
-    if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
         MessageWindow *p = mUnk_109c;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
@@ -1018,8 +1018,8 @@ s32 MenuNameselectInput::func_v2() {
             if (mUnk_10a0.mUnk_24 != 0) {
                 mUnk_109c->Reset();
                 if (mUnk_112e[0] != 0) {
-                    func_02099e3c(mUnk_109c, mUnk_112e);
-                    SetMessageColors(mUnk_109c, (Unk0209a610B){1, 7, 0});
+                    RestartMessageWithText(mUnk_109c, mUnk_112e);
+                    SetMessageColors(mUnk_109c, (MessageColors){1, 7, 0});
                 }
                 mUnk_112c = 600;
             }
@@ -1138,7 +1138,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mUnk_1048 != 0) {
         FreeBlock(mUnk_1048);
     }
-    if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
         MessageWindow *p = mUnk_109c;
         if (p != 0) {
             p->MessageWindow::~MessageWindow();
@@ -1158,10 +1158,10 @@ s32 MenuNameselectConfirm::func_v2() {
         case 0:
             if (IsMainScreenFadeDone(this) != 0) {
                 mUnk_109c = ShowMessageWithArgs(6, 0xce0003, 0, 0, 0, 0);
-                func_02099b40(mUnk_109c, 2);
+                SetupMessageWindowBg(mUnk_109c, 2);
                 MessageWindow *q = mUnk_109c;
-                q->mUnk_f4 = 0;
-                q->mUnk_f6 = 0;
+                q->mKeyWaitFgmNumber = 0;
+                q->mEndFgmNumber = 0;
                 mUnk_1178 = 1;
             }
             break;
@@ -1196,7 +1196,7 @@ s32 MenuNameselectConfirm::func_v2() {
             }
             break;
         case 4:
-            if (func_02098a3c(data_020f4754, mUnk_109c) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mUnk_109c) != 0) {
                 MessageWindow *p = mUnk_109c;
                 if (p != 0) {
                     p->MessageWindow::~MessageWindow();

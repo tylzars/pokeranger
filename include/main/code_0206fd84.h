@@ -213,25 +213,25 @@ class TouchShadowObj;
 struct HeapBlock;
 class MessageWindow;
 
-typedef struct Unk020f4754 : MessageArgs {
-    /* 2c */ u16 *mUnk_2c;
-    /* 30 */ u16 mUnk_30;
+typedef struct MessageWindowMgr : MessageArgs {
+    /* 2c */ u16 *mScreenMap;
+    /* 30 */ u16 mUploadNonBlankOnly;
     /* 32 */ u8 pad_32[0x2];
-    /* 34 */ MessageWindow *mUnk_34[8];
-    /* 54 */ HeapBlock **mUnk_54;
-    /* 58 */ HeapBlock **mUnk_58;
-    /* 5c */ HeapBlock **mUnk_5c;
-    /* 60 */ HeapBlock **mUnk_60;
-    /* 64 */ void *mUnk_64;
-    /* 68 */ void *mUnk_68;
-} Unk020f4754;
+    /* 34 */ MessageWindow *mWindows[8];
+    /* 54 */ HeapBlock **mMainFontNPaletteBlock;
+    /* 58 */ HeapBlock **mMainFontBPaletteBlock;
+    /* 5c */ HeapBlock **mSubFontNPaletteBlock;
+    /* 60 */ HeapBlock **mSubFontBPaletteBlock;
+    /* 64 */ void *mFontNPalette;
+    /* 68 */ void *mFontBPalette;
+} MessageWindowMgr;
 
-struct Unk020f4754B : public Unk020f4754 {
+struct Unk020f4754B : public MessageWindowMgr {
     Unk020f4754B() {
-        func_02098fac(this);
+        InitMessageWindowMgr(this);
     }
     ~Unk020f4754B() {
-        func_02098f18(this);
+        ReleaseMessageWindowMgr(this);
     }
 };
 
@@ -1004,7 +1004,7 @@ public:
     /* 54f4 */ u8 mUnk_54f4;
 };
 
-struct Unk020f4754;
+struct MessageWindowMgr;
 struct TrialData;
 
 extern TrialData *gTrialData;
@@ -1782,7 +1782,7 @@ public:
     /* 4d44 */ u8 mUnk_4d44;
 };
 
-class UnkStruct_02097b48;
+class SaveMessageTask;
 
 class MenuPlayer : public MenuPlayerSub {
 public:
@@ -1797,7 +1797,7 @@ public:
     /* 4516 */ u8 mUnk_4516[0x802];
     /* 4d18 */ void *mUnk_4d18;
     /* 4d1c */ Bg mUnk_4d1c;
-    /* 4d44 */ UnkStruct_02097b48 *mUnk_4d44;
+    /* 4d44 */ SaveMessageTask *mUnk_4d44;
     /* 4d48 */ MessageWindow *mUnk_4d48;
     /* 4d4c */ UnkStruct_0208eebc mUnk_4d4c;
     /* 4dbc */ u8 mUnk_4dbc;

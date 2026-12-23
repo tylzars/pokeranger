@@ -7,23 +7,23 @@
 
 #pragma thumb off
 
-UnkStruct_02097b48::UnkStruct_02097b48(s32 a) {
+SaveMessageTask::SaveMessageTask(s32 a) {
     mState = 0;
-    mUnk_08 = a;
+    mSaveKind = a;
 }
 
-UnkStruct_02097b48::~UnkStruct_02097b48() {}
+SaveMessageTask::~SaveMessageTask() {}
 
-BOOL func_02097b48(UnkStruct_02097b48 *task) {
+BOOL UpdateSaveMessageTask(SaveMessageTask *task) {
     switch (task->mState) {
         case 0:
             task->mMessageWindow = ShowMessageWithArgs(1, 0x012e0003, 0, 0, 0, 0);
             {
-                MessageWindow *window = task->mMessageWindow;
-                window->mUnk_f4 = 0;
-                window->mUnk_f6 = 0;
+                MessageWindow *messageWindow = task->mMessageWindow;
+                messageWindow->mKeyWaitFgmNumber = 0;
+                messageWindow->mEndFgmNumber = 0;
             }
-            gModeMgr->vfunc_96(task->mUnk_08, 0);
+            gModeMgr->vfunc_96(task->mSaveKind, 0);
             task->mState = 1;
             break;
         case 1:
@@ -32,9 +32,9 @@ BOOL func_02097b48(UnkStruct_02097b48 *task) {
             }
             break;
         case 2:
-            if ((task->mMessageWindow->mUnk_4d & 2) > 0) {
+            if ((task->mMessageWindow->mWindowFlags & MESSAGE_WINDOW_HIDDEN) > 0) {
                 task->mState = 3;
-                task->mMessageWindow->mUnk_4d |= 7;
+                task->mMessageWindow->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
             }
             break;
         case 3:

@@ -7,8 +7,8 @@
 
 enum Unk0201c324A { Unk0201c324A_0 };
 
-void SetVariable(void *a, u32 variableId, u32 value) {
-    u32 scope = variableId & 0xffff0000;
+void SetVariable(void *missionState, u32 variableId, u32 value) {
+    u32 scope = variableId & VARIABLE_SCOPE_MASK;
     u32 index = variableId & 0xffff;
     if (scope == 0) {
         return;
@@ -16,26 +16,26 @@ void SetVariable(void *a, u32 variableId, u32 value) {
     if (scope == 0x01000000) {
         return;
     }
-    if (scope == 0x00010000) {
+    if (scope == VARIABLE_SCOPE_MISSION) {
         gMissionData->mUnk_004[index & 0xffff] = value;
-    } else if (scope == 0x00020000) {
+    } else if (scope == VARIABLE_SCOPE_PLAYER) {
         gMissionData->mUnk_084[0][index & 0xffff] = value;
-    } else if (scope == 0x00040000) {
+    } else if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
         gMissionData->mUnk_084[0][index & 0xffff] = value;
     } else if (scope == 0x00080000) {
-        Unk0201c324A k = (Unk0201c324A) ((index & 0xffff) * 4);
-        *(u32 *) ((s32) k + (u32) gMissionData + 0x84) = value;
-    } else if (scope == 0x00100000) {
+        Unk0201c324A offset = (Unk0201c324A) ((index & 0xffff) * 4);
+        *(u32 *) ((s32) offset + (u32) gMissionData + 0x84) = value;
+    } else if (scope == VARIABLE_SCOPE_RECORD) {
         gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]
             .mVariables[index & 0xffff] = value;
-    } else if (scope == 0x00200000) {
+    } else if (scope == VARIABLE_SCOPE_SECONDARY) {
         (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex])
             ->SetItemFlag(variableId, value);
     }
 }
 
-s32 GetVariable(void *a, u32 variableId) {
-    u32 scope = variableId & 0xffff0000;
+s32 GetVariable(void *missionState, u32 variableId) {
+    u32 scope = variableId & VARIABLE_SCOPE_MASK;
     u32 index = variableId & 0xffff;
     if (scope == 0) {
         return 0;
@@ -43,23 +43,23 @@ s32 GetVariable(void *a, u32 variableId) {
     if (scope == 0x01000000) {
         return 0;
     }
-    if (scope == 0x00010000) {
+    if (scope == VARIABLE_SCOPE_MISSION) {
         return gMissionData->mUnk_004[index & 0xffff];
     }
-    if (scope == 0x00020000) {
+    if (scope == VARIABLE_SCOPE_PLAYER) {
         return gMissionData->mUnk_084[gGameData->mLocalPlayerIndex][index & 0xffff];
     }
-    if (scope == 0x00040000) {
+    if (scope == VARIABLE_SCOPE_FIRST_PLAYER) {
         return gMissionData->mUnk_084[0][index & 0xffff];
     }
     if (scope == 0x00080000) {
         return 0;
     }
-    if (scope == 0x00100000) {
+    if (scope == VARIABLE_SCOPE_RECORD) {
         return gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex]]
             .mVariables[index & 0xffff];
     }
-    if (scope == 0x00200000) {
+    if (scope == VARIABLE_SCOPE_SECONDARY) {
         return (gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[gGameData->mLocalPlayerIndex])
             ->GetItemFlag(variableId);
     }

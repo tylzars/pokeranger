@@ -29,33 +29,33 @@ MessageWindow *SetupMessageWindow(u8 kind) {
     u8 lineSpacing;
     u8 hasDelay;
     gCurrentWindowPreset = &gWindowPresets[kind];
-    window = func_02098a8c(data_020f4754, kind);
+    window = FindMessageWindowByKind(gMessageWindowMgr, kind);
     if (window == NULL) {
         window =
             ::new (::operator new(0x10c)) MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow,
                                                         gCurrentWindowPreset->mWidth, gCurrentWindowPreset->mHeight);
-        func_02099c90(window, gCurrentWindowPreset->mTextX, gCurrentWindowPreset->mTextY);
+        SetMessageTextOrigin(window, gCurrentWindowPreset->mTextX, gCurrentWindowPreset->mTextY);
         preset = gCurrentWindowPreset;
         charSpacing = preset->mCharSpacing;
         lineSpacing = preset->mLineSpacing;
-        window->mUnk_57 = charSpacing;
-        window->mUnk_58 = lineSpacing;
+        window->mCharSpacing = charSpacing;
+        window->mLineSpacing = lineSpacing;
         hasDelay = preset->mHasTextDelay;
         if (hasDelay == 0) {
-            window->mUnk_8e = hasDelay;
+            window->mCharDelay = hasDelay;
         }
         if (kind != 7) {
-            func_02099104(window, gGameData->mMessageWindowStyle);
+            SetMessageWindowStyle(window, gGameData->mMessageWindowStyle);
         } else {
-            func_02099104(window, preset->mStyle);
+            SetMessageWindowStyle(window, preset->mStyle);
         }
-        window->mUnk_4c = kind;
+        window->mKind = kind;
     } else {
-        window->func_0209a350();
+        window->ResetFlagsAndArgs();
         window->Reset();
     }
     MessageString *dest = window;
-    CopyMessageArgs(gMessageTextMgr, &dest->mUnk_1c);
+    CopyMessageArgs(gMessageTextMgr, &dest->mArgs);
     return window;
 }
 
@@ -64,32 +64,32 @@ MessageWindow *ShowCharacterMessage(u8 kind, s32 speakerId, s32 textId) {
     MessageWindow *window = SetupMessageWindow(kind);
     if (speaker != NULL) {
         if (speaker->GetCharacterKind() == 3 || speaker->GetCharacterKind() == 4) {
-            window->func_02099bd8(2);
+            window->SetHighlightColors(2);
         } else if (speaker->vfunc_24() == 0) {
-            window->func_02099bd8(0);
+            window->SetHighlightColors(0);
         } else {
-            window->func_02099bd8(1);
+            window->SetHighlightColors(1);
         }
     }
-    func_02099e20(window, textId);
+    StartMessageTextById(window, textId);
     return window;
 }
 
 MessageWindow *ShowMessageWithArgs(u8 kind, s32 textId, s32 pokemonId1, s32 pokemonId2, s32 yakumonoId1,
                                    s32 yakumonoId2) {
     MessageWindow *window = SetupMessageWindow(kind);
-    window->mUnk_1c.mPokemonId1 = pokemonId1;
-    window->mUnk_1c.mPokemonId2 = pokemonId2;
-    window->mUnk_1c.mYakumonoId1 = yakumonoId1;
-    window->mUnk_1c.mYakumonoId2 = yakumonoId2;
-    func_02099e20(window, textId);
+    window->mArgs.mPokemonId1 = pokemonId1;
+    window->mArgs.mPokemonId2 = pokemonId2;
+    window->mArgs.mYakumonoId1 = yakumonoId1;
+    window->mArgs.mYakumonoId2 = yakumonoId2;
+    StartMessageTextById(window, textId);
     return window;
 }
 
 BOOL IsMessageWindowBusy(u8 kind) {
-    MessageWindow *window = func_02098a8c(data_020f4754, kind);
+    MessageWindow *window = FindMessageWindowByKind(gMessageWindowMgr, kind);
     if (window != NULL) {
-        if ((window->mUnk_4d & 8) > 0) {
+        if ((window->mWindowFlags & MESSAGE_WINDOW_STOPPED) > 0) {
             return FALSE;
         }
         return TRUE;
@@ -98,14 +98,14 @@ BOOL IsMessageWindowBusy(u8 kind) {
 }
 
 void CloseMessageWindow(u8 kind) {
-    MessageWindow *window = func_02098a8c(data_020f4754, kind);
+    MessageWindow *window = FindMessageWindowByKind(gMessageWindowMgr, kind);
     if (window != NULL) {
-        window->mUnk_4d |= 7;
+        window->mWindowFlags |= MESSAGE_WINDOW_CLOSE;
     }
 }
 
 BOOL IsMessageWindowClosed(u8 kind) {
-    if (func_02098a8c(data_020f4754, kind) == NULL) {
+    if (FindMessageWindowByKind(gMessageWindowMgr, kind) == NULL) {
         return TRUE;
     }
     return FALSE;

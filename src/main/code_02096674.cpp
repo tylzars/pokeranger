@@ -125,16 +125,16 @@ void UpdateMessageScript(MessageScript *runner) {
 s32 ExecMessageCommand(MessageScript *runner) {
     s32 runNext = 0;
     switch (runner->mCodes[runner->mCodeIndex]) {
-        case 0:
+        case MSG_CODE_END:
             runner->mCodeIndex = -1;
             runner->mState = 4;
             break;
-        case 4:
+        case MSG_CODE_HIGHLIGHT_ON:
             runner->mIsHighlighted = 1;
             runner->mCodeIndex++;
             SetMessageHighlightColor(runner);
             break;
-        case 5:
+        case MSG_CODE_HIGHLIGHT_OFF:
             runner->mIsHighlighted = runNext;
             runner->mCodeIndex++;
             SetMessageDefaultColor(runner);
@@ -163,31 +163,31 @@ s32 ExecMessageCommand(MessageScript *runner) {
             runner->mCodeIndex++;
             break;
         }
-        case 24:
+        case MSG_CODE_STOP:
             runner->mState = 6;
             runner->mCodeIndex++;
             break;
-        case 6:
+        case MSG_CODE_PAUSE:
             runner->mCodeIndex = runner->mCodeIndex + 1;
             runner->mPrintTimer = runner->mCodes[runner->mCodeIndex] << 4;
             runner->mCodeIndex++;
             break;
-        case 7:
+        case MSG_CODE_CHAR_FRAMES:
             runner->mCodeIndex = runner->mCodeIndex + 1;
             runner->mPrintTimer = runner->mCodes[runner->mCodeIndex];
             runner->mCodeIndex++;
             break;
         case 8:
         case 9:
-        case 11:
+        case MSG_CODE_SOUND:
             runner->mCodeIndex = runner->mCodeIndex + 1;
             runner->mCodeIndex++;
             break;
-        case 0xff01:
-        case 0xff02:
-        case 0xff03:
-        case 0xff04:
-        case 0xff05:
+        case MSG_CODE_COLORS_FF01:
+        case MSG_CODE_COLORS_FF02:
+        case MSG_CODE_COLORS_FF03:
+        case MSG_CODE_COLORS_FF04:
+        case MSG_CODE_TEXT_COLORS:
             runner->mCodeIndex++;
             break;
         default:

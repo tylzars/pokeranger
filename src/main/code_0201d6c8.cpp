@@ -658,13 +658,13 @@ void ModeBase::func_v2(s32 missionId, s32 arg) {
     InitParty(gGameData->mParties, 0);
     record = gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0];
     if (missionId > 0x1000) {
-        record->mMissionRecords[missionId - 0x1000].mUnk_00 = 2;
+        record->mMissionRecords[missionId - 0x1000].mStatus = 2;
         SetProgressVariable(record);
     }
     for (player = 0; player < gGameData->mPlayerCount; player++) {
         SetupStartMembers((*(GameData **) &gGameData)->mParties + player, 1);
     }
-    func_02018864(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], missionId);
+    CompleteEarlierMissions(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], missionId);
     if (missionId >= DELIVERY_MISSION_FIRST_ID && missionId <= DELIVERY_MISSION_LAST_ID) {
         gGameData->SetupForMission(missionId);
     }

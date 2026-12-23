@@ -5,7 +5,7 @@
 
 class MessageWindow;
 
-class UnkStruct_02097b48 {
+class SaveMessageTask {
 public:
     static void *operator new(unsigned long a) {
         return ::operator new(a);
@@ -13,12 +13,12 @@ public:
     static void operator delete(void *a) {
         ::operator delete(a);
     }
-    UnkStruct_02097b48(s32 a);
-    ~UnkStruct_02097b48();
+    SaveMessageTask(s32 a);
+    ~SaveMessageTask();
 
     /* 00 */ s32 mState;
     /* 04 */ MessageWindow *mMessageWindow;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mSaveKind;
 };
 
-BOOL func_02097b48(UnkStruct_02097b48 *task);
+BOOL UpdateSaveMessageTask(SaveMessageTask *task);

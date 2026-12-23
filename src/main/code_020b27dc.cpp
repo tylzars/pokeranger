@@ -11,136 +11,137 @@
 #pragma thumb on
 
 #pragma optimization_level 0
-Unk020f1874B *func_020b2aec(Unk020f1874B *a, u32 b, ...) {
-    TPCalibrateParam c;
+TouchSampler *InitTouchSampler(TouchSampler *sampler, u32 sampleCount, ...) {
+    TPCalibrateParam calibration;
     s32 i;
-    a->mUnk_00 = 0x80;
-    a->mUnk_02 = 0x60;
-    a->mUnk_04 = b;
-    a->mUnk_05 = 0;
-    a->mUnk_06 = 0;
+    sampler->mX = 0x80;
+    sampler->mY = 0x60;
+    sampler->mSampleCount = sampleCount;
+    sampler->mInvalidBits = 0;
+    sampler->mTouching = 0;
     for (i = 0; i < 4; i++) {
-        a->mUnk_08[i].mTouch = 0;
-        a->mUnk_08[i].mValidity = 3;
+        sampler->mSamples[i].mTouch = 0;
+        sampler->mSamples[i].mValidity = 3;
     }
     TP_Init();
-    if (TP_GetUserInfo(&c) == 0) {
-        TP_CalcCalibrateParam(&c, 0x2d6, 0x393, 0x20, 0x20, 0xcfa, 0xc0c, 0xe0, 0xa0);
-        TP_SetCalibrateParam(&c);
+    if (TP_GetUserInfo(&calibration) == 0) {
+        TP_CalcCalibrateParam(&calibration, 0x2d6, 0x393, 0x20, 0x20, 0xcfa, 0xc0c, 0xe0, 0xa0);
+        TP_SetCalibrateParam(&calibration);
     } else {
-        TP_SetCalibrateParam(&c);
+        TP_SetCalibrateParam(&calibration);
     }
     SendTouchCommand3(6, 0x14);
     TP_WaitBusy(8);
     if (TP_CheckError(8) != 0) {
         0;
     }
-    TP_RequestAutoSamplingStartAsync(0, b, a->mUnk_08, 5);
+    TP_RequestAutoSamplingStartAsync(0, sampleCount, sampler->mSamples, 5);
     TP_WaitBusy(2);
     if (TP_CheckError(2) != 0) {
         0;
     }
-    return a;
+    return sampler;
 }
 
-void func_020b2964(Unk020f1874B *a) {
-    s32 c1 = 0;
-    s32 c2 = 0;
-    s32 s1 = 0;
-    s32 s2 = 0;
-    u8 f;
-    TPData d;
-    s32 l;
+// Averages the valid samples of each axis.
+void UpdateTouchSampler(TouchSampler *sampler) {
+    s32 countX = 0;
+    s32 countY = 0;
+    s32 sumX = 0;
+    s32 sumY = 0;
+    u8 isDividing;
+    TPData point;
+    s32 latestIndex;
     s32 i;
-    s32 j;
-    a->mUnk_05 = 0;
-    f = 0;
-    l = TP_GetLatestIndexInAuto();
-    for (i = 0; i < a->mUnk_04; i++) {
-        j = l - i;
-        if (j < 0) {
-            j += 5;
+    s32 index;
+    sampler->mInvalidBits = 0;
+    isDividing = 0;
+    latestIndex = TP_GetLatestIndexInAuto();
+    for (i = 0; i < sampler->mSampleCount; i++) {
+        index = latestIndex - i;
+        if (index < 0) {
+            index += 5;
         }
-        TP_GetCalibratedPoint(&d, &a->mUnk_08[j]);
-        if (d.mTouch != 0) {
-            if ((d.mValidity & 1) == 0) {
-                s1 += ((u16 *) &d)[0];
-                c1++;
+        TP_GetCalibratedPoint(&point, &sampler->mSamples[index]);
+        if (point.mTouch != 0) {
+            if ((point.mValidity & 1) == 0) {
+                sumX += ((u16 *) &point)[0];
+                countX++;
             }
-            if ((d.mValidity & 2) == 0) {
-                s2 += ((u16 *) &d)[1];
-                c2++;
+            if ((point.mValidity & 2) == 0) {
+                sumY += ((u16 *) &point)[1];
+                countY++;
             }
         }
     }
-    switch (c1) {
+    switch (countX) {
         case 0:
-            a->mUnk_05 = 1;
+            sampler->mInvalidBits = 1;
             break;
         case 1:
-            a->mUnk_00 = s1;
+            sampler->mX = sumX;
             break;
         case 2:
-            a->mUnk_00 = s1 >> 1;
+            sampler->mX = sumX >> 1;
             break;
         case 3:
-            StartDivide(s1, c1);
-            f = 1;
+            StartDivide(sumX, countX);
+            isDividing = 1;
             break;
         case 4:
-            a->mUnk_00 = s1 >> 2;
+            sampler->mX = sumX >> 2;
             break;
         default:
             0;
             break;
     }
-    switch (c2) {
+    switch (countY) {
         case 0:
-            a->mUnk_05 |= 2;
+            sampler->mInvalidBits |= 2;
             break;
         case 1:
-            a->mUnk_02 = s2;
+            sampler->mY = sumY;
             break;
         case 2:
-            a->mUnk_02 = s2 >> 1;
+            sampler->mY = sumY >> 1;
             break;
         case 3:
-            if (f != 0) {
-                a->mUnk_00 = GetDivideQuotient();
-                f = 0;
+            if (isDividing != 0) {
+                sampler->mX = GetDivideQuotient();
+                isDividing = 0;
             }
-            a->mUnk_02 = FX_DivS32(s2, c2);
+            sampler->mY = FX_DivS32(sumY, countY);
             break;
         case 4:
-            a->mUnk_02 = s2 >> 2;
+            sampler->mY = sumY >> 2;
             break;
         default:
             0;
             break;
     }
-    if ((a->mUnk_05 & 3) != 0) {
-        a->mUnk_06 = 0;
+    if ((sampler->mInvalidBits & 3) != 0) {
+        sampler->mTouching = FALSE;
     } else {
-        a->mUnk_06 = 1;
+        sampler->mTouching = TRUE;
     }
-    if (f != 0) {
-        a->mUnk_00 = GetDivideQuotient();
+    if (isDividing != 0) {
+        sampler->mX = GetDivideQuotient();
     }
 }
 
-s32 func_020b2950(Unk020f1874B *a) {
-    if (a->mUnk_06 != 0) {
-        return 1;
+BOOL IsTouchSamplerTouching(TouchSampler *sampler) {
+    if (sampler->mTouching != 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-u16 func_020b2948(Unk020f1874B *a) {
-    return a->mUnk_00;
+u16 GetTouchSamplerX(TouchSampler *sampler) {
+    return sampler->mX;
 }
 
-u16 func_020b2940(Unk020f1874B *a) {
-    return a->mUnk_02;
+u16 GetTouchSamplerY(TouchSampler *sampler) {
+    return sampler->mY;
 }
 
 void HSN::Controller::func_v0() {
@@ -148,53 +149,53 @@ void HSN::Controller::func_v0() {
 }
 
 HSN::ControllerStd::ControllerStd() {
-    mUnk_04 = 6;
-    mUnk_08 = 0x3c;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
-    mUnk_12 = 0;
-    mUnk_14 = 0;
-    func_020b2aec(&mUnk_18, 4);
+    mRepeatInterval = 6;
+    mRepeatDelay = 0x3c;
+    mRepeatTimer = 0;
+    mPressedKeys = 0;
+    mReleasedKeys = 0;
+    mRepeatKeys = 0;
+    InitTouchSampler(&mTouchSampler, 4);
 }
 
-static inline u16 func_020b28d8_inline(void) {
+static inline u16 ReadControllerKeys(void) {
     return ((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff;
 }
 
 void HSN::ControllerStd::func_v0() {
-    func_020b2964(&mUnk_18);
-    if (func_020b2950(&mUnk_18) != 0) {
-        func_020b2800(func_020b28d8_inline() | 0x4000);
+    UpdateTouchSampler(&mTouchSampler);
+    if (IsTouchSamplerTouching(&mTouchSampler) != 0) {
+        UpdateKeys(ReadControllerKeys() | 0x4000);
     } else {
-        func_020b2800(func_020b28d8_inline());
+        UpdateKeys(ReadControllerKeys());
     }
-    func_020b2964(&mUnk_18);
+    UpdateTouchSampler(&mTouchSampler);
 }
 
-void HSN::ControllerStd::func_020b2800(u16 b) {
-    u16 x;
-    x = b ^ mUnk_16;
-    mUnk_10 = b & x;
-    mUnk_12 = mUnk_16 & x;
-    if (mUnk_16 != b) {
-        mUnk_14 = b;
-        mUnk_0c = mUnk_08;
+void HSN::ControllerStd::UpdateKeys(u16 keys) {
+    u16 changed;
+    changed = keys ^ mHeldKeys;
+    mPressedKeys = keys & changed;
+    mReleasedKeys = mHeldKeys & changed;
+    if (mHeldKeys != keys) {
+        mRepeatKeys = keys;
+        mRepeatTimer = mRepeatDelay;
     } else {
-        mUnk_0c--;
-        if (mUnk_0c == 0) {
-            mUnk_14 = b;
-            mUnk_0c = mUnk_04;
+        mRepeatTimer--;
+        if (mRepeatTimer == 0) {
+            mRepeatKeys = keys;
+            mRepeatTimer = mRepeatInterval;
         } else {
-            mUnk_14 = 0;
+            mRepeatKeys = 0;
         }
     }
-    mUnk_16 = b;
+    mHeldKeys = keys;
 }
 
 u16 HSN::Controller::func_v1() {
     return mUnk_04;
 }
 
-u16 HSN::Controller::func_v2(u16 b, ...) {
-    return b & mUnk_04;
+u16 HSN::Controller::func_v2(u16 mask, ...) {
+    return mask & mUnk_04;
 }

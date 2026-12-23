@@ -461,7 +461,7 @@ void ModeField::FinishMission() {
     ResetPlayerValues(playerIndex);
     record = &gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]];
     if (v > 0x1000) {
-        record->mMissionRecords[v - 0x1000].mUnk_00 = 5;
+        record->mMissionRecords[v - 0x1000].mStatus = 5;
         if (v > 0x1000) {
             record->mMissionRecords[v - 0x1000].mIsCompleted = 1;
             SetProgressVariable(record);
@@ -503,7 +503,7 @@ void ModeField::FinishDeliveryMission() {
     if (v >= DELIVERY_MISSION_FIRST_ID && v <= DELIVERY_MISSION_LAST_ID) {
         record = GetPlayerRecordAt(gGameData->mPlayerRecordIndices[playerIndex]);
         if (v > 0x1000) {
-            record->mMissionRecords[v - 0x1000].mUnk_00 = 5;
+            record->mMissionRecords[v - 0x1000].mStatus = 5;
             if (v > 0x1000) {
                 record->mMissionRecords[v - 0x1000].mIsCompleted = 1;
                 SetProgressVariable(record);
@@ -928,8 +928,8 @@ FactoryBase *ModeField::UpdateMode() {
                 MessageWindow *r;
                 CloseMessageWindow(3);
                 r = ShowMessageWithArgs(3, 0x012e0067, 0, 0, 0, 0);
-                r->mUnk_f4 = 0;
-                r->mUnk_f6 = 0;
+                r->mKeyWaitFgmNumber = 0;
+                r->mEndFgmNumber = 0;
                 gModeMgr->mUnk_14604 = 0;
                 mSaveStep = 2;
             }
@@ -981,16 +981,16 @@ FactoryBase *ModeField::UpdateMode() {
             MessageWindow *r;
             CloseMessageWindow(3);
             r = ShowMessageWithArgs(3, 0x012e0066, 0, 0, 0, 0);
-            r->mUnk_f4 = 0;
-            r->mUnk_f6 = 0;
+            r->mKeyWaitFgmNumber = 0;
+            r->mEndFgmNumber = 0;
             gModeMgr->mUnk_14604 = 0;
             mSaveStep = MODE_FIELD_SAVE_STEP_END;
         } else if (s == MODE_FIELD_SAVE_STEP_WRITE_ERROR) {
             MessageWindow *r;
             CloseMessageWindow(3);
             r = ShowMessageWithArgs(3, 0x012e0069, 0, 0, 0, 0);
-            r->mUnk_f4 = 0;
-            r->mUnk_f6 = 0;
+            r->mKeyWaitFgmNumber = 0;
+            r->mEndFgmNumber = 0;
             gModeMgr->mUnk_14604 = 0;
             mSaveStep = MODE_FIELD_SAVE_STEP_END;
         }
@@ -1020,7 +1020,7 @@ FactoryBase *ModeField::UpdateMode() {
     }
     if (mState == MODE_FIELD_STATE_PLAY || mState == MODE_FIELD_STATE_LOAD_ERROR) {
         UpdateMsgWindows(&mMsgWindowMgr);
-        func_02098b48(&mWindowMgr);
+        UpdateMessageWindows(&mWindowMgr);
         UploadMsgWindows(&mMsgWindowMgr);
     }
     UpdatePartyAndPlayFrames(gGameData->mParties);
@@ -2310,7 +2310,7 @@ void func_ov002_021088dc(s32 playerIndex) {
 
 s32 GetPokemonCountOverLimit(s32 playerIndex) {
     GameData *gameData = gGameData;
-    s32 pokemonLimit = gameData->mPlayerRecords[gameData->mPlayerRecordIndices[playerIndex]].mUnk_9ee;
+    s32 pokemonLimit = gameData->mPlayerRecords[gameData->mPlayerRecordIndices[playerIndex]].mPokemonMax;
     return CountPokemonTowardLimit(&gameData->mParties[playerIndex]) - pokemonLimit;
 }
 
@@ -4986,7 +4986,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 (ShowMessageWithArgs(
                      3, 0x12e0054, func_ov002_021001a4_inline13(gPokemonDataTable->func_ov002_0210612c(a->mUnk_350[0])),
                      0, 0, 0))
-                    ->func_02099b80(2, 0);
+                    ->SetSize(2, 0);
                 break;
             }
             if (IsMessageWindowBusy(3) != 0) {
@@ -5691,33 +5691,33 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 if (j == 29) {
                     k = ShowMessageWithArgs(3, 0x12e0053, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0);
-                    k->mUnk_f4 = 0;
-                    k->mUnk_f6 = 0;
+                    k->mKeyWaitFgmNumber = 0;
+                    k->mEndFgmNumber = 0;
                     break;
                 }
                 if (j == 23) {
                     k = ShowMessageWithArgs(3, 0x12e0051, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0);
-                    k->mUnk_f4 = 0;
-                    k->mUnk_f6 = 0;
+                    k->mKeyWaitFgmNumber = 0;
+                    k->mEndFgmNumber = 0;
                     break;
                 }
                 if (j == 30) {
                     k = ShowMessageWithArgs(3, 0x12e0047, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0);
-                    k->mUnk_f4 = 0;
-                    k->mUnk_f6 = 0;
+                    k->mKeyWaitFgmNumber = 0;
+                    k->mEndFgmNumber = 0;
                     a->mModeField->SetHpGaugeShowRequested(1);
                     break;
                 }
                 if (j == 7) {
                     k = ShowMessageWithArgs(3, 0x12e0047, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0);
-                    k->mUnk_f4 = 0;
-                    k->mUnk_f6 = 0;
+                    k->mKeyWaitFgmNumber = 0;
+                    k->mEndFgmNumber = 0;
                     a->mModeField->SetHpGaugeShowRequested(1);
                     break;
                 }
                 k = ShowMessageWithArgs(3, 0x12e0043, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0);
-                k->mUnk_f4 = 0;
-                k->mUnk_f6 = 0;
+                k->mKeyWaitFgmNumber = 0;
+                k->mEndFgmNumber = 0;
                 break;
             }
             if (a->func_ov002_0210623c() != 0) {
@@ -5927,7 +5927,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 p = 0;
             }
             TurnPlayerTo(a->mPlayerIndex, p);
-            (ShowMessageWithArgs(3, 0x12e0041, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0))->func_02099b80(1, 0);
+            (ShowMessageWithArgs(3, 0x12e0041, GetCharacterSpeciesNo(&a->mUnk_5f8B), 0, 0, 0))->SetSize(1, 0);
             a->mState = 66;
             break;
         }
@@ -6306,8 +6306,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         a->mUnk_1c->mUnk_1a28 = 1;
                         func_0204ff28(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0013, 0, 0, 0, 0);
-                        k->mUnk_f4 = 0;
-                        k->mUnk_f6 = 0;
+                        k->mKeyWaitFgmNumber = 0;
+                        k->mEndFgmNumber = 0;
                         func_02070aac(data_020f4724, 7, 128, 96, 0);
                         a->mUnk_08 = 2000;
                     }
@@ -6352,8 +6352,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         a->mUnk_1c->mUnk_1a28 = 1;
                         func_0204ff28(a->mUnk_1cC, 0, 0);
                         k = ShowMessageWithArgs(3, 0x12e0008, 0, 0, 0, 0);
-                        k->mUnk_f4 = 0;
-                        k->mUnk_f6 = 0;
+                        k->mKeyWaitFgmNumber = 0;
+                        k->mEndFgmNumber = 0;
                         func_02070aac(data_020f4724, 7, 128, 96, 0);
                         a->mUnk_08 = 4100;
                     }
@@ -6738,8 +6738,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         break;
                 }
                 m = ShowMessageWithArgs(3, j, 0, 0, 0, 0);
-                m->mUnk_f4 = 0;
-                m->mUnk_f6 = 0;
+                m->mKeyWaitFgmNumber = 0;
+                m->mEndFgmNumber = 0;
                 func_02070aac(data_020f4724, 7, 128, 96, 0);
                 a->mUnk_08 = 1;
                 break;
@@ -7081,8 +7081,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             a->mUnk_1c->mUnk_1a28 = 1;
             func_0204ff28(a->mUnk_1cC, 0, 0);
             k = ShowMessageWithArgs(3, 0x12e002d, 0, 0, 0, 0);
-            k->mUnk_f4 = 0;
-            k->mUnk_f6 = 0;
+            k->mKeyWaitFgmNumber = 0;
+            k->mEndFgmNumber = 0;
             a->mUnk_08 = 1;
             break;
         }
@@ -7104,8 +7104,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             k = ShowMessageWithArgs(3, 0x12e0069, 0, 0, 0, 0);
-            k->mUnk_f4 = 0;
-            k->mUnk_f6 = 0;
+            k->mKeyWaitFgmNumber = 0;
+            k->mEndFgmNumber = 0;
             func_ov002_02105fb4()->mUnk_14604 = 0;
             a->mUnk_08 = 2;
             break;
@@ -7131,8 +7131,8 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 break;
             }
             k = ShowMessageWithArgs(3, 0x12e0066, 0, 0, 0, 0);
-            k->mUnk_f4 = 0;
-            k->mUnk_f6 = 0;
+            k->mKeyWaitFgmNumber = 0;
+            k->mEndFgmNumber = 0;
             func_ov002_02105fb4()->mUnk_14604 = 0;
             a->mUnk_08 = 2;
             break;
@@ -7225,12 +7225,12 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 FadeInMainScreen(a->mModeField, 0);
                 a->mUnk_08 = 2;
                 e = 0;
-                if (func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mMissionRecords[58].mUnk_00 == 5 &&
+                if (func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mMissionRecords[58].mStatus == 5 &&
                     HasDeliveryUnlockBit(gGameData, 0x103b) == 0) {
                     UnlockDeliveryMission(gGameData, 0x103b);
                     e = 1;
                 }
-                if (func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mMissionRecords[59].mUnk_00 == 5 &&
+                if (func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mMissionRecords[59].mStatus == 5 &&
                     HasDeliveryUnlockBit(gGameData, 0x103c) == 0) {
                     UnlockDeliveryMission(gGameData, 0x103c);
                     e = 1;
@@ -9045,8 +9045,8 @@ void Unk020fb90c::func_ov002_020fc814() {
                 if (mUnk_4df == 0) {
                     MessageWindow *w;
                     w = ShowMessageWithArgs(3, 0x012e0043, GetCharacterSpeciesNo(&mUnk_48c[0].mUnk_00), 0, 0, 0);
-                    w->mUnk_f4 = 0;
-                    w->mUnk_f6 = 0;
+                    w->mKeyWaitFgmNumber = 0;
+                    w->mEndFgmNumber = 0;
                 }
             } else if (IsMessageWindowBusy(3) == 0) {
                 func_02070aac(data_020f4724, 7, 0x80, 0x60, 0);
@@ -9472,17 +9472,16 @@ void Unk020fb90c::func_ov002_020fc814() {
                         o = 0;
                     }
                     s32 y = FindOrAddCharacterHandle(gCharacterMgr, o);
-                    data_020f4754->mPokemonId1 = GetCharacterSpeciesNo(&mUnk_44c);
+                    gMessageWindowMgr->mPokemonId1 = GetCharacterSpeciesNo(&mUnk_44c);
                     ShowCharacterMessage(1, y, 0x012e0041);
                 } else if (mModeField->mMessagesDisabled == 0) {
                     if (n == 1) {
-                        (ShowMessageWithArgs(3, 0x012e0041, GetCharacterSpeciesNo(&mUnk_44c), 0, 0, 0))
-                            ->func_02099b80(1, 0);
+                        (ShowMessageWithArgs(3, 0x012e0041, GetCharacterSpeciesNo(&mUnk_44c), 0, 0, 0))->SetSize(1, 0);
                     } else {
                         s32 w[4] = {0x012e0041, 0x012e0041, 0x012e0041, 0x012e0041};
                         data_ov002_0210caa4 = (data_ov002_0210caa4 + 1) & 3;
                         (ShowMessageWithArgs(3, w[data_ov002_0210caa4], GetCharacterSpeciesNo(&mUnk_44c), 0, 0, 0))
-                            ->func_02099b80(1, 0);
+                            ->SetSize(1, 0);
                     }
                 }
             }
@@ -10550,7 +10549,7 @@ void Unk020fb90c::func_ov002_020fb14c() {
     u.x = u.x + 0x11000;
     u.z = u.z + 0xc800;
     o->LookAtPoint(&u, 0);
-    s32 l = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mUnk_9ee;
+    s32 l = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPlayerIndex]].mPokemonMax;
     mUnk_5e0 = l < CountPokemonTowardLimit(&gGameData->mParties[mPlayerIndex]) ? 1 : 0;
 }
 

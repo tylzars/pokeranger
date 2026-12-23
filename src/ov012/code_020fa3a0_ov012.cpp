@@ -123,7 +123,7 @@ ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSave
 }
 
 ModeCheckSystem::~ModeCheckSystem() {
-    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         MessageWindow *p = mMessageWindow;
         if (p != NULL) {
             p->MessageWindow::~MessageWindow();
@@ -148,7 +148,7 @@ ModeCheckSystem::~ModeCheckSystem() {
 #pragma thumb on
 
 FactoryBase *ModeCheckSystem::UpdateMode() {
-    func_02098b48(&mWindowMgr);
+    UpdateMessageWindows(&mWindowMgr);
     switch (mState) {
         case CHECK_STATE_READ_DATA0:
             mSaveResult = ReadSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0);
@@ -214,7 +214,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
                 if (mDelayTimer == 0) {
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         delete mMessageWindow;
                     }
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
@@ -317,7 +317,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             if (mDelayTimer != 0) {
                 mDelayTimer = mDelayTimer - 1;
                 if (mDelayTimer == 0) {
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         delete mMessageWindow;
                     }
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
@@ -356,7 +356,7 @@ FactoryBase *ModeCheckSystem::UpdateMode() {
             }
             break;
         case CHECK_STATE_WRITE_FAILED:
-            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 delete mMessageWindow;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x12e0069, 0, 0, 0, 0);

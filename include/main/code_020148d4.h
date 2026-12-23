@@ -312,8 +312,8 @@ typedef struct ItemTable {
     /* 10 */ ItemParam *mParams;
 } ItemTable;
 
-struct Unk020194b0B {
-    /* 0x0 */ u8 mUnk_00;
+struct MissionRecord {
+    /* 0x0 */ u8 mStatus;
     /* 0x1 */ u8 mIsCompleted;
     /* 0x2 */ u8 pad_2[0x2];
     /* 0x4 */ u32 mUnk_04;
@@ -329,20 +329,20 @@ struct PlayerRecord {
     /* 0x004 */ u16 mUnk_004[0xf];
     /* 0x022 */ u8 pad_022[0x2];
     /* 0x024 */ u32 mVariables[0x100];
-    /* 0x424 */ u32 mUnk_424[0x7b];
+    /* 0x424 */ u32 mSecondaryVariables[0x7b];
     /* 0x610 */ u8 mTrialClearFlags[0x25];
-    /* 0x635 */ u8 mUnk_635[0xd6];
+    /* 0x635 */ u8 mZukanStates[0xd6];
     /* 0x70b */ u8 mUnk_70b[0x31];
-    /* 0x73c */ u8 mUnk_73c[0x90];
-    /* 0x7cc */ Unk020194b0B mMissionRecords[0x41];
+    /* 0x73c */ u8 mDictionaryStates[0x90];
+    /* 0x7cc */ MissionRecord mMissionRecords[0x41];
     /* 0x9d4 */ s32 mExperience;
     /* 0x9d8 */ u16 mRank;
     /* 0x9da */ u16 mLevel;
     /* 0x9dc */ u8 mPartnerGauge;
     /* 0x9dd */ u8 mPartnerGaugeFraction;
     /* 0x9de */ u8 mReviveMaxBonus;
-    /* 0x9df */ u8 mUnk_9df;
-    /* 0x9e0 */ u8 mUnk_9e0;
+    /* 0x9df */ u8 mHpMaxBonus;
+    /* 0x9e0 */ u8 mPokemonMaxBonus;
     /* 0x9e1 */ u8 mPartnerGaugeMax;
     /* 0x9e2 */ u16 mReviveCount;
     /* 0x9e4 */ u16 mHp;
@@ -350,10 +350,10 @@ struct PlayerRecord {
     /* 0x9e8 */ u16 mLineLengthLimit;
     /* 0x9ea */ u16 mReviveMax;
     /* 0x9ec */ u16 mHpMax;
-    /* 0x9ee */ u16 mUnk_9ee;
+    /* 0x9ee */ u16 mPokemonMax;
 };
 
-u32 func_020194f4(PlayerRecord *a);
+u32 GetPartnerSpecies(PlayerRecord *record);
 
 #include "main/code_02095958.h"
 
@@ -778,7 +778,7 @@ void NopTrailPointDestructor(void *a);
 Party *DestructParty(Party *party);
 s32 ComputeLineLengthLimit(LevelRow *a);
 
-void func_02018864(PlayerRecord *a, s32 b);
+void CompleteEarlierMissions(PlayerRecord *record, s32 missionId);
 
 s32 func_02018fcc(PlayerRecord *record);
 s32 GetLeadingClearedTrialCount(PlayerRecord *record);

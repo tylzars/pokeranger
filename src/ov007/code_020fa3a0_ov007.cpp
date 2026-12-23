@@ -335,7 +335,7 @@ ModeDistselect::~ModeDistselect() {
         FreeBlock(mCharmakeBackFile);
         mCharmakeBackFile = NULL;
     }
-    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         delete mMessageWindow;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
@@ -347,7 +347,7 @@ static inline s32 IsDistselectPlayerMoving(DistselectPlayer *player) {
 }
 
 FactoryBase *ModeDistselect::UpdateMode() {
-    func_02098b48(&mWindowMgr);
+    UpdateMessageWindows(&mWindowMgr);
     switch (mState) {
         case 0:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
@@ -360,8 +360,8 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     MessageWindow *window;
                     mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
                     window = mMessageWindow;
-                    window->mUnk_f4 = 0;
-                    window->mUnk_f6 = 0;
+                    window->mKeyWaitFgmNumber = 0;
+                    window->mEndFgmNumber = 0;
                     mState = 2;
                 }
             }
@@ -445,7 +445,7 @@ FactoryBase *ModeDistselect::UpdateMode() {
             }
             break;
         case 7:
-            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 delete mMessageWindow;
             }
             if (mBrightness > -0x10000) {

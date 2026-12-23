@@ -9,8 +9,11 @@
 #define STAT_KEEP_MIN 0x100000
 #define STAT_KEEP_MAX 0x200000
 #define STAT_INDEX_MASK 0xfffff
+#define STAT_TYPE_ZUKAN 0x30000000
+#define STAT_TYPE_2 0x20000000
+#define STAT_TYPE_4 0x40000000
 struct PlayStats {
-    /* 0x000 */ u64 mUnk_00;
+    /* 0x000 */ u64 mPlayFrames;
     /* 0x008 */ u32 mValues[1];
     /* 0x00c */ u8 pad_00c[0x70];
     /* 0x07c */ u64 mValues64[2];

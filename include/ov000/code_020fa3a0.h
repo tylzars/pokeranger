@@ -18,7 +18,7 @@ struct FileMenuItem {
 
 class ModeTitleMsgWindow : public MessageWindow {
 public:
-    ModeTitleMsgWindow(Unk0209a3a8 *a, u8 b, u8 c) : MessageWindow(a) {
+    ModeTitleMsgWindow(MessageWindowParams *a, u8 b, u8 c) : MessageWindow(a) {
         mChoice = b;
         mTouchDisabled = c;
     }

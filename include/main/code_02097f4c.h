@@ -30,6 +30,31 @@
 #define TEXT_ID_POKEMON_BUNRUI 0x01f80000
 #define TEXT_ID_MAP_NAME 0x01f90000
 #define TEXT_ID_SCENARIO_NAME 0x01f60000
+#define MSG_CODE_END 0
+#define MSG_CODE_HIGHLIGHT_ON 4
+#define MSG_CODE_HIGHLIGHT_OFF 5
+#define MSG_CODE_PAUSE 6
+#define MSG_CODE_CHAR_FRAMES 7
+#define MSG_CODE_SOUND 11
+#define MSG_CODE_STOP 24
+#define MSG_CODE_COLORS_FF01 0xff01
+#define MSG_CODE_COLORS_FF02 0xff02
+#define MSG_CODE_COLORS_FF03 0xff03
+#define MSG_CODE_COLORS_FF04 0xff04
+#define MSG_CODE_TEXT_COLORS 0xff05
+#define MSG_CODE_HIGHLIGHT_FF06 0xff06
+#define MSG_CODE_HIGHLIGHT_FF07 0xff07
+#define MSG_CODE_SOUND_FF08 0xff08
+#define MSG_CODE_DEFAULT_CHAR_FRAMES 0xff0b
+#define MSG_CODE_ICON 0xff0c
+#define MSG_CODE_STREAM_SOUND 0xff0d
+#define MSG_CODE_STYLE 0xff10
+#define MSG_CODE_BLINK 0xfff0
+#define MSG_CODE_SAVE_PEN 0xfff1
+#define MSG_CODE_RESTORE_PEN 0xfff2
+#define MSG_CODE_BLINK_END 0xfff3
+#define MSG_CODE_DICTIONARY_ENTRY 0xfff4
+#define MSG_CODE_SET_VARIABLE 0xfff5
 struct MessageArgs {
     /* 0x00 */ u8 mNoZeroPad;
     /* 0x01 */ u8 pad_01[0x3];
@@ -87,9 +112,9 @@ struct TextFile {
     /* 0x04 */ u16 mOffsets[1];
 };
 
-struct Unk020982c0C {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ u16 mUnk_04[400];
+struct TextFileBuffer {
+    /* 0x00 */ s32 mTableSize;
+    /* 0x04 */ u16 mOffsets[400];
 };
 
 u32 LoadMessageText(MessageArgs *args, u32 textId, u16 *dest);

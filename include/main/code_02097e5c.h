@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0209a610B;
+struct MessageColors;
 class MessageBitmap;
 
-void SetMessageColors(MessageBitmap *bitmap, Unk0209a610B colors);
+void SetMessageColors(MessageBitmap *bitmap, MessageColors colors);

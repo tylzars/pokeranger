@@ -5,6 +5,7 @@
 
 #pragma thumb on
 
+// Draws one 16 pixel wide glyph at the pen, two bytes per row in each of its two color planes.
 void DrawMessageGlyph(MessageBitmap *bitmap, s32 code) {
     s32 j;
     s32 shift = 8 - (bitmap->mPenX & 7);
@@ -19,37 +20,37 @@ void DrawMessageGlyph(MessageBitmap *bitmap, s32 code) {
         glyph = font->mGlyphs + (code - 32 << 6);
     }
     for (j = 0; j < bitmap->mFont->mGlyphHeight; j++, glyph += 2) {
-        u32 v1 = glyph[1] + (glyph[0] << 8);
-        u32 v2;
+        u32 textBits = glyph[1] + (glyph[0] << 8);
+        u32 secondBits;
         u32 x;
-        u32 *d;
-        v1 = v1 << shift;
-        v2 = glyph[0x21] + (glyph[0x20] << 8);
-        v2 = v2 << shift;
-        x = v1;
-        x = x | v2;
+        u32 *dest;
+        textBits = textBits << shift;
+        secondBits = glyph[0x21] + (glyph[0x20] << 8);
+        secondBits = secondBits << shift;
+        x = textBits;
+        x = x | secondBits;
         if (x != 0) {
             s32 y = bitmap->mPenY + j;
-            d = (u32 *) (bitmap->mPixels + (bitmap->mTileWidth * (y >> 3) << 5) + ((bitmap->mPenX & ~7) << 2) +
-                         ((y & 7) << 2));
+            dest = (u32 *) (bitmap->mPixels + (bitmap->mTileWidth * (y >> 3) << 5) + ((bitmap->mPenX & ~7) << 2) +
+                            ((y & 7) << 2));
             if ((x & 0x00ff0000) != 0) {
-                u32 p = SpreadByteBits(v1 >> 16);
-                u32 q = SpreadByteBits(v2 >> 16);
-                mask = (p | q) * 15;
-                d[0] = d[0] & ~mask | p * bitmap->mTextColor | q * bitmap->mSecondColor;
+                u32 textMask = SpreadByteBits(textBits >> 16);
+                u32 secondMask = SpreadByteBits(secondBits >> 16);
+                mask = (textMask | secondMask) * 15;
+                dest[0] = dest[0] & ~mask | textMask * bitmap->mTextColor | secondMask * bitmap->mSecondColor;
             }
             if ((x & 0x0000ff00) != 0) {
-                u32 p = SpreadByteBits(v1 >> 8);
-                u32 q = SpreadByteBits(v2 >> 8);
-                kept = d[8] & ~((p | q) * 15);
-                d[8] = kept | p * bitmap->mTextColor | q * bitmap->mSecondColor;
+                u32 textMask = SpreadByteBits(textBits >> 8);
+                u32 secondMask = SpreadByteBits(secondBits >> 8);
+                kept = dest[8] & ~((textMask | secondMask) * 15);
+                dest[8] = kept | textMask * bitmap->mTextColor | secondMask * bitmap->mSecondColor;
             }
             x = x & 0xff;
             if (x != 0) {
-                u32 p = SpreadByteBits(v1);
-                u32 q = SpreadByteBits(v2);
-                keep = ~((p | q) * 15);
-                d[16] = d[16] & keep | p * bitmap->mTextColor | q * bitmap->mSecondColor;
+                u32 textMask = SpreadByteBits(textBits);
+                u32 secondMask = SpreadByteBits(secondBits);
+                keep = ~((textMask | secondMask) * 15);
+                dest[16] = dest[16] & keep | textMask * bitmap->mTextColor | secondMask * bitmap->mSecondColor;
             }
         }
     }

@@ -252,22 +252,22 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
         record->mVariables[i] = save->mVariables.mValues[i];
     }
     for (i = 0; i < 0x7b; i++) {
-        record->mUnk_424[i] = save->mSecondaryVariables.mValues[i];
+        record->mSecondaryVariables[i] = save->mSecondaryVariables.mValues[i];
     }
     for (i = 0; i < 0xd6; i++) {
         if (save->mZukanStates.mStates[i] == 1) {
-            record->mUnk_635[i] = ZUKAN_STATE_SEEN;
+            record->mZukanStates[i] = ZUKAN_STATE_SEEN;
         } else if (save->mZukanStates.mStates[i] == 2) {
-            record->mUnk_635[i] = ZUKAN_STATE_CAPTURED;
+            record->mZukanStates[i] = ZUKAN_STATE_CAPTURED;
         } else {
-            record->mUnk_635[i] = ZUKAN_STATE_NONE;
+            record->mZukanStates[i] = ZUKAN_STATE_NONE;
         }
     }
     for (i = 0; i < 0x90; i++) {
-        record->mUnk_73c[i] = save->mDictionaryStates.mStates[i];
+        record->mDictionaryStates[i] = save->mDictionaryStates.mStates[i];
     }
     for (i = 0; i < 0x41; i++) {
-        record->mMissionRecords[i].mUnk_00 = save->mMissionRecords.mRecords[i].mUnk_00;
+        record->mMissionRecords[i].mStatus = save->mMissionRecords.mRecords[i].mUnk_00;
         record->mMissionRecords[i].mIsCompleted = save->mMissionRecords.mRecords[i].mUnk_01;
         record->mMissionRecords[i].mUnk_04 = save->mMissionRecords.mRecords[i].mUnk_04;
     }
@@ -279,8 +279,8 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     record->mPartnerGauge = save->mPartnerGauge;
     record->mPartnerGaugeFraction = save->mPartnerGaugeFraction;
     record->mReviveMaxBonus = save->mReviveMaxBonus;
-    record->mUnk_9df = save->mHpMaxBonus;
-    record->mUnk_9e0 = save->mPokemonMaxBonus;
+    record->mHpMaxBonus = save->mHpMaxBonus;
+    record->mPokemonMaxBonus = save->mPokemonMaxBonus;
     RefreshLevelStats(record);
     SyncStatusVariables(record);
     SetProgressVariable(record);
@@ -289,10 +289,10 @@ void LoadPlayerRecord(PlayerRecord *record, SaveData *save) {
     } else {
         record->mVariables[0xd7] = 0;
     }
-    if (record->mMissionRecords[0x3a].mUnk_00 == 5) {
+    if (record->mMissionRecords[0x3a].mStatus == 5) {
         UnlockDeliveryMission(gGameData, 0x103b);
     }
-    if (record->mMissionRecords[0x3b].mUnk_00 == 5) {
+    if (record->mMissionRecords[0x3b].mStatus == 5) {
         UnlockDeliveryMission(gGameData, 0x103c);
     }
 }
@@ -308,7 +308,7 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
         save->mVariables.mValues[i] = record->mVariables[i];
     }
     for (i = 0; i < 0x7b; i++) {
-        save->mSecondaryVariables.mValues[i] = record->mUnk_424[i];
+        save->mSecondaryVariables.mValues[i] = record->mSecondaryVariables[i];
     }
     for (i = 0; i < 0xd6; i++) {
         if (IsZukanEntrySeenOnly(record, i) != 0) {
@@ -320,10 +320,10 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
         }
     }
     for (i = 0; i < 0x90; i++) {
-        save->mDictionaryStates.mStates[i] = record->mUnk_73c[i];
+        save->mDictionaryStates.mStates[i] = record->mDictionaryStates[i];
     }
     for (i = 0; i < 0x41; i++) {
-        save->mMissionRecords.mRecords[i].mUnk_00 = record->mMissionRecords[i].mUnk_00;
+        save->mMissionRecords.mRecords[i].mUnk_00 = record->mMissionRecords[i].mStatus;
         save->mMissionRecords.mRecords[i].mUnk_01 = record->mMissionRecords[i].mIsCompleted;
         save->mMissionRecords.mRecords[i].mUnk_04 = record->mMissionRecords[i].mUnk_04;
     }
@@ -335,8 +335,8 @@ void SavePlayerRecord(PlayerRecord *record, SaveData *save) {
     save->mPartnerGauge = record->mPartnerGauge;
     save->mPartnerGaugeFraction = record->mPartnerGaugeFraction;
     save->mReviveMaxBonus = record->mReviveMaxBonus;
-    save->mHpMaxBonus = record->mUnk_9df;
-    save->mPokemonMaxBonus = record->mUnk_9e0;
+    save->mHpMaxBonus = record->mHpMaxBonus;
+    save->mPokemonMaxBonus = record->mPokemonMaxBonus;
 }
 
 void SetReviveCount(PlayerRecord *record, s32 value) {
@@ -540,9 +540,9 @@ void RefreshLevelStats(PlayerRecord *record) {
     }
     levelRow = game->mLevelTable + level - 1;
     record->mReviveMax = gReviveMaxBonus + (rankRow[2] + record->mReviveMaxBonus);
-    record->mUnk_9ee = gPokemonMaxBonus + (rankRow[3] + record->mUnk_9e0);
+    record->mPokemonMax = gPokemonMaxBonus + (rankRow[3] + record->mPokemonMaxBonus);
     record->mPartnerGaugeMax = rankRow[4];
-    record->mHpMax = gHpMaxBonus + (levelRow->mHpMax + record->mUnk_9df);
+    record->mHpMax = gHpMaxBonus + (levelRow->mHpMax + record->mHpMaxBonus);
     record->mLineLengthLimit = ComputeLineLengthLimit(levelRow);
     record->mUnk_9e6 = levelRow->mUnk_08;
     SetReviveCount(record, record->mReviveCount);
@@ -560,12 +560,12 @@ void SetProgressVariable(PlayerRecord *record) {
     record->mVariables[0xc9] = GetMissionProgress(record);
 }
 
-u32 func_020194f4(PlayerRecord *a) {
-    u32 v = a->mPlayerKind;
-    if (v == 0) {
+u32 GetPartnerSpecies(PlayerRecord *record) {
+    u32 playerKind = record->mPlayerKind;
+    if (playerKind == 0) {
         return 0xc1;
     }
-    if (v == 1) {
+    if (playerKind == 1) {
         return 0xbf;
     }
     return 0;
@@ -575,7 +575,7 @@ void PlayerRecord::SetItemFlag(u32 item, u32 flag) {
     if (item != 0) {
         item &= 0xffff;
         if (item != 0) {
-            mUnk_424[item] = flag;
+            mSecondaryVariables[item] = flag;
         }
     }
 }
@@ -584,7 +584,7 @@ u32 PlayerRecord::GetItemFlag(u32 item) {
     if (item != 0) {
         item &= 0xffff;
         if (item != 0) {
-            return mUnk_424[item];
+            return mSecondaryVariables[item];
         }
     }
     return 0;
@@ -653,7 +653,7 @@ void PlayerRecord::UpdateZukanAllCapturedFlag() {
     for (i = 1; i < 0xd6; i++) {
         s32 skipped = i == 0x5b ? 1 : i == 0xd5 ? 1 : i == 0x87 ? 1 : 0;
         if (skipped == 0) {
-            if (mUnk_635[i] != ZUKAN_STATE_CAPTURED) {
+            if (mZukanStates[i] != ZUKAN_STATE_CAPTURED) {
                 return;
             }
         }
@@ -662,27 +662,27 @@ void PlayerRecord::UpdateZukanAllCapturedFlag() {
 }
 
 void ClearZukanEntry(PlayerRecord *record, s32 entry) {
-    record->mUnk_635[entry] = ZUKAN_STATE_NONE;
+    record->mZukanStates[entry] = ZUKAN_STATE_NONE;
     SetStatEntry(gPlayStats, 0x31000000, entry, 0);
 }
 
 void SetZukanEntrySeen(PlayerRecord *record, s32 entry) {
-    if (record->mUnk_635[entry] < ZUKAN_STATE_SEEN) {
-        record->mUnk_635[entry] = ZUKAN_STATE_SEEN;
+    if (record->mZukanStates[entry] < ZUKAN_STATE_SEEN) {
+        record->mZukanStates[entry] = ZUKAN_STATE_SEEN;
     }
     SetStatEntry(gPlayStats, 0x31000000, entry, 1);
 }
 
 void SetZukanEntryCaptured(PlayerRecord *record, s32 entry) {
-    if (record->mUnk_635[entry] < ZUKAN_STATE_CAPTURED) {
-        record->mUnk_635[entry] = ZUKAN_STATE_CAPTURED;
+    if (record->mZukanStates[entry] < ZUKAN_STATE_CAPTURED) {
+        record->mZukanStates[entry] = ZUKAN_STATE_CAPTURED;
     }
     SetStatEntry(gPlayStats, 0x31000000, entry, 1);
     record->UpdateZukanAllCapturedFlag();
 }
 
 s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
-    if (record->mUnk_635[pokemonNumber] != ZUKAN_STATE_SEEN) {
+    if (record->mZukanStates[pokemonNumber] != ZUKAN_STATE_SEEN) {
         return FALSE;
     }
     if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
@@ -692,7 +692,7 @@ s32 IsZukanEntrySeenOnly(PlayerRecord *record, u32 pokemonNumber) {
 }
 
 s32 IsZukanEntryCaptured(PlayerRecord *record, u32 pokemonNumber) {
-    if (record->mUnk_635[pokemonNumber] != ZUKAN_STATE_CAPTURED) {
+    if (record->mZukanStates[pokemonNumber] != ZUKAN_STATE_CAPTURED) {
         return FALSE;
     }
     if (GetStatEntry(gPlayStats, 0x31000000, pokemonNumber) == 1) {
@@ -744,23 +744,23 @@ u32 IsZukanComplete(PlayerRecord *record) {
 
 void AddDictionaryEntry(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
-        if (record->mUnk_73c[entry] < 1) {
-            record->mUnk_73c[entry] = 1;
+        if (record->mDictionaryStates[entry] < 1) {
+            record->mDictionaryStates[entry] = 1;
         }
     }
 }
 
 void SetDictionaryEntryRead(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
-        if (record->mUnk_73c[entry] < 2) {
-            record->mUnk_73c[entry] = 2;
+        if (record->mDictionaryStates[entry] < 2) {
+            record->mDictionaryStates[entry] = 2;
         }
     }
 }
 
 s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
-        if (record->mUnk_73c[entry] == 1) {
+        if (record->mDictionaryStates[entry] == 1) {
             return TRUE;
         }
         return FALSE;
@@ -770,7 +770,7 @@ s32 IsDictionaryEntryUnread(PlayerRecord *record, s32 entry) {
 
 s32 IsDictionaryEntryRead(PlayerRecord *record, s32 entry) {
     if (entry >= 0 && entry < 80) {
-        if (record->mUnk_73c[entry] == 2) {
+        if (record->mDictionaryStates[entry] == 2) {
             return TRUE;
         }
         return FALSE;
@@ -799,8 +799,8 @@ s32 func_02018fcc(PlayerRecord *record) {
     }
     for (i = 0; i < 0x41; i++) {
         s32 missionId = i + 0x1000;
-        if ((missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mUnk_00 == 2 ? 1 : 0) : 0) != 0 ||
-            (missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mUnk_00 == 4 ? 1 : 0) : 0) != 0) {
+        if ((missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mStatus == 2 ? 1 : 0) : 0) != 0 ||
+            (missionId > 0x1000 ? (record->mMissionRecords[missionId - 0x1000].mStatus == 4 ? 1 : 0) : 0) != 0) {
             s32 isEligible;
             if (missionId == 0) {
                 isEligible = 0;
@@ -825,166 +825,166 @@ s32 func_02018fcc(PlayerRecord *record) {
     return 0x1000;
 }
 
-void func_02018864(PlayerRecord *a, s32 b) {
-    switch (b) {
+void CompleteEarlierMissions(PlayerRecord *record, s32 missionId) {
+    switch (missionId) {
         default:
-            a->mMissionRecords[14].mUnk_00 = 5;
-            a->mMissionRecords[14].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[14].mStatus = 5;
+            record->mMissionRecords[14].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0xd:
         case 0x100e:
-            a->mMissionRecords[30].mUnk_00 = 5;
-            a->mMissionRecords[30].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[30].mStatus = 5;
+            record->mMissionRecords[30].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x101e:
-            a->mMissionRecords[13].mUnk_00 = 5;
-            a->mMissionRecords[13].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[13].mStatus = 5;
+            record->mMissionRecords[13].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0xc:
         case 0x100d:
-            a->mMissionRecords[29].mUnk_00 = 5;
-            a->mMissionRecords[29].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[29].mStatus = 5;
+            record->mMissionRecords[29].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x101d:
-            a->mMissionRecords[12].mUnk_00 = 5;
-            a->mMissionRecords[12].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[12].mStatus = 5;
+            record->mMissionRecords[12].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0xb:
         case 0x100c:
-            a->mMissionRecords[28].mUnk_00 = 5;
-            a->mMissionRecords[28].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[28].mStatus = 5;
+            record->mMissionRecords[28].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x101c:
-            a->mMissionRecords[11].mUnk_00 = 5;
-            a->mMissionRecords[11].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[11].mStatus = 5;
+            record->mMissionRecords[11].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0xa:
         case 0x100b:
-            a->mMissionRecords[27].mUnk_00 = 5;
-            a->mMissionRecords[27].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[27].mStatus = 5;
+            record->mMissionRecords[27].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x101b:
-            a->mMissionRecords[10].mUnk_00 = 5;
-            a->mMissionRecords[10].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[10].mStatus = 5;
+            record->mMissionRecords[10].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x9:
         case 0x100a:
         case 0x101a:
-            a->mMissionRecords[9].mUnk_00 = 5;
-            a->mMissionRecords[9].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[9].mStatus = 5;
+            record->mMissionRecords[9].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1009:
-            a->mMissionRecords[8].mUnk_00 = 5;
-            a->mMissionRecords[8].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[8].mStatus = 5;
+            record->mMissionRecords[8].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1008:
-            a->mMissionRecords[25].mUnk_00 = 5;
-            a->mMissionRecords[25].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[25].mStatus = 5;
+            record->mMissionRecords[25].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1019:
-            a->mMissionRecords[7].mUnk_00 = 5;
-            a->mMissionRecords[7].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[7].mStatus = 5;
+            record->mMissionRecords[7].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x8:
         case 0x1007:
-            a->mMissionRecords[24].mUnk_00 = 5;
-            a->mMissionRecords[24].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[24].mStatus = 5;
+            record->mMissionRecords[24].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1018:
-            a->mMissionRecords[6].mUnk_00 = 5;
-            a->mMissionRecords[6].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[6].mStatus = 5;
+            record->mMissionRecords[6].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x7:
         case 0x1006:
-            a->mMissionRecords[23].mUnk_00 = 5;
-            a->mMissionRecords[23].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[23].mStatus = 5;
+            record->mMissionRecords[23].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1017:
-            a->mMissionRecords[5].mUnk_00 = 5;
-            a->mMissionRecords[5].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[5].mStatus = 5;
+            record->mMissionRecords[5].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x6:
         case 0x1005:
-            a->mMissionRecords[22].mUnk_00 = 5;
-            a->mMissionRecords[22].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[22].mStatus = 5;
+            record->mMissionRecords[22].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1016:
-            a->mMissionRecords[4].mUnk_00 = 5;
-            a->mMissionRecords[4].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[4].mStatus = 5;
+            record->mMissionRecords[4].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x5:
         case 0x1004:
-            a->mMissionRecords[21].mUnk_00 = 5;
-            a->mMissionRecords[21].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[21].mStatus = 5;
+            record->mMissionRecords[21].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1015:
-            a->mMissionRecords[3].mUnk_00 = 5;
-            a->mMissionRecords[3].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[3].mStatus = 5;
+            record->mMissionRecords[3].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x4:
         case 0x1003:
-            a->mMissionRecords[20].mUnk_00 = 5;
-            a->mMissionRecords[20].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[20].mStatus = 5;
+            record->mMissionRecords[20].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1014:
-            a->mMissionRecords[2].mUnk_00 = 5;
-            a->mMissionRecords[2].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[2].mStatus = 5;
+            record->mMissionRecords[2].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x3:
         case 0x1002:
-            a->mMissionRecords[19].mUnk_00 = 5;
-            a->mMissionRecords[19].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[19].mStatus = 5;
+            record->mMissionRecords[19].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1013:
-            a->mMissionRecords[1].mUnk_00 = 5;
-            a->mMissionRecords[1].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[1].mStatus = 5;
+            record->mMissionRecords[1].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1:
         case 0x1001:
-            a->mMissionRecords[16].mUnk_00 = 5;
-            a->mMissionRecords[16].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
-            a->mMissionRecords[17].mUnk_00 = 5;
-            a->mMissionRecords[17].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
-            a->mMissionRecords[18].mUnk_00 = 5;
-            a->mMissionRecords[18].mIsCompleted = 1;
-            SetProgressVariable(a);
-            SetProgressVariable(a);
+            record->mMissionRecords[16].mStatus = 5;
+            record->mMissionRecords[16].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
+            record->mMissionRecords[17].mStatus = 5;
+            record->mMissionRecords[17].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
+            record->mMissionRecords[18].mStatus = 5;
+            record->mMissionRecords[18].mIsCompleted = 1;
+            SetProgressVariable(record);
+            SetProgressVariable(record);
         case 0x1010:
         case 0x1011:
         case 0x1012:
         case 0x1040:
             break;
     }
-    switch (b) {
+    switch (missionId) {
         default:
             gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[0]].mVariables[103] = 1;
             SetStat(gPlayStats, 0x1100001c, 1);
@@ -1083,7 +1083,7 @@ void SetupStartMembers(Party *party, s32 withPartner) {
         party->mMemberCount = 2;
         party->mMembers[PARTY_MEMBER_POKEMON].mKind = 1;
         party->mMembers[1].mData.mRecord.mPokemon.mSpecies =
-            func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
+            GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[party->mPlayerIndex]);
         party->mMembers[1].mData.mRecord.mPokemon.mKind = 1;
         party->mMembers[1].mData.mRecord.mPokemon.mPokemonFlags = 0;
         party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.x = party->mPosition.x;
@@ -1640,7 +1640,7 @@ s32 FindExtraPokemonIndex(Party *party) {
 
 s32 GetPokemonMemberLimit(Party *party) {
     GameData *game = gGameData;
-    s32 limit = (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mUnk_9ee;
+    s32 limit = (game->mPlayerRecords + game->mPlayerRecordIndices[party->mPlayerIndex])->mPokemonMax;
     if (FindPartnerIndex(party) != -1) {
         limit++;
     }
@@ -3600,19 +3600,19 @@ GameData *GameData::Init() {
     p->mLineLengthLimit = 100;
     p->mReviveMax = 1;
     p->mHpMax = 1;
-    p->mUnk_9ee = 2;
+    p->mPokemonMax = 2;
     p->mName = 0;
     for (i = 0; i < 0x100; i++) {
         p->mVariables[i] = 0;
     }
     for (j = 0; j < 0x7b; j++) {
-        p->mUnk_424[j] = 0;
+        p->mSecondaryVariables[j] = 0;
     }
     for (k = 0; k < 0x25; k++) {
         p->mTrialClearFlags[k] = 0;
     }
     for (j = 0; j < 0xd6; j++) {
-        p->mUnk_635[j] = ZUKAN_STATE_NONE;
+        p->mZukanStates[j] = ZUKAN_STATE_NONE;
     }
     for (k = 0; k < 0x31; k++) {
         p->mUnk_70b[k] = 0;

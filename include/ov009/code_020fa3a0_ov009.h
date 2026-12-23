@@ -39,7 +39,7 @@ public:
     /* 40 */ u8 pad_40[0x4];
     /* 44 */ Unk020f4fd0 mFont;
     /* 48 */ MessageTextMgr mMessages;
-    /* 78 */ Unk020f4754 mWindowMgr;
+    /* 78 */ MessageWindowMgr mWindowMgr;
     union {
         /* e4 */ s32 mUnk_e4;
         /* e4 */ State *mUnk_e4B;
@@ -71,7 +71,7 @@ struct SaveMessage {
         }
     }
     ~SaveMessage() {
-        func_02098ab4(data_020f4754, mWindow);
+        RemoveMessageWindow(gMessageWindowMgr, mWindow);
         MessageWindow *window = mWindow;
         if (window != NULL) {
             window->~MessageWindow();
@@ -108,9 +108,9 @@ inline SaveMessage::SaveMessage(s32 textId) {
         SaveMessageWindowPointer window(ShowMessageWithArgs(1, textId, 0, 0, 0, 0));
         func_reset(window.func_release());
     }
-    func_02099b40(mWindow, 1);
+    SetupMessageWindowBg(mWindow, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1300;
-    mWindow->mUnk_4d = mWindow->mUnk_4d & ~8;
+    mWindow->mWindowFlags = mWindow->mWindowFlags & ~MESSAGE_WINDOW_STOPPED;
 }
 
 struct SaveMessagePointer {

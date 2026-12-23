@@ -100,8 +100,8 @@
 #define FILE_CHOICE_SET_UP 3
 #define FILE_CHOICE_COMMU 4
 
-static const Unk0209a610B gFileMenuHighlightColors = {3, 5, 15};
-static const Unk0209a610B gFileMenuTextColors = {1, 5, 15};
+static const MessageColors gFileMenuHighlightColors = {3, 5, 15};
+static const MessageColors gFileMenuTextColors = {1, 5, 15};
 static UnkStruct_020e89dc gTitleFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 static FileMenuItem gFileMenuNewCommu[4] = {
     {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
@@ -133,9 +133,9 @@ static ModeTitle *gModeTitle;
 
 BOOL ModeTitleMsgWindow::ContainsPoint(s32 x, s32 y) {
     if (mTouchDisabled == 0) {
-        u8 row = mUnk_52;
-        u8 col = mUnk_51;
-        if (x > col * 8 && x < (col + mUnk_55) * 8 && y > row * 8 && y < (row + mUnk_56) * 8) {
+        u8 row = mRow;
+        u8 col = mCol;
+        if (x > col * 8 && x < (col + mWidthMax) * 8 && y > row * 8 && y < (row + mHeightMax) * 8) {
             return TRUE;
         }
     }
@@ -221,7 +221,7 @@ FactoryBase *ModeTitle::UpdateMode() {
     s32 nextMenu;
     s32 menu;
     mAnimation.Update();
-    func_02098b48(&mWindowMgr);
+    UpdateMessageWindows(&mWindowMgr);
     {
         Unk020aef18E heapScope(&mUnk_15c);
         nextMenu = mMenu->func_v2();
@@ -314,7 +314,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     vu16 z;
     SaveData *g;
     s32 i;
-    Unk0209a3a8 t;
+    MessageWindowParams t;
     FileMenuItem *p;
     FileMenuItem *row;
     ModeTitleMsgWindow *o;
@@ -374,35 +374,35 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
                 break;
         }
     }
-    t.mUnk_00 = 6;
-    t.mUnk_04 = 1;
-    t.mUnk_08 = 1;
-    t.mUnk_0c = 30;
-    t.mUnk_10 = 3;
-    Unk0209a610B t1 = gFileMenuTextColors;
-    t.mUnk_14 = t1;
-    Unk0209a610B t2 = gFileMenuHighlightColors;
-    t.mUnk_20 = t2;
-    t.mUnk_2c = 0;
-    t.mUnk_30 = gGameData->mMessageWindowStyle;
+    t.mBgNumber = 6;
+    t.mCol = 1;
+    t.mRow = 1;
+    t.mWidth = 30;
+    t.mHeight = 3;
+    MessageColors t1 = gFileMenuTextColors;
+    t.mTextColors = t1;
+    MessageColors t2 = gFileMenuHighlightColors;
+    t.mHighlightColors = t2;
+    t.mFontId = 0;
+    t.mStyle = gGameData->mMessageWindowStyle;
     p = gFileMenuTables[mMenuKind];
     for (i = 0; i < 4; i++) {
         row = &p[i];
         if (row->mHeight != 0) {
-            t.mUnk_08 += row->mMarginTop;
-            t.mUnk_10 = row->mHeight - 2;
+            t.mRow += row->mMarginTop;
+            t.mHeight = row->mHeight - 2;
             o = new ModeTitleMsgWindow(&t, row->mChoice, c1);
             mItemWindows[i] = o;
-            func_02099c90(mItemWindows[i], c3, c3);
+            SetMessageTextOrigin(mItemWindows[i], c3, c3);
             x = mItemWindows[i];
-            x->mUnk_57 = 3;
-            x->mUnk_58 = c4;
-            mItemWindows[i]->mUnk_8e = c4;
+            x->mCharSpacing = 3;
+            x->mLineSpacing = c4;
+            mItemWindows[i]->mCharDelay = c4;
             x = mItemWindows[i];
-            x->mUnk_f4 = c4;
-            x->mUnk_f6 = c4;
+            x->mKeyWaitFgmNumber = c4;
+            x->mEndFgmNumber = c4;
             SetupItemWindow(i, c4);
-            t.mUnk_08 += row->mHeight;
+            t.mRow += row->mHeight;
         } else {
             mItemWindows[i] = c2;
         }
@@ -416,7 +416,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
 
 MenuFileSelect::~MenuFileSelect() {
     s32 i;
-    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         delete mMessageWindow;
     }
     if (mMessageArgText != NULL) {
@@ -431,7 +431,7 @@ MenuFileSelect::~MenuFileSelect() {
         mPaletteBlock = NULL;
     }
     for (i = 0; i < 4; i++) {
-        if (func_02098a3c(data_020f4754, mItemWindows[i]) != 0) {
+        if (IsMessageWindowAdded(gMessageWindowMgr, mItemWindows[i]) != 0) {
             delete mItemWindows[i];
             mItemWindows[i] = NULL;
         }
@@ -540,7 +540,7 @@ s32 MenuFileSelect::func_v2() {
             } else {
                 mMessageWindow = ShowMessageWithArgs(6, 0x012e006e, 0, 0, 0, 0);
             }
-            func_02099b40(mMessageWindow, 4);
+            SetupMessageWindowBg(mMessageWindow, 4);
             mInputDelayTimer = 30;
             mState = FILE_SELECT_STATE_ERROR_WAIT;
             break;
@@ -557,7 +557,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             CloseMessageWindow(6);
-            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+            if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 MessageWindow *p = mMessageWindow;
                 if (p != NULL) {
                     p->MessageWindow::~MessageWindow();
@@ -766,7 +766,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e002f, 0, 0, 0, 0);
-            func_02099b40(mMessageWindow, 4);
+            SetupMessageWindowBg(mMessageWindow, 4);
             mState = FILE_SELECT_STATE_RESUME_ASK_WAIT;
             break;
         case FILE_SELECT_STATE_RESUME_ASK_WAIT:
@@ -784,7 +784,7 @@ s32 MenuFileSelect::func_v2() {
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         MessageWindow *p = mMessageWindow;
                         if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
@@ -797,7 +797,7 @@ s32 MenuFileSelect::func_v2() {
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         MessageWindow *p = mMessageWindow;
                         if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
@@ -833,7 +833,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             mMessageWindow = ShowMessageWithArgs(6, 0x012e0031, 0, 0, 0, 0);
-            func_02099b40(mMessageWindow, 4);
+            SetupMessageWindowBg(mMessageWindow, 4);
             mState = FILE_SELECT_STATE_DISCARD_ASK_WAIT;
             break;
         case FILE_SELECT_STATE_DISCARD_ASK_WAIT:
@@ -851,7 +851,7 @@ s32 MenuFileSelect::func_v2() {
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         MessageWindow *p = mMessageWindow;
                         if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
@@ -864,7 +864,7 @@ s32 MenuFileSelect::func_v2() {
                     func_0208e938(&mPromptButtons, (s8) (u8) t, 6, 6, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
-                    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                    if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         MessageWindow *p = mMessageWindow;
                         if (p != NULL) {
                             p->MessageWindow::~MessageWindow();
@@ -901,7 +901,7 @@ s32 MenuFileSelect::func_v2() {
             } else {
                 mMessageWindow = ShowMessageWithArgs(6, 0x00d4008b, 0, 0, 0, 0);
             }
-            func_02099b40(mMessageWindow, 4);
+            SetupMessageWindowBg(mMessageWindow, 4);
             break;
         case FILE_SELECT_STATE_NEW_GAME_FADE_IN:
             if (IsMainScreenFadeDone(this) != 0 && IsSubScreenFadeDone(this) != 0) {
@@ -1033,25 +1033,25 @@ void MenuFileSelect::SetupItemWindow(s32 item, s32 isPicked) {
         textIndex = &items->mTextIndex + offset;
         textIndexCopy = textIndex;
         if (*textIndex == 1) {
-            window->mUnk_1c.mText1 = mPlayerName;
-            (*slot)->mUnk_1c.mNumber1 = hours;
-            (*slot)->mUnk_1c.mNumber2 = minutes;
-            args = &(*slot)->mUnk_1c;
+            window->mArgs.mText1 = mPlayerName;
+            (*slot)->mArgs.mNumber1 = hours;
+            (*slot)->mArgs.mNumber2 = minutes;
+            args = &(*slot)->mArgs;
             args->mNoZeroPad = 0;
             args->mDigitCount = 2;
             ModeTitleMsgWindow *nameWindow = *slot;
-            nameWindow->mUnk_57 = 1;
-            nameWindow->mUnk_58 = 1;
+            nameWindow->mCharSpacing = 1;
+            nameWindow->mLineSpacing = 1;
         } else {
-            window->mUnk_57 = 1;
-            window->mUnk_58 = 0;
+            window->mCharSpacing = 1;
+            window->mLineSpacing = 0;
         }
-        func_02099c90(mItemWindows[item], 5, 0);
+        SetMessageTextOrigin(mItemWindows[item], 5, 0);
         mItemWindows[item]->Reset();
-        func_02099e20(mItemWindows[item], gFileMenuTextIds[textIndexCopy[0]]);
-        func_02098a58(data_020f4754, mItemWindows[item]->mUnk_4e);
+        StartMessageTextById(mItemWindows[item], gFileMenuTextIds[textIndexCopy[0]]);
+        RequestMessageForceDraw(gMessageWindowMgr, mItemWindows[item]->mBgNumber);
         if (isPicked != 0) {
-            func_0209a054(*slot, 0);
+            SetMessageWindowPalette(*slot, 0);
         }
     }
 }

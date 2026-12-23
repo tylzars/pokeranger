@@ -202,7 +202,7 @@ u32 GetMsgWindowPenY(MsgWindow *win) {
 void ProcessMsgWindowCode(MsgWindow *win) {
     u16 code = win->mText[win->mTextIndex];
     switch (code) {
-        case 0:
+        case MSG_CODE_END:
             win->mTextIndex = -1;
             return;
         case '\n':

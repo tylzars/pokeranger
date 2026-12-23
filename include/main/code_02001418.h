@@ -11,10 +11,10 @@ class UnkStruct_020f18c8;
 
 void Update(UnkStruct_020f18c8 *a);
 
-s32 func_02001434(Game *a);
-s32 func_02001464(Game *a);
-void func_02001494(Game *a);
-s32 func_020014c0(Game *a);
+BOOL IsSleepAllowed(Game *system);
+BOOL IsResetAllowed(Game *system);
+void DrawGameSystem(Game *system);
+s32 UpdateGameSystem(Game *input);
 
-extern HSN::ControllerStd *data_020f1874;
+extern HSN::ControllerStd *gController;
 extern SaveFileMgr *gSaveFileMgr;

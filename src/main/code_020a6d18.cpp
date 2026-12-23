@@ -187,7 +187,7 @@ s32 PickTrialSpawns(Trial *trial, u16 variant, s32 spawnId, TrialSpawnPick *pick
     if (spawnId == 236) {
         for (i = 0; i < count; i++) {
             picks[i].mSpecies =
-                func_020194f4(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
+                GetPartnerSpecies(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[trial->mPlayerIndex]);
             picks[i].mUnk_04 = 0;
             picks[i].mUnk_08 = 0;
         }

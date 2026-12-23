@@ -9,19 +9,19 @@ void SetStatEntry(PlayStats *stats, u32 statId, u32 entry, u32 value) {
     index = statId & STAT_INDEX_MASK;
     type = statId & STAT_TYPE_MASK;
     mode = statId & STAT_KEEP_MASK;
-    if (type == 0x20000000) {
+    if (type == STAT_TYPE_2) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_ac[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mUnk_ac[entry])[index] > value)) {
             (&stats->mUnk_ac[entry])[index] = value;
             UpdateTotalStats(stats, statId, entry);
         }
-    } else if (type == 0x30000000) {
+    } else if (type == STAT_TYPE_ZUKAN) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mZukanStats[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mZukanStats[entry])[index] > value)) {
             (&stats->mZukanStats[entry])[index] = value;
             UpdateTotalStats(stats, statId, entry);
         }
-    } else if (type == 0x40000000) {
+    } else if (type == STAT_TYPE_4) {
         if (mode == 0 || (mode == STAT_KEEP_MAX && (&stats->mUnk_450[entry])[index] < value) ||
             (mode == STAT_KEEP_MIN && (&stats->mUnk_450[entry])[index] > value)) {
             (&stats->mUnk_450[entry])[index] = value;
