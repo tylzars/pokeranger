@@ -209,12 +209,12 @@ void TitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 halfHeight = (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    reg_G3_TEXCOORD = PACK_LOW_HALFWORD_S16(mWidth << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
     reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
-    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_TEXCOORD = PACK_HIGH_HALFWORD_S16(mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
@@ -226,12 +226,12 @@ void TitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
     s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((mHeight << 12) / 192), scale);
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    reg_G3_TEXCOORD = PACK_LOW_HALFWORD_S16(mWidth << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
     reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
-    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_TEXCOORD = PACK_HIGH_HALFWORD_S16(mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
@@ -258,7 +258,7 @@ void DrawTitleBillboardPart(TitleBillboard *sprite, s32 left, s32 top, s32 right
     s32 halfHeight = Abs((((s32) bottom - top) << 12) / 0xc0);
     reg_G3_TEXCOORD = (u16) (left << 20 >> 16) | (u16) (top << 20 >> 16) << 16;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(x - halfWidth, y + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
     reg_G3_TEXCOORD = (u16) (right << 20 >> 16) | (u16) (top << 20 >> 16) << 16;
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(x + halfWidth, y + halfHeight);
     reg_G3_TEXCOORD = (u16) (right << 20 >> 16) | (u16) (bottom << 20 >> 16) << 16;
@@ -274,20 +274,20 @@ void DrawTitleBillboardPartScaled(TitleBillboard *sprite, s32 left, s16 top, s32
     y = -(y - TITLE_CENTER_Y) / 0x60;
     s32 halfWidth = Abs((_ll_mul(((right - left) << 12) / 0x100, scale) + 0x800) >> 12);
     s32 halfHeight = Abs((_ll_mul((((s32) bottom - top) << 12) / 0xc0, scale) + 0x800) >> 12);
-    u32 topCoord = (u16) (s16) (top << 4) << 16;
-    u32 leftCoord = (u16) (s16) (left << 4);
+    u32 topCoord = PACK_HIGH_HALFWORD_S16(top << 4);
+    u32 leftCoord = PACK_LOW_HALFWORD_S16(left << 4);
     reg_G3_TEXCOORD = leftCoord | topCoord;
-    u32 topBits = (u16) (s16) (y + halfHeight) << 16;
-    u32 leftX = (u16) (s16) (x - halfWidth);
+    u32 topBits = PACK_HIGH_HALFWORD_S16(y + halfHeight);
+    u32 leftX = PACK_LOW_HALFWORD_S16(x - halfWidth);
     reg_G3_VTX_16 = leftX | topBits;
-    reg_G3_VTX_16 = (u16) (s16) z;
-    u32 rightCoord = (u16) (s16) (right << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    u32 rightCoord = PACK_LOW_HALFWORD_S16(right << 4);
     reg_G3_TEXCOORD = rightCoord | topCoord;
-    u32 rightX = (u16) (s16) (x + halfWidth);
+    u32 rightX = PACK_LOW_HALFWORD_S16(x + halfWidth);
     reg_G3_VTX_XY = rightX | topBits;
-    u32 bottomCoord = (u16) (s16) (bottom << 4) << 16;
+    u32 bottomCoord = PACK_HIGH_HALFWORD_S16(bottom << 4);
     reg_G3_TEXCOORD = rightCoord | bottomCoord;
-    u32 bottomBits = (u16) (s16) (y - halfHeight) << 16;
+    u32 bottomBits = PACK_HIGH_HALFWORD_S16(y - halfHeight);
     reg_G3_VTX_XY = rightX | bottomBits;
     reg_G3_TEXCOORD = leftCoord | bottomCoord;
     reg_G3_VTX_XY = leftX | bottomBits;
@@ -419,14 +419,14 @@ void Back::Draw(s32 frame) {
         u32 travel = shineFrames % 40 * 0x2328;
         s32 offsetX = travel / 40 - 0x1194;
         reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_16 = (u16) (s16) (offsetX - 0x52c);
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(offsetX - 0x52c);
         reg_G3_VTX_16 = 0xfff6;
         reg_G3_TEXCOORD = 0x200;
-        reg_G3_VTX_XY = (u16) (s16) (offsetX + 0x2d4);
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX + 0x2d4);
         reg_G3_TEXCOORD = 0x800200;
-        reg_G3_VTX_XY = (u16) (s16) (offsetX + 0x52c) | 0x3e800000;
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX + 0x52c) | 0x3e800000;
         reg_G3_TEXCOORD = 0x800000;
-        reg_G3_VTX_XY = (u16) (s16) (offsetX - 0x2d4) | 0x3e800000;
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(offsetX - 0x2d4) | 0x3e800000;
         reg_G3_END_VTXS = 0;
     }
 }
@@ -566,11 +566,11 @@ void Sea::DrawScenery(u32 frame) {
     for (row = 0; row < 12; row++) {
         reg_G3_BEGIN_VTXS = 3;
         column = startColumn;
-        topBits = (u16) (s16) (((96 - row * 16) << 12) / 96) << 16;
-        bottomBits = (u16) (s16) (((96 - (row + 1) * 16) << 12) / 96) << 16;
+        topBits = PACK_HIGH_HALFWORD_S16(((96 - row * 16) << 12) / 96);
+        bottomBits = PACK_HIGH_HALFWORD_S16(((96 - (row + 1) * 16) << 12) / 96);
         do {
             SetWaveTexCoord(frame, column, row);
-            vertex = (u16) (s16) (((column * 16 - 128) << 12) / 128);
+            vertex = PACK_LOW_HALFWORD_S16(((column * 16 - 128) << 12) / 128);
             reg_G3_VTX_16 = vertex | topBits;
             reg_G3_VTX_16 = topZ;
             SetWaveTexCoord(frame, column, row + 1);

@@ -728,7 +728,7 @@ void DrawLineParticles(LineParticle *particles, s32 count, s32 frame) {
                 MultRotationX(y, x);
                 MultRotationY(y, x);
                 reg_G3_BEGIN_VTXS = 0;
-                reg_G3_VTX_16 = (u16) (s16) -size << 16;
+                reg_G3_VTX_16 = PACK_HIGH_HALFWORD_S16(-size);
                 reg_G3_VTX_16 = 0;
                 reg_G3_VTX_XY = PACK_HALFWORDS((s16) -size, size);
                 reg_G3_COLOR = 0x7fff;

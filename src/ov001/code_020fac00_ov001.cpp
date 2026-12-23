@@ -173,12 +173,12 @@ void WarningTitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 halfHeight = (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    reg_G3_TEXCOORD = PACK_LOW_HALFWORD_S16(mWidth << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
     reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
-    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_TEXCOORD = PACK_HIGH_HALFWORD_S16(mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
@@ -189,12 +189,12 @@ void WarningTitleBillboard::DrawScaled(s32 x, s32 y, s32 z, s32 scale) {
     s32 halfHeight = MUL_FIXED12_ROUNDED((s32) ((mHeight << 12) / 192), scale);
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    reg_G3_TEXCOORD = PACK_LOW_HALFWORD_S16(mWidth << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
     reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
-    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_TEXCOORD = PACK_HIGH_HALFWORD_S16(mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
@@ -218,20 +218,20 @@ void DrawWarningTitleBillboardPart(WarningTitleBillboard *billboard, s32 left, s
     y = -(y - 0x60000) / 96;
     s32 halfWidth = Abs((right - left << 12) / 256);
     s32 halfHeight = Abs((((s32) bottom - top) << 12) / 192);
-    u32 topCoord = (u16) (s16) (top << 4) << 16;
-    u32 leftCoord = (u16) (s16) (left << 4);
+    u32 topCoord = PACK_HIGH_HALFWORD_S16(top << 4);
+    u32 leftCoord = PACK_LOW_HALFWORD_S16(left << 4);
     reg_G3_TEXCOORD = leftCoord | topCoord;
-    u32 topBits = (u16) (s16) (y + halfHeight) << 16;
-    u32 leftX = (u16) (s16) (x - halfWidth);
+    u32 topBits = PACK_HIGH_HALFWORD_S16(y + halfHeight);
+    u32 leftX = PACK_LOW_HALFWORD_S16(x - halfWidth);
     reg_G3_VTX_16 = leftX | topBits;
-    reg_G3_VTX_16 = (u16) (s16) z;
-    u32 rightCoord = (u16) (s16) (right << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    u32 rightCoord = PACK_LOW_HALFWORD_S16(right << 4);
     reg_G3_TEXCOORD = rightCoord | topCoord;
-    u32 rightX = (u16) (s16) (x + halfWidth);
+    u32 rightX = PACK_LOW_HALFWORD_S16(x + halfWidth);
     reg_G3_VTX_XY = rightX | topBits;
-    u32 bottomCoord = (u16) (s16) (bottom << 4) << 16;
+    u32 bottomCoord = PACK_HIGH_HALFWORD_S16(bottom << 4);
     reg_G3_TEXCOORD = rightCoord | bottomCoord;
-    u32 bottomBits = (u16) (s16) (y - halfHeight) << 16;
+    u32 bottomBits = PACK_HIGH_HALFWORD_S16(y - halfHeight);
     reg_G3_VTX_XY = rightX | bottomBits;
     reg_G3_TEXCOORD = leftCoord | bottomCoord;
     reg_G3_VTX_XY = leftX | bottomBits;
@@ -243,20 +243,20 @@ void DrawWarningTitleBillboardPartScaled(WarningTitleBillboard *billboard, s32 l
     y = -(y - 0x60000) / 96;
     s32 halfWidth = Abs((_ll_mul((right - left << 12) / 256, scale) + 0x800) >> 12);
     s32 halfHeight = Abs((_ll_mul((((s32) bottom - top) << 12) / 192, scale) + 0x800) >> 12);
-    u32 topCoord = (u16) (s16) (top << 4) << 16;
-    u32 leftCoord = (u16) (s16) (left << 4);
+    u32 topCoord = PACK_HIGH_HALFWORD_S16(top << 4);
+    u32 leftCoord = PACK_LOW_HALFWORD_S16(left << 4);
     reg_G3_TEXCOORD = leftCoord | topCoord;
-    u32 topBits = (u16) (s16) (y + halfHeight) << 16;
-    u32 leftX = (u16) (s16) (x - halfWidth);
+    u32 topBits = PACK_HIGH_HALFWORD_S16(y + halfHeight);
+    u32 leftX = PACK_LOW_HALFWORD_S16(x - halfWidth);
     reg_G3_VTX_16 = leftX | topBits;
-    reg_G3_VTX_16 = (u16) (s16) z;
-    u32 rightCoord = (u16) (s16) (right << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    u32 rightCoord = PACK_LOW_HALFWORD_S16(right << 4);
     reg_G3_TEXCOORD = rightCoord | topCoord;
-    u32 rightX = (u16) (s16) (x + halfWidth);
+    u32 rightX = PACK_LOW_HALFWORD_S16(x + halfWidth);
     reg_G3_VTX_XY = rightX | topBits;
-    u32 bottomCoord = (u16) (s16) (bottom << 4) << 16;
+    u32 bottomCoord = PACK_HIGH_HALFWORD_S16(bottom << 4);
     reg_G3_TEXCOORD = rightCoord | bottomCoord;
-    u32 bottomBits = (u16) (s16) (y - halfHeight) << 16;
+    u32 bottomBits = PACK_HIGH_HALFWORD_S16(y - halfHeight);
     reg_G3_VTX_XY = rightX | bottomBits;
     reg_G3_TEXCOORD = leftCoord | bottomCoord;
     reg_G3_VTX_XY = leftX | bottomBits;
@@ -389,14 +389,14 @@ void Back2::Draw(s32 frame) {
         reg_G3_BEGIN_VTXS = 1;
         shineX = shineTime % 40 * 0x2328 / 40 - 0x1194;
         reg_G3_TEXCOORD = 0;
-        reg_G3_VTX_16 = (u16) (s16) (shineX - 0x52c);
+        reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(shineX - 0x52c);
         reg_G3_VTX_16 = 0xfff6;
         reg_G3_TEXCOORD = 0x200;
-        reg_G3_VTX_XY = (u16) (s16) (shineX + 0x2d4);
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x2d4);
         reg_G3_TEXCOORD = 0x00800200;
-        reg_G3_VTX_XY = (u16) (s16) (shineX + 0x52c) | 0x3e800000;
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x52c) | 0x3e800000;
         reg_G3_TEXCOORD = 0x800000;
-        reg_G3_VTX_XY = (u16) (s16) (shineX - 0x2d4) | 0x3e800000;
+        reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX - 0x2d4) | 0x3e800000;
         reg_G3_END_VTXS = 0;
     }
 }
@@ -501,8 +501,8 @@ void SetWarningWaveTexCoord(s32 frame, s16 column, s16 row) {
     s32 amplitude = row + 5;
     s32 texT = (row << 16) + (amplitude * WarningTitleSin(angle) << 12) / 0x2800;
     s32 clampedT = Min(gWarningWaveTexTMax, texT);
-    u32 texSBits = (u16) (s16) (((column << 16) + (amplitude * WarningTitleCos(angle) << 12) / 0x2800) >> 8);
-    u32 texTBits = (u16) (s16) (clampedT >> 8) << 16;
+    u32 texSBits = PACK_LOW_HALFWORD_S16(((column << 16) + (amplitude * WarningTitleCos(angle) << 12) / 0x2800) >> 8);
+    u32 texTBits = PACK_HIGH_HALFWORD_S16(clampedT >> 8);
     reg_G3_TEXCOORD = texSBits | texTBits;
 }
 
@@ -541,11 +541,11 @@ void Sea2::DrawScenery(u32 frame) {
     for (row = 0; row < 12; row++) {
         reg_G3_BEGIN_VTXS = 3;
         column = startColumn;
-        topBits = (u16) (s16) (((96 - row * 16) << 12) / 96) << 16;
-        bottomBits = (u16) (s16) (((96 - (row + 1) * 16) << 12) / 96) << 16;
+        topBits = PACK_HIGH_HALFWORD_S16(((96 - row * 16) << 12) / 96);
+        bottomBits = PACK_HIGH_HALFWORD_S16(((96 - (row + 1) * 16) << 12) / 96);
         do {
             SetWarningWaveTexCoord(frame, column, row);
-            vertex = (u16) (s16) (((column * 16 - 128) << 12) / 128);
+            vertex = PACK_LOW_HALFWORD_S16(((column * 16 - 128) << 12) / 128);
             reg_G3_VTX_16 = vertex | topBits;
             reg_G3_VTX_16 = topZ;
             SetWarningWaveTexCoord(frame, column, row + 1);

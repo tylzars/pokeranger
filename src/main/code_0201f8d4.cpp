@@ -434,8 +434,8 @@ void ModeFade::DrawIrisFade(s32 screen) {
             texExtent = (u16) ((level * 0x300) << 8 >> 16);
             texCorner = texExtent | (texExtent << 16);
             reg_G3_TEXCOORD = texCorner;
-            rightX = (u16) (s16) (x + 0x2d00);
-            leftX = (u16) (s16) (x - 0x2d00);
+            rightX = PACK_LOW_HALFWORD_S16(x + 0x2d00);
+            leftX = PACK_LOW_HALFWORD_S16(x - 0x2d00);
             reg_G3_VTX_16 = leftX | (rightX << 16);
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = texExtent;
@@ -447,14 +447,14 @@ void ModeFade::DrawIrisFade(s32 screen) {
             middle = centerX | centerY;
             reg_G3_VTX_XY = middle;
             reg_G3_TEXCOORD = texExtent << 16;
-            topY = (u16) (s16) (y + 0x2d00) << 16;
+            topY = PACK_HIGH_HALFWORD_S16(y + 0x2d00);
             topCenter = centerX | topY;
             reg_G3_VTX_XY = topCenter;
             reg_G3_TEXCOORD = texExtent;
             reg_G3_VTX_16 = leftCenter;
             reg_G3_VTX_16 = 0;
             reg_G3_TEXCOORD = texCorner;
-            bottomY = (u16) (s16) (y - 0x2d00) << 16;
+            bottomY = PACK_HIGH_HALFWORD_S16(y - 0x2d00);
             reg_G3_VTX_XY = leftX | bottomY;
             reg_G3_TEXCOORD = texExtent << 16;
             reg_G3_VTX_XY = centerX | bottomY;

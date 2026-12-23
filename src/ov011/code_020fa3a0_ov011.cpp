@@ -156,12 +156,12 @@ void TravelTitleBillboard::Draw(s32 x, s32 y, s32 z) {
     s32 halfHeight = (mHeight << 12) / 192;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = PACK_HALFWORDS_S16(centerX - halfWidth, centerY + halfHeight);
-    reg_G3_VTX_16 = (u16) (s16) z;
-    reg_G3_TEXCOORD = (u16) (s16) (mWidth << 4);
+    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(z);
+    reg_G3_TEXCOORD = PACK_LOW_HALFWORD_S16(mWidth << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY + halfHeight);
     reg_G3_TEXCOORD = PACK_HALFWORDS_S16(mWidth << 4, mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX + halfWidth, centerY - halfHeight);
-    reg_G3_TEXCOORD = (u16) (s16) (mHeight << 4) << 16;
+    reg_G3_TEXCOORD = PACK_HIGH_HALFWORD_S16(mHeight << 4);
     reg_G3_VTX_XY = PACK_HALFWORDS_S16(centerX - halfWidth, centerY - halfHeight);
 }
 
@@ -350,14 +350,14 @@ void ModeTravel::DrawMode() {
                     logoFrames -= 80;
                     shineX = ((logoFrames % 40) * 9000) / 40 - 4500;
                     reg_G3_TEXCOORD = 0;
-                    reg_G3_VTX_16 = (u16) (s16) (shineX - 0x52c);
+                    reg_G3_VTX_16 = PACK_LOW_HALFWORD_S16(shineX - 0x52c);
                     reg_G3_VTX_16 = 0xfff6;
                     reg_G3_TEXCOORD = 0x200;
-                    reg_G3_VTX_XY = (u16) (s16) (shineX + 0x2d4);
+                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x2d4);
                     reg_G3_TEXCOORD = 0x00800200;
-                    reg_G3_VTX_XY = (u16) (s16) (shineX + 0x52c) | 0x3e800000;
+                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX + 0x52c) | 0x3e800000;
                     reg_G3_TEXCOORD = 0x800000;
-                    reg_G3_VTX_XY = (u16) (s16) (shineX - 0x2d4) | 0x3e800000;
+                    reg_G3_VTX_XY = PACK_LOW_HALFWORD_S16(shineX - 0x2d4) | 0x3e800000;
                     reg_G3_END_VTXS = 0;
                 }
             }
