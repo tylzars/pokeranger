@@ -4,6 +4,7 @@
 
 struct Unk02007048B;
 #include "main/code_02003260G.h"
+#include "main/code_020027b8.h"
 #include "fixed_vector_math_4.h"
 #include "main/code_020b2bfc.h"
 #include "main/code_02007558.h"
@@ -33,20 +34,6 @@ class Control;
 struct CachedDataFileRef;
 struct ScriptThread;
 struct MissionState;
-
-class Unk02003260I {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1();
-    virtual void vfunc_2(s32 a);
-    virtual void vfunc_3();
-    virtual void vfunc_4(s32 a);
-    virtual s32 vfunc_5(s32 a);
-    virtual s32 vfunc_6();
-    virtual s32 vfunc_7(s32 a);
-    virtual void vfunc_8(s32 a);
-    /* 0x04 */ u8 mUnk_04[0x1c];
-};
 
 class Unk02003260H {
 public:
@@ -545,8 +532,7 @@ struct Unk02003260A {
     /* 0x505 */ u8 mUnk_505;
     /* 0x506 */ u8 pad_506;
     /* 0x507 */ u8 mUnk_507;
-    /* 0x508 */ Unk02003260I mUnk_508;
-    /* 0x528 */ Unk02003260I mUnk_528;
+    /* 0x508 */ MapFgmHandle mUnk_508[2];
     /* 0x548 */ s32 mUnk_548;
     /* 0x54c */ s32 mUnk_54c;
     /* 0x550 */ Unk02003260O *mUnk_550;

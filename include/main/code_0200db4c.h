@@ -22,7 +22,6 @@ struct TerrainStepEffects {
     /* 0x02 */ u16 mSecondEffectId;
 };
 
-s32 IsNotPlayingNumber(Unk02003260A *handle, s32 number);
 void SpawnSurfaceEffect(Unk0206a318C *handle, UnkStruct_02007bc4 *character, s32 height, s32 isRiding);
 void NopSpawnLandingEffects(Map *map, Vec3 *position);
 void SpawnStepEffects(Map *map, Vec3 *position, s32 heading);

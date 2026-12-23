@@ -70,7 +70,7 @@ void UnkStruct_02007bc4::UpdateSounds() {
     s32 angle;
     s32 i;
     for (i = 0; i < 2; i++) {
-        (&mUnk_508)[i].vfunc_8(volume);
+        mUnk_508[i].func_v8(volume);
     }
     if (volume == 0) {
         return;
@@ -134,15 +134,15 @@ void UnkStruct_02007bc4::UpdateSounds() {
                 soundId = GetStepFgm(ground);
             }
             if (soundId != 0) {
-                mUnk_508.vfunc_2(soundId);
+                mUnk_508[0].func_v2(soundId);
             }
         }
     }
-    Unk02003260I *n = &mUnk_528;
+    MapFgmHandle *n = &mUnk_508[1];
     if (mUnk_5f0 == 63) {
-        if (n->vfunc_7(97) != 0) {
-            n->vfunc_4(0);
-            n->vfunc_2(97);
+        if (n->IsNotPlayingNumber(97) != 0) {
+            n->func_v4(0);
+            n->func_v2(97);
             mUnk_54c = 97;
         }
     } else if ((u32) (mUnk_5f0 - 3) <= 3) {
@@ -156,33 +156,33 @@ void UnkStruct_02007bc4::UpdateSounds() {
                 move.y = 0;
                 NormalizeVec(&move);
                 if (VEC_DotProduct(&facing, &move) < 0) {
-                    if (n->vfunc_7(99) != 0) {
-                        n->vfunc_4(0);
-                        n->vfunc_2(99);
+                    if (n->IsNotPlayingNumber(99) != 0) {
+                        n->func_v4(0);
+                        n->func_v2(99);
                         mUnk_54c = 99;
                     }
-                } else if (n->vfunc_6() != 0) {
-                    n->vfunc_4(0);
+                } else if (n->func_v6() != 0) {
+                    n->func_v4(0);
                     mUnk_54c = 0;
                 }
             }
         }
-    } else if (n->vfunc_6() != 0) {
-        n->vfunc_4(0);
+    } else if (n->func_v6() != 0) {
+        n->func_v4(0);
         mUnk_54c = 0;
     }
     if (mUnk_750 == 4) {
-        Unk02003260I *loopSound = &mUnk_528;
+        MapFgmHandle *loopSound = &mUnk_508[1];
         if (mUnk_54c == 0) {
             mUnk_54c = 71;
-            loopSound->vfunc_2(mUnk_54c);
+            loopSound->func_v2(mUnk_54c);
             mUnk_548 = 0;
-        } else if (loopSound->vfunc_5(mUnk_54c) == 0) {
-            loopSound->vfunc_2(mUnk_54c);
+        } else if (loopSound->func_v5(mUnk_54c) == 0) {
+            loopSound->func_v2(mUnk_54c);
             mUnk_548 = 0;
         }
         if (mUnk_548++ == 300) {
-            mUnk_508.vfunc_2(72);
+            mUnk_508[0].func_v2(72);
             mUnk_548 = 0;
         }
     }

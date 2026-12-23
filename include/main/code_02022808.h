@@ -53,12 +53,6 @@ struct Unk02022808F {
     virtual void vfunc_04();
 };
 
-struct Unk02022808G {
-    virtual void vfunc_00();
-    virtual void vfunc_04();
-    virtual void vfunc_08(s32 a);
-};
-
 struct Unk02022808P : Unk0206a318C {
     Unk02022808P() {
         mUnk_00 = 0;

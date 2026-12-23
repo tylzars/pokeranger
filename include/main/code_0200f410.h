@@ -180,9 +180,9 @@ struct RideData {
     /* 0x0a */ u16 mUnk_0a;
 };
 
-void StartLandingFgm(Unk02003260I *handles);
-void StartFallFgm(Unk02003260I *handles);
-void StartJumpFgm(Unk02003260I *handles);
+void StartLandingFgm(MapFgmHandle *handles);
+void StartFallFgm(MapFgmHandle *handles);
+void StartJumpFgm(MapFgmHandle *handles);
 
 #include "main/code_02004f14.h"
 #include "main/code_02005008.h"

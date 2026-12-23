@@ -8,7 +8,7 @@
 #include "main/code_0203041c.h"
 #include "main/code_0202cb30.h"
 #include "main/code_0202c42c.h"
-#include "main/code_02058918.h"
+#include "main/code_02058828.h"
 #include "main/code_02090d04.h"
 #include "main/code_020935ec.h"
 #include "main/code_0209442c.h"

@@ -40,7 +40,7 @@
 #include "main/code_0200405c.h"
 #include "main/code_0202cb30.h"
 #include "main/code_0202c42c.h"
-#include "main/code_02058918.h"
+#include "main/code_02058828.h"
 #include "main/code_02059db8.h"
 #include "main/code_0206549c.h"
 #include "main/code_02040018.h"

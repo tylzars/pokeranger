@@ -397,7 +397,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
                 EnterLadderState();
-                mUnk_508.vfunc_2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
+                mUnk_508[0].func_v2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
             }
             break;
         case 30:
@@ -412,7 +412,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             ClearVelocity();
             if (mUnk_60a > *(u16 *) ((u8 *) mUnk_62c + mUnk_704 * 12 + 0x66)) {
                 mUnk_710 = 0;
-                StartJumpFgm(&mUnk_508);
+                StartJumpFgm(mUnk_508);
                 EnterState39();
             }
             break;
@@ -473,7 +473,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_65c = 0;
             ClearVelocity();
             if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
-                StartLandingFgm(&mUnk_508);
+                StartLandingFgm(mUnk_508);
                 Map *map = mUnk_2f8;
                 NopSpawnLandingEffects(map, vfunc_130());
             }
@@ -1087,7 +1087,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_65c = 0;
             ClearVelocity();
             if (mUnk_60a == 1 && (mUnk_418 & 0xe000) == 0) {
-                StartLandingFgm(&mUnk_508);
+                StartLandingFgm(mUnk_508);
                 Map *map = mUnk_2f8;
                 NopSpawnLandingEffects(map, vfunc_130());
             }

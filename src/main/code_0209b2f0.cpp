@@ -10,7 +10,7 @@
 #include "main/code_0202c42c.h"
 #include "main/code_0204307c.h"
 #include "main/code_020147d4.h"
-#include "main/code_02058918.h"
+#include "main/code_02058828.h"
 #include "main/code_0206fd84.h"
 #include "main/code_0201c21c.h"
 #include "main/code_020b20e8.h"
@@ -46,7 +46,6 @@
 #include "main/code_0201a654.h"
 #include "main/code_02003e88.h"
 #include "main/code_020b44a0.h"
-#include "main/code_020588cc.h"
 #include "main/code_0201f150.h"
 
 struct Unk020eef24 {

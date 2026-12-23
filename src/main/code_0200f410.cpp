@@ -48,7 +48,7 @@
 #include "main/code_02001afc.h"
 #include "main/code_020b1218.h"
 #include "main/code_02004768.h"
-#include "main/code_02058918.h"
+#include "main/code_02058828.h"
 #include "main/code_02096248.h"
 #include "main/code_020567c4.h"
 
@@ -687,7 +687,7 @@ Player::~Player() {
         RemoveCharacterFromList(a);
     }
     for (i = 0; i < 2; i++) {
-        (&a->mUnk_508)[i].vfunc_4(0);
+        a->mUnk_508[i].func_v4(0);
     }
     if (a->mUnk_760 != NULL) {
         ReleaseDataFileRef(a->mUnk_760);
@@ -1541,7 +1541,7 @@ BOOL UnkStruct_02007bc4::TryUseLadder() {
                 func_020117f4();
                 EnterLadderState();
                 s32 r = GetProbeTerrainAt(&mUnk_2fc, vfunc_130());
-                mUnk_508.vfunc_2(GetLadderStepFgm(r));
+                mUnk_508[0].func_v2(GetLadderStepFgm(r));
             }
             return TRUE;
         }
@@ -1805,17 +1805,17 @@ s32 UnkStruct_02007bc4::GetPartyIndex() {
 
 void UnkStruct_02007bc4::NopPlayerUpdate() {}
 
-void StartJumpFgm(Unk02003260I *handles) {
-    handles->vfunc_2(47);
+void StartJumpFgm(MapFgmHandle *handles) {
+    handles->func_v2(47);
 }
 
-void StartFallFgm(Unk02003260I *handles) {
-    (handles + 1)->vfunc_2(46);
+void StartFallFgm(MapFgmHandle *handles) {
+    (handles + 1)->func_v2(46);
 }
 
-void StartLandingFgm(Unk02003260I *handles) {
-    handles->vfunc_2(11);
-    (handles + 1)->vfunc_4(0);
+void StartLandingFgm(MapFgmHandle *handles) {
+    handles->func_v2(11);
+    (handles + 1)->func_v4(0);
 }
 
 void UnkStruct_02007bc4::ReleaseRide() {
@@ -2104,7 +2104,7 @@ void UnkStruct_02007bc4::EnterState45() {
     SetMotion(6);
     ResetStateFields();
     mUnk_601 = 0;
-    StartFallFgm(&mUnk_508);
+    StartFallFgm(mUnk_508);
 }
 
 void UnkStruct_02007bc4::EnterLandingState(u32 frames) {

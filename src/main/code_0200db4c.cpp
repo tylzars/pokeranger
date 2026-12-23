@@ -187,6 +187,6 @@ void UnkStruct_02007bc4::UpdateStatusTimers() {
     }
 }
 
-s32 IsNotPlayingNumber(Unk02003260A *handle, s32 number) {
-    return handle->vfunc_14(number) == 0;
+s32 HSN::FgmHandle::IsNotPlayingNumber(s32 number) {
+    return func_v5(number) == 0;
 }

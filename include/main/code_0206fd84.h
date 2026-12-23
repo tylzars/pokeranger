@@ -93,13 +93,6 @@ struct Unk020737c8D {
     /* 23 */ u8 pad_23[0x1];
 };
 
-class Unk020737c8C {
-public:
-    virtual void vfunc_0();
-    virtual void vfunc_1(s32 a);
-    virtual void vfunc_2(s32 a);
-};
-
 class MenuDictionary;
 
 class Unk020f4724C {

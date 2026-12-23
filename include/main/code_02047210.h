@@ -80,7 +80,7 @@ public:
 
 #include "main/code_02003260.h"
 #include "main/code_02065784.h"
-#include "main/code_02058848.h"
+#include "main/code_020027b8.h"
 #include "main/code_0206549c.h"
 #include "main/code_020075cc.h"
 #include "main/code_0206f064.h"
@@ -280,8 +280,11 @@ public:
     /* 0364 */ MapArrows *mUnk_0364;
 };
 
-class Unk020519ccU : public Unk02058848A {
+class Unk020519ccU {
 public:
+    /* 00 */ MapFgmHandle *mUnk_00;
+    /* 04 */ s32 mUnk_04;
+
     Unk020519ccU(MapFgmHandle *a, s32 b) {
         mUnk_00 = a;
         mUnk_04 = b;

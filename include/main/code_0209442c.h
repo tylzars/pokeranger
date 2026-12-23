@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/code_02092d04.h"
-#include "main/code_02058918.h"
+#include "main/code_02058828.h"
 #include "main/code_020935ec.h"
 
 extern char *data_020eba74[];

@@ -240,7 +240,7 @@ void UnkStruct_02007bc4::func_02008194() {
     if (v == 30) {
         func_020117f4();
         EnterLadderState();
-        mUnk_508.vfunc_2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
+        mUnk_508[0].func_v2(GetLadderStepFgm(GetProbeTerrainAt(&mUnk_2fc, vfunc_130())));
     } else if (v == 31) {
         func_020117f4();
         EnterLadderDownState();

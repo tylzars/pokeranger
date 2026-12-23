@@ -21,21 +21,21 @@ void func_020205ac(CaptureLine *a, s32 b, s32 c) {
     s32 f;
     switch (a->mUnk_e1f8) {
         case 16:
-            if (a->mUnk_0178[0].func_v7(0x62) != 0) {
+            if (a->mUnk_0178[0].IsNotPlayingNumber(0x62) != 0) {
                 a->mUnk_0178[0].func_v4(10);
                 a->mUnk_0178[0].func_v2(0x62);
             }
             break;
 
         case 1:
-            if (a->mUnk_0178[0].func_v7(0x6d) != 0) {
+            if (a->mUnk_0178[0].IsNotPlayingNumber(0x6d) != 0) {
                 a->mUnk_0178[0].func_v4(10);
                 a->mUnk_0178[0].func_v2(0x6d);
             }
             break;
 
         default:
-            if (a->mUnk_0178[0].func_v7(1) != 0) {
+            if (a->mUnk_0178[0].IsNotPlayingNumber(1) != 0) {
                 a->mUnk_0178[0].func_v4(10);
                 a->mUnk_0178[0].func_v2(1);
             }
