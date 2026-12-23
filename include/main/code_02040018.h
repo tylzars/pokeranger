@@ -23,7 +23,7 @@
 
 class MapSpecial;
 
-struct Unk0205e7f4;
+struct MapArrows;
 struct Unk02003260A;
 class MapBg;
 struct Unk02096248F;
@@ -133,9 +133,9 @@ public:
     /* 358 */ u8 mUnk_358[0x8];
     /* 360 */ Unk02096248F **mUnk_360;
     /* 364 */ s32 mUnk_364;
-    /* 368 */ Unk0205e7f4 *mUnk_368;
+    /* 368 */ MapArrows *mUnk_368;
     /* 36c */ u8 pad_36c[0x8];
-    /* 374 */ Unk0205f738 mUnk_374;
+    /* 374 */ MapWeatherSetView mUnk_374;
     /* 4b4 */ u8 mUnk_4b4[0x2c];
     /* 4e0 */ s16 mUnk_4e0;
     /* 4e2 */ u8 pad_4e2[0x29a];

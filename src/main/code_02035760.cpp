@@ -227,9 +227,9 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             func_02035678();
             break;
         case 50: {
-            Unk0205f738 *p = (Unk0205f738 *) ((u8 *) mUnk_2f8 + 0x374);
-            if (p->mUnk_45 != 0) {
-                func_0205f738(p, 0, 30);
+            MapWeatherSetView *p = (MapWeatherSetView *) ((u8 *) mUnk_2f8 + 0x374);
+            if (p->mPulseKiriOn != 0) {
+                SetMapWeatherPulseKiri(p, 0, 30);
             }
             func_02043fbc();
             mUnk_635 = 1;

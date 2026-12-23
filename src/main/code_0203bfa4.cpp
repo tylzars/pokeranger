@@ -556,7 +556,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 break;
             case 0xcf:
                 func_0202cd68(a, 0xce);
-                if (a->mUnk_2f8->mUnk_374.mUnk_45 != 0) {
+                if (a->mUnk_2f8->mUnk_374.mPulseKiriOn != 0) {
                     a->SetState(0x30);
                     return 1;
                 }
@@ -599,14 +599,14 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
     if (a->mKind == 2) {
         switch (a->vfunc_4()) {
             case 0xce: {
-                Unk0205f738 *q = &a->mUnk_2f8->mUnk_374;
-                if (q->mUnk_45 != 0) {
-                    func_0205f738(q, 0, 60);
+                MapWeatherSetView *q = &a->mUnk_2f8->mUnk_374;
+                if (q->mPulseKiriOn != 0) {
+                    SetMapWeatherPulseKiri(q, 0, 60);
                 }
                 return 0;
             }
             case 0xcf:
-                if (a->mUnk_2f8->mUnk_374.mUnk_45 == 0) {
+                if (a->mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
                     func_0202cd68(a, 0xce);
                 }
                 return 0;

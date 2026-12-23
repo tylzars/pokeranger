@@ -11,15 +11,15 @@
 #define MAP_WEATHER_FADE_OUT 3
 
 struct ScrollPathSet;
-class Unk020519ccC;
+class MapWeatherSet;
 class Map;
 
-struct Unk0205f2c4J {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct ScreenPoint {
+    /* 00 */ s32 mX;
+    /* 04 */ s32 mY;
 };
 
-struct Unk0205f2c4B {
+struct MapWeatherKomorebi {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKomorebiDat;
     /* 10 */ u8 mLoaded;
@@ -31,7 +31,7 @@ struct Unk0205f2c4B {
     /* 24 */ Unk020b2bfc mRandom;
 };
 
-struct Unk0205f2c4C {
+struct MapWeatherKiri3 {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ u8 mLoaded;
@@ -46,7 +46,7 @@ struct Unk0205f2c4C {
     /* 28 */ s32 mTexOffsetY;
 };
 
-struct Unk0205f2c4D {
+struct MapWeatherKiri {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ Unk020b63a0 mKiriZentaiDat;
@@ -62,7 +62,7 @@ struct Unk0205f2c4D {
     /* 36 */ u8 pad_36[0x2];
 };
 
-struct Unk0205f2c4E : public Unk0205f2c4D {};
+struct MapWeatherKiriWhite : public MapWeatherKiri {};
 
 struct WindStreak {
     /* 00 */ s16 mX;
@@ -71,14 +71,14 @@ struct WindStreak {
     /* 08 */ s32 mTravelPerFrame;
 };
 
-struct Unk0205f2c4F {
+struct MapWeatherKaze {
     /* 00 */ Map *mMap;
     /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];
     /* 08 */ s32 mState;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 0c */ s32 mAngle;
+    /* 10 */ s32 mSin;
+    /* 14 */ s32 mCos;
     /* 18 */ s32 mBackScroll;
     /* 1c */ u16 mFadeFrames;
     /* 1e */ u16 mFadeFrameCount;
@@ -90,7 +90,7 @@ struct Unk0205f2c4F {
     /* b0 */ Unk020b63a0 mKazeBgDat;
 };
 
-struct Unk0205f2c4G {
+struct MapWeatherSandstorm {
     /* 00 */ Map *mMap;
     /* 04 */ u8 mLoaded;
     /* 05 */ u8 pad_05[0x3];
@@ -108,12 +108,12 @@ struct Unk0205f2c4G {
     /* 30 */ Unk020b63a0 mSandstormDat;
 };
 
-struct Unk0205f778B;
-struct Unk0205f778C;
-struct Unk0205f778D;
+struct MapWeatherWCircle;
+struct MapWeatherNoise;
+struct MapWeatherKiriZentai;
 
 ScrollPathSet *GetScrollPathSet();
-void func_0205f2cc(Unk020519ccC *set);
-void func_0205f37c(Unk020519ccC *set);
-void func_0205f42c(Unk020519ccC *set);
-void func_0205f4e0(Unk020519ccC *set, Unk0205f2c4J *point);
+void DrawMapWeather(MapWeatherSet *set);
+void AnimateMapWeather(MapWeatherSet *set);
+void UpdateMapWeather(MapWeatherSet *set);
+void StartMapWeatherWCircleAt(MapWeatherSet *set, ScreenPoint *point);

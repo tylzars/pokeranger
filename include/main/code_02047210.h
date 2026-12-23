@@ -103,7 +103,7 @@ struct CaptureLine;
 struct Unk02014c24;
 struct Unk02056854B;
 struct MapSpawnMgr;
-struct Unk0205e7f4;
+struct MapArrows;
 
 struct Unk020519ccV {
     /* 00 */ s32 mUnk_00;
@@ -283,7 +283,7 @@ public:
     /* 0358 */ s32 mUnk_0358;
     /* 035c */ s32 mUnk_035c;
     /* 0360 */ s32 mUnk_0360;
-    /* 0364 */ Unk0205e7f4 *mUnk_0364;
+    /* 0364 */ MapArrows *mUnk_0364;
 };
 
 class Unk020519ccU : public Unk02058848A {
@@ -295,54 +295,54 @@ public:
     ~Unk020519ccU();
 };
 
-struct Unk020519ccO {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ s32 mUnk_08;
+struct WipeFileBuffer {
+    /* 00 */ const char *mName;
+    /* 04 */ void *mData;
+    /* 08 */ s32 mTimer;
 };
 
 struct Unk020519ccW {
     /* 00 */ u8 pad_00[0x60];
 };
 
-class Unk0205f808A {
+class MapWeatherLayers {
 public:
-    inline Unk0205f808A(Map *a);
-    inline ~Unk0205f808A();
+    inline MapWeatherLayers(Map *a);
+    inline ~MapWeatherLayers();
 
-    /* 0000 */ s32 mUnk_0000;
-    /* 0004 */ Unk020519ccO mUnk_0004[5];
-    /* 0040 */ u8 mUnk_0040;
-    /* 0041 */ u8 mUnk_0041;
-    /* 0042 */ u8 mUnk_0042;
-    /* 0043 */ u8 mUnk_0043;
-    /* 0044 */ u8 mUnk_0044;
-    /* 0045 */ u8 mUnk_0045;
-    /* 0046 */ u8 mUnk_0046;
+    /* 0000 */ s32 mFileCount;
+    /* 0004 */ WipeFileBuffer mFiles[5];
+    /* 0040 */ u8 mUpdateDisabled;
+    /* 0041 */ u8 mLayersHidden;
+    /* 0042 */ u8 mKiri3On;
+    /* 0043 */ u8 mKiriWhiteOn;
+    /* 0044 */ u8 mKiriBlackOn;
+    /* 0045 */ u8 mPulseKiriOn;
+    /* 0046 */ u8 mKazeOn;
     /* 0047 */ u8 mUnk_0047;
     /* 0048 */ u8 pad_0048[0x4];
-    /* 004c */ Map *mUnk_004c;
-    /* 0050 */ Unk0205f2c4B mUnk_0050;
-    /* 007c */ Unk0205f2c4C mUnk_007c;
-    /* 00a8 */ Unk0205f2c4E mUnk_00a8;
-    /* 00e0 */ Unk0205f2c4D mUnk_00e0;
-    /* 0118 */ Unk02061324B mUnk_0118;
-    /* 014c */ Unk0205f2c4F mUnk_014c;
-    /* 0208 */ Unk0205f2c4G mUnk_0208;
+    /* 004c */ Map *mMap;
+    /* 0050 */ MapWeatherKomorebi mKomorebi;
+    /* 007c */ MapWeatherKiri3 mKiri3;
+    /* 00a8 */ MapWeatherKiriWhite mKiriWhite;
+    /* 00e0 */ MapWeatherKiri mKiriBlack;
+    /* 0118 */ MapWeatherPulseKiri mPulseKiri;
+    /* 014c */ MapWeatherKaze mKaze;
+    /* 0208 */ MapWeatherSandstorm mSandstorm;
 };
 
-class Unk020519ccC : public Unk0205f808A {
+class MapWeatherSet : public MapWeatherLayers {
 public:
-    Unk020519ccC(Map *a);
-    ~Unk020519ccC();
+    MapWeatherSet(Map *a);
+    ~MapWeatherSet();
 
-    /* 0244 */ MapWeatherSmokeWhite mUnk_0244;
-    /* 02a4 */ MapWeatherSmokeWhite mUnk_02a4;
-    /* 0304 */ MapWeatherSmokeWhite mUnk_0304;
-    /* 0364 */ MapWeatherSmokeWhite mUnk_0364;
-    /* 03c4 */ Unk0205f778B mUnk_03c4;
-    /* 03e4 */ Unk0205f778C mUnk_03e4;
-    /* 0408 */ Unk0205f778D mUnk_0408;
+    /* 0244 */ MapWeatherSmokeWhite mWhiteSmoke;
+    /* 02a4 */ MapWeatherSmokeWhite mDarkGraySmoke;
+    /* 0304 */ MapWeatherSmokeWhite mMagentaSmoke;
+    /* 0364 */ MapWeatherSmokeWhite mGraySmoke;
+    /* 03c4 */ MapWeatherWCircle mWCircle;
+    /* 03e4 */ MapWeatherNoise mNoise;
+    /* 0408 */ MapWeatherKiriZentai mKiriZentai;
 };
 
 class Unk020519ccD {
@@ -516,7 +516,7 @@ public:
     Unk020519ccH *func_ov002_021061c4();
 
     /* 036c */ Unk020519ccU mUnk_036c;
-    /* 0374 */ Unk020519ccC mUnk_0374;
+    /* 0374 */ MapWeatherSet mUnk_0374;
     /* 0798 */ Unk020519ccD mUnk_0798;
     /* 1920 */ Unk020519ccK mUnk_1920;
     /* 1924 */ Unk020519ccK mUnk_1924;

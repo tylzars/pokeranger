@@ -8648,12 +8648,12 @@ void MapSnatch::func_ov002_020fe204() {
 
 enum Unk020fdeb4A { Unk020fdeb4A_0 };
 
-static inline Unk0205f2c4J func_ov002_020fdeb4_inline(Vec3 *q, MapSnatch *o) {
-    Unk0205f2c4J w;
+static inline ScreenPoint func_ov002_020fdeb4_inline(Vec3 *q, MapSnatch *o) {
+    ScreenPoint w;
     Unk020fdeb4A y = (Unk020fdeb4A) (((q->z - o->mUnk_1a10.z - o->mUnk_19ec.z) >> 9) -
                                      ((q->y - o->mUnk_1a10.y - o->mUnk_19ec.y) >> 9));
-    w.mUnk_00 = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
-    w.mUnk_04 = y + 96;
+    w.mX = ((q->x - o->mUnk_1a10.x - o->mUnk_19ec.x) >> 9) + 128;
+    w.mY = y + 96;
     return w;
 }
 
@@ -8687,14 +8687,14 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
     } else if (r4 == 29) {
         return 0;
     } else if (r4 == 23) {
-        Unk020519ccC *p = &mUnk_1cC->mUnk_0374;
+        MapWeatherSet *p = &mUnk_1cC->mUnk_0374;
         if (mUnk_08 == 0) {
             Vec3 *q = GetCharacterHandlePosition(&mUnk_5f8B);
             MapSnatch *o = mUnk_1cC;
-            Unk0205f2c4J v = func_ov002_020fdeb4_inline(q, o);
-            func_0205f4e0(p, &v);
+            ScreenPoint v = func_ov002_020fdeb4_inline(q, o);
+            StartMapWeatherWCircleAt(p, &v);
             mUnk_08++;
-        } else if (mUnk_08 == 1 && func_0205ff18(&p->mUnk_03c4)) {
+        } else if (mUnk_08 == 1 && IsMapWeatherWCircleWhite(&p->mWCircle)) {
             func_020a5d28(data_020f4fb8, 0x202e);
             func_0204fb34(mUnk_1cC, 0, 0, 0xffff);
             s32 r1 = mUnk_1cC->mUnk_04;
@@ -8709,7 +8709,7 @@ s32 Unk020fb90c::func_ov002_020fdeb4() {
             }
             mUnk_08 = 2;
         } else if (mUnk_08 == 2) {
-            if (p->mUnk_03c4.mUnk_1c == 0) {
+            if (p->mWCircle.mRunning == 0) {
                 return 0;
             }
         }

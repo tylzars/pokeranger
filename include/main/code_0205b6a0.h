@@ -226,7 +226,7 @@ public:
     virtual ~MapSpecialSouth() {}
 };
 
-struct Unk0205ed84;
+struct ScrollPath;
 class UnkStruct_020346f0;
 
 struct Unk02095a88;
@@ -344,7 +344,7 @@ public:
     /* 8c */ s32 mUnk_8c;
     /* 90 */ s32 mUnk_90;
     /* 94 */ s32 mUnk_94;
-    /* 98 */ Unk0205ed84 *mUnk_98;
+    /* 98 */ ScrollPath *mUnk_98;
 };
 
 class MapSpecialSubmarine : public MapSpecialScroll {

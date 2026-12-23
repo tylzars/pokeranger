@@ -25,7 +25,7 @@ void RebaseScrollPathNode(ScrollPathNode *node, s32 oldX, s32 oldY, s32 newX, s3
     if (node == 0) {
         return;
     }
-    RebaseScrollPathPoints(node->mUnk_00, oldX, oldY, newX, newY);
+    RebaseScrollPathPoints(node->mPoints, oldX, oldY, newX, newY);
     if (node->mSibling != 0) {
         RebaseScrollPathNode(node->mSibling, oldX, oldY, newX, newY);
     }
@@ -42,7 +42,7 @@ void RebaseScrollPaths(ScrollPathSet *paths, Map *map) {
     if (paths->mMap == map) {
         return;
     }
-    roots = paths->mUnk_00;
+    roots = paths->mRoots;
     Vec3 origin = map->mUnk_19ec;
     originY = origin.y;
     for (i = 0; roots[i] != 0; i++) {
@@ -57,15 +57,15 @@ void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathP
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        control[i].mUnk_00 = (points->mUnk_00 + first)[i].mUnk_04;
-        control[i].mUnk_04 = (points->mUnk_00 + first)[i].mUnk_08;
+        control[i].mUnk_00 = (points->mPoints + first)[i].mUnk_04;
+        control[i].mUnk_04 = (points->mPoints + first)[i].mUnk_08;
         control[i].mUnk_08 = 0;
     }
 }
 
 void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 fraction, Vec3 *position) {
     ScrollPathPoint control[4];
-    ScrollPathPoint *current = points->mUnk_00 + index;
+    ScrollPathPoint *current = points->mPoints + index;
 
     if (current[1].mUnk_00 == 0) {
         CopyScrollPathPoints(points, index - 3, control);
@@ -82,65 +82,65 @@ void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 frac
     }
 }
 
-Unk0205ed84 *func_0205efb0(Unk0205ed84 *path, Map *map) {
-    path->mUnk_08 = 0;
+ScrollPath *InitScrollPath(ScrollPath *path, Map *map) {
+    path->mPoints = 0;
     path->mMap = map;
-    path->mUnk_10 = 0;
+    path->mRootIndex = 0;
     path->mUnk_14 = 0;
     path->mDistance = 0;
     path->mSegmentDistance = 0;
     path->mSegmentLength = 0;
     path->mUnk_24 = 0;
     path->mPointIndex = 0;
-    path->mUnk_2c = 0;
+    path->mFlags = 0;
     path->mFocusX = 0;
     path->mFocusZ = 0;
-    path->mUnk_00 = GetScrollPathSet();
-    if (path->mUnk_00 != 0) {
-        RebaseScrollPaths(path->mUnk_00, path->mMap);
-        path->mUnk_10 = 0;
-        path->mUnk_04 = path->mUnk_00->mUnk_00[path->mUnk_10];
-        path->mUnk_08 = path->mUnk_04->mUnk_00;
-        path->mUnk_2c = 0;
-        path->mUnk_38.x = path->mUnk_08->mUnk_04;
-        path->mUnk_38.y = path->mUnk_08->mUnk_08;
-        path->mUnk_38.z = 0;
+    path->mPathSet = GetScrollPathSet();
+    if (path->mPathSet != 0) {
+        RebaseScrollPaths(path->mPathSet, path->mMap);
+        path->mRootIndex = 0;
+        path->mNode = path->mPathSet->mRoots[path->mRootIndex];
+        path->mPoints = path->mNode->mPoints;
+        path->mFlags = 0;
+        path->mPosition.x = path->mPoints->mUnk_04;
+        path->mPosition.y = path->mPoints->mUnk_08;
+        path->mPosition.z = 0;
     }
     return path;
 }
 
-void func_0205ef9c(Unk0205ed84 *path, Vec3 *focus) {
+void SetScrollPathFocus(ScrollPath *path, Vec3 *focus) {
     path->mFocusX = focus->x;
     path->mFocusZ = focus->z;
 }
 
-void func_0205ee84(Unk0205ed84 *path, s32 distance) {
+void AdvanceScrollPath(ScrollPath *path, s32 distance) {
     ScrollPathNode *next;
     s32 growth = distance - path->mDistance;
     s32 position;
 
-    path->mSegmentLength = DivideFixed(0x40000, path->mUnk_08->mUnk_00);
+    path->mSegmentLength = DivideFixed(0x40000, path->mPoints->mUnk_00);
     position = path->mSegmentDistance + growth;
     if (position > path->mSegmentLength) {
-        if ((path->mUnk_2c & 2) != 0) {
-            if ((path->mUnk_08 + path->mPointIndex)[1].mUnk_00 == 0) {
+        if ((path->mFlags & 2) != 0) {
+            if ((path->mPoints + path->mPointIndex)[1].mUnk_00 == 0) {
                 path->mSegmentDistance = path->mSegmentLength;
-                path->mUnk_2c |= 1;
+                path->mFlags |= 1;
             } else {
                 AdvanceScrollPathPoint(path, growth);
             }
-        } else if ((path->mUnk_08 + path->mPointIndex)[4].mUnk_00 != 0) {
+        } else if ((path->mPoints + path->mPointIndex)[4].mUnk_00 != 0) {
             AdvanceScrollPathPoint(path, growth);
         } else {
             next = FindNextScrollPathNode(path);
             if (next != 0) {
-                path->mUnk_04 = next;
+                path->mNode = next;
                 path->mPointIndex = 0;
                 path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
-                path->mUnk_08 = path->mUnk_04->mUnk_00;
+                path->mPoints = path->mNode->mPoints;
             } else {
                 AdvanceScrollPathPoint(path, growth);
-                path->mUnk_2c |= 2;
+                path->mFlags |= 2;
             }
         }
     } else {
@@ -149,42 +149,42 @@ void func_0205ee84(Unk0205ed84 *path, s32 distance) {
     path->mDistance = distance;
 }
 
-Vec3 *func_0205ee28(Unk0205ed84 *path) {
+Vec3 *ComputeScrollPathPosition(ScrollPath *path) {
     ScrollPathPointsHolder points;
     s32 fraction = DivideFixed(path->mSegmentDistance, path->mSegmentLength);
-    Vec3 previous = path->mUnk_38;
+    Vec3 previous = path->mPosition;
 
-    points.mUnk_00 = path->mUnk_08;
-    EvaluateScrollPathCurve(&points, path->mPointIndex, fraction, &path->mUnk_38);
-    VEC_Distance(&previous, &path->mUnk_38);
-    return &path->mUnk_38;
+    points.mPoints = path->mPoints;
+    EvaluateScrollPathCurve(&points, path->mPointIndex, fraction, &path->mPosition);
+    VEC_Distance(&previous, &path->mPosition);
+    return &path->mPosition;
 }
 
-ScrollPathNode *FindNextScrollPathNode(Unk0205ed84 *path) {
+ScrollPathNode *FindNextScrollPathNode(ScrollPath *path) {
     s32 distZ;
-    ScrollPathNode *node = path->mUnk_04->mNext;
+    ScrollPathNode *node = path->mNode->mNext;
     s32 distance;
     s32 distX;
     s32 best;
     s32 focusZ;
     if (node != 0) {
         focusZ = path->mFocusZ;
-        distance = node->mUnk_00[4].mUnk_08 - focusZ;
+        distance = node->mPoints[4].mUnk_08 - focusZ;
         if (distance < 0) {
             distance = -distance;
         }
-        distX = node->mUnk_00[4].mUnk_04 - path->mFocusX;
+        distX = node->mPoints[4].mUnk_04 - path->mFocusX;
         if (distX < 0) {
-            distX = -(node->mUnk_00[4].mUnk_04 - path->mFocusX);
+            distX = -(node->mPoints[4].mUnk_04 - path->mFocusX);
         }
         best = distX + distance;
         while (node->mSibling != 0) {
             ScrollPathNode *sibling = node->mSibling;
-            distZ = sibling->mUnk_00[4].mUnk_08 - focusZ;
+            distZ = sibling->mPoints[4].mUnk_08 - focusZ;
             if (distZ < 0) {
                 distZ = -distZ;
             }
-            distance = sibling->mUnk_00[4].mUnk_04 - path->mFocusX;
+            distance = sibling->mPoints[4].mUnk_04 - path->mFocusX;
             if (distance < 0) {
                 distance = -distance;
             }
@@ -198,7 +198,7 @@ ScrollPathNode *FindNextScrollPathNode(Unk0205ed84 *path) {
     return node;
 }
 
-void AdvanceScrollPathPoint(Unk0205ed84 *path, s32 growth) {
+void AdvanceScrollPathPoint(ScrollPath *path, s32 growth) {
     path->mPointIndex++;
     path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
 }

@@ -29,7 +29,7 @@ struct MapRecordView {
     /* 1a68 */ Unk0205f51cC *mRecord;
 };
 
-struct Unk0205f51c {
+struct MapWeatherSmokeView {
     /* 000 */ u8 pad_000[0x4c];
     /* 04c */ MapRecordView *mMap;
     /* 050 */ u8 pad_050[0x1f4];
@@ -75,7 +75,7 @@ struct Unk0205f51c {
     /* 3bc */ s32 mGraySmokeZ;
 };
 
-void func_0205f51c(Unk0205f51c *view, Vec3 *position);
-void func_0205f588(Unk0205f51c *view, Vec3 *position);
-void func_0205f5f4(Unk0205f51c *view, Vec3 *position);
-void func_0205f68c(Unk0205f51c *view, Vec3 *position);
+void StartGraySmoke(MapWeatherSmokeView *view, Vec3 *position);
+void StartMagentaSmoke(MapWeatherSmokeView *view, Vec3 *position);
+void StartDarkGraySmoke(MapWeatherSmokeView *view, Vec3 *position);
+void StartWhiteSmoke(MapWeatherSmokeView *view, Vec3 *position);

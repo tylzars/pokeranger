@@ -1,6 +1,6 @@
 #include "main/code_0205f51c.h"
 
-void func_0205f68c(Unk0205f51c *view, Vec3 *position) {
+void StartWhiteSmoke(MapWeatherSmokeView *view, Vec3 *position) {
     if (position != 0) {
         view->mWhiteSmokeHasPosition = 1;
         view->mWhiteSmokeX = position->x;
@@ -25,7 +25,7 @@ static inline BOOL func_0205f5f4_inline(Unk0205f51cC *record) {
     return 0;
 }
 
-void func_0205f5f4(Unk0205f51c *view, Vec3 *position) {
+void StartDarkGraySmoke(MapWeatherSmokeView *view, Vec3 *position) {
     if (position != 0) {
         view->mDarkGraySmokeHasPosition = 1;
         view->mDarkGraySmokeX = position->x;
@@ -44,7 +44,7 @@ void func_0205f5f4(Unk0205f51c *view, Vec3 *position) {
     view->mDarkGraySmoke.StartFadeIn(120);
 }
 
-void func_0205f588(Unk0205f51c *view, Vec3 *position) {
+void StartMagentaSmoke(MapWeatherSmokeView *view, Vec3 *position) {
     if (position != 0) {
         view->mMagentaSmokeHasPosition = 1;
         view->mMagentaSmokeX = position->x;
@@ -59,7 +59,7 @@ void func_0205f588(Unk0205f51c *view, Vec3 *position) {
     view->mMagentaSmoke.StartFadeIn(120);
 }
 
-void func_0205f51c(Unk0205f51c *view, Vec3 *position) {
+void StartGraySmoke(MapWeatherSmokeView *view, Vec3 *position) {
     if (position != 0) {
         view->mGraySmokeHasPosition = 1;
         view->mGraySmokeX = position->x;

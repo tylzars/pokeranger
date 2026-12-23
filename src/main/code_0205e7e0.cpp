@@ -8,11 +8,11 @@ const Unk0205d34cA data_020ddca8[19] = {{0x4000, 0}, {0x4004, 0}, {0x4006, 0}, {
 
 #pragma thumb on
 
-void func_0205e7f0(Unk0205e7f4 *a, u8 b) {
+void func_0205e7f0(MapArrows *a, u8 b) {
     a->mHidden = b;
 }
 
-u8 func_0205e7ec(Unk0205e7f4 *a) {
+u8 func_0205e7ec(MapArrows *a) {
     return a->mHidden;
 }
 

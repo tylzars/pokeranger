@@ -370,9 +370,9 @@ Map::Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e)
     mUnk_1a10.z = 0xc000;
     VEC_Add(&mUnk_19ec, &mUnk_1a10, &mUnk_1a04);
     if (mUnk_1a68->mUnk_0d == 0) {
-        Unk0205e7f4 *t = (Unk0205e7f4 *) ::operator new(0x20);
+        MapArrows *t = (MapArrows *) ::operator new(0x20);
         if (t != 0) {
-            t = func_0205ed54(t, this);
+            t = InitMapArrows(t, this);
         }
         mUnk_0364 = t;
     } else {
@@ -559,10 +559,10 @@ Map::~Map() {
             ::operator delete(p);
         }
     }
-    Unk0205e7f4 *q = mUnk_0364;
+    MapArrows *q = mUnk_0364;
     if (q != 0) {
         if (q != 0) {
-            func_0205ed34(q);
+            ReleaseMapArrows(q);
             ::operator delete(q);
         }
     }
@@ -728,7 +728,7 @@ s32 Map::vfunc_2() {
         mUnk_1ae0->func_v4();
     }
     if (mUnk_0364 != 0) {
-        func_0205eab0(mUnk_0364);
+        UpdateMapArrowFacing(mUnk_0364);
     }
     func_02051100();
     return 0;
@@ -752,7 +752,7 @@ void Map::vfunc_5() {
 
 s32 Map::vfunc_3() {
     s32 r = vfunc_2();
-    func_0205f42c(&mUnk_0374);
+    UpdateMapWeather(&mUnk_0374);
     if (mUnk_1a31 != 0) {
         return r;
     }
@@ -781,9 +781,9 @@ void Map::vfunc_6() {
     func_02090dc8(&mUnk_19a0);
     func_020afacc(&mUnk_19a4);
     func_0206c018(&mUnk_19b0);
-    func_0205f37c(&mUnk_0374);
+    AnimateMapWeather(&mUnk_0374);
     if (mUnk_0364 != 0) {
-        func_0205e9fc(mUnk_0364);
+        AnimateMapArrows(mUnk_0364);
     }
 }
 
@@ -908,16 +908,16 @@ void Map::vfunc_7(UnkStruct_02053f40 *a) {
             a->func_02053b44();
         }
         func_02050970();
-        if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mUnk_03c4.mUnk_1c != 0) {
+        if ((mUnk_1a30 == 0 && mUnk_1a2f == 0) || mUnk_0374.mWCircle.mRunning != 0) {
             if (mUnk_1ae0 != 0) {
                 mUnk_1ae0->func_v5();
             }
-            func_0205f2cc(&mUnk_0374);
+            DrawMapWeather(&mUnk_0374);
         }
         if (mUnk_1a30 == 0 && mUnk_1a2f == 0) {
             if (a->func_02053b5c(this) != 0) {
                 if (mUnk_0364 != 0) {
-                    func_0205e7f4(mUnk_0364);
+                    DrawMapArrows(mUnk_0364);
                 }
                 a->func_02053b44();
             }
@@ -1334,7 +1334,7 @@ void func_0204fb34(Map *a, s32 b, s32 c, s32 d) {
         a->mUnk_1a2d = a->mUnk_1a2c;
     }
     if (b == 0) {
-        func_0205fbe8(&a->mUnk_0374.mUnk_0408);
+        StartMapWeatherKiriZentaiZoom(&a->mUnk_0374.mKiriZentai);
     }
 }
 
@@ -3347,7 +3347,7 @@ s32 MapSnatch::vfunc_2() {
         data_020f44bc->mUnk_6f18->func_02053adc(&v, 0);
     }
     if (mUnk_1aec == 2 || mUnk_1aec == 8 || mUnk_1aec == 19 || mUnk_1aec == 21 || mUnk_1aec == 22 || mUnk_1aec == 29) {
-        func_0205f42c(&mUnk_0374);
+        UpdateMapWeather(&mUnk_0374);
     }
     func_0204cf80(this);
     func_0204ce38(this);
@@ -3488,7 +3488,7 @@ void MapSnatch::vfunc_6() {
         AnimatePokemonList((PokemonList *) &mUnk_1924);
         func_0206c018(&mUnk_19b0);
     }
-    func_0205f37c(&mUnk_0374);
+    AnimateMapWeather(&mUnk_0374);
     if (mUnk_1b48 != 0) {
         func_02028d8c(mUnk_1b48);
     }
@@ -3563,7 +3563,7 @@ void MapSnatch::vfunc_7(UnkStruct_02053f40 *a) {
         }
         if (mUnk_1aec != 1 && mUnk_1aec != 4 && mUnk_1aec != 5 && mUnk_1aec != 6 && mUnk_1aec != 7 && mUnk_1aec != 23 &&
             mUnk_1aec != 24 && mUnk_1aec != 25 && mUnk_1aec != 26 && mUnk_1aec != 27 && mUnk_1aec != 28) {
-            func_0205f2cc(&mUnk_0374);
+            DrawMapWeather(&mUnk_0374);
         }
         if (func_0204a7fc(this) != 0) {
             if (mUnk_1afd != 0) {

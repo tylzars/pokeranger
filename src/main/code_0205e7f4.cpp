@@ -39,7 +39,7 @@ static const u8 gMapArrowPalette[8] = {
 };
 
 // Arrows drawn at the edges of map zones; each shows while the current actor stands in its zone facing its way.
-Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *arrows, Map *map) {
+MapArrows *InitMapArrows(MapArrows *arrows, Map *map) {
     arrows->mMap = map;
     arrows->mHidden = 0;
     arrows->mScrollFrames = 0;
@@ -51,7 +51,7 @@ Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *arrows, Map *map) {
     return arrows;
 }
 
-Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *arrows) {
+MapArrows *ReleaseMapArrows(MapArrows *arrows) {
     func_020b6468(&arrows->mTexture);
     if (arrows->mArrows != 0) {
         func_020b20b0(arrows->mArrows);
@@ -60,7 +60,7 @@ Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *arrows) {
     return arrows;
 }
 
-void BuildMapArrows(Unk0205e7f4 *arrows) {
+void BuildMapArrows(MapArrows *arrows) {
     s32 i;
     s32 count = arrows->mArrowCount;
     MapArrowSource *source;
@@ -122,7 +122,7 @@ void BuildMapArrows(Unk0205e7f4 *arrows) {
     }
 }
 
-void func_0205eab0(Unk0205e7f4 *arrows) {
+void UpdateMapArrowFacing(MapArrows *arrows) {
     UnkStruct_02007bc4 *actor = func_02017b34(&data_020f18ac->mUnk_60dc[data_020f18ac->mUnk_56e4]);
     Vec3 actorPos = *actor->vfunc_130();
     s32 i = 0;
@@ -189,7 +189,7 @@ void func_0205eab0(Unk0205e7f4 *arrows) {
     }
 }
 
-void func_0205e9fc(Unk0205e7f4 *arrows) {
+void AnimateMapArrows(MapArrows *arrows) {
     s32 i;
 
     arrows->mAnyShown = 0;
@@ -224,7 +224,7 @@ void func_0205e9fc(Unk0205e7f4 *arrows) {
     }
 }
 
-void func_0205e7f4(Unk0205e7f4 *arrows) {
+void DrawMapArrows(MapArrows *arrows) {
     s32 i = 0;
     s32 k = 0;
     s32 zeroPlusX = 0;

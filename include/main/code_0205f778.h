@@ -6,13 +6,13 @@
 #include "main/code_020b62ac.h"
 
 class UnkStruct_020b2690;
-struct Unk0205f738;
+struct MapWeatherSetView;
 // Fade length used when a caller passes -1.
 #define MAP_WEATHER_DEFAULT_FADE_FRAMES 0x78
-struct Unk0205f2c4F;
-struct Unk0205f2c4G;
-struct Unk0205f778B;
-struct Unk02061324B;
+struct MapWeatherKaze;
+struct MapWeatherSandstorm;
+struct MapWeatherWCircle;
+struct MapWeatherPulseKiri;
 class Map;
 
 class MapWeatherSmoke {
@@ -66,27 +66,27 @@ public:
     /* 5c */ u8 pad_5c[0x4];
 };
 
-void DrawMapWeatherWCircle(Unk0205f778B *circle);
-void SetupWCircleDraw(Unk0205f778B *circle, s32 color);
-void NopMapWeatherWCircle(Unk0205f778B *circle);
-void UpdateMapWeatherWCircle(Unk0205f778B *circle);
-Unk0205f778B *ReleaseMapWeatherWCircle(Unk0205f778B *circle);
-Unk0205f778B *InitMapWeatherWCircle(Unk0205f778B *circle, Map *map);
-void DrawMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
-void AnimateMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
-void UpdateMapWeatherSandstorm(Unk0205f2c4G *layer);
-Unk0205f2c4G *ReleaseMapWeatherSandstorm(Unk0205f2c4G *sandstorm);
-Unk0205f2c4G *InitMapWeatherSandstorm(Unk0205f2c4G *sandstorm, Map *map);
-void DrawMapWeatherKaze(Unk0205f2c4F *kaze);
-void AnimateMapWeatherKaze(Unk0205f2c4F *kaze);
-void UpdateMapWeatherKaze(Unk0205f2c4F *kaze);
-void StopMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames);
-void StartMapWeatherKaze(Unk0205f2c4F *kaze, s32 frames);
-Unk0205f2c4F *ReleaseMapWeatherKaze(Unk0205f2c4F *kaze);
-Unk0205f2c4F *InitMapWeatherKaze(Unk0205f2c4F *kaze, Map *map);
-void DrawMapWeatherPulseKiri(Unk02061324B *kiri);
-void AnimateMapWeatherPulseKiri(Unk02061324B *kiri);
-void UpdateMapWeatherPulseKiri(Unk02061324B *kiri);
+void DrawMapWeatherWCircle(MapWeatherWCircle *circle);
+void SetupWCircleDraw(MapWeatherWCircle *circle, s32 color);
+void NopMapWeatherWCircle(MapWeatherWCircle *circle);
+void UpdateMapWeatherWCircle(MapWeatherWCircle *circle);
+MapWeatherWCircle *ReleaseMapWeatherWCircle(MapWeatherWCircle *circle);
+MapWeatherWCircle *InitMapWeatherWCircle(MapWeatherWCircle *circle, Map *map);
+void DrawMapWeatherSandstorm(MapWeatherSandstorm *sandstorm);
+void AnimateMapWeatherSandstorm(MapWeatherSandstorm *sandstorm);
+void UpdateMapWeatherSandstorm(MapWeatherSandstorm *layer);
+MapWeatherSandstorm *ReleaseMapWeatherSandstorm(MapWeatherSandstorm *sandstorm);
+MapWeatherSandstorm *InitMapWeatherSandstorm(MapWeatherSandstorm *sandstorm, Map *map);
+void DrawMapWeatherKaze(MapWeatherKaze *kaze);
+void AnimateMapWeatherKaze(MapWeatherKaze *kaze);
+void UpdateMapWeatherKaze(MapWeatherKaze *kaze);
+void StopMapWeatherKaze(MapWeatherKaze *kaze, s32 frames);
+void StartMapWeatherKaze(MapWeatherKaze *kaze, s32 frames);
+MapWeatherKaze *ReleaseMapWeatherKaze(MapWeatherKaze *kaze);
+MapWeatherKaze *InitMapWeatherKaze(MapWeatherKaze *kaze, Map *map);
+void DrawMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
+void AnimateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
+void UpdateMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
 
 struct PulseKiriView {
     /* 00 */ u8 pad_00[0x11];
@@ -100,7 +100,7 @@ struct PulseKiriView {
     /* 24 */ s32 mFadeTargetLevel;
 };
 
-struct Unk02061324B {
+struct MapWeatherPulseKiri {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiri3Dat;
     /* 10 */ u8 mLoaded;
@@ -121,11 +121,11 @@ struct Unk02061324B {
 void FadeOutMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
 void FadeInMapWeatherPulseKiri(PulseKiriView *view, s32 frames);
 
-Unk02061324B *ReleaseMapWeatherPulseKiri(Unk02061324B *kiri);
-Unk02061324B *InitMapWeatherPulseKiri(Unk02061324B *kiri, Map *map);
-void DrawMapWeatherKiri3(Unk0205f2c4C *kiri);
+MapWeatherPulseKiri *ReleaseMapWeatherPulseKiri(MapWeatherPulseKiri *kiri);
+MapWeatherPulseKiri *InitMapWeatherPulseKiri(MapWeatherPulseKiri *kiri, Map *map);
+void DrawMapWeatherKiri3(MapWeatherKiri3 *kiri);
 
-class Unk020519ccC;
+class MapWeatherSet;
 
 struct HeapByteSwap {
     /* 00 */ u8 mSecondByte;
@@ -146,45 +146,46 @@ struct KomorebiBeam {
 };
 
 void DrawKiriQuad(Map *map, Unk020b63a0 *texture, u32 color, s32 level, s32 maxAlpha, s32 offsetX, s32 offsetY);
-void AnimateMapWeatherKiri3(Unk0205f2c4C *kiri);
-void UpdateMapWeatherKiri3(Unk0205f2c4C *kiri);
-void FadeOutMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames);
-void FadeInMapWeatherKiri3(Unk0205f2c4C *kiri, s32 frames);
-Unk0205f2c4C *ReleaseMapWeatherKiri3(Unk0205f2c4C *kiri);
-Unk0205f2c4C *InitMapWeatherKiri3(Unk0205f2c4C *kiri, Map *map);
-Unk0205f2c4D *InitMapWeatherKiriBlack(Unk0205f2c4D *kiri, Map *map);
-void DrawMapWeatherKiri(Unk0205f2c4D *kiri);
-void NopMapWeatherKiri(Unk0205f2c4D *kiri);
-void ScrollMapWeatherKiri(Unk0205f2c4D *kiri);
-Unk0205f2c4D *ReleaseMapWeatherKiri(Unk0205f2c4D *kiri);
-Unk0205f2c4E *ReleaseMapWeatherKiriWhite(Unk0205f2c4E *kiri);
-Unk0205f2c4E *InitMapWeatherKiriWhite(Unk0205f2c4E *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
-Unk0205f2c4D *InitMapWeatherKiri(Unk0205f2c4D *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
-void DrawMapWeatherKomorebi(Unk0205f2c4B *layer);
-void AnimateMapWeatherKomorebi(Unk0205f2c4B *komorebi);
-void NopMapWeatherKomorebi(Unk0205f2c4B *komorebi);
-Unk0205f2c4B *ReleaseMapWeatherKomorebi(Unk0205f2c4B *komorebi);
-Unk0205f2c4B *InitMapWeatherKomorebi(Unk0205f2c4B *komorebi, Map *map);
-void LoadWipeTexture(Unk020519ccC *set, Unk020b63a0 *texture, const char *path, s32 format);
-void UpdateWipeFileBuffers(Unk020519ccC *set);
-void *FindOrAddWipeFileBuffer(Unk020519ccC *set, const char *name, u32 size);
+void AnimateMapWeatherKiri3(MapWeatherKiri3 *kiri);
+void UpdateMapWeatherKiri3(MapWeatherKiri3 *kiri);
+void FadeOutMapWeatherKiri3(MapWeatherKiri3 *kiri, s32 frames);
+void FadeInMapWeatherKiri3(MapWeatherKiri3 *kiri, s32 frames);
+MapWeatherKiri3 *ReleaseMapWeatherKiri3(MapWeatherKiri3 *kiri);
+MapWeatherKiri3 *InitMapWeatherKiri3(MapWeatherKiri3 *kiri, Map *map);
+MapWeatherKiri *InitMapWeatherKiriBlack(MapWeatherKiri *kiri, Map *map);
+void DrawMapWeatherKiri(MapWeatherKiri *kiri);
+void NopMapWeatherKiri(MapWeatherKiri *kiri);
+void ScrollMapWeatherKiri(MapWeatherKiri *kiri);
+MapWeatherKiri *ReleaseMapWeatherKiri(MapWeatherKiri *kiri);
+MapWeatherKiriWhite *ReleaseMapWeatherKiriWhite(MapWeatherKiriWhite *kiri);
+MapWeatherKiriWhite *InitMapWeatherKiriWhite(MapWeatherKiriWhite *kiri, Map *map, s32 color, s32 kiriAlpha,
+                                             s32 zentaiAlpha);
+MapWeatherKiri *InitMapWeatherKiri(MapWeatherKiri *kiri, Map *map, s32 color, s32 kiriAlpha, s32 zentaiAlpha);
+void DrawMapWeatherKomorebi(MapWeatherKomorebi *layer);
+void AnimateMapWeatherKomorebi(MapWeatherKomorebi *komorebi);
+void NopMapWeatherKomorebi(MapWeatherKomorebi *komorebi);
+MapWeatherKomorebi *ReleaseMapWeatherKomorebi(MapWeatherKomorebi *komorebi);
+MapWeatherKomorebi *InitMapWeatherKomorebi(MapWeatherKomorebi *komorebi, Map *map);
+void LoadWipeTexture(MapWeatherSet *set, Unk020b63a0 *texture, const char *path, s32 format);
+void UpdateWipeFileBuffers(MapWeatherSet *set);
+void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size);
 
 struct CircleCenter {
     s32 x;
     s32 y;
 };
 
-struct Unk0205f778B {
+struct MapWeatherWCircle {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mWCircleDat;
     /* 10 */ u8 mLoaded;
     /* 11 */ u8 mFadeToBlack;
     /* 12 */ u16 mFrames;
     /* 14 */ CircleCenter mCenter;
-    /* 1c */ s32 mUnk_1c;
+    /* 1c */ s32 mRunning;
 };
 
-struct Unk0205f778C {
+struct MapWeatherNoise {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mNoiseDat;
     /* 10 */ Unk020b2bfc mRandom;
@@ -197,7 +198,7 @@ struct Unk0205f778C {
     /* 22 */ u8 pad_22[0x2];
 };
 
-struct Unk0205f778D {
+struct MapWeatherKiriZentai {
     /* 00 */ Map *mMap;
     /* 04 */ Unk020b63a0 mKiriZentaiDat;
     /* 10 */ u8 mVisible;
@@ -207,20 +208,20 @@ struct Unk0205f778D {
     /* 18 */ s32 mZoomTimer;
 };
 
-void SetMapWeatherKiri3(Unk0205f738 *view, s32 shown, s32 frames);
-void StopMapWeatherNoise(Unk0205f778C *noise);
-void DrawMapWeatherNoise(Unk0205f778C *layer);
-void AnimateMapWeatherNoise(Unk0205f778C *noise);
-void UpdateMapWeatherNoise(Unk0205f778C *noise);
-Unk0205f778C *ReleaseMapWeatherNoise(Unk0205f778C *noise);
-Unk0205f778C *InitMapWeatherNoise(Unk0205f778C *noise, Map *map);
-void func_0205fbe8(Unk0205f778D *kiri);
-void func_0205fbf4(Unk0205f778D *kiri);
-void func_0205fbfc(Unk0205f778D *kiri);
-void DrawMapWeatherKiriZentai(Unk0205f778D *kiri);
-void AnimateMapWeatherKiriZentai(Unk0205f778D *kiri);
-void UpdateMapWeatherKiriZentai(Unk0205f778D *kiri);
-Unk0205f778D *ReleaseMapWeatherKiriZentai(Unk0205f778D *kiri);
-Unk0205f778D *InitMapWeatherKiriZentai(Unk0205f778D *kiri, Map *map);
-s32 func_0205ff18(Unk0205f778B *circle);
-void StartMapWeatherWCircle(Unk0205f778B *circle);
+void SetMapWeatherKiri3(MapWeatherSetView *view, s32 shown, s32 frames);
+void StopMapWeatherNoise(MapWeatherNoise *noise);
+void DrawMapWeatherNoise(MapWeatherNoise *layer);
+void AnimateMapWeatherNoise(MapWeatherNoise *noise);
+void UpdateMapWeatherNoise(MapWeatherNoise *noise);
+MapWeatherNoise *ReleaseMapWeatherNoise(MapWeatherNoise *noise);
+MapWeatherNoise *InitMapWeatherNoise(MapWeatherNoise *noise, Map *map);
+void StartMapWeatherKiriZentaiZoom(MapWeatherKiriZentai *kiri);
+void HideMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+void ShowMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+void DrawMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+void AnimateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+void UpdateMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+MapWeatherKiriZentai *ReleaseMapWeatherKiriZentai(MapWeatherKiriZentai *kiri);
+MapWeatherKiriZentai *InitMapWeatherKiriZentai(MapWeatherKiriZentai *kiri, Map *map);
+s32 IsMapWeatherWCircleWhite(MapWeatherWCircle *circle);
+void StartMapWeatherWCircle(MapWeatherWCircle *circle);

@@ -147,7 +147,7 @@ int UnkStruct_020346f0::func_0203f354() {
                 break;
         }
     }
-    if (r5 == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mUnk_45 == 0) {
+    if (r5 == 0 && vfunc_4() == 0xce && mUnk_2f8->mUnk_374.mPulseKiriOn == 0) {
         func_0202cd68(this, 0xcf);
         mUnk_6f0 = 0x30c;
         r5 = 0x2f;

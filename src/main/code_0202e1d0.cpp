@@ -437,7 +437,7 @@ void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
     s32 k;
     Unk0206a318C r;
     Vec3 w;
-    Unk0205f738 *q;
+    MapWeatherSetView *q;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -448,8 +448,8 @@ void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
                 q = &mUnk_2f8->mUnk_374;
-                if (q->mUnk_45 == 0) {
-                    func_0205f738(q, 1, 60);
+                if (q->mPulseKiriOn == 0) {
+                    SetMapWeatherPulseKiri(q, 1, 60);
                 }
                 w = *vfunc_76();
                 func_0203ff9c(&r, this, 52, &w, 0, 0, 0xffff);
@@ -481,7 +481,7 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
             break;
         case 1:
             if (AdvanceMove(b, GetWalkSpeed()) != 0) {
-                func_0205f738(&mUnk_2f8->mUnk_374, 0, 60);
+                SetMapWeatherPulseKiri(&mUnk_2f8->mUnk_374, 0, 60);
                 SetAnimation(3);
                 mUnk_61c = 0;
                 mUnk_61e = 2;

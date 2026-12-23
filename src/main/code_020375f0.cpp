@@ -110,20 +110,20 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     switch (mState) {
         case 12:
         case 13: {
-            Unk0205f51c *receiver = (Unk0205f51c *) &mUnk_2f8->mUnk_374;
+            MapWeatherSmokeView *receiver = (MapWeatherSmokeView *) &mUnk_2f8->mUnk_374;
             if (receiver != NULL) {
                 switch (value) {
                     case 51:
-                        func_0205f588(receiver, &position);
+                        StartMagentaSmoke(receiver, &position);
                         break;
                     case 52:
-                        func_0205f68c(receiver, &position);
+                        StartWhiteSmoke(receiver, &position);
                         break;
                     case 53:
-                        func_0205f5f4(receiver, &position);
+                        StartDarkGraySmoke(receiver, &position);
                         break;
                     case 47:
-                        func_0205f51c(receiver, &position);
+                        StartGraySmoke(receiver, &position);
                         break;
                 }
             }

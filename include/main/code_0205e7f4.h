@@ -28,7 +28,7 @@ struct MapArrow {
     /* 1b */ u8 mFadeLevel;
 };
 
-struct Unk0205e7f4 {
+struct MapArrows {
     /* 00 */ Map *mMap;
     /* 04 */ u8 mHidden;
     /* 05 */ u8 mAnyShown;
@@ -39,9 +39,9 @@ struct Unk0205e7f4 {
     /* 1c */ MapArrow *mArrows;
 };
 
-void func_0205e7f4(Unk0205e7f4 *arrows);
-void func_0205e9fc(Unk0205e7f4 *arrows);
-void func_0205eab0(Unk0205e7f4 *arrows);
-void BuildMapArrows(Unk0205e7f4 *arrows);
-Unk0205e7f4 *func_0205ed34(Unk0205e7f4 *arrows);
-Unk0205e7f4 *func_0205ed54(Unk0205e7f4 *arrows, Map *map);
+void DrawMapArrows(MapArrows *arrows);
+void AnimateMapArrows(MapArrows *arrows);
+void UpdateMapArrowFacing(MapArrows *arrows);
+void BuildMapArrows(MapArrows *arrows);
+MapArrows *ReleaseMapArrows(MapArrows *arrows);
+MapArrows *InitMapArrows(MapArrows *arrows, Map *map);
