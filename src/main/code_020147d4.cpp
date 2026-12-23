@@ -43,41 +43,40 @@ PlayerData *gPlayerData;
 
 #pragma thumb on
 
-PlayerData *LoadPlayerData(PlayerData *data) {
+PlayerData::PlayerData() {
     CompressibleFile playerFile;
     DataFile playerArchive;
     CompressibleFile myCharFile;
     DataFile myCharArchive;
-    gPlayerData = data;
+    gPlayerData = this;
     InitAndOpenFile(&playerFile, "player/player_csv");
-    data->mPlayerFile = AllocBlock(GetFileTotalSize(&playerFile, 1));
-    ReadFileData(&playerFile, data->mPlayerFile, 0);
-    DC_FlushRange(data->mPlayerFile, GetFileDataSize(&playerFile));
+    mPlayerFile = AllocBlock(GetFileTotalSize(&playerFile, 1));
+    ReadFileData(&playerFile, mPlayerFile, 0);
+    DC_FlushRange(mPlayerFile, GetFileDataSize(&playerFile));
     {
         u32 size = GetFileDataSize(&playerFile);
-        void *bytes = data->mPlayerFile;
+        void *bytes = mPlayerFile;
         ClearDataFile(&playerArchive);
         LoadDataFileData(&playerArchive, bytes, size);
     }
-    data->mCharacterTable = (CharacterTableRow *) FindDataFileEntry(&playerArchive, "character");
+    mCharacterTable = (CharacterTableRow *) FindDataFileEntry(&playerArchive, "character");
     if (IsFileOpen(&playerFile)) {
         FS_CloseFile(&playerFile);
     }
     InitAndOpenFile(&myCharFile, "player/mychar_csv");
-    data->mMyCharFile = AllocBlock(GetFileTotalSize(&myCharFile, 1));
-    ReadFileData(&myCharFile, data->mMyCharFile, 0);
-    DC_FlushRange(data->mMyCharFile, GetFileDataSize(&myCharFile));
+    mMyCharFile = AllocBlock(GetFileTotalSize(&myCharFile, 1));
+    ReadFileData(&myCharFile, mMyCharFile, 0);
+    DC_FlushRange(mMyCharFile, GetFileDataSize(&myCharFile));
     {
         u32 size = GetFileDataSize(&myCharFile);
-        void *bytes = data->mMyCharFile;
+        void *bytes = mMyCharFile;
         ClearDataFile(&myCharArchive);
         LoadDataFileData(&myCharArchive, bytes, size);
     }
-    data->mPlayerParams = (PlayerParams *) FindDataFileEntry(&myCharArchive, "playerparam");
+    mPlayerParams = (PlayerParams *) FindDataFileEntry(&myCharArchive, "playerparam");
     if (IsFileOpen(&myCharFile)) {
         FS_CloseFile(&myCharFile);
     }
-    return data;
 }
 
 #pragma thumb off

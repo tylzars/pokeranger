@@ -4,9 +4,8 @@
 
 #pragma thumb on
 
-CachedDataFile *DestroyDataFile(CachedDataFile *node) {
-    if (node->mData != NULL) {
-        FreeBlock(node->mData);
+CachedDataFile::~CachedDataFile() {
+    if (mData != NULL) {
+        FreeBlock(mData);
     }
-    return node;
 }

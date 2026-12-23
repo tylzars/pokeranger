@@ -9,44 +9,42 @@
 
 #pragma thumb on
 
-CachedDataFile *InitLoadedDataFile(CachedDataFile *node, const char *path) {
+CachedDataFile::CachedDataFile(const char *path) {
     CompressibleFile file;
-    node->mPrev = NULL;
-    node->mNext = NULL;
-    ClearDataFile(&node->mFile);
-    node->mData = NULL;
-    node->mPath = path;
-    node->mSize = 0;
-    node->mRefCount = 1;
-    node->mFlags = 0;
+    mPrev = NULL;
+    mNext = NULL;
+    ClearDataFile(&mFile);
+    mData = NULL;
+    mPath = path;
+    mSize = 0;
+    mRefCount = 1;
+    mFlags = 0;
     InitFile(&file);
     if (OpenCompressibleFile(&file, path) != FALSE) {
-        node->mData = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
-        node->mSize = ((GetFileDataSize(&file) >> 2) + 1) << 2;
-        ReadFileData(&file, node->mData, 0);
-        DC_FlushRange(node->mData, GetFileDataSize(&file));
-        LoadDataFileData(&node->mFile, node->mData, GetFileDataSize(&file));
+        mData = AllocBlock(((GetFileDataSize(&file) >> 2) + 1) << 2);
+        mSize = ((GetFileDataSize(&file) >> 2) + 1) << 2;
+        ReadFileData(&file, mData, 0);
+        DC_FlushRange(mData, GetFileDataSize(&file));
+        LoadDataFileData(&mFile, mData, GetFileDataSize(&file));
     }
     if (IsFileOpen(&file)) {
         FS_CloseFile(&file);
     }
-    return node;
 }
 
-CachedDataFile *InitEmptyDataFile(CachedDataFile *node, u32 size, s32 flags) {
+CachedDataFile::CachedDataFile(u32 size, s32 flags) {
     u32 words;
-    node->mPrev = NULL;
-    node->mNext = NULL;
-    ClearDataFile(&node->mFile);
-    node->mData = NULL;
-    node->mPath = NULL;
-    node->mSize = 0;
-    node->mRefCount = 1;
-    node->mFlags = flags;
+    mPrev = NULL;
+    mNext = NULL;
+    ClearDataFile(&mFile);
+    mData = NULL;
+    mPath = NULL;
+    mSize = 0;
+    mRefCount = 1;
+    mFlags = flags;
     words = (size >> 2) + 1;
-    node->mData = AllocBlock(words * 4);
-    node->mSize = words << 2;
-    return node;
+    mData = AllocBlock(words * 4);
+    mSize = words << 2;
 }
 
 void ReloadDataFile(CachedDataFile *node, const char *path) {

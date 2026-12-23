@@ -602,10 +602,7 @@ ModeField::~ModeField() {
     delete mMenuMgr;
     missionState = mMissionState;
     if (missionState != 0) {
-        if (missionState != 0) {
-            ReleaseMissionState(missionState);
-            ::operator delete(missionState);
-        }
+        delete missionState;
     }
     UnloadMissionFile(gMissionData);
     ReleasePlayers();
@@ -1015,10 +1012,7 @@ FactoryBase *ModeField::UpdateMode() {
         gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]].mVariables[202] = 0;
         fieldMissionState = mMissionState;
         if (fieldMissionState != NULL) {
-            if (fieldMissionState != NULL) {
-                ReleaseMissionState(fieldMissionState);
-                ::operator delete(fieldMissionState);
-            }
+            delete fieldMissionState;
         }
         UnloadMissionFile(gMissionData);
         ReleasePlayers();
@@ -1049,10 +1043,7 @@ FactoryBase *ModeField::UpdateMode() {
                     request.mIsFreeMode = 1;
                 }
             }
-            fieldMissionState = new MissionState;
-            if (fieldMissionState != NULL) {
-                fieldMissionState = InitMissionState(fieldMissionState, &request, saveData);
-            }
+            fieldMissionState = new MissionState(&request, saveData);
             mMissionState = fieldMissionState;
             CopyInMapObjectRecords(&mMapObjectRecords, saveData);
             ApplyPlayerSaveData(saveData);
@@ -1112,10 +1103,7 @@ FactoryBase *ModeField::UpdateMode() {
         gameData->mPlayerRecords[gameData->mPlayerRecordIndices[gameData->mLocalPlayerIndex]].mVariables[202] = 1;
         fieldMissionState = mMissionState;
         if (fieldMissionState != NULL) {
-            if (fieldMissionState != NULL) {
-                ReleaseMissionState(fieldMissionState);
-                ::operator delete(fieldMissionState);
-            }
+            delete fieldMissionState;
         }
         LoadMapMission(gMissionData, mReloadPlayer, mReloadMapId);
         CopyNextMission(&request, gGameData);
@@ -1127,10 +1115,7 @@ FactoryBase *ModeField::UpdateMode() {
             }
             request.mIsFreeMode = !isNonFree;
         }
-        fieldMissionState = new MissionState;
-        if (fieldMissionState != NULL) {
-            fieldMissionState = InitMissionState(fieldMissionState, &request, 0);
-        }
+        fieldMissionState = new MissionState(&request, NULL);
         mMissionState = fieldMissionState;
         missionState = gMissionState;
         missionState->mUnk_18 = keptFirstValue;

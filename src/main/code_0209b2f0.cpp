@@ -978,10 +978,7 @@ s32 ScriptThread::ScriptShowSpeakerMessage(s32 step) {
             character->mCharacterFlags |= CHARACTER_FLAG_GREEN_OUTLINE;
             MessageWindow *oldWindow = mMessageWindow;
             if (oldWindow != NULL) {
-                if (oldWindow != NULL) {
-                    oldWindow->~MessageWindow();
-                    ::operator delete(oldWindow);
-                }
+                delete oldWindow;
             }
             mMessageWindow = ShowCharacterMessage(1, characterId, messageId);
             s32 lineCount = mMessageLines;
@@ -1034,10 +1031,7 @@ s32 ScriptThread::ScriptShowMessage(s32 step) {
     if (step == 0) {
         MessageWindow *oldWindow = mMessageWindow;
         if (oldWindow != NULL) {
-            if (oldWindow != NULL) {
-                oldWindow->~MessageWindow();
-                ::operator delete(oldWindow);
-            }
+            delete oldWindow;
         }
         mMessageWindow = ShowCharacterMessage(2, 0, messageId);
         s32 lineCount = mMessageLines;
@@ -3813,10 +3807,7 @@ s32 ScriptThread::ScriptExecMisc(s32 isResumed) {
             if (isResumed == 0) {
                 MessageWindow *window = mMessageWindow;
                 if (window != NULL) {
-                    if (window != NULL) {
-                        window->~MessageWindow();
-                        ::operator delete(window);
-                    }
+                    delete window;
                 }
                 mMessageWindow = ShowCharacterMessage(2, 0, x);
                 s32 lineCount = mMessageLines;
@@ -5439,7 +5430,7 @@ void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
 }
 
 // Sets up the script manager: the mission's script and parameters, and the pool of threads.
-ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
+ScriptMgr::ScriptMgr(s32 threadCount, s32 missionId) {
     CompressibleFile file;
     DataFile scriptPack;
     DataFile paramPack;
@@ -5454,14 +5445,14 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
     s32 j;
     s32 threadNo;
     ScriptThread *thread;
-    mgr->mScriptData = NULL;
-    mgr->mScripts = NULL;
-    mgr->mParamData = NULL;
-    mgr->mParams = NULL;
-    mgr->mScriptCount = 0;
-    mgr->mRandomValue = 0;
-    gScriptMgr = mgr;
-    ClearMapPoints(mgr);
+    mScriptData = NULL;
+    mScripts = NULL;
+    mParamData = NULL;
+    mParams = NULL;
+    mScriptCount = 0;
+    mRandomValue = 0;
+    gScriptMgr = this;
+    ClearMapPoints(this);
     fileNameIndex = missionId;
     if (missionId > 0) {
         // Delivery missions bring their script in memory; the rest are read from files.
@@ -5491,25 +5482,25 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
             }
             InitFile(&file);
             if (OpenCompressibleFile(&file, scriptPath)) {
-                mgr->mScriptData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
-                ReadFileData(&file, mgr->mScriptData, 0);
-                DC_FlushRange(mgr->mScriptData, GetFileDataSize(&file));
+                mScriptData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
+                ReadFileData(&file, mScriptData, 0);
+                DC_FlushRange(mScriptData, GetFileDataSize(&file));
                 fileSize = GetFileDataSize(&file);
-                fileData = mgr->mScriptData;
+                fileData = mScriptData;
                 ClearDataFile(&scriptPack);
                 LoadDataFileData(&scriptPack, fileData, fileSize);
-                mgr->mScripts = (ScriptRecord **) FindDataFileEntry(&scriptPack, "table");
-                mgr->mScriptCount = *(s32 *) mgr->mScripts;
+                mScripts = (ScriptRecord **) FindDataFileEntry(&scriptPack, "table");
+                mScriptCount = *(s32 *) mScripts;
             }
             if (OpenCompressibleFile(&file, paramPath)) {
-                mgr->mParamData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
-                ReadFileData(&file, mgr->mParamData, 0);
-                DC_FlushRange(mgr->mParamData, GetFileDataSize(&file));
+                mParamData = AllocBlock((GetFileDataSize(&file) + 4) >> 2 << 2);
+                ReadFileData(&file, mParamData, 0);
+                DC_FlushRange(mParamData, GetFileDataSize(&file));
                 fileSize = GetFileDataSize(&file);
-                fileData = mgr->mParamData;
+                fileData = mParamData;
                 ClearDataFile(&paramPack);
                 LoadDataFileData(&paramPack, fileData, fileSize);
-                mgr->mParams = (s32 *) FindDataFileEntry(&paramPack, "paramlist");
+                mParams = (s32 *) FindDataFileEntry(&paramPack, "paramlist");
             }
             if (IsFileOpen(&file) != FALSE) {
                 FS_CloseFile(&file);
@@ -5519,62 +5510,54 @@ ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId) {
             u32 size = gMissionData->mScriptDataSize;
             ClearDataFile(&missionScriptPack);
             LoadDataFileData(&missionScriptPack, data, size);
-            mgr->mScripts = (ScriptRecord **) FindDataFileEntry(&missionScriptPack, "table");
-            mgr->mScriptCount = *(s32 *) mgr->mScripts;
+            mScripts = (ScriptRecord **) FindDataFileEntry(&missionScriptPack, "table");
+            mScriptCount = *(s32 *) mScripts;
             data = gMissionData->mParamData;
             size = gMissionData->mParamDataSize;
             ClearDataFile(&missionParamPack);
             LoadDataFileData(&missionParamPack, data, size);
-            mgr->mParams = (s32 *) FindDataFileEntry(&missionParamPack, "paramlist");
+            mParams = (s32 *) FindDataFileEntry(&missionParamPack, "paramlist");
         }
     }
-    mgr->mFirst = NULL;
-    mgr->mLast = NULL;
-    mgr->mCount = 0;
-    mgr->mFreeThreads.mFirst = NULL;
-    mgr->mFreeThreads.mLast = NULL;
-    mgr->mFreeThreads.mCount = 0;
+    mFirst = NULL;
+    mLast = NULL;
+    mCount = 0;
+    mFreeThreads.mFirst = NULL;
+    mFreeThreads.mLast = NULL;
+    mFreeThreads.mCount = 0;
     threadNo = 1;
     for (i = 0; i < threadCount; i++) {
-        thread = new ScriptThread(mgr, threadNo++);
-        AppendListNode(mgr, &mgr->mFreeThreads, thread);
+        thread = new ScriptThread(this, threadNo++);
+        AppendListNode(this, &mFreeThreads, thread);
     }
     for (j = 0; j < 8; j++) {
-        mgr->mPokemonEntries[j] = -1;
+        mPokemonEntries[j] = -1;
     }
-    mgr->mCaptureFlags = 0;
-    mgr->mEncountTextId = 0;
-    mgr->mClearMessageId = 0;
-    mgr->mEncountSpeciesNo = 0;
-    mgr->mCaptureSeqId = 0;
-    mgr->mEncountKind = -1;
-    return mgr;
+    mCaptureFlags = 0;
+    mEncountTextId = 0;
+    mClearMessageId = 0;
+    mEncountSpeciesNo = 0;
+    mCaptureSeqId = 0;
+    mEncountKind = -1;
 }
 
-ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr) {
+ScriptMgr::~ScriptMgr() {
     ScriptThread *thread;
-    if (mgr->mParamData != NULL) {
-        FreeBlock(mgr->mParamData);
+    if (mParamData != NULL) {
+        FreeBlock(mParamData);
     }
-    if (mgr->mScriptData != NULL) {
-        FreeBlock(mgr->mScriptData);
+    if (mScriptData != NULL) {
+        FreeBlock(mScriptData);
     }
-    while (mgr->mFirst != NULL) {
-        thread = RemoveLastListNode(mgr, mgr);
-        if (thread != NULL) {
-            thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
-            ::operator delete(thread);
-        }
+    while (mFirst != NULL) {
+        thread = RemoveLastListNode(this, this);
+        delete thread;
     }
-    while (mgr->mFreeThreads.mFirst != NULL) {
-        thread = RemoveLastListNode(mgr, &mgr->mFreeThreads);
-        if (thread != NULL) {
-            thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
-            ::operator delete(thread);
-        }
+    while (mFreeThreads.mFirst != NULL) {
+        thread = RemoveLastListNode(this, &mFreeThreads);
+        delete thread;
     }
     gScriptMgr = NULL;
-    return mgr;
 }
 
 void ExecScriptThreads(ScriptMgr *mgr) {

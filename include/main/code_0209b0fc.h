@@ -28,6 +28,12 @@ struct ScriptRecord {
 };
 
 struct ScriptMgr : public NodeList {
+    ScriptMgr(s32 threadCount, s32 missionId);
+    ~ScriptMgr();
+    static void *operator new(unsigned long a) {
+        return ::operator new(a);
+    }
+
     /* 0x0c */ NodeList mFreeThreads;
     /* 0x18 */ void *mScriptData;
     /* 0x1c */ ScriptRecord **mScripts;

@@ -15,17 +15,9 @@ Game::Game() : mController(), mInputMgr(), mModeMgr() {
     mResetCallback = NULL;
     u32 heapStart = (u32) AllocBlock(0x6df60);
     heapStart = heapStart + (0x40 - (heapStart & 0x3f));
-    SoundMgr *sound = (SoundMgr *) ::operator new(0xa8);
-    if (sound != NULL) {
-        sound = InitSound(sound, (void *) heapStart, 0x6df40);
-    }
-    mSound = sound;
+    mSound = new SoundMgr((void *) heapStart, 0x6df40);
     LoadSoundArchive(mSound, (const u8 *) "tycho.sad");
-    StreamSound *streamSound = (StreamSound *) ::operator new(0x18);
-    if (streamSound != NULL) {
-        streamSound = InitStreamSound(streamSound);
-    }
-    mStreamSound = streamSound;
+    mStreamSound = new StreamSound;
     gModeMgr->ResetSoundGroups();
     CreateModeFactories(gModeMgr);
     mSwapBuffersBit0 = 1;

@@ -4,14 +4,12 @@
 
 #pragma thumb on
 
-CachedDataFileRef *LoadDataFileRef(CachedDataFileRef *ref, const char *path) {
-    ref->mFile = FindOrLoadDataFile(GetDataFileCache(), path);
-    return ref;
+CachedDataFileRef::CachedDataFileRef(const char *path) {
+    mFile = FindOrLoadDataFile(GetDataFileCache(), path);
 }
 
-CachedDataFileRef *CreateEmptyDataFileRef(CachedDataFileRef *ref, u32 size, s32 flags) {
-    ref->mFile = CreateEmptyDataFile(GetDataFileCache(), size, flags);
-    return ref;
+CachedDataFileRef::CachedDataFileRef(u32 size, s32 flags) {
+    mFile = CreateEmptyDataFile(GetDataFileCache(), size, flags);
 }
 
 #pragma thumb off

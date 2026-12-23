@@ -11,6 +11,9 @@
 class TextureVramMgr;
 
 typedef struct SoundMgr {
+    SoundMgr(void *heapStart, u32 heapSize, ...);
+    ~SoundMgr();
+
     /* 00 */ NNSSndArc mSoundArchive;
     /* 8c */ NNSSndHeap *mSoundHeap;
     /* 90 */ s32 mSeqHandleIndex;

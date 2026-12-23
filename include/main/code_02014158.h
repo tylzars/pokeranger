@@ -8,7 +8,6 @@ class Player;
 typedef struct PlayerData PlayerData;
 
 BOOL IsFastWalkEnabled();
-PlayerData *DestructPlayerData(PlayerData *data);
 
 class PlayerPad : public Control {
 public:

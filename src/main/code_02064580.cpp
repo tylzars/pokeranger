@@ -15,10 +15,7 @@ CachedDataFile *FindOrLoadDataFile(DataFileCache *cache, const char *path) {
             return node;
         }
     }
-    node = (CachedDataFile *) ::operator new(0x54);
-    if (node != NULL) {
-        node = InitLoadedDataFile(node, path);
-    }
+    node = new CachedDataFile(path);
     if ((cache->mFlags & DATA_FILE_DELETE_ON_RELEASE) != 0) {
         node->mFlags = node->mFlags | DATA_FILE_DELETE_ON_RELEASE;
     }
@@ -27,10 +24,7 @@ CachedDataFile *FindOrLoadDataFile(DataFileCache *cache, const char *path) {
 }
 
 CachedDataFile *CreateEmptyDataFile(DataFileCache *cache, u32 size, s32 flags) {
-    CachedDataFile *node = (CachedDataFile *) ::operator new(0x54);
-    if (node != NULL) {
-        node = InitEmptyDataFile(node, size, flags);
-    }
+    CachedDataFile *node = new CachedDataFile(size, flags);
     if ((cache->mFlags & DATA_FILE_DELETE_ON_RELEASE) != 0) {
         node->mFlags = node->mFlags | DATA_FILE_DELETE_ON_RELEASE;
     }

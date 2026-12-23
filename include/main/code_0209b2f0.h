@@ -14,8 +14,6 @@ struct ScriptThread;
 s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Character *owner);
 void ExecNewScriptThreads(ScriptMgr *mgr);
 void ExecScriptThreads(ScriptMgr *mgr);
-ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr);
-ScriptMgr *InitScriptMgr(ScriptMgr *mgr, s32 threadCount, s32 missionId);
 void JumpThreadToScript(ScriptThread *thread, s32 scriptId);
 BOOL IsThreadAtScriptEnd(ScriptThread *thread);
 BOOL IsThreadAtScriptStart(ScriptThread *thread);

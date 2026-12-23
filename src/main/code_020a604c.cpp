@@ -600,19 +600,18 @@ void StopSharedStream(void *owner, s32 fadeFrames) {
     StopStream(gStreamSound, fadeFrames);
 }
 
-StreamSound *InitStreamSound(StreamSound *stream) {
+StreamSound::StreamSound() {
     CompressibleFile file;
     InitFile(&file);
-    gStreamSound = stream;
-    stream->mSetupStatus = -1;
-    stream->mNextPlayerIndex = 0;
-    stream->mVolume = 0x7f;
-    stream->mSoundHeap = NULL;
-    InitStreamHeap(stream);
+    gStreamSound = this;
+    mSetupStatus = -1;
+    mNextPlayerIndex = 0;
+    mVolume = 0x7f;
+    mSoundHeap = NULL;
+    InitStreamHeap(this);
     if (IsFileOpen(&file) != FALSE) {
         FS_CloseFile(&file);
     }
-    return stream;
 }
 
 void InitStreamHeap(StreamSound *stream) {

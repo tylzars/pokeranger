@@ -193,10 +193,10 @@ void InitSaveData(SaveData *save) {
 }
 
 void GameData::SetupNewGame() {
-    SaveData *saveData = (SaveData *) ::operator new(0x30d4);
+    SaveData *saveData = new SaveData;
     InitSaveData(saveData);
     ApplySaveData(this, saveData);
-    ::operator delete(saveData);
+    delete saveData;
 }
 
 void ApplySaveData(GameData *game, SaveData *save) {
@@ -3408,7 +3408,7 @@ void GameData::SetupForMission(s32 missionId) {
         save->mMissionState.mPlayerVariables[j] = 0;
     }
     ApplySaveData(this, save);
-    ::operator delete(save);
+    delete save;
 }
 
 BOOL IsExcludedVariable(u32 variableId) {
@@ -3462,7 +3462,7 @@ void CopyProgressToSaveData(GameData *game, SaveData *save) {
         save->mMissionRecords.mRecords[i].mIsCompleted = built->mMissionRecords.mRecords[i].mIsCompleted;
         save->mMissionRecords.mRecords[i].mUnk_04 = built->mMissionRecords.mRecords[i].mUnk_04;
     }
-    ::operator delete(built);
+    delete built;
 }
 
 void ResetPendingCount(GameData *gameData) {

@@ -21,10 +21,7 @@ void ReleaseCachedDataFile(DataFileCache *cache, CachedDataFile *node) {
                         if (entry->mNext != NULL) {
                             entry->mNext->mPrev = entry->mPrev;
                         }
-                        if (entry != NULL) {
-                            DestroyDataFile(entry);
-                            ::operator delete(entry);
-                        }
+                        delete entry;
                     }
                     break;
                 }

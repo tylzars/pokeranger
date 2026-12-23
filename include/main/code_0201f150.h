@@ -26,7 +26,6 @@ extern "C" char SDK_OVERLAY_OV015_ID[];
 void RequestFirstFactory(ModeMgr *modeMgr, FactoryBase *factory);
 void RequestNextFactory(ModeMgr *modeMgr, FactoryBase *factory);
 void CreateModeFactories(ModeMgr *modeMgr);
-CaptureRequest *ConstructCaptureRequest(CaptureRequest *request);
 
 struct CaptureRequestEntry {
     /* 00 */ s32 mSpecies;
@@ -67,7 +66,3 @@ public:
     /* 2f */ u8 mUnk_2f;
     /* 30 */ CapturePokemonArray mPokemon;
 };
-
-inline CaptureRequest::CaptureRequest() {
-    ConstructCaptureRequest(this);
-}

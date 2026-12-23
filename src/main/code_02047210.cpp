@@ -1586,17 +1586,11 @@ MapSnatch::~MapSnatch() {
     input->mKeysDisabled = input->mDisabled = 0;
     CaptureLine *captureLine = mCaptureLine;
     if (captureLine != 0) {
-        if (captureLine != 0) {
-            captureLine->~CaptureLine();
-            ::operator delete(captureLine);
-        }
+        delete captureLine;
     }
     TimeBonusMgr *timeBonusMgr = mTimeBonusMgr;
     if (timeBonusMgr != 0) {
-        if (timeBonusMgr != 0) {
-            timeBonusMgr->~TimeBonusMgr();
-            ::operator delete(timeBonusMgr);
-        }
+        delete timeBonusMgr;
     }
     if (mCountsLoopStat != 0) {
         Pokemon *pokemon = GetPokemonList()->mFirst;

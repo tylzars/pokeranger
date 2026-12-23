@@ -11,6 +11,10 @@
 #define DATA_FILE_DELETE_ON_RELEASE 4
 
 struct CachedDataFile {
+    CachedDataFile(const char *path);
+    CachedDataFile(u32 size, s32 flags);
+    ~CachedDataFile();
+
     /* 0x00 */ CachedDataFile *mPrev;
     /* 0x04 */ CachedDataFile *mNext;
     /* 0x08 */ DataFile mFile;
@@ -24,6 +28,14 @@ struct CachedDataFile {
 struct CachedDataFileRef {
     CachedDataFileRef() {
         mFile = NULL;
+    }
+    CachedDataFileRef(const char *path);
+    CachedDataFileRef(u32 size, s32 flags);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
+    }
+    static void *operator new(unsigned long size, void *place) {
+        return place;
     }
     /* 0x00 */ CachedDataFile *mFile;
 };

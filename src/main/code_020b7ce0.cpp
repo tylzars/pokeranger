@@ -17,23 +17,21 @@ SoundMgr *gSound;
 #pragma thumb on
 #pragma optimization_level 0
 
-SoundMgr *InitSound(SoundMgr *sound, void *heapStart, u32 heapSize, ...) {
-    sound->mSeqHandleIndex = 0;
-    sound->mSoundHeapStart = heapStart;
-    sound->mSoundHeapSize = heapSize;
-    sound->mSeqVolume = 127;
-    gSound = sound;
+SoundMgr::SoundMgr(void *heapStart, u32 heapSize, ...) {
+    mSeqHandleIndex = 0;
+    mSoundHeapStart = heapStart;
+    mSoundHeapSize = heapSize;
+    mSeqVolume = 127;
+    gSound = this;
     NNS_SndInit();
-    sound->mSoundHeap = NNS_SndHeapCreate(heapStart, heapSize);
-    HandleInit(&sound->mSeqHandles[0]);
-    HandleInit(&sound->mSeqHandles[1]);
-    return sound;
+    mSoundHeap = NNS_SndHeapCreate(heapStart, heapSize);
+    HandleInit(&mSeqHandles[0]);
+    HandleInit(&mSeqHandles[1]);
 }
 
-SoundMgr *ReleaseSound(SoundMgr *sound) {
-    NNS_SndHeapClear(sound->mSoundHeap);
+SoundMgr::~SoundMgr() {
+    NNS_SndHeapClear(mSoundHeap);
     gSound = NULL;
-    return sound;
 }
 
 BOOL LoadSoundArchive(SoundMgr *sound, const u8 *path, ...) {

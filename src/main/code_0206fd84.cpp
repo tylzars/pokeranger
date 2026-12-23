@@ -1124,10 +1124,7 @@ MenuIconGroup::~MenuIconGroup() {
     for (i = 0; i < 9; i++) {
         MenuIcon *icon = mIcons[i];
         if (icon != 0) {
-            if (icon != 0) {
-                icon->~MenuIcon();
-                ::operator delete(icon);
-            }
+            delete icon;
         }
     }
 }
@@ -2889,10 +2886,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     QueueCallTwoArgs(gCallQueue, QUEUED_CALL_SET_SUB_BG2_SCROLL, 0, 0);
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         MessageWindow *window = mMessageWindow;
-        if (window != 0) {
-            window->~MessageWindow();
-            ::operator delete(window);
-        }
+        delete window;
     }
 }
 
@@ -2935,10 +2929,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
                     OpenMenuIconSet(29);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                         MessageWindow *window = mMessageWindow;
-                        if (window != NULL) {
-                            window->~MessageWindow();
-                            ::operator delete(window);
-                        }
+                        delete window;
                     }
                 }
                 break;
@@ -2990,10 +2981,7 @@ s32 MenuMiniMapBase::UpdateMenu() {
             case 6:
                 if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                     MessageWindow *window = mMessageWindow;
-                    if (window != NULL) {
-                        window->~MessageWindow();
-                        ::operator delete(window);
-                    }
+                    delete window;
                 }
                 if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                     if (IsHpGaugeParked(&gMenuMgr->mHpGauge) != 0) {
@@ -4234,10 +4222,7 @@ MenuPlayer::~MenuPlayer() {
     }
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         MessageWindow *window = mMessageWindow;
-        if (window != 0) {
-            window->MessageWindow::~MessageWindow();
-            ::operator delete(window);
-        }
+        delete window;
     }
 }
 
@@ -5306,10 +5291,7 @@ MenuMission::~MenuMission() {
     MessageWindow *window;
     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
         window = mMessageWindow;
-        if (window != 0) {
-            window->MessageWindow::~MessageWindow();
-            ::operator delete(window);
-        }
+        delete window;
     }
 }
 
@@ -5323,10 +5305,7 @@ s32 MenuMission::UpdateScreen() {
             if (IsAnyMenuIconUsed(&mMenuIcons) == 0) {
                 if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                     window = mMessageWindow;
-                    if (window != NULL) {
-                        window->MessageWindow::~MessageWindow();
-                        ::operator delete(window);
-                    }
+                    delete window;
                 }
                 OpenMenuIcons(&mMenuIcons, 10, mParams.mIconOriginX, mParams.mIconOriginY, 0, 0);
                 // The restart button is switched off and hidden when there is no mission or no restart script.
@@ -5409,10 +5388,7 @@ s32 MenuMission::UpdateScreen() {
         case MENU_MISSION_STATE_RESTART:
             if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
                 window = mMessageWindow;
-                if (window != NULL) {
-                    window->MessageWindow::~MessageWindow();
-                    ::operator delete(window);
-                }
+                delete window;
             }
             break;
         case MENU_MISSION_STATE_CLOSE:
@@ -6137,7 +6113,7 @@ void MenuSetUpBase::CreateButtons() {
             }
         }
         for (i = 0; i < 2; i++) {
-            mMarkObjs[i] = new (::operator new(0x4c)) Obj(mButtonObjs[0]->mCursorObj);
+            mMarkObjs[i] = new Obj(mButtonObjs[0]->mCursorObj);
             SetObjParked(mMarkObjs[i], parked);
             SetObjAnim(mMarkObjs[i], i * 2);
             SetObjPosition(mMarkObjs[i], 21, i * 34 + 59);
@@ -8159,11 +8135,11 @@ void MenuYakumono::SetupWazaIcons() {
         DC_FlushRange(mWazaIconFile, GetFileDataSize(&file));
         LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
         desc = GetDataFileEntry(&data, 0);
-        mWazaIconObjs[0] = new (::operator new(0x4c)) Obj(OBJ_FLAG_SUB_SCREEN);
+        mWazaIconObjs[0] = new Obj(OBJ_FLAG_SUB_SCREEN);
         SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
         RewindObjAnim(mWazaIconObjs[0]);
         for (i = 1; i < 12; i++) {
-            mWazaIconObjs[i] = new (::operator new(0x4c)) Obj(*mWazaIconObjs[0]);
+            mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
         }
     }
     // Show one icon for each point of the amount, up to three per kind.
@@ -8271,11 +8247,11 @@ MenuFile::MenuFile(const MenuParams &params)
     DC_FlushRange(mWazaIconFile, GetFileDataSize(&file));
     LoadDataFileData(&data, mWazaIconFile, GetFileDataSize(&file));
     desc = GetDataFileEntry(&data, 0);
-    mWazaIconObjs[0] = new (::operator new(0x4c)) Obj(32);
+    mWazaIconObjs[0] = new Obj(32);
     SetObjDesc(mWazaIconObjs[0], desc, 4, 1);
     SetObjParked(mWazaIconObjs[0], 1);
     for (i = 1; i < 3; i++) {
-        mWazaIconObjs[i] = new (::operator new(0x4c)) Obj(*mWazaIconObjs[0]);
+        mWazaIconObjs[i] = new Obj(*mWazaIconObjs[0]);
         SetObjParked(mWazaIconObjs[i], 1);
     }
     ShowSelectedPicture();
@@ -8335,10 +8311,7 @@ MenuFile::~MenuFile() {
     }
     MenuIcon *icon = mUnk_7fc0;
     if (icon != 0) {
-        if (icon != 0) {
-            icon->~MenuIcon();
-            ::operator delete(icon);
-        }
+        delete icon;
         mUnk_7fc0 = 0;
     }
     for (i = 0; i < 3; i++) {
@@ -14554,80 +14527,80 @@ void ChangeOpenMenu(MenuMgr *mgr, s32 menuId) {
 void CreateMenu(MenuMgr *mgr, s32 menuId, const MenuParams &params) {
     switch (menuId) {
         case 1:
-            mgr->mMenu = new (::operator new(0x8e8)) MenuMiniMapFirst(params);
+            mgr->mMenu = new MenuMiniMapFirst(params);
             break;
         case 2:
             if (gModeMgr->IsCompeRunning(0)) {
-                mgr->mMenu = new (::operator new(0x59b4)) MenuMiniMapCapture(params);
+                mgr->mMenu = new MenuMiniMapCapture(params);
             } else {
-                mgr->mMenu = new (::operator new(0x59c0)) MenuMiniMapNormal(params);
+                mgr->mMenu = new MenuMiniMapNormal(params);
             }
             break;
         case 3:
-            mgr->mMenu = new (::operator new(0x4dc0)) MenuPlayer(params);
+            mgr->mMenu = new MenuPlayer(params);
             break;
         case 4:
-            mgr->mMenu = new (::operator new(0x4d48)) MenuPlayerNoMenu(params);
+            mgr->mMenu = new MenuPlayerNoMenu(params);
             break;
         case 5:
-            mgr->mMenu = new (::operator new(0x40a4)) MenuNote(params);
+            mgr->mMenu = new MenuNote(params);
             break;
         case 6:
-            mgr->mMenu = new (::operator new(0x3368)) MenuNoteTap(params);
+            mgr->mMenu = new MenuNoteTap(params);
             break;
         case 7:
-            mgr->mMenu = new (::operator new(0x5500)) MenuMission(params);
+            mgr->mMenu = new MenuMission(params);
             break;
         case 10:
-            mgr->mMenu = new (::operator new(0x81b4)) MenuFile(params);
+            mgr->mMenu = new MenuFile(params);
             break;
         case 13:
-            mgr->mMenu = new (::operator new(0x60f0)) MenuPokemon(params, 13, 3);
+            mgr->mMenu = new MenuPokemon(params, 13, 3);
             break;
         case 14:
-            mgr->mMenu = new (::operator new(0x5fe8)) MenuPokemonTap(params, 14);
+            mgr->mMenu = new MenuPokemonTap(params, 14);
             break;
         case 15:
-            mgr->mMenu = new (::operator new(0x60f0)) MenuPokemon(params, 15, 2);
+            mgr->mMenu = new MenuPokemon(params, 15, 2);
             break;
         case 16:
-            mgr->mMenu = new (::operator new(0x60f0)) MenuPokemon(params, 16, 20);
+            mgr->mMenu = new MenuPokemon(params, 16, 20);
             break;
         case 17:
-            mgr->mMenu = new (::operator new(0x5fe8)) MenuPokemonTap(params, 17);
+            mgr->mMenu = new MenuPokemonTap(params, 17);
             break;
         case 18:
-            mgr->mMenu = new (::operator new(0x5fd0)) MenuPokemonNewEntry(params);
+            mgr->mMenu = new MenuPokemonNewEntry(params);
             break;
         case 19:
-            mgr->mMenu = new (::operator new(0x5ff4)) MenuYakumono(params);
+            mgr->mMenu = new MenuYakumono(params);
             break;
         case 20:
-            mgr->mMenu = new (::operator new(0x3dc8)) MenuCapture(params);
+            mgr->mMenu = new MenuCapture(params);
             break;
         case 21:
-            mgr->mMenu = new (::operator new(0x7d38)) MenuSetUp(params);
+            mgr->mMenu = new MenuSetUp(params);
             break;
         case 27:
-            mgr->mMenu = new (::operator new(0xa318)) MenuClearChecker(params);
+            mgr->mMenu = new MenuClearChecker(params);
             break;
         case 28:
-            mgr->mMenu = new (::operator new(0x14a4)) MenuContest(params);
+            mgr->mMenu = new MenuContest(params);
             break;
         case 22:
-            mgr->mMenu = new (::operator new(0x54f8)) MenuRangerTest(params);
+            mgr->mMenu = new MenuRangerTest(params);
             break;
         case 23:
-            mgr->mMenu = new (::operator new(0x54f8)) MenuCaptureCompe(params);
+            mgr->mMenu = new MenuCaptureCompe(params);
             break;
         case 24:
-            mgr->mMenu = new (::operator new(0x4814)) MenuRangerTestRanking(params);
+            mgr->mMenu = new MenuRangerTestRanking(params);
             break;
         case 25:
-            mgr->mMenu = new (::operator new(0x4814)) MenuCaptureCompeRanking(params);
+            mgr->mMenu = new MenuCaptureCompeRanking(params);
             break;
         case 29:
-            mgr->mMenu = new (::operator new(0x7650)) MenuDictionary(params);
+            mgr->mMenu = new MenuDictionary(params);
             break;
     }
     mgr->mMenuId = menuId;

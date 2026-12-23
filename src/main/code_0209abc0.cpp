@@ -31,9 +31,8 @@ MessageWindow *SetupMessageWindow(u8 kind) {
     gCurrentWindowPreset = &gWindowPresets[kind];
     window = FindMessageWindowByKind(gMessageWindowMgr, kind);
     if (window == NULL) {
-        window =
-            ::new (::operator new(0x10c)) MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow,
-                                                        gCurrentWindowPreset->mWidth, gCurrentWindowPreset->mHeight);
+        window = new MessageWindow(1, gCurrentWindowPreset->mCol, gCurrentWindowPreset->mRow,
+                                   gCurrentWindowPreset->mWidth, gCurrentWindowPreset->mHeight);
         SetMessageTextOrigin(window, gCurrentWindowPreset->mTextX, gCurrentWindowPreset->mTextY);
         preset = gCurrentWindowPreset;
         charSpacing = preset->mCharSpacing;

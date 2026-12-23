@@ -33,11 +33,7 @@ EffectBase::EffectBase(char *path) {
 
 EffectBase::EffectBase(u32 size, s32 flags) {
     InitEffectBase(this);
-    CachedDataFileRef *dataFileRef = (CachedDataFileRef *) ::operator new(4);
-    if (dataFileRef != NULL) {
-        dataFileRef = CreateEmptyDataFileRef(dataFileRef, size, flags);
-    }
-    mDataFileRef = dataFileRef;
+    mDataFileRef = new CachedDataFileRef(size, flags);
 }
 
 EffectBase::EffectBase() {
@@ -75,11 +71,7 @@ void LoadEffectBaseFile(EffectBase *effect, char *path) {
             ::operator delete(oldRef);
         }
     }
-    CachedDataFileRef *newRef = (CachedDataFileRef *) ::operator new(4);
-    if (newRef != NULL) {
-        newRef = LoadDataFileRef(newRef, path);
-    }
-    effect->mDataFileRef = newRef;
+    effect->mDataFileRef = new CachedDataFileRef(path);
 }
 
 ObjDescEntry *FindEffectBaseEntry(EffectBase *effect, char *name) {

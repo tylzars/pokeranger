@@ -8,6 +8,8 @@ struct MissionDataView;
 struct MissionRequest;
 
 struct MissionState {
+    MissionState(MissionRequest *request, SaveData *save);
+    ~MissionState();
     s32 GetMissionId();
 
     /* 00 */ s32 mMissionId;
@@ -30,8 +32,6 @@ struct MissionState {
 
 class Map;
 
-MissionState *InitMissionState(MissionState *state, MissionRequest *request, SaveData *save);
-MissionState *ReleaseMissionState(MissionState *state);
 void SaveMissionState(MissionState *state, SaveData *save);
 s32 DirectionToAngle(s32 direction);
 Map *CreateMissionMap(MissionState *state);

@@ -20,14 +20,3 @@ typedef struct PlayerData {
     /* 08 */ CharacterTableRow *mCharacterTable;
     /* 0c */ PlayerParams *mPlayerParams;
 } PlayerData;
-
-PlayerData *LoadPlayerData(PlayerData *data);
-PlayerData *DestructPlayerData(PlayerData *a);
-
-inline PlayerData::PlayerData() {
-    LoadPlayerData(this);
-}
-
-inline PlayerData::~PlayerData() {
-    DestructPlayerData(this);
-}

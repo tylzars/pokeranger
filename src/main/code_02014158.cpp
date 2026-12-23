@@ -19,11 +19,10 @@ inline Control::~Control() {
     mInUse = 0;
 }
 
-PlayerData *DestructPlayerData(PlayerData *data) {
-    FreeBlock(data->mPlayerFile);
-    FreeBlock(data->mMyCharFile);
+PlayerData::~PlayerData() {
+    FreeBlock(mPlayerFile);
+    FreeBlock(mMyCharFile);
     gPlayerData = NULL;
-    return data;
 }
 
 // Always false, so the faster walk on a held key never runs.

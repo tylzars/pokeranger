@@ -87,14 +87,13 @@ FactoryModeStaffroll *gFactoryModeStaffroll;
 FactoryModeDictionary *gFactoryModeDictionary;
 ModeMgr *gModeMgr;
 
-CaptureRequest *ConstructCaptureRequest(CaptureRequest *request) {
-    CaptureRequestEntry *entry = request->mPokemon.mEntries;
-    CaptureRequestEntry *unusedEnd = &request->mPokemon.mEntries[8];
+CaptureRequest::CaptureRequest() {
+    CaptureRequestEntry *entry = mPokemon.mEntries;
+    CaptureRequestEntry *unusedEnd = &mPokemon.mEntries[8];
     do {
         entry->mHandle.mCharacter = 0;
         entry++;
-    } while (entry != &request->mPokemon.mEntries[8]);
-    return request;
+    } while (entry != &mPokemon.mEntries[8]);
 }
 
 CaptureRequest::CaptureRequest(const CaptureRequest &source) {

@@ -29,11 +29,7 @@ ObjEntry *TakeObjOamEntry(Obj *obj) {
 ObjBase::ObjBase(u16 flags, u32 size) : Obj(flags) {
     mDataFile = NULL;
     if (size != 0) {
-        CachedDataFileRef *file = (CachedDataFileRef *) ::operator new(4);
-        if (file != NULL) {
-            file = CreateEmptyDataFileRef(file, size, DATA_FILE_RELOAD_IN_PLACE);
-        }
-        mDataFile = file;
+        mDataFile = new CachedDataFileRef(size, DATA_FILE_RELOAD_IN_PLACE);
     }
 }
 
@@ -66,11 +62,7 @@ void ObjBase::LoadDataFile(const char *path) {
             ::operator delete(stale);
         }
     }
-    CachedDataFileRef *created = (CachedDataFileRef *) ::operator new(4);
-    if (created != NULL) {
-        created = LoadDataFileRef(created, path);
-    }
-    mDataFile = created;
+    mDataFile = new CachedDataFileRef(path);
 }
 
 u8 *ObjBase::FindDesc(const char *name) {

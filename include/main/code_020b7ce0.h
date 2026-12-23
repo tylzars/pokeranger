@@ -122,5 +122,3 @@ s32 SaveSoundHeapState(SoundMgr *sound);
 BOOL LoadSoundGroup(SoundMgr *sound, s32 groupNo, ...);
 void ReloadSoundArchive(SoundMgr *sound);
 BOOL LoadSoundArchive(SoundMgr *sound, const u8 *path, ...);
-SoundMgr *ReleaseSound(SoundMgr *sound);
-SoundMgr *InitSound(SoundMgr *sound, void *heapStart, u32 heapSize, ...);

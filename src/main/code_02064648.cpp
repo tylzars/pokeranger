@@ -21,10 +21,7 @@ DataFileCache::~DataFileCache() {
     CachedDataFile *file = mHead;
     while (file != NULL) {
         CachedDataFile *next = file->mNext;
-        if (file != NULL) {
-            DestroyDataFile(file);
-            ::operator delete(file);
-        }
+        delete file;
         file = next;
     }
     gDataFileCache = NULL;

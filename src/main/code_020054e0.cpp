@@ -66,9 +66,7 @@ BOOL LoadObjDescEntries(CachedDataFileRef *fileRef, const char *fileName, const 
     s32 entryIndex;
     if (fileRef != NULL) {
         ReleaseDataFileRef(fileRef);
-        if (fileRef != NULL) {
-            fileRef = LoadDataFileRef(fileRef, fileName);
-        }
+        fileRef = new (fileRef) CachedDataFileRef(fileName);
         if (fileRef != NULL) {
             for (entryIndex = 0; entryIndex < count; entryIndex++) {
                 entries[entryIndex] = (ObjDescEntry *) FindDataFileRefEntry(fileRef, entryNames[entryIndex].mName);

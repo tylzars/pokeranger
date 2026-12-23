@@ -41,6 +41,8 @@ extern WazaSound *gWazaSound;
 void InitWazaSoundPlayers(WazaSound *sounds);
 
 typedef struct StreamSound {
+    StreamSound();
+
     /* 00 */ struct NNSSndStrmPlayer *mStrmPlayer;
     /* 04 */ struct NNSSndHeap *mSoundHeap;
     /* 08 */ void *mHeapBuffer;

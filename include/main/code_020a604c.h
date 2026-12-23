@@ -25,7 +25,6 @@ struct Trial;
 class Pokemon;
 
 void InitStreamHeap(StreamSound *stream);
-StreamSound *InitStreamSound(StreamSound *stream);
 void StopSharedStream(void *owner, s32 fadeFrames);
 BOOL IsSharedStreamPlaying(void *owner);
 void PlaySharedStream(void *owner, s32 number, s32 isStreamNo);

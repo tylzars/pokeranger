@@ -24,25 +24,25 @@ MissionState *gMissionState;
 #pragma thumb on
 
 // Sets up the state of a starting mission: its script manager and its variables.
-MissionState *InitMissionState(MissionState *state, MissionRequest *request, SaveData *save) {
-    state->mScriptMgr = NULL;
-    state->mUnk_18 = 0;
-    state->mUnk_1c = 0;
-    state->mUnk_20 = 0;
-    state->mRestartScriptId = 0;
-    state->mRestartMessageId = 0;
-    gMissionState = state;
-    state->mLoadedData = NULL;
-    state->mMapId = 0;
-    state->mUnk_18 = 0x29;
-    state->mUnk_1c = 1;
-    state->mUnk_20 = 0;
-    state->mMoveEventId = 0;
-    state->mMissionId = request->mMissionId;
-    state->mMissionInfoIndex = request->mMissionInfoIndex;
-    state->mMapId = request->mMapId;
-    state->mIsFreeMode = request->mIsFreeMode;
-    state->mUnk_0d = request->mUnk_0d;
+MissionState::MissionState(MissionRequest *request, SaveData *save) {
+    mScriptMgr = NULL;
+    mUnk_18 = 0;
+    mUnk_1c = 0;
+    mUnk_20 = 0;
+    mRestartScriptId = 0;
+    mRestartMessageId = 0;
+    gMissionState = this;
+    mLoadedData = NULL;
+    mMapId = 0;
+    mUnk_18 = 0x29;
+    mUnk_1c = 1;
+    mUnk_20 = 0;
+    mMoveEventId = 0;
+    mMissionId = request->mMissionId;
+    mMissionInfoIndex = request->mMissionInfoIndex;
+    mMapId = request->mMapId;
+    mIsFreeMode = request->mIsFreeMode;
+    mUnk_0d = request->mUnk_0d;
     // Scenario numbers take their mission details from the scenario list.
     if (request->mMissionId >= 0x1000) {
         MissionData *missionData = gMissionData;
@@ -52,29 +52,21 @@ MissionState *InitMissionState(MissionState *state, MissionRequest *request, Sav
             scenarioIndex = 0;
         }
         scenario = missionData->mScenarioList + scenarioIndex;
-        state->mMissionInfoIndex = scenario->mMissionInfoIndex;
-        state->mIsFreeMode = scenario->mFirstNonFreeFlag == 0 && scenario->mSecondNonFreeFlag == 0;
+        mMissionInfoIndex = scenario->mMissionInfoIndex;
+        mIsFreeMode = scenario->mFirstNonFreeFlag == 0 && scenario->mSecondNonFreeFlag == 0;
     }
-    state->mLoadedData = gMissionData->mLoadedData;
-    if (state->mLoadedData != NULL) {
-        ScriptMgr *scriptMgr = (ScriptMgr *) ::operator new(0x46c);
-        if (scriptMgr != NULL) {
-            s16 missionId = gMissionData->mMissionId;
-            if (missionId == -1) {
-                missionId = 0;
-            }
-            scriptMgr = InitScriptMgr(scriptMgr, 5, missionId);
-        }
-        state->mScriptMgr = scriptMgr;
+    mLoadedData = gMissionData->mLoadedData;
+    if (mLoadedData != NULL) {
+        mScriptMgr = new ScriptMgr(5, gMissionData->mMissionId == -1 ? 0 : gMissionData->mMissionId);
     }
     if (save != NULL && save->mMissionState.mIsWritten != 0) {
-        state->mUnk_18 = save->mMissionState.mUnk_14;
-        state->mUnk_1c = save->mMissionState.mUnk_18;
-        state->mUnk_20 = save->mMissionState.mUnk_1c;
-        state->mRestartScriptId = save->mMissionState.mRestartScriptId;
-        state->mRestartMessageId = save->mMissionState.mRestartMessageId;
+        mUnk_18 = save->mMissionState.mUnk_14;
+        mUnk_1c = save->mMissionState.mUnk_18;
+        mUnk_20 = save->mMissionState.mUnk_1c;
+        mRestartScriptId = save->mMissionState.mRestartScriptId;
+        mRestartMessageId = save->mMissionState.mRestartMessageId;
         CopyMissionVariablesFromSaveData(gMissionData, save);
-    } else if (state->mIsFreeMode == 0) {
+    } else if (mIsFreeMode == 0) {
         ClearMissionVariables(gMissionData);
     }
     // Some missions report another mission's number to the script.
@@ -123,21 +115,14 @@ MissionState *InitMissionState(MissionState *state, MissionRequest *request, Sav
             variableMissionId = 0x101e;
             break;
     }
-    SetVariable(state, 0x1000d5, variableMissionId);
-    return state;
+    SetVariable(this, 0x1000d5, variableMissionId);
 }
 
-MissionState *ReleaseMissionState(MissionState *state) {
-    ScriptMgr *scriptMgr;
+MissionState::~MissionState() {
     gMissionState = NULL;
-    scriptMgr = state->mScriptMgr;
-    if (scriptMgr != NULL) {
-        if (scriptMgr != NULL) {
-            ReleaseScriptMgr(scriptMgr);
-            ::operator delete(scriptMgr);
-        }
+    if (mScriptMgr != NULL) {
+        delete mScriptMgr;
     }
-    return state;
 }
 
 void SaveMissionState(MissionState *state, SaveData *save) {
