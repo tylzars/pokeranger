@@ -1,6 +1,5 @@
 #include "Character/spawns_from_character.h"
 #include "Pokemon/pre_state_update.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

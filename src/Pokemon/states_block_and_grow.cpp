@@ -1,5 +1,4 @@
 #include "Character/spawns_from_character.h"
-#include "Pokemon/pokemon.h"
 
 // Blocks capture for a few seconds, then lets the Pokemon decide what to do next.
 void Pokemon::UpdateBlockCaptureState(Vec3 *velocity) {

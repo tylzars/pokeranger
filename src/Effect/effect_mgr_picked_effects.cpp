@@ -1,18 +1,4 @@
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Character/character_mgr.h"
-#include "Effect/effect_control.h"
-#include "Effect/effect_finish_find_by_id_owner.h"
-#include "fixed_divide_and_square_root.h"
-#include "Collision/hit_area_class.h"
-#include "Collision/hit_area.h"
-#include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
-#include "Effect/effect_csv_tables.h"
-#include "types.h"
-#include "Character/character.h"
-#include "Effect/effect_stop_by_serial.h"
-#include "Effect/emitter_functions.h"
-#include "Map/map.h"
 
 #pragma thumb off
 

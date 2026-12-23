@@ -1,6 +1,5 @@
 #include "Pokemon/pokemon_reactions.h"
 #include "Effect/polygon_effect.h"
-#include "Pokemon/pokemon.h"
 
 // Housekeeping after the state has run: timers, hiding, fading out, its beam and shrinking back.
 void UpdateAfterState(Pokemon *pokemon) {

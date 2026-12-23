@@ -1,11 +1,8 @@
 #include "Input/controller.h"
 #include "Math/hardware_divide.h"
-#include "registers.h"
-#include "touch_panel_calibration_and_sampling.h"
 #include "touch_calibration_from_user_settings.h"
 #include "touch_panel_init_and_replies.h"
 #include "fixed_divide_and_square_root.h"
-#include "Mode/game.h"
 #include "Input/input_mgr.h"
 
 #pragma thumb on

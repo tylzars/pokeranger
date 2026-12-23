@@ -1,10 +1,8 @@
 #include "Pokemon/segment_chain.h"
-#include "Runtime/string_functions.h"
 #include "Pokemon/haganeil_chain_data.h"
 #include "Player/player.h"
 #include "Character/control_stubs_and_toon_table.h"
 #include "geometry_engine_reset_and_state.h"
-#include "Pokemon/pokemon.h"
 
 // Animation names by body part; sebire is the fourth, which alternates with body in the Haganeil chain.
 static char gStandNeckName[] = "stand_neck";

@@ -1,17 +1,12 @@
 #include "Wireless/wireless_link.h"
 #include "Wireless/wireless_state.h"
 #include "Wireless/wireless_empty_functions.h"
-#include "wireless_library_init_and_messaging.h"
 #include "wireless_link_level_and_channels.h"
 #include "terminate_by_endless_halt.h"
 #include "cache_flush_and_invalidate.h"
 #include "Wireless/wireless_packet.h"
-#include "interrupt_and_copy_declarations.h"
 #include "Wireless/packet_header_size.h"
 #include "reset_request_and_mac_address.h"
-#include "cpu_copy_fill.h"
-#include "wireless_function_declarations.h"
-#include "wireless_state_connection_and_data_requests.h"
 #include "Commu/commu_mode.h"
 
 void AbortWireless() {

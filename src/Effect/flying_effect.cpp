@@ -1,19 +1,5 @@
 #include "Effect/flying_effect.h"
-#include "Menu/menu_screens.h"
-#include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
-#include "Math/random.h"
-#include "types.h"
-#include "Math/sin_cos.h"
-#include "Character/character_mgr.h"
-#include "fixed_divide_and_square_root.h"
-#include "Memory/new_and_delete.h"
-#include "Sprite/obj_matrix.h"
 #include "Map/map.h"
-#include "Effect/effect_sound_queue.h"
-#include "Effect/effect_control.h"
-#include "processor_copy_and_fill_loops.h"
-#include "Sound/waza_sound.h"
 
 FlyingEffect::FlyingEffect() {
     mEffect.mEmitter = NULL;

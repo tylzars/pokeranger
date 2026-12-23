@@ -1,5 +1,4 @@
 #include "Graphics/obj_chars_vram_mgr.h"
-#include "Memory/block_heap.h"
 
 #pragma thumb off
 

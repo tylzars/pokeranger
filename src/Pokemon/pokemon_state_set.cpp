@@ -1,6 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
 #include "Sound/sound_mgr.h"
 #include "Map/map_access_queries.h"
 #include "Effect/effect_mgr_picked_effects.h"

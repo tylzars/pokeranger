@@ -1,11 +1,5 @@
 #include "Save/save_file_mgr.h"
-#include "Save/save_store.h"
-#include "types.h"
-#include "Menu/menu_screens.h"
-#include "File/compressible_file.h"
 #include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "Mode/game.h"
 #include "Input/input_mgr.h"
 
 #pragma thumb on

@@ -1,6 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
 #include "Pokemon/carry_and_condition_starts.h"
 #include "Map/map_and_party_access.h"
 #include "Collision/map_collision.h"

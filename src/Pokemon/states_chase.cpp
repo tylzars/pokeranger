@@ -1,9 +1,5 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
-#include "Math/sin_cos.h"
 #include "Math/wrap_radians.h"
 #include "Map/map_access_queries.h"
-#include "Map/map_and_party_access.h"
 #include "fixed_arctangent.h"
 #include "Sound/sound_mgr.h"
 

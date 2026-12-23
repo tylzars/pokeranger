@@ -1,8 +1,6 @@
 #include "Pokemon/pokemon_effect_spawns.h"
-#include "Map/map.h"
 #include "Effect/effect_mgr_picked_effects.h"
 #include "Collision/map_collision.h"
-#include "Pokemon/pokemon.h"
 
 void Pokemon::StopRecordEffect() {
     GetNoInKind();

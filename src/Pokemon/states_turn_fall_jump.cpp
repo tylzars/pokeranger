@@ -1,7 +1,4 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Character/spawns_from_character.h"
-#include "Map/map_and_party_access.h"
 #include "Math/wrap_radians.h"
 #include "Sound/sound_mgr.h"
 

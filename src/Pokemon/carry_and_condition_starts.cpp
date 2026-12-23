@@ -1,7 +1,6 @@
 #include "Pokemon/carry_and_condition_starts.h"
 #include "Character/spawns_from_character.h"
 #include "Sound/sound_mgr.h"
-#include "Pokemon/pokemon.h"
 
 void Pokemon::SetCarryAwayState(Character *object) {
     Vec3 *position;

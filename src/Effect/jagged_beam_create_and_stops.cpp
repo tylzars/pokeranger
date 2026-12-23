@@ -1,9 +1,5 @@
 #include "Effect/jagged_beam_create_and_stops.h"
-#include "Effect/polygon_effect.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
 #include "Effect/emitter_functions.h"
-#include "Character/character_handle.h"
-#include "Effect/effect_control.h"
 
 #pragma thumb off
 

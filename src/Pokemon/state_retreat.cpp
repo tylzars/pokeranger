@@ -1,11 +1,5 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
-#include "Pokemon/pokemon_effect_spawns.h"
-#include "Map/map_and_party_access.h"
 #include "Character/spawns_from_character.h"
 #include "Math/wrap_radians.h"
-#include "Math/sin_cos.h"
 
 #pragma thumb on
 

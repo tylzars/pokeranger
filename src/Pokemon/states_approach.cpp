@@ -2,8 +2,6 @@
 #include "Math/wrap_radians.h"
 #include "Yakumono/yakumono.h"
 #include "Pokemon/pokemon_data_table.h"
-#include "Map/map_and_party_access.h"
-#include "Pokemon/pokemon.h"
 
 #define APPROACH_FLAG_ALLOW_BLOCKED 2
 

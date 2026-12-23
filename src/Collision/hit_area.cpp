@@ -1,10 +1,6 @@
 #include "Collision/hit_area.h"
-#include "Collision/coll_common.h"
-#include "Collision/hit_area_class.h"
 #include "Effect/effect_control.h"
 #include "Graphics/shape_hit_tests.h"
-#include "types.h"
-#include "Character/character.h"
 #include "Runtime/memory_clear.h"
 #include "Character/character_handle.h"
 

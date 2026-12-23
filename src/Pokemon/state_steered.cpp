@@ -1,7 +1,6 @@
 #include "Input/input_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"
-#include "Pokemon/pokemon.h"
 
 static const s32 gMoveDirectionByKeys[16] = {-1, 6, 2, -1, 4, 5, 3, -1, 0, 7, 1, -1, -1, -1, -1, -1};
 

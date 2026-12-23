@@ -1,10 +1,5 @@
 #include "Collision/map_collision.h"
-#include "Character/character_mgr.h"
 #include "Map/map.h"
-#include "Collision/cell_collision_and_radius.h"
-#include "Collision/map_coll_types.h"
-#include "types.h"
-#include "Math/vector_math.h"
 
 #pragma thumb off
 

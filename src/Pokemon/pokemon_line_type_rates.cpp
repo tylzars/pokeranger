@@ -1,5 +1,4 @@
 #include "Save/game_data.h"
-#include "Pokemon/pokemon.h"
 
 // Maps one numbering of kinds to another; 18 means that the kind is not listed.
 s32 RemapKind(s32 kind) {

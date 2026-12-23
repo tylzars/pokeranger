@@ -1,19 +1,5 @@
 #include "Collision/wall_moves.h"
-#include "Map/map_bg.h"
 #include "Graphics/bg_handle.h"
-#include "Graphics/call_queue.h"
-#include "Memory/region_allocator.h"
-#include "Collision/map_collision.h"
-#include "Character/character_mgr.h"
-#include "Map/map.h"
-#include "Collision/wall_push_sides.h"
-#include "Player/player.h"
-#include "Math/vector_math.h"
-#include "Memory/system_initialize.h"
-#include "identity_and_scale_matrices.h"
-#include "fixed_divide_and_square_root.h"
-#include "fixed_vector_operations.h"
-#include "registers.h"
 
 #pragma thumb off
 

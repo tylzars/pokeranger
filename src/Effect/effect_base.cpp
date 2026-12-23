@@ -1,18 +1,5 @@
 #include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Sprite/anim_player.h"
-#include "Sprite/billboard.h"
-#include "Graphics/palette_blend.h"
-#include "Graphics/texture_vram.h"
-#include "File/data_file_cache.h"
-#include "Memory/new_and_delete.h"
-#include "types.h"
-#include "Sprite/anim_command_runner.h"
 #include "Sprite/billboard_draw.h"
-#include "Sprite/telop.h"
-#include "Effect/polygon_effect.h"
-#include "registers.h"
-#include "Message/text_printer.h"
 
 #pragma thumb off
 

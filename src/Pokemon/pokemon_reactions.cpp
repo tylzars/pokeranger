@@ -1,8 +1,6 @@
 #include "Pokemon/pokemon_reactions.h"
-#include "Map/map_and_party_access.h"
 #include "Player/player_data.h"
 #include "Map/map.h"
-#include "Pokemon/pokemon.h"
 
 BOOL Pokemon::TryReact(BOOL turnToPlayer) {
     BOOL result = FALSE;

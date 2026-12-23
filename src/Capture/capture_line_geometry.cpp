@@ -1,5 +1,4 @@
 #include "Capture/capture_line_geometry.h"
-#include "fixed_divide_and_square_root.h"
 
 #pragma thumb off
 

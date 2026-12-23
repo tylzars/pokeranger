@@ -1,6 +1,4 @@
 #include "Runtime/signal_raise.h"
-#include "thread_creation_and_scheduling.h"
-#include "program_exit_and_flush_all.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

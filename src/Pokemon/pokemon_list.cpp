@@ -3,7 +3,6 @@
 #include "Player/player.h"
 #include "Sprite/loop_effect_spawn.h"
 #include "Pokemon/pokemon_contact.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb off
 

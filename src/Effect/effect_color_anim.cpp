@@ -1,14 +1,7 @@
 #include "Effect/effect_color_anim.h"
-#include "Effect/effect_color_anim_list_links.h"
 #include "Effect/effect_control.h"
-#include "Effect/effect_sound_queue.h"
-#include "Menu/menu_screens.h"
 #include "File/compressible_file.h"
 #include "File/data_file_load.h"
-#include "File/data_file_entries.h"
-#include "Memory/new_and_delete.h"
-#include "fixed_divide_and_square_root.h"
-#include "file_open_read_and_seek.h"
 
 void PushEffectColorAnim(EffectColorAnim *anim, EffectColorAnimList *list) {
     if (list->mHead != NULL) {

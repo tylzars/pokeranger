@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon_reactions.h"
 #include "Pokemon/pre_state_update.h"
 

@@ -1,11 +1,6 @@
 #include "Collision/coll_common.h"
 #include "Graphics/shape_hit_tests.h"
-#include "Math/vector_math.h"
 #include "Map/map.h"
-#include "Character/character.h"
-#include "types.h"
-#include "Math/arc_cosine.h"
-#include "Player/player.h"
 
 #pragma thumb off
 

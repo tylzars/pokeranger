@@ -1,12 +1,9 @@
 #include "Pokemon/pre_state_update.h"
 #include "Pokemon/pokemon_reactions.h"
 #include "Math/wrap_radians.h"
-#include "Map/map_and_party_access.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Map/map.h"
 #include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
-#include "Pokemon/pokemon.h"
 
 void DecrementActionEffectTimer(Pokemon *object) {
     s32 time = object->mActionEffectTimer - 1;

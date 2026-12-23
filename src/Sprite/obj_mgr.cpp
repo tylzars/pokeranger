@@ -1,9 +1,4 @@
 #include "Sprite/obj_mgr.h"
-#include "Sprite/obj.h"
-#include "Mode/mode_mgr.h"
-#include "Graphics/obj_chars_vram_mgr.h"
-#include "Graphics/obj_palette_vram_mgr.h"
-#include "Script/script_commands.h"
 
 #pragma thumb off
 

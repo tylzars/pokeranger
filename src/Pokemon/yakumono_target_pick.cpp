@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Yakumono/yakumono.h"
 
 #pragma thumb on

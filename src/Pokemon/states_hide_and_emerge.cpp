@@ -1,6 +1,5 @@
 #include "Character/spawns_from_character.h"
 #include "Pokemon/segment_chain.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

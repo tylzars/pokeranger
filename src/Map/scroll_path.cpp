@@ -1,12 +1,5 @@
 #include "Map/scroll_path.h"
-#include "Weather/map_weather_set.h"
 #include "Map/scroll_path_points.h"
-#include "Weather/map_weather_layers.h"
-#include "Map/map.h"
-#include "types.h"
-#include "Graphics/screen_point.h"
-#include "fixed_divide_and_square_root.h"
-#include "fixed_vector_operations.h"
 #include "Math/b_spline.h"
 
 static ScrollPathNode gScrollPathNode = {gScrollPathPoints, NULL, NULL, 0};

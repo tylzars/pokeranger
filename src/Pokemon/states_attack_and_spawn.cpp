@@ -2,8 +2,6 @@
 #include "Pokemon/states_attack_and_spawn.h"
 #include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
-#include "Map/map_and_party_access.h"
-#include "Pokemon/pokemon.h"
 
 // Attacks once: plays its animation and sound, shows any effect and can do harm until the animation ends.
 void Pokemon::UpdateAttackState(Vec3 *velocity) {

@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Map/map.h"
 
 #pragma thumb on

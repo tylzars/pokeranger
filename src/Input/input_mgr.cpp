@@ -1,14 +1,5 @@
 #include "Input/input_mgr.h"
 #include "Input/demo_pen_script.h"
-#include "Save/save_file_mgr.h"
-#include "Math/random.h"
-#include "Memory/new_and_delete.h"
-#include "Runtime/memory_clear.h"
-#include "Runtime/array_runtime.h"
-#include "Effect/polygon_effect.h"
-#include "reset_request_and_mac_address.h"
-#include "tick_counter_and_alarm_init.h"
-#include "processor_copy_and_fill_loops.h"
 
 u16 GetHeldKeys(InputState *state) {
     return state->mHeldKeys;

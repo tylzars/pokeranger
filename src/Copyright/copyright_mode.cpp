@@ -1,22 +1,13 @@
 #include "Copyright/copyright_mode.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "Graphics/screen_fade.h"
-#include "Mode/mode_mgr.h"
-#include "Mode/mode_bank.h"
-#include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "File/file_system.h"
-#include "Graphics/call_queue.h"
 #include "display_mode_and_brightness.h"
 #include "background_sprite_and_palette_loading.h"
 #include "formatted_print_to_buffer_and_stream.h"
-#include "file_open_read_and_seek.h"
-#include "registers.h"
 #define TITLE_KIND_CHARS 0
 #define TITLE_KIND_PALETTE 1
 #define TITLE_KIND_SCREEN_MAP 2
 #define TITLE_KIND_COUNT 3
-#include "Script/script_commands.h"
 
 struct TitleSuffixes {
     const char *mSuffixes[3];

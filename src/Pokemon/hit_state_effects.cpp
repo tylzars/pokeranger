@@ -1,7 +1,4 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Map/map.h"
 
 void Pokemon::SpawnCondition2Effect() {
     Vec3 offset;

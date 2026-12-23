@@ -1,15 +1,5 @@
 #include "Camera/map_screen_shake.h"
-#include "Menu/hp_gauge.h"
-#include "Camera/map_camera_class.h"
-#include "Math/vector_math.h"
-#include "Math/random.h"
-#include "Character/character_mgr.h"
 #include "Map/map.h"
-#include "fixed_vector_operations.h"
-#include "Menu/menu_screens.h"
-#include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "Camera/shake_pattern_start.h"
 
 // Codes for the x of a shake step: the pattern ends, or starts over
 #define SHAKE_STEP_RESTART 0x9999

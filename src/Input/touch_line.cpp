@@ -1,13 +1,5 @@
 #include "Input/touch_line.h"
-#include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
 #include "Capture/capture_line_class.h"
-#include "Sprite/billboard.h"
-#include "types.h"
-#include "Sprite/anim_command_runner.h"
-#include "Sprite/billboard_draw.h"
-#include "Runtime/memory_clear.h"
-#include "fixed_divide_and_square_root.h"
 
 #pragma thumb on
 

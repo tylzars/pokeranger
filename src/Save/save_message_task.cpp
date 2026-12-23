@@ -1,8 +1,4 @@
 #include "Save/save_message_task.h"
-#include "types.h"
-#include "Menu/menu_screens.h"
-#include "Message/message_bitmap.h"
-#include "Message/message_window.h"
 #include "Message/message_window_show_close.h"
 #include "Mode/mode_mgr.h"
 

@@ -1,6 +1,5 @@
 #include "Mission/mission_variables.h"
 #include "Save/game_data.h"
-#include "Player/player_data.h"
 #include "Mission/mission_data.h"
 #include "Save/save_file_mgr.h"
 #include "Character/character_talk.h"

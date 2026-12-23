@@ -1,15 +1,7 @@
 #include "Message/message_window_show_close.h"
 #include "Message/message_window.h"
-#include "Message/message_text_mgr.h"
-#include "Character/character_mgr.h"
 #include "Memory/heap_setting_exchange.h"
-#include "Memory/new_and_delete.h"
-#include "Memory/block_heap.h"
 #include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "Menu/menu_screens.h"
-#include "Message/message_bitmap.h"
-#include "Sprite/billboard.h"
 
 #pragma thumb on
 

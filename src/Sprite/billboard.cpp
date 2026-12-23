@@ -1,9 +1,5 @@
 #include "Sprite/billboard.h"
-#include "Graphics/vram_upload.h"
 #include "Sprite/billboard_draw.h"
-#include "Graphics/palette_blend.h"
-#include "Sprite/anim_player.h"
-#include "Graphics/texture_vram.h"
 
 #pragma thumb off
 

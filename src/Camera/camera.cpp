@@ -3,7 +3,6 @@
 #include "fixed_divide_and_square_root.h"
 #include "geometry_rotation_and_camera_matrices.h"
 #include "Camera/map_camera_class.h"
-#include "exception_handler_setup.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

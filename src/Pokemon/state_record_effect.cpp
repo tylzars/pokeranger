@@ -1,8 +1,3 @@
-#include "types.h"
-#include "Character/character_handle.h"
-#include "Map/map_and_party_access.h"
-#include "Effect/effect_handle.h"
-#include "Pokemon/pokemon.h"
 #include "Character/spawns_from_character.h"
 #include "Math/wrap_radians.h"
 

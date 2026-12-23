@@ -1,5 +1,4 @@
 #include "Map/spawn_section_nop.h"
-#include "Map/map.h"
 
 #pragma thumb on
 

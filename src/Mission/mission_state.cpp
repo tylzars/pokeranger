@@ -1,23 +1,8 @@
 #include "Mission/mission_state.h"
 #include "Mode/mode_mgr.h"
-#include "Mission/mission_variables.h"
 #include "Mission/mission_triggers.h"
-#include "Memory/new_and_delete.h"
-#include "Character/character_mgr.h"
 #include "Script/script_commands.h"
-#include "Save/game_data.h"
-#include "types.h"
-#include "Character/character.h"
-#include "Character/character_talk.h"
-#include "Player/player_data.h"
-#include "Mission/mission_data.h"
-#include "Map/map.h"
-#include "Message/text_printer.h"
-#include "Script/script_threads.h"
 #include "Player/player.h"
-#include "Player/player_motions.h"
-#include "Save/save_file_mgr.h"
-#include "Map/map_data.h"
 
 MissionState *gMissionState;
 

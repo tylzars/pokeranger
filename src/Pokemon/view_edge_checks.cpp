@@ -1,6 +1,5 @@
 #include "Map/map_access_queries.h"
 #include "Math/wrap_radians.h"
-#include "Pokemon/pokemon.h"
 
 static inline s32 GetFocusHeading(Pokemon *pokemon);
 

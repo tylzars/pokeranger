@@ -1,6 +1,5 @@
 #include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
-#include "Pokemon/pokemon.h"
 
 // Leave the map and report the character as gone
 void Pokemon::UpdateFlyAwayState(Vec3 *velocity) {

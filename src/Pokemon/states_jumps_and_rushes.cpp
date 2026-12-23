@@ -1,8 +1,6 @@
 #include "Character/spawns_from_character.h"
 #include "Trial/trial.h"
 #include "Sound/sound_mgr.h"
-#include "Map/map_and_party_access.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

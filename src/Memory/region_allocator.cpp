@@ -1,6 +1,4 @@
 #include "Memory/region_allocator.h"
-#include "Memory/block_heap.h"
-#include "Memory/new_and_delete.h"
 
 u32 GetBlockOffset(RegionBlock *block) {
     return block->mOffset;

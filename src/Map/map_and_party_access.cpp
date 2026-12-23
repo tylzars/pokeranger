@@ -1,14 +1,6 @@
 #include "Map/map_and_party_access.h"
 #include "Map/map.h"
-#include "Math/random.h"
-#include "Character/character_mgr.h"
-#include "types.h"
-#include "Capture/capture_line_class.h"
 #include "Save/game_data.h"
-#include "Player/player_data.h"
-#include "Save/save_file_mgr.h"
-#include "Camera/shake_pattern_start.h"
-#include "Player/player_motions.h"
 
 u32 MapRandomBelow(s32 bound) {
     return RandomBelow(&gMapMgr->mRandom, bound);

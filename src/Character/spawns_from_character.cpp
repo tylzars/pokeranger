@@ -1,6 +1,5 @@
 #include "Character/spawns_from_character.h"
 #include "Yakumono/yakumono.h"
-#include "Pokemon/pokemon.h"
 
 Pokemon *SpawnPokemonFromCharacter(Pokemon *character, s32 species, Vec3 *position, s32 heading) {
     PokemonSpawnParams params;

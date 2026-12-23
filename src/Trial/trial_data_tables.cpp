@@ -1,13 +1,8 @@
 #include "Trial/trial_data_tables.h"
 #include "Trial/trial.h"
-#include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
-#include "Save/game_data.h"
 #include "Mode/mode_mgr.h"
-#include "tick_counter_and_alarm_init.h"
-#include "file_open_read_and_seek.h"
 
 #pragma thumb on
 

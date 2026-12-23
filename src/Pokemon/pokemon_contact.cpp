@@ -4,7 +4,6 @@
 #include "Graphics/shape_hit_tests.h"
 #include "Math/arc_cosine.h"
 #include "Mode/mode_mgr.h"
-#include "Pokemon/pokemon.h"
 
 BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {
     if (mKind == POKEMON_KIND_CAPTURE) {

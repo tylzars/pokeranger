@@ -1,9 +1,4 @@
 #include "Sprite/billboard_animator.h"
-#include "Character/character.h"
-#include "Sprite/billboard.h"
-#include "Sprite/anim_player.h"
-#include "types.h"
-#include "Sprite/anim_command_runner.h"
 #include "Sprite/billboard_draw.h"
 
 void ResetBillboardAnimator(BillboardAnimator *anim) {

@@ -1,11 +1,6 @@
 #include "Graphics/shape_hit_tests.h"
-#include "Graphics/shadow_quad_draw.h"
-#include "Graphics/vblank_interrupt.h"
-#include "Graphics/line_scroll_mgr.h"
-#include "Collision/coll_common.h"
 #include "Math/vector_math.h"
 #include "fixed_divide_and_square_root.h"
-#include "registers.h"
 
 enum SweepLengthSquared { SWEEP_LENGTH_ZERO };
 

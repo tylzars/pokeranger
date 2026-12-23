@@ -1,17 +1,6 @@
-#include "Weather/map_weather_set.h"
 #include "Player/player_pad.h"
 #include "Player/player.h"
-#include "Memory/new_and_delete.h"
 #include "Input/input_mgr.h"
-#include "Save/save_file_mgr.h"
-#include "types.h"
-#include "Graphics/screen_point.h"
-#include "Character/character_mgr.h"
-#include "Character/character.h"
-#include "Menu/menu_screens.h"
-#include "Math/vector_math.h"
-#include "Player/player_data.h"
-#include "Save/game_data.h"
 #include "Mode/mode_mgr.h"
 
 #pragma thumb on

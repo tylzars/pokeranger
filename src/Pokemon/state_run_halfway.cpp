@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Pokemon/states_attack_and_spawn.h"
 #include "Map/map_and_party_access.h"
 

@@ -1,8 +1,5 @@
 #include "Effect/effect_sound_queue.h"
-#include "Effect/effect_control.h"
 #include "processor_copy_and_fill_loops.h"
-#include "types.h"
-#include "Sound/waza_sound.h"
 
 EffectSoundRequest *gEffectSoundQueue;
 

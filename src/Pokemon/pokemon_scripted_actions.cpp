@@ -1,4 +1,3 @@
-#include "types.h"
 #include "Character/character_mgr.h"
 #include "Pokemon/pokemon.h"
 #include "Trial/trial.h"

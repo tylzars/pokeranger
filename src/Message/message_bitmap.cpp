@@ -1,8 +1,6 @@
 #include "Message/message_bitmap.h"
-#include "Memory/new_and_delete.h"
 #include "processor_copy_and_fill_loops.h"
 #include "Message/message_window.h"
-#include "Message/text_printer.h"
 
 static const u16 gSpreadNibbleBits[16] = {
     0,      0x1000, 0x0100, 0x1100, 0x0010, 0x1010, 0x0110, 0x1110,

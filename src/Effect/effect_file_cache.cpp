@@ -1,12 +1,7 @@
 #include "Effect/effect_file_cache.h"
-#include "Save/save_file_mgr.h"
-#include "Menu/menu_screens.h"
 #include "File/compressible_file.h"
-#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "Runtime/string_functions.h"
-#include "Map/map_data.h"
-#include "file_open_read_and_seek.h"
 
 #pragma thumb on
 

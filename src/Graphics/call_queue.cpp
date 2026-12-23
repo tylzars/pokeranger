@@ -1,17 +1,8 @@
 #include "Graphics/call_queue.h"
 #include "display_mode_and_brightness.h"
-#include "vram_bank_assign_reset_and_disable.h"
-#include "background_screen_and_character_addresses.h"
 #include "color_blend_and_background_affine.h"
-#include "geometry_engine_reset_and_state.h"
-#include "geometry_rotation_and_camera_matrices.h"
-#include "background_sprite_and_palette_loading.h"
 #include "texture_and_clear_image_loading.h"
 #include "Menu/menu_screens.h"
-#include "types.h"
-#include "registers.h"
-#include "Memory/system_initialize.h"
-#include "Mode/game_main_loop.h"
 
 CallQueue *gCallQueue;
 

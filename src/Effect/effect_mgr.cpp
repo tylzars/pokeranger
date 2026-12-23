@@ -1,19 +1,5 @@
-#include "Effect/effect_emitter.h"
 #include "Effect/effect_mgr.h"
-#include "Effect/effect_sequence.h"
 #include "Map/map.h"
-#include "Effect/effect_sound_queue.h"
-#include "fixed_divide_and_square_root.h"
-#include "Effect/emitter_functions.h"
-#include "Memory/new_and_delete.h"
-#include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Effect/effect_control.h"
-#include "Sprite/billboard.h"
-#include "Graphics/zsort_and_polygon_attr.h"
-#include "Effect/jagged_beam_create_and_stops.h"
-#include "Math/random.h"
-#include "Character/character.h"
 
 #pragma thumb off
 

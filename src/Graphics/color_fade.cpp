@@ -1,6 +1,4 @@
 #include "Graphics/color_fade.h"
-#include "Graphics/color_fade_class.h"
-#include "Character/character_mgr.h"
 
 WhiteColorFade::WhiteColorFade() {
     SetColorFadeValue(this, 0x7fff, 31);

@@ -1,10 +1,7 @@
 #include "Item/item_table.h"
-#include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "Save/game_data.h"
-#include "file_open_read_and_seek.h"
 
 #pragma thumb on
 

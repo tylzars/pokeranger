@@ -1,9 +1,5 @@
 #include "Math/hardware_divide.h"
 #include "registers.h"
-#include "Graphics/vblank_interrupt.h"
-#include "vertical_and_horizontal_blank_interrupts.h"
-#include "interrupt_callbacks_and_enable_mask.h"
-#include "Graphics/call_queue.h"
 
 #pragma thumb off
 

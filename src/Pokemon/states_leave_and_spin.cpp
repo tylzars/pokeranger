@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "Player/player_data.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"

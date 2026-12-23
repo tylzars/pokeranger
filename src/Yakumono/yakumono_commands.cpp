@@ -1,18 +1,5 @@
 #include "Yakumono/yakumono_commands.h"
-#include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
-#include "Sprite/anim_channel_reset.h"
-#include "types.h"
-#include "Sprite/anim_command_runner.h"
 #include "Sprite/billboard_draw.h"
-#include "Yakumono/yakumono.h"
-#include "Yakumono/yakumono_reactions.h"
-#include "Math/random.h"
-#include "Character/character_mgr.h"
-#include "Graphics/color_fade_class.h"
-#include "Character/spawns_from_character.h"
-#include "Map/map.h"
-#include "Player/player_motions.h"
 
 #pragma thumb on
 

@@ -1,5 +1,4 @@
 #include "Graphics/shadow_settings.h"
-#include "Graphics/texture_vram.h"
 #include "Graphics/shadow_mgr_class.h"
 #include "fixed_divide_and_square_root.h"
 

@@ -1,7 +1,4 @@
 #include "Script/map_point.h"
-#include "Script/map_point_position.h"
-#include "Math/vector_math.h"
-#include "Character/character_mgr.h"
 #include "Map/map.h"
 
 #define MAP_POINT_ID_BASE 0x1000

@@ -1,31 +1,9 @@
 #pragma thumb off
 
-#include "Effect/polygon_effect_spawn_and_list.h"
-
 #include "Effect/polygon_effect.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Runtime/string_functions.h"
-#include "Character/character_mgr.h"
 #include "vector_by_matrix_multiply.h"
-#include "types.h"
-#include "Character/character.h"
-#include "Math/sin_cos.h"
-#include "fixed_vector_operations.h"
-#include "Effect/effect_handle.h"
-#include "Math/random.h"
 #include "Map/map.h"
-#include "registers.h"
 #include "Graphics/geometry_commands.h"
-#include "Effect/effect_mgr.h"
-#include "Graphics/zsort_and_polygon_attr.h"
-#include "Collision/hit_area.h"
-#include "Effect/polygon_effect_set_ref.h"
-#include "Memory/new_and_delete.h"
-#include "Runtime/array_runtime.h"
-#include "Graphics/texture_vram.h"
-#include "Collision/hit_area_class.h"
-#include "Effect/effect_emitter.h"
-#include "Character/character_handle.h"
 
 static const s16 gBeamJitterByVariant[8] = {
     0x0400, 0x0800, 0x0000, 0x1000, 0x1400, 0x1400, 0x1400, 0x0000,
@@ -954,18 +932,9 @@ void SpawnCurveBeamEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Vec3 *st
     SetPolygonEffectRef(ref, effect);
 }
 
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Effect/polygon_effect_set_ref.h"
-#include "Graphics/vram_upload.h"
 #include "File/compressible_file.h"
-#include "Menu/menu_screens.h"
-#include "Character/character_mgr.h"
 #include "fixed_arctangent.h"
-#include "fixed_divide_and_square_root.h"
 #include "cpu_copy_fill.h"
-#include "registers.h"
-#include "Effect/jagged_beam_create_and_stops.h"
-#include "Map/map.h"
 
 // Starts an effect that spawns particles round the character at intervals
 void SpawnRepeatingParticleEffect(PolygonEffectRef *ref, PolygonEffectMgr *mgr, Character *character, s32 lifetime) {

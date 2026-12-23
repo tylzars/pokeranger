@@ -1,14 +1,7 @@
 #include "Save/save_store.h"
-#include "tick_counter_and_alarm_init.h"
 #include "processor_copy_and_fill_loops.h"
-#include "real_time_clock_requests.h"
-#include "Memory/system_initialize.h"
-#include "Save/save_file_mgr.h"
 #include "Script/script_commands.h"
-#include "Map/map_data.h"
-#include "card_backup_requests_and_access_init.h"
 #include "card_locks_init_and_backup_identify.h"
-#include "Mode/game_main_loop.h"
 
 static u32 gSaveProbeBuffer[2];
 

@@ -1,12 +1,4 @@
 #include "Effect/emitter_functions.h"
-#include "Effect/effect_sequence_reset.h"
-#include "Effect/polygon_effect.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "Effect/effect_control.h"
-#include "Effect/effect_sequence.h"
-#include "Map/map.h"
-#include "Effect/effect_sound_queue.h"
-#include "Character/character_mgr.h"
 
 #pragma thumb off
 

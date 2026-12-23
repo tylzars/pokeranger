@@ -1,10 +1,8 @@
 #include "Save/game_data.h"
-#include "Map/map_and_party_access.h"
 #include "Pokemon/pre_state_update.h"
 #include "Math/wrap_radians.h"
 #include "Yakumono/yakumono.h"
 #include "Sound/sound_mgr.h"
-#include "Pokemon/pokemon.h"
 
 s32 gFacingHeadings[4] = {9651, RADIANS_EIGHTH_TURN, -RADIANS_EIGHTH_TURN, -9651};
 

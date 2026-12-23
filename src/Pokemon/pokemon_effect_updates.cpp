@@ -1,5 +1,3 @@
-#include "types.h"
-#include "Pokemon/pokemon.h"
 #include "fixed_arctangent.h"
 #include "Pokemon/pre_state_update.h"
 #include "Math/wrap_radians.h"

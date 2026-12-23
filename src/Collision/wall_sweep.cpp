@@ -1,12 +1,8 @@
 #include "Collision/wall_sweep.h"
-#include "Collision/map_coll_types.h"
-#include "Character/character_mgr.h"
 #include "Map/map.h"
 #include "Collision/wall_push_sides.h"
 #include "Graphics/shape_hit_tests.h"
 #include "Collision/map_collision.h"
-#include "Math/vector_math.h"
-#include "fixed_divide_and_square_root.h"
 #include "Collision/wall_overlap_sides.h"
 // direction of the sweep
 #define MOVE_DIR_NONE 0

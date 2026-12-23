@@ -1,22 +1,11 @@
 #include "Graphics/obj_palette_vram_mgr.h"
 #include "Memory/heap_exp.h"
 #include "Menu/hp_gauge.h"
-#include "Sprite/obj_matrix.h"
 #include "Sound/sound_mgr.h"
 #include "Runtime/memory_clear.h"
-#include "Menu/menu_screens.h"
-#include "Sprite/obj.h"
-#include "Save/save_file_mgr.h"
-#include "Sprite/billboard.h"
-#include "Memory/new_and_delete.h"
-#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "File/compressible_file.h"
-#include "Sound/fgm_handle.h"
-#include "file_open_read_and_seek.h"
 #include "Memory/heap_swap.h"
-#include "Memory/heap_mgr.h"
-#include "Mode/game_main_loop.h"
 
 InfoHpGaugePointObj::InfoHpGaugePointObj(u16 flags) : InfoHpGaugeObj(flags) {
     mScale = 0x1000;

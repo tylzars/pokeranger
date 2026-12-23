@@ -1,9 +1,5 @@
 #include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Effect/emitter_functions.h"
-#include "Effect/effect_control.h"
-#include "Effect/effect_stop_by_serial.h"
 
 #pragma thumb off
 

@@ -1,8 +1,6 @@
 #include "Math/wrap_radians.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
-#include "Map/map_and_party_access.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

@@ -1,6 +1,4 @@
 #include "Memory/block_heap.h"
-#include "Memory/new_and_delete.h"
-#include "Message/text_printer.h"
 
 #pragma thumb off
 

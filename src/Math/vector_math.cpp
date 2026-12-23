@@ -1,8 +1,6 @@
 #include "Math/vector_math.h"
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_operations.h"
-#include "registers.h"
-#include "Math/arc_cosine.h"
 
 #pragma thumb off
 

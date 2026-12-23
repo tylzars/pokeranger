@@ -1,14 +1,5 @@
 #include "Capture/capture_line_collision.h"
-#include "Collision/hit_area.h"
-#include "Math/vector_math.h"
-#include "Character/spawns_from_character.h"
-#include "Collision/hit_area_class.h"
 #include "Player/player.h"
-#include "Effect/effect_handle.h"
-#include "Effect/effect_emitter.h"
-#include "fixed_divide_and_square_root.h"
-#include "fixed_arctangent.h"
-#include "Map/map.h"
 
 #pragma thumb off
 

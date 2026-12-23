@@ -1,12 +1,8 @@
 #include "Graphics/vram_upload.h"
 #include "Graphics/texture_vram_mgr.h"
 #include "Graphics/call_queue.h"
-#include "Menu/menu_screens.h"
 #include "texture_and_clear_image_loading.h"
 #include "dma_and_halfword_copy_and_fill.h"
-#include "Menu/hp_gauge.h"
-#include "Graphics/texture_vram.h"
-#include "Mode/sound_mgr_and_game.h"
 
 #pragma thumb off
 

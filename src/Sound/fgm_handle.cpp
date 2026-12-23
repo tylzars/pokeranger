@@ -1,9 +1,6 @@
 #include "Sound/fgm_handle.h"
 #include "Sound/sound_handle.h"
 #include "Mode/sound_mgr_and_game.h"
-#include "Sound/sound_mgr.h"
-#include "sound_channel_alarm_and_capture_locks.h"
-#include "sound_sequence_players.h"
 
 #pragma optimization_level 0
 

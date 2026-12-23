@@ -1,7 +1,4 @@
 #include "Graphics/shadow_quad_draw.h"
-#include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
-#include "registers.h"
 #include "Graphics/shadow_mgr.h"
 #include "Graphics/shadow_mgr_class.h"
 #include "Graphics/geometry_commands.h"

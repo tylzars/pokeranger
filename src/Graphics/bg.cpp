@@ -1,14 +1,7 @@
 #include "Graphics/bg.h"
-#include "Memory/region_allocator.h"
 #include "Memory/range_allocator.h"
-#include "Character/character_mgr.h"
-#include "Memory/block_heap.h"
 #include "Runtime/memory_clear.h"
 #include "Menu/menu_screens.h"
-#include "File/compressible_file.h"
-#include "Graphics/call_queue.h"
-#include "Memory/new_and_delete.h"
-#include "registers.h"
 
 #pragma thumb off
 

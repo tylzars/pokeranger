@@ -1,12 +1,6 @@
-#include "types.h"
-#include "Character/character_handle.h"
-#include "Map/map_and_party_access.h"
-#include "Effect/effect_handle.h"
-#include "Pokemon/pokemon.h"
 #include "Math/wrap_radians.h"
 #include "Map/map_access_queries.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Map/map.h"
 #include "Sound/sound_mgr.h"
 
 #pragma thumb on

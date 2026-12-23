@@ -1,6 +1,3 @@
-#include "types.h"
-#include "Pokemon/hit_rate.h"
-#include "Pokemon/pokemon.h"
 #include "Player/player_data.h"
 #include "Save/save_file_mgr.h"
 

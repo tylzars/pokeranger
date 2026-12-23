@@ -1,7 +1,6 @@
 #include "Pokemon/record_effect_spawn.h"
 #include "Math/wrap_radians.h"
 #include "Map/map.h"
-#include "Pokemon/pokemon.h"
 
 static const EffectWeight gEffectWeights[8] = {
     {50, 15}, {52, 5}, {53, 5}, {74, 20}, {276, 20}, {75, 20}, {77, 15}, {0, 0},

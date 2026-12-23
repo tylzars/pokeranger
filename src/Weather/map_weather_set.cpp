@@ -1,12 +1,5 @@
 #include "Weather/map_weather_set.h"
 #include "Map/map.h"
-#include "Weather/map_weather_layers.h"
-#include "Character/character_mgr.h"
-#include "Map/map_params.h"
-#include "Map/scroll_path_points.h"
-#include "Map/scroll_path.h"
-#include "types.h"
-#include "Graphics/screen_point.h"
 
 void SetMapWeatherPulseKiri(MapWeatherLayers *view, BOOL shown, s32 frames) {
     if (frames == -1) {

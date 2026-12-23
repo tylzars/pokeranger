@@ -1,22 +1,6 @@
 #include "Save/play_stats.h"
-#include "Mission/mission_data.h"
-#include "types.h"
-#include "Mission/mission_triggers.h"
-#include "Map/map_bg.h"
-#include "Runtime/string_functions.h"
 #include "processor_copy_and_fill_loops.h"
-#include "string_length_count.h"
-#include "Character/character_mgr.h"
 #include "Player/player_data.h"
-#include "Save/game_data.h"
-#include "Character/spawns_from_character.h"
-#include "Map/spawn_slot.h"
-#include "Yakumono/yakumono.h"
-#include "Player/player.h"
-#include "Mission/mission_state.h"
-#include "Character/character.h"
-#include "Player/player_motions.h"
-#include "Character/character_talk.h"
 
 s32 ConvertWalkedDistance(s64 value) {
     s64 result = (value >> 9) / 32;

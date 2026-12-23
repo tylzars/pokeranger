@@ -1,7 +1,5 @@
 #include "Memory/new_and_delete.h"
-#include "Message/text_printer.h"
 #include "Memory/heap_mgr.h"
-#include "Mode/game_main_loop.h"
 
 #pragma thumb off
 

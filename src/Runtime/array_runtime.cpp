@@ -1,7 +1,5 @@
 #include "Runtime/array_runtime.h"
-#include "Memory/new_and_delete.h"
 #include "Input/demo_pen_script.h"
-#include "program_exit_and_flush_all.h"
 
 #pragma thumb off
 

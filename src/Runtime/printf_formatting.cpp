@@ -1,7 +1,6 @@
 #include "Runtime/printf_formatting.h"
 #include "Runtime/string_functions.h"
 #include "double_sign_and_exponent_functions.h"
-#include "print_format_specifier_parsing.h"
 #include "stream_write_and_wide_string_conversion.h"
 #include "memory_copy_fill_and_search.h"
 #include "string_length_count.h"

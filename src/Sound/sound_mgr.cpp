@@ -1,12 +1,7 @@
 #include "Sound/sound_mgr.h"
 #include "Sound/sound_handle.h"
-#include "sound_sequence_players.h"
-#include "sound_heap_allocation_and_levels.h"
-#include "sound_archive_data_loading.h"
 #include "sound_archive_sequence_start.h"
 #include "sound_system_init_update_and_sleep.h"
-#include "Mode/sound_mgr_and_game.h"
-#include "sound_archive_open_and_lookup.h"
 
 SoundMgr *gSound;
 

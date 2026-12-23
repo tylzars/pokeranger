@@ -1,9 +1,6 @@
 #include "Pokemon/pokemon_reactions.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Map/map_and_party_access.h"
 #include "Player/player_data.h"
-#include "Map/map.h"
-#include "Pokemon/pokemon.h"
 
 // Readies a newly placed Pokemon: collision, species timers, first animation and state.
 void SetupInitialState(Pokemon *pokemon) {

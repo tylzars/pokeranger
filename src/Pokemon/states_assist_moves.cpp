@@ -1,11 +1,8 @@
 #include "fixed_arctangent.h"
 #include "Math/wrap_radians.h"
-#include "Map/map_and_party_access.h"
-#include "Map/map.h"
 #include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
 #include "Effect/effect_mgr_picked_effects.h"
-#include "Pokemon/pokemon.h"
 
 // Fly in to the player, pick up the other object there and carry it off
 void Pokemon::UpdateCarryAwayState(Vec3 *velocity) {

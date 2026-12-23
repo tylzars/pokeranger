@@ -1,20 +1,5 @@
 #include "Map/map_arrows.h"
-#include "Map/map_special.h"
 #include "Map/spawn_slot.h"
-#include "Player/player_motions.h"
-#include "Save/game_data.h"
-#include "Memory/new_and_delete.h"
-#include "Graphics/vram_upload.h"
-#include "Graphics/texture_vram.h"
-#include "Graphics/palette_blend.h"
-#include "registers.h"
-#include "Map/map.h"
-#include "Player/player_data.h"
-#include "types.h"
-#include "Character/character_mgr.h"
-#include "Save/save_file_mgr.h"
-#include "Map/dragon_fire_entries.h"
-#include "Player/player.h"
 
 static const u8 gMapArrowTexels[256] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

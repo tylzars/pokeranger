@@ -1,7 +1,4 @@
 #include "Graphics/bg_handle.h"
-#include "Graphics/bg_handle_construct.h"
-#include "Sprite/obj_base.h"
-#include "Memory/new_and_delete.h"
 
 // A class of this file whose code is not in the game: only the type records of its bases and its copies of Obj's inline
 // functions are left. Its name and its constructor's body are not known.

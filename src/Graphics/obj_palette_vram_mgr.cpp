@@ -1,5 +1,4 @@
 #include "Graphics/obj_palette_vram_mgr.h"
-#include "Memory/block_heap.h"
 
 ObjPlttVramMainMgr *gObjPlttVramMainMgr;
 ObjPlttVramSubMgr *gObjPlttVramSubMgr;

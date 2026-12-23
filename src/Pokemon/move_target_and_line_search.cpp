@@ -1,10 +1,7 @@
 #include "Pokemon/move_target_and_line_search.h"
-#include "Map/map_and_party_access.h"
 #include "Map/map_access_queries.h"
 #include "fixed_arctangent.h"
-#include "Yakumono/yakumono.h"
 #include "Math/wrap_radians.h"
-#include "Pokemon/pokemon.h"
 
 Vec3 GetFocusPosition(Pokemon *object) {
     Vec3 position;

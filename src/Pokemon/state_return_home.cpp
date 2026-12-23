@@ -1,7 +1,6 @@
 #include "Character/spawns_from_character.h"
 #include "Math/wrap_radians.h"
 #include "fixed_arctangent.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

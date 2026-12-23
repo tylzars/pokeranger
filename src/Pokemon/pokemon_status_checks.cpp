@@ -1,6 +1,5 @@
 #include "Yakumono/yakumono.h"
 #include "Mode/mode_mgr.h"
-#include "Pokemon/pokemon.h"
 
 #pragma thumb on
 

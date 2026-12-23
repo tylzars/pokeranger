@@ -1,9 +1,5 @@
 #include "Effect/effect_csv_tables.h"
 #include "Runtime/string_functions.h"
-#include "Menu/menu_screens.h"
-#include "file_command_handlers.h"
-#include "file_open_read_and_seek.h"
-#include "Effect/polygon_effect.h"
 #include "File/compressible_file.h"
 
 #pragma thumb on

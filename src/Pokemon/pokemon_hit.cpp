@@ -2,7 +2,6 @@
 #include "Save/game_data.h"
 #include "Collision/hit_area.h"
 #include "Effect/polygon_effect.h"
-#include "Pokemon/pokemon.h"
 
 // Percent rate for a hit type, 0 for none.
 u32 Pokemon::GetHitRate(u32 hitType) {

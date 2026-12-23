@@ -1,7 +1,5 @@
 #include "Script/script_threads.h"
-#include "Character/character_mgr.h"
 #include "terminate_by_endless_halt.h"
-#include "Character/character_handle.h"
 #include "Script/script_commands.h"
 
 #pragma thumb on
