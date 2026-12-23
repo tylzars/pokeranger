@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-s32 strlen(const u8 *string);
+s32 strlen(const char *string);
 
 #ifdef __cplusplus
 }

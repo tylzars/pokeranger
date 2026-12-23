@@ -5,6 +5,7 @@
 #include "memory_copy_fill_and_search.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
+#include "Runtime/string_copy_limited.h"
 
 static char sTimeFormat[] = "%T";
 static char sAmPmNames[] = "AM|PM";
@@ -25,17 +26,16 @@ static LocaleTime sLocaleTime = {
 };
 static LocaleCollate sLocaleCollate = {'A', 58, 0, sLetterSortWeights};
 static LocaleTables sLocale = {&sLocaleTime, &sLocaleCollate, &sEncodingTable};
-u8 *strncpy(u8 *a, const u8 *b, u32 c);
 
-u32 WideCharToBytes(u8 *dest, u16 wide) {
-    return sLocale.mEncoding->mFromWide((char *) dest, wide);
+u32 WideCharToBytes(char *dest, u16 wide) {
+    return sLocale.mEncoding->mFromWide(dest, wide);
 }
 
-s32 wcstombs(u8 *dest, const u16 *source, u32 limit) {
+s32 wcstombs(char *dest, const u16 *source, u32 limit) {
     u32 length;
     u32 bytes;
-    u8 temp[4];
-    u8 *out;
+    char temp[4];
+    char *out;
 
     length = 0;
     if (dest == 0 || source == 0) {
@@ -91,7 +91,7 @@ s32 fflush(FILE *file) {
     return 0;
 }
 
-u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file) {
+u32 fwrite(const void *source, u32 size, u32 count, FILE *file) {
     s32 slot;
     FileLock *lock;
     u32 result;
@@ -232,7 +232,7 @@ s32 FileFlushBuffer(FILE *file, u32 *written) {
     s32 result;
     s32 pending;
 
-    pending = (s32) file->mBufferNext - (s32) file->mBuffer;
+    pending = file->mBufferNext - file->mBuffer;
     if (pending != 0) {
         file->mBufferRemaining = pending;
         if (file->mNoNewlineConversion == 0) {

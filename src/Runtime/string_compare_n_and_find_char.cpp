@@ -24,7 +24,7 @@ s32 strncmp(const void *first, const char *second, u32 count) {
     return 0;
 }
 
-char *strchr(char *string, s32 letter) {
+char *strchr(const char *string, s32 letter) {
     u8 *bytes = (u8 *) string;
     u32 current;
     u8 target;

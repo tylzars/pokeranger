@@ -40,7 +40,7 @@ ObjDescEntry *FindOrLoadEffectFile(EffectFileCache *cache, const char *name) {
         if (last != entry) {
             last->mNext = entry;
         }
-        strncpy((u8 *) entry, (const u8 *) name, EFFECT_FILE_NAME_LENGTH);
+        strncpy(entry->mName, name, EFFECT_FILE_NAME_LENGTH);
         InitAndOpenFile(&file, name);
         size = ((GetFileDataSize(&file) >> 2) + 1) << 2;
         fileData = TakeEffectFileBytes(cache, size);

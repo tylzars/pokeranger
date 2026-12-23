@@ -17,9 +17,10 @@ const u16 gCharTypeFlags[128] = {
 #pragma optimize_for_size off
 
 // Parses one printf conversion specification.
-u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec) {
+const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec) {
     FmtSpec parsed;
-    u8 *cursor;
+    const u8 *bytes = (const u8 *) format;
+    const u8 *cursor;
     s32 letter;
     s32 matched;
     s32 argValue;
@@ -31,12 +32,12 @@ u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec) {
     parsed.mLen = 0;
     parsed.mWidth = 0;
     parsed.mPrec = 0;
-    letter = format[1];
-    cursor = format + 1;
+    letter = bytes[1];
+    cursor = bytes + 1;
     if (letter == '%') {
         parsed.mConv = letter;
         *spec = parsed;
-        return cursor + 1;
+        return (const char *) (cursor + 1);
     }
     do {
         matched = 1;
@@ -88,7 +89,7 @@ u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec) {
     if (parsed.mWidth > 509) {
         parsed.mConv = 255;
         *spec = parsed;
-        return cursor + 1;
+        return (const char *) (cursor + 1);
     }
     if (letter == '.') {
         parsed.mHasPrecision = 1;
@@ -221,5 +222,5 @@ u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec) {
             break;
     }
     *spec = parsed;
-    return cursor + 1;
+    return (const char *) (cursor + 1);
 }

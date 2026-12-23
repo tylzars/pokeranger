@@ -7,15 +7,15 @@
 #include "stream_write_and_wide_string_conversion.h"
 #include "memory_copy_fill_and_search.h"
 
-s32 FormatPutFwrite(void *file, u8 *source, s32 count) {
+s32 FormatPutFwrite(void *file, const char *source, s32 count) {
     s32 result = (s32) file;
-    if (count != (u32) fwrite(source, 1, count, file)) {
+    if (count != fwrite(source, 1, count, file)) {
         result = 0;
     }
     return result;
 }
 
-s32 FormatPutBuffer(void *target, u8 *source, s32 count) {
+s32 FormatPutBuffer(void *target, const char *source, s32 count) {
     FormatPutTarget *putTarget = target;
     u32 writtenCount = putTarget->mWrittenCount;
     u32 copyCount = count;
@@ -27,7 +27,7 @@ s32 FormatPutBuffer(void *target, u8 *source, s32 count) {
     return 1;
 }
 
-int printf(u8 *format, ...) {
+int printf(const char *format, ...) {
     int result;
     if (fwide(&gStdioFiles[1], -1) >= 0) {
         return -1;
@@ -56,7 +56,7 @@ int vsnprintf(char *buffer, u32 size, const char *format, u8 *args) {
     target.mBuffer = buffer;
     target.mSize = size;
     target.mWrittenCount = 0;
-    length = FormatToWriter(FormatPutBuffer, &target, (u8 *) format, args);
+    length = FormatToWriter(FormatPutBuffer, &target, format, args);
     if (buffer != 0) {
         if ((u32) length < size) {
             buffer[length] = 0;

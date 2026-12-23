@@ -11,7 +11,7 @@ struct ArrayTag {
 };
 
 inline void ReportFatalError(const char *message) {
-    printf((u8 *) "Error: %s\n", message);
+    printf("Error: %s\n", message);
     abort();
 }
 

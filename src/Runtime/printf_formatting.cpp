@@ -12,10 +12,10 @@
 #pragma optimize_for_size off
 
 // Writes an integer as printf text, backwards from the buffer's end; returns where the text starts.
-u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
+char *FormatInteger(s32 value, char *bufferEnd, FmtSpec spec) {
     u8 conversion;
     u32 base;
-    u8 *text;
+    char *text;
     s32 digitCount;
     s32 precision;
     s32 digit;
@@ -77,7 +77,7 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
         *--text = digit;
         digitCount++;
     } while (value != 0);
-    if (base == 8 && alternate != 0 && *text != '0') {
+    if (base == 8 && alternate != 0 && (u8) *text != '0') {
         *--text = '0';
         digitCount++;
     }
@@ -114,11 +114,11 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
 }
 
 // The same integer formatting for 64-bit values.
-u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
+char *FormatLongLong(s64 value, char *bufferEnd, FmtSpec spec) {
     s32 digit;
     u8 conversion;
     u64 base;
-    u8 *text;
+    char *text;
     s32 digitCount;
     s32 isNegative;
     s32 precision;
@@ -178,7 +178,7 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
         *--text = digit;
         digitCount++;
     } while (value != 0);
-    if (base == 8 && alternate != 0 && *text != '0') {
+    if (base == 8 && alternate != 0 && (u8) *text != '0') {
         *--text = '0';
         digitCount++;
     }
@@ -213,14 +213,14 @@ u8 *FormatLongLong(s64 value, u8 *bufferEnd, FmtSpec spec) {
 }
 
 // Writes a double in hexadecimal notation, backwards from the end of the buffer.
-u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
+char *FormatHexDouble(double value, char *bufferEnd, FmtSpec spec) {
     s32 precision;
     u8 conversion;
     u8 alternate;
     DigitFormat request;
     FmtSpec expSpec;
     DecimalDigits number;
-    u8 *text;
+    char *text;
     u8 *bytes;
     u8 swapped;
     u8 nibble;
@@ -241,23 +241,23 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
     ComputeDoubleDigits(&request, value, &number);
     if (fabs(value) == 0.0) {
         text = bufferEnd - 6;
-        strcpy((char *) text, "0x0p0");
+        strcpy(text, "0x0p0");
         return text;
     }
     if (number.mDigits[0] == 'I') {
         if (number.mSign[0] != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
-                strcpy((char *) text, "-INF");
+                strcpy(text, "-INF");
             } else {
-                strcpy((char *) text, "-inf");
+                strcpy(text, "-inf");
             }
         } else {
             text = bufferEnd - 4;
             if (conversion == 'A') {
-                strcpy((char *) text, "INF");
+                strcpy(text, "INF");
             } else {
-                strcpy((char *) text, "inf");
+                strcpy(text, "inf");
             }
         }
         return text;
@@ -266,16 +266,16 @@ u8 *FormatHexDouble(double value, u8 *bufferEnd, FmtSpec spec) {
         if (number.mSign[0] != 0) {
             text = bufferEnd - 5;
             if (conversion == 'A') {
-                strcpy((char *) text, "-NAN");
+                strcpy(text, "-NAN");
             } else {
-                strcpy((char *) text, "-nan");
+                strcpy(text, "-nan");
             }
         } else {
             text = bufferEnd - 4;
             if (conversion == 'A') {
-                strcpy((char *) text, "NAN");
+                strcpy(text, "NAN");
             } else {
-                strcpy((char *) text, "nan");
+                strcpy(text, "nan");
             }
         }
         return text;
@@ -415,10 +415,10 @@ void RoundDecimal(DecimalDigits *number, s32 keep) {
 #pragma optimize_for_size off
 
 // Writes a double for the e, f and g conversions, backwards from the end of the buffer.
-u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
+char *FormatDouble(double value, char *bufferEnd, FmtSpec spec) {
     DigitFormat request;
     DecimalDigits number;
-    u8 *text;
+    char *text;
     s32 conversion;
     s32 precision;
     s32 signMode;
@@ -457,16 +457,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (value < 0.0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    strcpy((char *) text, "-INF");
+                    strcpy(text, "-INF");
                 } else {
-                    strcpy((char *) text, "-inf");
+                    strcpy(text, "-inf");
                 }
             } else {
                 text = bufferEnd - 4;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    strcpy((char *) text, "INF");
+                    strcpy(text, "INF");
                 } else {
-                    strcpy((char *) text, "inf");
+                    strcpy(text, "inf");
                 }
             }
             return text;
@@ -474,16 +474,16 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
             if (number.mSign[0] != 0) {
                 text = bufferEnd - 5;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    strcpy((char *) text, "-NAN");
+                    strcpy(text, "-NAN");
                 } else {
-                    strcpy((char *) text, "-nan");
+                    strcpy(text, "-nan");
                 }
             } else {
                 text = bufferEnd - 4;
                 if ((conversion < 0 || conversion >= 128) ? 0 : gCharTypeFlags[conversion] & 0x200) {
-                    strcpy((char *) text, "NAN");
+                    strcpy(text, "NAN");
                 } else {
-                    strcpy((char *) text, "nan");
+                    strcpy(text, "nan");
                 }
             }
             return text;
@@ -641,27 +641,27 @@ u8 *FormatDouble(double value, u8 *bufferEnd, FmtSpec spec) {
 #pragma optimize_for_size off
 
 // Expands a format string, passing each piece to the writer
-s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format, u8 *args) {
+s32 FormatToWriter(s32 (*writer)(void *, const char *, s32), void *writerArg, const char *format, u8 *args) {
     FmtSpec spec;
-    u8 buffer[513];
-    u8 pad[2];
-    u8 *pointer;
+    char buffer[513];
+    char pad[2];
+    char *pointer;
     u16 *wide;
     s32 count;
     s32 written;
     s32 length;
     s32 total;
     s64 longValue;
-    u8 *percent;
+    const char *percent;
     u32 value;
     double real;
-    u8 *text;
+    char *text;
 
     pad[0] = ' ';
     total = 0;
-    if (*format != 0) {
+    if ((u8) *format != 0) {
         do {
-            percent = (u8 *) strchr((char *) format, '%');
+            percent = strchr(format, '%');
             if (percent == NULL) {
                 count = strlen(format);
                 total += count;
@@ -808,13 +808,13 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                         text = buffer;
                     } else {
                         args += 4;
-                        text = *(u8 **) (args - 4);
+                        text = *(char **) (args - 4);
                     }
                     if (text == NULL) {
-                        text = (u8 *) "";
+                        text = "";
                     }
                     if (spec.mAlt != 0) {
-                        length = *text++;
+                        length = (u8) *text++;
                         if (spec.mHasPrecision != 0) {
                             if (length > spec.mPrec) {
                                 length = spec.mPrec;
@@ -822,7 +822,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                         }
                     } else if (spec.mHasPrecision != 0) {
                         length = spec.mPrec;
-                        pointer = memchr(text, 0, length);
+                        pointer = (char *) memchr(text, 0, length);
                         if (pointer != NULL) {
                             length = pointer - text;
                         }
@@ -832,7 +832,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                     break;
                 case 'n':
                     args += 4;
-                    pointer = *(u8 **) (args - 4);
+                    pointer = *(char **) (args - 4);
                     switch (spec.mLen) {
                         case 0:
                             *(s32 *) pointer = total;
@@ -875,8 +875,9 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
             written = length;
             if (spec.mJustify != 0) {
                 pad[0] = spec.mJustify == 2 ? '0' : ' ';
-                if (*text == '+' || *text == '-' || *text == ' ') {
-                    if (pad[0] == '0') {
+                u8 sign = *text;
+                if (sign == '+' || sign == '-' || sign == ' ') {
+                    if ((u8) pad[0] == '0') {
                         if (writer(writerArg, text, 1) == 0) {
                             return -1;
                         }
@@ -906,7 +907,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                 }
             }
             total += written;
-        } while (*format != 0);
+        } while ((u8) *format != 0);
     }
     return total;
 }

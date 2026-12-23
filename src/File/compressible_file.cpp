@@ -30,11 +30,11 @@ BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
     if (IsFileOpen(file) != FALSE) {
         FS_CloseFile(file);
     }
-    fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);
+    fullPath = (u8 *) AllocPathBuffer(strlen(*(const char **) (&file + 1)) + 5, 1);
     strcpy((char *) fullPath, path);
     extension = strrchr((char *) fullPath, 46);
     if (extension == NULL) {
-        extension = (char *) (fullPath + strlen(fullPath));
+        extension = (char *) (fullPath + strlen((char *) fullPath));
     }
     if (extension[0] == 0) {
         strcpy(extension, gCatExtension);

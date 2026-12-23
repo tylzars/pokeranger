@@ -3,15 +3,16 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *strncpy(u8 *dest, const u8 *src, u32 count) {
+char *strncpy(char *dest, const char *src, u32 count) {
+    const u8 *bytes = (const u8 *) src;
     u8 *out;
     u8 *written;
 
-    out = dest;
+    out = (u8 *) dest;
     if (count != 0) {
         do {
             written = out;
-            *out++ = *src++;
+            *out++ = *bytes++;
             if (*written == 0) {
                 if (--count != 0) {
                     do {

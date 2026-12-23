@@ -72,15 +72,15 @@ void LoadMapMission(MissionData *data, s32 playerIndex, s32 mapId) {
     UnloadMissionFile(data);
     data->mMissionId = MISSION_ID_NONE;
     GetMissionFilePaths(gMissionData, playerIndex, mapId, path, scriptPath, paramPath);
-    if (strlen((const u8 *) path) != 0) {
+    if (strlen(path) != 0) {
         strcpy(data->mFilePath, gMissionDir);
         strcat(data->mFilePath, path);
     }
-    if (strlen((const u8 *) scriptPath) != 0) {
+    if (strlen(scriptPath) != 0) {
         strcpy(data->mScriptFilePath, gMissionDir);
         strcat(data->mScriptFilePath, scriptPath);
     }
-    if (strlen((const u8 *) paramPath) != 0) {
+    if (strlen(paramPath) != 0) {
         strcpy(data->mParamFilePath, gMissionDir);
         strcat(data->mParamFilePath, paramPath);
     }

@@ -133,10 +133,10 @@ void FileResetBuffer(FILE *stream);
 s32 FileFlushBuffer(FILE *file, u32 *written);
 void ConvertNewlinesNop(u8 *buffer, u32 *remaining);
 u32 FwriteBody(const u8 *source, u32 size, u32 count, FILE *file);
-u32 fwrite(const u8 *source, u32 size, u32 count, FILE *file);
+u32 fwrite(const void *source, u32 size, u32 count, FILE *file);
 s32 fflush(FILE *file);
-s32 wcstombs(u8 *dest, const u16 *source, u32 limit);
-u32 WideCharToBytes(u8 *dest, u16 wide);
+s32 wcstombs(char *dest, const u16 *source, u32 limit);
+u32 WideCharToBytes(char *dest, u16 wide);
 
 #ifdef __cplusplus
 }

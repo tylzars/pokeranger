@@ -17,7 +17,7 @@ typedef struct FmtSpec {
 extern "C" {
 #endif
 
-u8 *ParseFormatSpec(u8 *format, u8 **args, FmtSpec *spec);
+const char *ParseFormatSpec(const char *format, u8 **args, FmtSpec *spec);
 
 #ifdef __cplusplus
 }

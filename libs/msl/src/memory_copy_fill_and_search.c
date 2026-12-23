@@ -66,13 +66,14 @@ void *memset(void *dest, s32 value, u32 total) {
     return dest;
 }
 
-u8 *memchr(const u8 *source, s32 value, u32 total) {
+void *memchr(const void *source, s32 value, u32 total) {
+    const u8 *bytes = source;
     u8 target;
 
     target = value;
     while (total != 0) {
-        if (*source++ == target) {
-            return (u8 *) source - 1;
+        if (*bytes++ == target) {
+            return (void *) (bytes - 1);
         }
         total--;
     }

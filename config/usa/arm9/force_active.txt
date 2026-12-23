@@ -20,7 +20,7 @@ CompareDoublesZeroAddNoNanCheck
 DoublesAreUnordered
 DoublesAreOrdered
 NopStartupReturnZero
-_Z14FormatToWriterPFiPvPhiES_S0_S0_
+_Z14FormatToWriterPFiPvPKciES_S1_Ph
 _ZTV9PlayerPad
 _ZN10EffectBaseC1Ev
 _ZN7Pokemon13DrawCharacterEv
