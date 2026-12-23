@@ -174,8 +174,8 @@ public:
     }
     MenuNameselectBase(const Unk020737c8D &a);
     virtual ~MenuNameselectBase();
-    virtual s32 func_v2();
-    virtual void func_v3();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu();
     virtual s32 UpdateNameselectMenu() = 0;
 
     void PrintLines();
@@ -213,8 +213,8 @@ class MenuNameselectFirst : public MenuNameselectBase {
 public:
     MenuNameselectFirst(const Unk020737c8D &a) : MenuNameselectBase(a), mTimer(120), mFadingOut(FALSE) {}
     virtual ~MenuNameselectFirst();
-    virtual void func_v4();
-    virtual s32 func_v5();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
     virtual s32 UpdateNameselectMenu();
 
@@ -226,10 +226,10 @@ class MenuNameselectInput : public MenuBase {
 public:
     MenuNameselectInput(const Unk020737c8D &a);
     virtual ~MenuNameselectInput();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
 
     void LoadBgs(s32 a);
@@ -253,10 +253,10 @@ class MenuNameselectConfirm : public MenuBase {
 public:
     MenuNameselectConfirm(const Unk020737c8D &a);
     virtual ~MenuNameselectConfirm();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
 
     s32 GetPromptButton(s32 a, s32 b);
@@ -279,8 +279,8 @@ class MenuNameselectFinish : public MenuNameselectBase {
 public:
     MenuNameselectFinish(const Unk020737c8D &a);
     virtual ~MenuNameselectFinish();
-    virtual void func_v4();
-    virtual s32 func_v5();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
     virtual s32 UpdateNameselectMenu();
 

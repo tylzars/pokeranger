@@ -283,7 +283,7 @@ void ModeField::UpdateMenuRequest() {
             s32 x = mUnk_bf9c;
             MenuBase *p = data_020f4724->mUnk_09c;
             if (p != 0) {
-                p->func_v20(x, y);
+                p->RequestMenuPokemonChange(x, y);
             }
             s32 g = data_ov002_0210c520;
             s32 h = data_ov002_0210caa8;
@@ -1068,7 +1068,7 @@ FactoryBase *ModeField::UpdateMode() {
 void ModeField::DrawMode() {
     s32 playerIndex = gGameData->mLocalPlayerIndex;
     FieldPlayer **playerSlot;
-    func_020710ec(mMenuMgr);
+    DrawMenuMgr(mMenuMgr);
     playerSlot = &mPlayers[playerIndex];
     if (*playerSlot != 0) {
         (*playerSlot)->func_ov002_021000f0();
@@ -2815,7 +2815,7 @@ s32 ModeField::func_v78(s32 playerIndex, Pokemon *b) {
                 w = b->GetCharacterId();
                 x = mMenuMgr->mUnk_09c;
                 if (x != 0) {
-                    x->func_v21(w, u);
+                    x->ShowMenuCapturePokemon(w, u);
                 }
             }
             return 1;
@@ -2832,7 +2832,7 @@ s32 ModeField::func_v79(s32 playerIndex) {
             if (playerIndex == gGameData->mLocalPlayerIndex) {
                 x = mMenuMgr->mUnk_09c;
                 if (x != 0) {
-                    x->func_v22();
+                    x->HideMenuCapturePokemon();
                 }
             }
             return 1;
@@ -3307,7 +3307,7 @@ s32 ModeField::SetupCaptureMenuButtons(s32 playerIndex) {
     if (playerIndex == gGameData->mLocalPlayerIndex) {
         x = mMenuMgr->mUnk_09c;
         if (x != 0) {
-            x->func_v10(16);
+            x->OpenMenuIconSet(16);
         }
     }
     return 1;
@@ -3352,12 +3352,12 @@ s32 ModeField::SetCaptureMenuLocked(s32 playerIndex, s32 b) {
                 if (b != 0) {
                     x = mMenuMgr->mUnk_09c;
                     if (x != 0) {
-                        x->func_v14();
+                        x->SlideOutMenuEscapeIcons();
                     }
                 } else {
                     x = mMenuMgr->mUnk_09c;
                     if (x != 0) {
-                        x->func_v15();
+                        x->ShowMenuEscapeIcons();
                     }
                 }
                 return 1;
@@ -3403,7 +3403,7 @@ void ModeField::ClosePlayerMenu(u8 playerIndex) {
 s32 ModeField::IsPlayerMenuOpen(u8 playerIndex) {
     if (mPlayers[playerIndex] != 0) {
         if (IsItemObtained(&gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[playerIndex]], 12) != 0) {
-            return func_02070920(mMenuMgr);
+            return IsNonDetailMenuOpen(mMenuMgr);
         }
     }
     return 0;
@@ -4112,7 +4112,7 @@ inline void func_ov002_021001a4_inline10(PlayerRecord *playerRecord, s32 b, s32 
 
 inline void func_ov002_021001a4_inline11(MenuMgr *menuMgr, s32 b) {
     if (menuMgr->mUnk_09c != 0) {
-        menuMgr->mUnk_09c->func_v11(b);
+        menuMgr->mUnk_09c->CloseMenuIconSet(b);
     }
 }
 
@@ -4885,13 +4885,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             SetPartnerGaugeFraction(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), j);
             if (h <= 0 || a->mCaptureMap->vfunc_32() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(18);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(19);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(6);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
                 a->mCaptureMap->vfunc_35();
                 if (a->mModeField->mMenuMgr->mUnk_204 <= 0) {
@@ -4930,13 +4930,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mCaptureMap->vfunc_36() != 0 && a->mCaptureMap->vfunc_24() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(18);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(19);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(6);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
                 a->mCaptureMap->vfunc_26(0);
                 a->mCaptureMap->vfunc_35();
@@ -4947,13 +4947,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mCaptureMap->vfunc_36() != 0 && a->mCaptureMap->vfunc_23() != 0) {
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(18);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(19);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
                 }
                 if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                    a->mModeField->mMenuMgr->mUnk_09c->func_v13(6);
+                    a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
                 a->mCaptureMap->vfunc_35();
                 a->mUnk_2bcB = 4;
@@ -4965,13 +4965,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                a->mModeField->mMenuMgr->mUnk_09c->func_v13(18);
+                a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(18);
             }
             if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                a->mModeField->mMenuMgr->mUnk_09c->func_v13(19);
+                a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(19);
             }
             if (a->mModeField->mMenuMgr->mUnk_09c != 0) {
-                a->mModeField->mMenuMgr->mUnk_09c->func_v13(6);
+                a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
             }
             a->mModeField->StopCurrentSoundSeq(30);
             a->mCaptureMap->vfunc_35();
@@ -5664,11 +5664,11 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         case 59: {
             s32 j;
-            if (func_020708b0(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
                 break;
             }
             if (data_020f4724->mUnk_09c != 0) {
-                j = data_020f4724->mUnk_09c->func_v19();
+                j = data_020f4724->mUnk_09c->GetMenuChoice();
             } else {
                 j = -1;
             }
@@ -5804,7 +5804,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 if (a->func_ov002_0210623c() != 0) {
                     k = 0;
                 } else if (data_020f4724->mUnk_09c != 0) {
-                    k = data_020f4724->mUnk_09c->func_v19();
+                    k = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     k = -1;
                 }
@@ -5839,7 +5839,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mStep = j + 1;
                     break;
                 }
-                if (func_020708b0(data_020f4724) != 0) {
+                if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
                     break;
                 }
                 {
@@ -5917,7 +5917,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = a->mStep + 1;
                 break;
             }
-            if (func_020708b0(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
                 break;
             }
             SetCharacterOrangeOutline(&a->mUnk_5f8B, 0);
@@ -6180,7 +6180,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (j == 0) {
                 s32 k;
                 if (data_020f4724->mUnk_09c != 0) {
-                    k = data_020f4724->mUnk_09c->func_v19();
+                    k = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     k = -1;
                 }
@@ -6201,7 +6201,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mStep = j + 1;
                     break;
                 }
-                if (func_020708b0(data_020f4724) != 0) {
+                if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
                     break;
                 }
                 a->mState = 51;
@@ -6216,7 +6216,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = a->mStep + 1;
                 break;
             }
-            if (func_020708b0(data_020f4724) != 0) {
+            if (IsMenuMgrChoiceOpen(data_020f4724) != 0) {
                 break;
             }
             WalkPlayerForward(a->mPlayerIndex);
@@ -6366,7 +6366,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (j == 2000) {
                 s32 k;
                 if (data_020f4724->mUnk_09c != 0) {
-                    k = data_020f4724->mUnk_09c->func_v19();
+                    k = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     k = -1;
                 }
@@ -6412,7 +6412,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else if (j == 4100) {
                 s32 k;
                 if (data_020f4724->mUnk_09c != 0) {
-                    k = data_020f4724->mUnk_09c->func_v19();
+                    k = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     k = -1;
                 }
@@ -6798,7 +6798,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (a->mStep == 1) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    k = data_020f4724->mUnk_09c->func_v19();
+                    k = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     k = -1;
                 }
@@ -9127,14 +9127,14 @@ void FieldPlayer::UpdateHelpers() {
         if (func_ov002_0210623c() != 0) {
             choice = 0;
         } else if (data_020f4724->mUnk_09c != 0) {
-            choice = data_020f4724->mUnk_09c->func_v19();
+            choice = data_020f4724->mUnk_09c->GetMenuChoice();
         } else {
             choice = -1;
         }
         if (AreHelpersReady() == 0) {
             CloseMessageWindow(3);
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v11(15);
+                data_020f4724->mUnk_09c->CloseMenuIconSet(15);
             }
             mHelpFrames = 0;
             mHelpState = FIELD_HELP_CANCELLED;
@@ -9918,14 +9918,14 @@ s32 FieldPlayer::SetMenuItem19Enabled(s32 enabled) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mUnk_27 == 0) || mTrialRequested != 0) {
             x = mModeField->mMenuMgr->mUnk_09c;
             if (x != 0) {
-                x->func_v17(19, 0);
+                x->SetMenuIconKindParked(19, 0);
             }
             return 1;
         }
     } else {
         x = mModeField->mMenuMgr->mUnk_09c;
         if (x != 0) {
-            x->func_v17(19, 1);
+            x->SetMenuIconKindParked(19, 1);
         }
         return 1;
     }
@@ -9941,14 +9941,14 @@ s32 FieldPlayer::SetMenuItem18Enabled(s32 enabled) {
         if ((mCaptureRequested != 0 && mCaptureOwner.mUnk_26 == 0) || mTrialRequested != 0) {
             x = mModeField->mMenuMgr->mUnk_09c;
             if (x != 0) {
-                x->func_v17(18, 0);
+                x->SetMenuIconKindParked(18, 0);
             }
             return 1;
         }
     } else {
         x = mModeField->mMenuMgr->mUnk_09c;
         if (x != 0) {
-            x->func_v17(18, 1);
+            x->SetMenuIconKindParked(18, 1);
         }
         return 1;
     }

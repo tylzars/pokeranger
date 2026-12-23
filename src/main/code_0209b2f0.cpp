@@ -1074,7 +1074,7 @@ s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
         return 1;
     }
     MenuBase *menu = data_020f4724->mUnk_09c;
-    s32 choice = menu != NULL ? menu->func_v19() : -1;
+    s32 choice = menu != NULL ? menu->GetMenuChoice() : -1;
     if (choice == -1) {
         return 1;
     }
@@ -3878,7 +3878,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
                 func_02070aac(data_020f4724, 17, 128, 96, 0);
                 return 1;
             }
-            s32 v = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->func_v19() : -1;
+            s32 v = data_020f4724->mUnk_09c != NULL ? data_020f4724->mUnk_09c->GetMenuChoice() : -1;
             if (v == -1) {
                 return 1;
             }
@@ -4795,7 +4795,7 @@ s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
             return 3;
         }
         case 3:
-            if (func_020708b0(data_020f4724) == 1) {
+            if (IsMenuMgrChoiceOpen(data_020f4724) == 1) {
                 return 1;
             }
             break;

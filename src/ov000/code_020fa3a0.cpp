@@ -224,12 +224,12 @@ FactoryBase *ModeTitle::UpdateMode() {
     UpdateMessageWindows(&mWindowMgr);
     {
         Unk020aef18E heapScope(&mUnk_15c);
-        nextMenu = mMenu->func_v2();
+        nextMenu = mMenu->UpdateMenu();
     }
     menu = mMenu->func_v6();
     if (nextMenu != menu) {
         if (nextMenu == 26) {
-            switch (mMenu->func_v7()) {
+            switch (mMenu->GetMenuExitChoice()) {
                 case 0:
                 case FILE_CHOICE_SET_UP:
                     break;
@@ -482,7 +482,7 @@ MenuFileSelect::~MenuFileSelect() {
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffff1fff;
 }
 
-s32 MenuFileSelect::func_v2() {
+s32 MenuFileSelect::UpdateMenu() {
     u32 pressed = GetPressedKeys(&gInputMgr->mUnk_1c);
     u16 touchX = gInputMgr->mUnk_1c.mTouchX;
     u16 touchY = gInputMgr->mUnk_1c.mTouchY;
@@ -696,7 +696,7 @@ s32 MenuFileSelect::func_v2() {
             switch (mChoice) {
                 case FILE_CHOICE_NEW_GAME:
                     if (mMenuKind == FILE_MENU_KIND_SAVE_COMMU || mMenuKind == FILE_MENU_KIND_SAVE) {
-                        func_0208cca4(this, 0, 1, 30, 0);
+                        FadeOutMenuScreens(this, 0, 1, 30, 0);
                         mState = FILE_SELECT_STATE_NEW_GAME_FADE;
                         break;
                     }
@@ -707,7 +707,7 @@ s32 MenuFileSelect::func_v2() {
                     StartSubFadeToBlack(this, 60);
                     break;
                 case FILE_CHOICE_SET_UP:
-                    func_0208cca4(this, 0, 1, 30, 0);
+                    FadeOutMenuScreens(this, 0, 1, 30, 0);
                     break;
             }
             break;
@@ -777,7 +777,7 @@ s32 MenuFileSelect::func_v2() {
             mState = FILE_SELECT_STATE_RESUME_ANSWER;
             break;
         case FILE_SELECT_STATE_RESUME_ANSWER: {
-            s32 t = func_v9(touchX, touchY);
+            s32 t = GetMenuPick(touchX, touchY);
             switch (t) {
                 case 14:
                     mUnk_0004.Play(36);
@@ -844,7 +844,7 @@ s32 MenuFileSelect::func_v2() {
             mState = FILE_SELECT_STATE_DISCARD_ANSWER;
             break;
         case FILE_SELECT_STATE_DISCARD_ANSWER: {
-            s32 t = func_v9(touchX, touchY);
+            s32 t = GetMenuPick(touchX, touchY);
             switch (t) {
                 case 14:
                     mUnk_0004.Play(36);
@@ -979,15 +979,15 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
     return holder;
 }
 
-s32 MenuFileSelect::func_v5() {
+s32 MenuFileSelect::IsMenuCloseDone() {
     return IsSubScreenFadeDone(this);
 }
 
-void MenuFileSelect::func_v4() {
+void MenuFileSelect::StartMenuClose() {
     StartSubFadeToBlack(this, 10);
 }
 
-s32 MenuFileSelect::func_v9(s32 x, s32 y) {
+s32 MenuFileSelect::GetMenuPick(s32 x, s32 y) {
     if (func_0208e8bc(&mPromptButtons)) {
         if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             s32 r = func_0208ea70(&mPromptButtons, x, y);
@@ -1265,7 +1265,7 @@ void MenuFileSelect::SetSaveSelectIconParked(s32 parked) {
     }
 }
 
-s32 MenuFileSelect::func_v7() {
+s32 MenuFileSelect::GetMenuExitChoice() {
     return mChoice;
 }
 
@@ -1273,4 +1273,4 @@ s32 MenuFileSelect::func_v6() {
     return 30;
 }
 
-void MenuFileSelect::func_v3() {}
+void MenuFileSelect::DrawMenu() {}

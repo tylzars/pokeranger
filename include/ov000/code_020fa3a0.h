@@ -33,13 +33,13 @@ class MenuFileSelect : private MenuBase {
 public:
     MenuFileSelect(const Unk020737c8D &a, s32 b);
     virtual ~MenuFileSelect();
-    virtual s32 func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual s32 func_v5();
+    virtual s32 UpdateMenu();
+    virtual void DrawMenu();
+    virtual void StartMenuClose();
+    virtual s32 IsMenuCloseDone();
     virtual s32 func_v6();
-    virtual s32 func_v7();
-    virtual s32 func_v9(s32 a, s32 b);
+    virtual s32 GetMenuExitChoice();
+    virtual s32 GetMenuPick(s32 a, s32 b);
 
     void SetSaveSelectIconParked(s32 b);
     void SetSaveIconParked(s32 b);

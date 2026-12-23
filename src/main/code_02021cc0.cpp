@@ -372,7 +372,7 @@ void SetLineType(CaptureLine *line, s32 type, s32 duration, s32 unread) {
     s32 timer = line->mTypeTimer;
     MenuBase *listener = data_020f4724->mUnk_09c;
     if (listener) {
-        listener->func_v16(timer);
+        listener->SetMenuShownTime(timer);
     }
 }
 
@@ -2465,7 +2465,7 @@ void UpdateCaptureLine(CaptureLine *line) {
     MenuBase *menu = data_020f4724->mUnk_09c;
     s32 typeTimer = line->mTypeTimer;
     if (menu != 0) {
-        menu->func_v16(typeTimer);
+        menu->SetMenuShownTime(typeTimer);
     }
     line->mUpdateFrames++;
 }

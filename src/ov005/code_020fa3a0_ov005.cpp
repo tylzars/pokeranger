@@ -740,7 +740,7 @@ MenuNameselectBase::~MenuNameselectBase() {
     }
 }
 
-s32 MenuNameselectBase::func_v2() {
+s32 MenuNameselectBase::UpdateMenu() {
     return UpdateNameselectMenu();
 }
 
@@ -874,19 +874,19 @@ s32 MenuNameselectFirst::UpdateNameselectMenu() {
         } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0 ||
                    (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
             mUnk_0004.Play(33);
-            func_v4();
+            StartMenuClose();
         }
-    } else if (func_v5() != 0) {
+    } else if (IsMenuCloseDone() != 0) {
         return 32;
     }
     return 31;
 }
 
-s32 MenuNameselectFirst::func_v5() {
+s32 MenuNameselectFirst::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
-void MenuNameselectFirst::func_v4() {
+void MenuNameselectFirst::StartMenuClose() {
     StartMainFadeToBlack(this, 10);
     mFadingOut = TRUE;
 }
@@ -970,9 +970,9 @@ MenuNameselectInput::~MenuNameselectInput() {
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
-s32 MenuNameselectInput::func_v2() {
+s32 MenuNameselectInput::UpdateMenu() {
     if (mFadingOut != 0) {
-        if (func_v5() != 0) {
+        if (IsMenuCloseDone() != 0) {
             return 33;
         }
         return 32;
@@ -1044,7 +1044,7 @@ s32 MenuNameselectInput::func_v2() {
         case NAMESELECT_INPUT_STATE_POSE:
             if (IsAnimEnding(&mPlayer->mAnim, mPlayer->mData) != 0) {
                 mPlayer->mAnim.mFlags |= ANIM_FLAG_PAUSED;
-                func_v4();
+                StartMenuClose();
             }
             break;
         default:
@@ -1053,7 +1053,7 @@ s32 MenuNameselectInput::func_v2() {
     return 32;
 }
 
-void MenuNameselectInput::func_v3() {
+void MenuNameselectInput::DrawMenu() {
     if (mCamera.SetupView() != 0) {
         if (mPlayer != 0) {
             DrawNameselectPlayerS(mPlayer);
@@ -1063,11 +1063,11 @@ void MenuNameselectInput::func_v3() {
     }
 }
 
-s32 MenuNameselectInput::func_v5() {
+s32 MenuNameselectInput::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
-void MenuNameselectInput::func_v4() {
+void MenuNameselectInput::StartMenuClose() {
     StartMainFadeToBlack(this, 10);
     mFadingOut = TRUE;
 }
@@ -1168,7 +1168,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     QueueCallOneArg(gCallQueue, 87, 2);
 }
 
-s32 MenuNameselectConfirm::func_v2() {
+s32 MenuNameselectConfirm::UpdateMenu() {
     UpdateNameselectPlayer(mPlayer);
     func_0208ea0c(&mPromptButtons);
     switch (mState) {
@@ -1209,7 +1209,7 @@ s32 MenuNameselectConfirm::func_v2() {
         case NAMESELECT_CONFIRM_STATE_CHOSEN:
             if (func_0208e8e8(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
-                func_v4();
+                StartMenuClose();
             }
             break;
         case NAMESELECT_CONFIRM_STATE_FADE_OUT:
@@ -1220,7 +1220,7 @@ s32 MenuNameselectConfirm::func_v2() {
                     ::operator delete(p);
                 }
             }
-            if (func_v5() != 0) {
+            if (IsMenuCloseDone() != 0) {
                 return mNextMenuId;
             }
             break;
@@ -1228,7 +1228,7 @@ s32 MenuNameselectConfirm::func_v2() {
     return 33;
 }
 
-void MenuNameselectConfirm::func_v3() {
+void MenuNameselectConfirm::DrawMenu() {
     if (mCamera.SetupView() != 0) {
         if (mPlayer != NULL) {
             DrawNameselectPlayer(mPlayer);
@@ -1237,11 +1237,11 @@ void MenuNameselectConfirm::func_v3() {
     }
 }
 
-s32 MenuNameselectConfirm::func_v5() {
+s32 MenuNameselectConfirm::IsMenuCloseDone() {
     return IsMainScreenFadeDone(this);
 }
 
-void MenuNameselectConfirm::func_v4() {
+void MenuNameselectConfirm::StartMenuClose() {
     StartMainFadeToBlack(this, 10);
     mState = NAMESELECT_CONFIRM_STATE_FADE_OUT;
 }
@@ -1352,17 +1352,17 @@ s32 MenuNameselectFinish::UpdateNameselectMenu() {
             case NAMESELECT_FINISH_STATE_SHOW:
                 mTimer--;
                 if (mTimer == 0) {
-                    func_v4();
+                    StartMenuClose();
                 }
                 break;
         }
-    } else if (func_v5() != 0) {
+    } else if (IsMenuCloseDone() != 0) {
         return 26;
     }
     return 34;
 }
 
-s32 MenuNameselectFinish::func_v5() {
+s32 MenuNameselectFinish::IsMenuCloseDone() {
     if (IsMainScreenFadeDone(this) != 0) {
         if (IsSubScreenFadeDone(this) != 0) {
             return 1;
@@ -1371,13 +1371,13 @@ s32 MenuNameselectFinish::func_v5() {
     return 0;
 }
 
-void MenuNameselectFinish::func_v4() {
+void MenuNameselectFinish::StartMenuClose() {
     StartMainFadeToBlack(this, 30);
     StartSubFadeToBlack(this, 30);
     mFadingOut = TRUE;
 }
 
-void MenuNameselectBase::func_v3() {}
+void MenuNameselectBase::DrawMenu() {}
 
 s32 MenuNameselectFinish::func_v6() {
     return 34;

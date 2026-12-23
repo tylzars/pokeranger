@@ -345,7 +345,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
                 InputMgr *input;
                 CloseMessageWindow(3);
                 if (data_020f4724->mUnk_09c != NULL) {
-                    data_020f4724->mUnk_09c->func_v11(15);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
                 }
                 SetVolumeLimit(gModeMgr, 127);
                 input = gInputMgr;
@@ -358,7 +358,7 @@ u8 UpdateQuitPrompt(Trial *trial) {
             } else {
                 s32 choice;
                 if (data_020f4724->mUnk_09c != NULL) {
-                    choice = data_020f4724->mUnk_09c->func_v19();
+                    choice = data_020f4724->mUnk_09c->GetMenuChoice();
                 } else {
                     choice = -1;
                 }

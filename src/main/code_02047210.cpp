@@ -2423,21 +2423,21 @@ void func_0204d058(MapSnatch *a) {
     }
     if (a->vfunc_39() > 0 || c == 0) {
         if (data_020f4724->mUnk_09c != 0) {
-            data_020f4724->mUnk_09c->func_v17(19, 0);
+            data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 0);
         }
     } else {
         if (data_020f4724->mUnk_09c != 0) {
-            data_020f4724->mUnk_09c->func_v17(19, 1);
+            data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 1);
         }
     }
     if (a->mUnk_1b11 != c) {
         if (c != 0) {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v13(18);
+                data_020f4724->mUnk_09c->SlideOutMenuIcon(18);
             }
         } else {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v12(18);
+                data_020f4724->mUnk_09c->SlideInMenuIcon(18);
             }
         }
         a->mUnk_1b11 = c;
@@ -2445,11 +2445,11 @@ void func_0204d058(MapSnatch *a) {
     if (a->mUnk_1b12 != d) {
         if (d != 0) {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v13(19);
+                data_020f4724->mUnk_09c->SlideOutMenuIcon(19);
             }
         } else {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v12(19);
+                data_020f4724->mUnk_09c->SlideInMenuIcon(19);
             }
         }
         a->mUnk_1b12 = d;
@@ -2457,11 +2457,11 @@ void func_0204d058(MapSnatch *a) {
     if (a->mUnk_1b13 != e) {
         if (e != 0) {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v11(12);
+                data_020f4724->mUnk_09c->CloseMenuIconSet(12);
             }
         } else {
             if (data_020f4724->mUnk_09c != 0) {
-                data_020f4724->mUnk_09c->func_v10(12);
+                data_020f4724->mUnk_09c->OpenMenuIconSet(12);
             }
         }
         a->mUnk_1b13 = e;
@@ -2610,7 +2610,7 @@ s32 MapSnatch::vfunc_2() {
     if (o == 0) {
         b = -1;
     } else {
-        b = o->func_v19();
+        b = o->GetMenuChoice();
     }
     if (b == 8) {
         mUnk_1b05 = 1;
@@ -2783,11 +2783,11 @@ s32 MapSnatch::vfunc_2() {
             if (o == 0) {
                 b = -1;
             } else {
-                b = o->func_v19();
+                b = o->GetMenuChoice();
             }
             if (a != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(15);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
                 }
                 func_0204eb6c(this);
                 goto L_case4;
@@ -2796,7 +2796,7 @@ s32 MapSnatch::vfunc_2() {
                 mUnk_1aec = 6;
             } else if (mUnk_1afe != 0 || func_02049090(this) != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(15);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(15);
                 }
                 func_0204eb6c(this);
                 mUnk_1aec = 4;
@@ -2804,7 +2804,7 @@ s32 MapSnatch::vfunc_2() {
             break;
         case 6:
             mUnk_1b01 = 0;
-            if (func_020708b0(data_020f4724) == 0) {
+            if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
                 q = mUnk_1cbc[mUnk_1cb0].mUnk_00;
                 gWazaSound->mUseFullVolume = 1;
                 SetCharacterHandle(&mUnk_1ca8, (Unk02003260A *) q);
@@ -3119,7 +3119,7 @@ s32 MapSnatch::vfunc_2() {
             if (o == 0) {
                 b = -1;
             } else {
-                b = o->func_v19();
+                b = o->GetMenuChoice();
             }
             if (b == 0) {
                 func_0204eb6c(this);
@@ -3148,7 +3148,7 @@ s32 MapSnatch::vfunc_2() {
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
             } else if (IsMainScreenFadedIn(gModeMgr) != 0) {
-                if (func_020708b0(data_020f4724) == 0) {
+                if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
                     func_02048ca8(this);
                     func_0204eb6c(this);
                     func_0204ea98(this, 0x12e0004, 0);
@@ -3174,13 +3174,13 @@ s32 MapSnatch::vfunc_2() {
             if (func_0204ccfc(this) > 0) {
                 if (mUnk_1afa == 0) {
                     if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->func_v10(13);
+                        data_020f4724->mUnk_09c->OpenMenuIconSet(13);
                     }
                     mUnk_1afa = 1;
                 }
             } else if (mUnk_1afa != 0) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(13);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(13);
                 }
                 mUnk_1afa = 0;
             }
@@ -3189,7 +3189,7 @@ s32 MapSnatch::vfunc_2() {
             if (o == 0) {
                 b = -1;
             } else {
-                b = o->func_v19();
+                b = o->GetMenuChoice();
             }
             if (b == 6 && func_0204ccfc(this) > 0) {
                 func_0204eb6c(this);
@@ -3206,10 +3206,10 @@ s32 MapSnatch::vfunc_2() {
                     mUnk_1aec = 24;
                 } else {
                     if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->func_v11(12);
+                        data_020f4724->mUnk_09c->CloseMenuIconSet(12);
                     }
                     if (data_020f4724->mUnk_09c != 0) {
-                        data_020f4724->mUnk_09c->func_v11(13);
+                        data_020f4724->mUnk_09c->CloseMenuIconSet(13);
                     }
                     mUnk_1afa = 0;
                     mUnk_1aec = 29;
@@ -3219,12 +3219,12 @@ s32 MapSnatch::vfunc_2() {
         case 27:
             if (mUnk_1b22 != 0) {
                 mUnk_1b22 = mUnk_1b22 - 1;
-            } else if (func_020708b0(data_020f4724) == 0) {
+            } else if (IsMenuMgrChoiceOpen(data_020f4724) == 0) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(12);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(12);
                 }
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(13);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(13);
                 }
                 mUnk_1afa = 0;
                 Pokemon *n = 0;
@@ -3649,7 +3649,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
         if (a == 0) {
             if (mUnk_1aec == 5) {
                 if (data_020f4724->mUnk_09c != 0) {
-                    data_020f4724->mUnk_09c->func_v11(0x12);
+                    data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
                 }
                 vfunc_56(0);
                 if (mUnk_1cb0 != -1) {
@@ -3712,7 +3712,7 @@ s32 MapSnatch::vfunc_21(Pokemon *a) {
                             return 2;
                         }
                         if (data_020f4724->mUnk_09c != 0) {
-                            data_020f4724->mUnk_09c->func_v11(0x12);
+                            data_020f4724->mUnk_09c->CloseMenuIconSet(0x12);
                         }
                         vfunc_56(0);
                         mUnk_1aec = 4;
@@ -3779,7 +3779,7 @@ void MapSnatch::vfunc_33() {
         vfunc_52(0);
     }
     if (mUnk_1b08 != 0 && data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->func_v17(19, 1);
+        data_020f4724->mUnk_09c->SetMenuIconKindParked(19, 1);
     }
     if (mUnk_1b07 == 0) {
         vfunc_54(0);
@@ -4256,10 +4256,10 @@ void func_02048d0c(MapSnatch *a) {
     }
     gModeMgr->vfunc_113(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->func_v11(12);
+        data_020f4724->mUnk_09c->CloseMenuIconSet(12);
     }
     if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->func_v11(13);
+        data_020f4724->mUnk_09c->CloseMenuIconSet(13);
     }
     a->mUnk_1afa = 0;
 }
@@ -4269,7 +4269,7 @@ void Unk020f4724B::vfunc_10(s32 a) {}
 void func_02048ca8(MapSnatch *a) {
     gModeMgr->vfunc_113(2, 0, 0, 0);
     if (data_020f4724->mUnk_09c != 0) {
-        data_020f4724->mUnk_09c->func_v10(12);
+        data_020f4724->mUnk_09c->OpenMenuIconSet(12);
     }
 }
 

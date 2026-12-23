@@ -1,6 +1,6 @@
-_ZN14MenuFileSelect7func_v3Ev kind:function(thumb,size=0x2) addr:0x020fa3a0
+_ZN14MenuFileSelect8DrawMenuEv kind:function(thumb,size=0x2) addr:0x020fa3a0
 _ZN14MenuFileSelect7func_v6Ev kind:function(thumb,size=0x4) addr:0x020fa3a4
-_ZN14MenuFileSelect7func_v7Ev kind:function(thumb,size=0xc) addr:0x020fa3a8
+_ZN14MenuFileSelect17GetMenuExitChoiceEv kind:function(thumb,size=0xc) addr:0x020fa3a8
 _ZN14MenuFileSelect23SetSaveSelectIconParkedEi kind:function(thumb,size=0x18) addr:0x020fa3b4
 _ZN14MenuFileSelect17SetSaveIconParkedEi kind:function(thumb,size=0x18) addr:0x020fa3cc
 _ZN14MenuFileSelect19SetCommuIconsParkedEi kind:function(thumb,size=0x30) addr:0x020fa3e4
@@ -10,10 +10,10 @@ _ZN14MenuFileSelect9LoadIconsEv kind:function(thumb,size=0x4a8) addr:0x020fa5ac
 _ZN14MenuFileSelect14LoadMenuSaveBgEv kind:function(thumb,size=0xe4) addr:0x020faa54
 _ZN14MenuFileSelect19LoadMenuSaveFrontBgEi kind:function(thumb,size=0xf0) addr:0x020fab38
 _ZN14MenuFileSelect15SetupItemWindowEii kind:function(thumb,size=0x12c) addr:0x020fac28
-_ZN14MenuFileSelect7func_v9Eii kind:function(thumb,size=0x8c) addr:0x020fad54
-_ZN14MenuFileSelect7func_v4Ev kind:function(thumb,size=0xc) addr:0x020fade0
-_ZN14MenuFileSelect7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fadec
-_ZN14MenuFileSelect7func_v2Ev kind:function(thumb,size=0xb98) addr:0x020fadf4
+_ZN14MenuFileSelect11GetMenuPickEii kind:function(thumb,size=0x8c) addr:0x020fad54
+_ZN14MenuFileSelect14StartMenuCloseEv kind:function(thumb,size=0xc) addr:0x020fade0
+_ZN14MenuFileSelect15IsMenuCloseDoneEv kind:function(thumb,size=0x8) addr:0x020fadec
+_ZN14MenuFileSelect10UpdateMenuEv kind:function(thumb,size=0xb98) addr:0x020fadf4
 .L_020fb948 kind:label(thumb) addr:0x020fb948 local
 _ZN18ModeTitleMsgWindowD0Ev kind:function(thumb,size=0x1c) addr:0x020fb98c weak
 _ZN14MenuFileSelectD0Ev kind:function(thumb,size=0x228) addr:0x020fb9a8
