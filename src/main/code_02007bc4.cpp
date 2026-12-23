@@ -248,22 +248,22 @@ void Player::StartPendingLadderClimb() {
     }
 }
 
-s32 ModeBase::TryRequestCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeBase::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
     return 0;
 }
 
-s32 ModeMgr::TryRequestCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeMgr::TryRequestCaptureAt(s32 player, Vec3 *position, Character *character) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->TryRequestCaptureAt(player, position, character);
     }
     return 0;
 }
 
-s32 ModeBase::ForceCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeBase::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
     return 0;
 }
 
-s32 ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Unk0210b404B *character) {
+s32 ModeMgr::ForceCaptureAt(s32 player, Vec3 *position, Character *character) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->ForceCaptureAt(player, position, character);
     }

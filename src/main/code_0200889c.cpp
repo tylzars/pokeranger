@@ -84,11 +84,11 @@ s32 ModeMgr::RequestMapChangeWithArrival(s32 playerIndex, s32 mapId, const char 
     return mCurrentMode->RequestMapChangeWithArrival(playerIndex, mapId, recordName, arrivalKind);
 }
 
-s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
+s32 ModeBase::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
     return 0;
 }
 
-s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, u8 recordIndex, u8 usesRecord) {
+s32 ModeMgr::RequestIndexedMapChange(s32 playerIndex, s32 mapIndex, s32 recordIndex, bool usesRecord) {
     if (mCurrentMode == NULL) {
         return 0;
     }

@@ -361,15 +361,15 @@ public:
 
     Player(Unk02003260D *b, Map *c);
     void StartPendingLadderClimb();
-    s32 StartHover(s32 param_1);
+    BOOL StartHover(s32 param_1);
     void StopCharacterJump();
     s32 StartCharacterJump();
     void SetSecondPose(s32 param_1);
     void StopPose();
     void StartPose(s32 param_1);
-    s32 StopRide(Vec3 *param_1, s32 param_2, s32 param_3);
+    BOOL StopRide(Vec3 *param_1, s32 param_2, s32 param_3);
     Character *PlaceRidePokemon();
-    s32 StartRide(Character *param_1);
+    BOOL StartRide(Character *param_1);
     BOOL IsStateHoldOver();
     s32 HoldInState12();
     void CollideWithHitAreas();
@@ -383,7 +383,7 @@ public:
     void StopCondition4Timer();
     s32 GetStepFgm(s32 b);
     void ClearVelocity();
-    s32 IsAtScreenEdgeOrHit();
+    BOOL IsAtScreenEdgeOrHit();
     void NopPlayerRide();
     BOOL TryGetCameraMoveHeading(s32 *b);
     void UpdateHoldTimer();

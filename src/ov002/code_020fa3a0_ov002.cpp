@@ -515,7 +515,7 @@ void ModeField::FinishAndStartMission(s32 b, s32 c) {
     RequestMission(b, c);
 }
 
-void ModeField::FinishMissionAndChangeMap(s32 b, u8 c) {
+void ModeField::FinishMissionAndChangeMap(s32 b, s32 c) {
     u16 playerIndex = gGameData->mLocalPlayerIndex;
     FinishMission();
     RequestIndexedMapChange(playerIndex, b, c, 0);
@@ -602,7 +602,7 @@ void ModeField::RequestPlayerMapLoads() {
     }
 }
 
-s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Unk0210b404B *d) {
+s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
     FieldPlayer **playerSlot = &mPlayers[playerIndex];
     s32 v;
     s32 t;
@@ -610,7 +610,7 @@ s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Unk0210b404B *d) {
         (*playerSlot)->mCaptureRequested == 0) {
         v = (*playerSlot)->mCaptureBlockScriptId;
         if (v > 0 && d != 0) {
-            t = d->func_v4();
+            t = d->GetCharacterId();
             if (t == 0x9f || t == 0xa1 || t == 0xa0 || t == 0x6d || t == 6 || t == 0xa8 || t == 0xba || t == 0xdf ||
                 t == 0xe0 || t == 0xe1 || t == 0x15 || t == 0x1d) {
                 t = 1;
@@ -628,7 +628,7 @@ s32 ModeField::TryRequestCaptureAt(s32 playerIndex, Vec3 *c, Unk0210b404B *d) {
     return 0;
 }
 
-s32 ModeField::ForceCaptureAt(s32 playerIndex, Vec3 *c, Unk0210b404B *d) {
+s32 ModeField::ForceCaptureAt(s32 playerIndex, Vec3 *c, Character *d) {
     FieldPlayer **playerSlot = &mPlayers[playerIndex];
     if (*playerSlot != 0 && (*playerSlot)->mDisabledFlags == 0 && (*playerSlot)->IsDraggingOrHelping() == 0) {
         (*playerSlot)->RequestCaptureAt(c, d, 1);
@@ -2901,7 +2901,7 @@ void ModeField::StopCurrentSoundSeq(s32 a) {
     mUnk_b980 = 0xffff0000;
 }
 
-CaptureRequest ModeField::MakeCaptureRequest(Vec3 *center, Pokemon *character) {
+CaptureRequest ModeField::MakeCaptureRequest(const Vec3 *center, Pokemon *character) {
     CaptureRequest result;
     Map *map;
     MapMgr *mapMgr;
@@ -3028,7 +3028,7 @@ s32 ModeField::RequestMapChangeByName(s32 playerIndex, s32 b, const char *c, s32
     return 1;
 }
 
-s32 ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c, u8 d, u8 e) {
+s32 ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c, bool d, u8 e) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestMapChangeWithCharacter(b, c, d, e);
@@ -3036,7 +3036,7 @@ s32 ModeField::RequestMapChangeWithCharacter(s32 playerIndex, s32 b, Pokemon *c,
     return 1;
 }
 
-s32 ModeField::RequestIndexedMapChange(s32 playerIndex, s32 b, u8 c, u8 d) {
+s32 ModeField::RequestIndexedMapChange(s32 playerIndex, s32 b, s32 c, bool d) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestIndexedMapChange(b, c, d);
@@ -3052,7 +3052,7 @@ s32 ModeField::RequestMapChangeWithArrival(s32 playerIndex, s32 b, const char *c
     return 0;
 }
 
-s32 ModeField::RequestIndexedMapChangeNoScript(s32 playerIndex, s32 b, u8 c) {
+s32 ModeField::RequestIndexedMapChangeNoScript(s32 playerIndex, s32 b, s32 c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         return player->RequestIndexedMapChangeNoScript(b, c);
@@ -3087,7 +3087,7 @@ s32 ModeField::IsCompeRunning(s32 playerIndex) {
 s32 ModeField::GetCompeScore(s32 playerIndex) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
-        return player->mCompeScore;
+        return player->mCompeResult.mCompeScore;
     }
     return 0;
 }
@@ -3186,7 +3186,7 @@ s32 ModeField::RequestMenuOpen(s32 playerIndex, s32 b) {
     return 0;
 }
 
-void ModeField::SetMenuBlocked(s32 playerIndex, u8 b) {
+void ModeField::SetMenuBlocked(s32 playerIndex, bool b) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != 0) {
         player->SetMenuBlocked(b);
@@ -3481,7 +3481,7 @@ void ModeField::SetHpGaugeEnabled(u8 enabled) {
     mHpGaugeEnabled = enabled;
 }
 
-void ModeField::SetHpGaugeShowNowRequested(u8 requested) {
+void ModeField::SetHpGaugeShowNowRequested(bool requested) {
     mHpGaugeShowNowRequested = requested;
     if (requested != 0) {
         func_020707e8(data_020f4724);
@@ -3560,12 +3560,12 @@ inline MapFgmHandle::~MapFgmHandle() {
 
 s32 FieldPlayer::ResetCameraToPlayer(s32 b) {
     if (mUnk_1cC != 0) {
-        s32 r = mUnk_1cC->TryMapFollowWithCamera(mUnk_20B, b);
+        s32 r = mUnk_1cC->TryMapFollowWithCamera(mCamera, b);
         if (r != 0) {
             return r;
         }
     }
-    mUnk_20B->FollowLocalParty(b);
+    mCamera->FollowLocalParty(b);
 }
 
 s32 ModeField::RequestSave(s32 b, s32 c) {
@@ -3599,23 +3599,23 @@ FieldPlayer::FieldPlayer(s32 b, ModeField *c)
       mSoloMember(0), mSoloActionObject(0), mCompeScriptId(0), mMissionClearTelopRequested(0), mTelopRequested(0),
       mItemRequested(0), mEffectRequested(0), mEffects(0), mTelopStep(0), mMenuCloseScriptId(0),
       mCaptureBlockScriptId(0), mHealAmount(0), mHealTimer(0) {
-    mUnk_20B = gMapMgr->AllocCamera(b);
+    mCamera = gMapMgr->AllocCamera(b);
     if (b == gGameData->mLocalPlayerIndex) {
-        gMapMgr->mMainCamera = mUnk_20B;
+        gMapMgr->mMainCamera = mCamera;
     }
-    mCleared = 0;
-    mUnk_415 = 0;
-    mKeepsBestResults = 0;
-    mUnk_417 = 0;
-    mScore = 0;
-    mUnk_41c = 0;
-    mPlayFrames = 0;
+    mTrialResult.mCleared = 0;
+    mTrialResult.mUnk_01 = 0;
+    mTrialResult.mKeepsBestResults = 0;
+    mTrialResult.mUnk_03 = 0;
+    mTrialResult.mScore = 0;
+    mTrialResult.mUnk_08 = 0;
+    mTrialResult.mPlayFrames = 0;
     mTrialTime = 0;
 }
 
 FieldPlayer::~FieldPlayer() {
-    if (mUnk_20B != 0) {
-        gMapMgr->FreeCamera(mUnk_20B);
+    if (mCamera != 0) {
+        gMapMgr->FreeCamera(mCamera);
     }
     if (mSoloActionObject != 0) {
         delete mSoloActionObject;
@@ -4765,7 +4765,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             if (g != 0 && a->mMap->mIsCompe != 0 && a->HasQueuedScript() == 0 && a->mCompeTimer == 0 &&
                 a->mCompeScriptId != 0) {
-                a->mCompeTimeUp = 1;
+                a->mCompeResult.mCompeTimeUp = 1;
                 a->mModeField->StartScreenTelop(5, 0);
                 a->mModeField->SetFreezeFlag8(1, 1);
                 a->mState = 76;
@@ -4906,9 +4906,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 if (h <= 0) {
-                    a->mUnk_2bcB = 2;
+                    a->mCaptureResults.mUnk_00 = 2;
                 } else {
-                    a->mUnk_2bcB = 1;
+                    a->mCaptureResults.mUnk_00 = 1;
                 }
                 a->mModeField->StopCurrentSoundSeq(30);
                 a->mState = 18;
@@ -4920,7 +4920,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mCaptureMap->StopCapture();
                 SetMapBlackCover(a->mCaptureMap, 1, 30);
                 func_ov002_021001a4_inline22(a->mCaptureMap, 2, 30);
-                a->mUnk_2bcB = 3;
+                a->mCaptureResults.mUnk_00 = 3;
                 a->mState = 27;
                 a->mStep = 31;
                 break;
@@ -4937,7 +4937,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 }
                 a->mCaptureMap->SetTimerEnabled(0);
                 a->mCaptureMap->StopCapture();
-                a->mUnk_2bcB = 0;
+                a->mCaptureResults.mUnk_00 = 0;
                 a->mState = 27;
                 a->mStep = 0;
                 break;
@@ -4953,7 +4953,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     a->mModeField->mMenuMgr->mUnk_09c->SlideOutMenuIcon(6);
                 }
                 a->mCaptureMap->StopCapture();
-                a->mUnk_2bcB = 4;
+                a->mCaptureResults.mUnk_00 = 4;
                 a->mState = 27;
                 a->mStep = 0;
                 break;
@@ -4972,7 +4972,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             a->mModeField->StopCurrentSoundSeq(30);
             a->mCaptureMap->StopCapture();
-            a->mUnk_2bcB = 5;
+            a->mCaptureResults.mUnk_00 = 5;
             a->mState = 18;
             a->mStep = 0;
             break;
@@ -4989,11 +4989,11 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (a->RecordNewPokemon() != 0 && a->mCaptureOwner.mShowsNewPokemon != 0) {
                 a->mState = 28;
             } else {
-                if (a->mUnk_2bcB == 0) {
+                if (a->mCaptureResults.mUnk_00 == 0) {
                     a->mState = 17;
-                } else if (a->mUnk_2bcB == 4) {
+                } else if (a->mCaptureResults.mUnk_00 == 4) {
                     a->mState = 18;
-                } else if (a->mUnk_2bcB == 3) {
+                } else if (a->mCaptureResults.mUnk_00 == 3) {
                     a->mState = 20;
                 }
                 gModeMgr->vfunc_85(60);
@@ -5046,11 +5046,11 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mStep = 0;
                 break;
             }
-            if (a->mUnk_2bcB == 0) {
+            if (a->mCaptureResults.mUnk_00 == 0) {
                 a->mState = 17;
-            } else if (a->mUnk_2bcB == 4) {
+            } else if (a->mCaptureResults.mUnk_00 == 4) {
                 a->mState = 18;
-            } else if (a->mUnk_2bcB == 3) {
+            } else if (a->mCaptureResults.mUnk_00 == 3) {
                 a->mState = 20;
             }
             gModeMgr->vfunc_85(60);
@@ -5116,7 +5116,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             } else {
                 h = 0;
             }
-            a->EndCapturePokemon(a->mUnk_2bcB);
+            a->EndCapturePokemon(a->mCaptureResults.mUnk_00);
             a->mModeField->CloseLocalMenu(a->mPlayerIndex);
             a->ApplyCaptureResult();
             a->mCaptureForced = 0;
@@ -5136,7 +5136,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     SetHp(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex),
                           func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mHpMax);
                     SetReviveCount(func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex), 1);
-                    a->mCompeKnockedOut = 1;
+                    a->mCompeResult.mCompeKnockedOut = 1;
                     gModeMgr->vfunc_111(a->mPlayerIndex, a->mCompeScriptId, 0);
                     a->mCompeScriptId = 0;
                     a->mCompeStartRequested = 0;
@@ -5164,10 +5164,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mState = 39;
                 break;
             }
-            if (a->mCaptureOwner.mForcedCapture != 0 && (u32) (a->mUnk_2bcB - 1) <= 2) {
+            if (a->mCaptureOwner.mForcedCapture != 0 && (u32) (a->mCaptureResults.mUnk_00 - 1) <= 2) {
                 Player *q;
-                if (IsCharacterHandleValid(&a->mResults[0].mUnk_08B) != 0) {
-                    q = (Player *) a->mResults[0].mUnk_08B.mCharacter;
+                if (IsCharacterHandleValid(&a->mCaptureResults.mResults[0].mUnk_08B) != 0) {
+                    q = (Player *) a->mCaptureResults.mResults[0].mUnk_08B.mCharacter;
                 } else {
                     q = 0;
                 }
@@ -5200,7 +5200,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             if (p != 0) {
                 SetHitDisabled(p, 0);
             }
-            if (a->mUnk_2bcB == 0) {
+            if (a->mCaptureResults.mUnk_00 == 0) {
                 SetPartnerState107(a->mPlayerIndex);
             }
             a->mState = 2;
@@ -5489,7 +5489,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 } else if (func_0201af48(gMissionData, func_ov002_021001a4_inline12(a->mMap), a->mNextRecordIndex,
                                          &r) != 0 &&
                            r != 0) {
-                    gModeMgr->vfunc_111(a->mPlayerIndex, r, q);
+                    gModeMgr->vfunc_111(a->mPlayerIndex, r, 0);
                     q = 1;
                 }
                 if (q != 0 && a->mFollowersRecalled != 0) {
@@ -5510,13 +5510,13 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     v.x += 0xa0000;
                     v.z -= 0xa0000;
                     SetWalkControl(gCharacterMgr, q, &v);
-                    gModeMgr->vfunc_14(a->mPlayerIndex, 45, (s32) "A4", 0);
+                    gModeMgr->vfunc_14(a->mPlayerIndex, 45, "A4", 0);
                     a->mStep = 300;
                 } else if (a->mNextRecordIndex == 1) {
                     v.x -= 0xa0000;
                     v.z += 0xa0000;
                     SetWalkControl(gCharacterMgr, q, &v);
-                    gModeMgr->vfunc_14(a->mPlayerIndex, 100, (s32) "A7", 0);
+                    gModeMgr->vfunc_14(a->mPlayerIndex, 100, "A7", 0);
                     a->mStep = 300;
                 } else {
                     a->mStep = 0;
@@ -5867,7 +5867,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     break;
                 }
                 if (k == 7) {
-                    func_ov002_021001a4_inline20(v, GetCameraLookAtInMap(a->mUnk_20B, a->mMap));
+                    func_ov002_021001a4_inline20(v, GetCameraLookAtInMap(a->mCamera, a->mMap));
                 } else {
                     v = *GetCharacterHandlePosition(&a->mUnk_5f8B);
                 }
@@ -5935,12 +5935,12 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                     Vec3 v = *GetCharacterHandlePosition(&a->mUnk_5f8B);
                     v.z = v.z - v.y;
                     v.y = 0;
-                    a->mUnk_20C->LookAtPoint(&v, 20);
+                    a->mCamera->LookAtPoint(&v, 20);
                 }
                 a->mStep = 1;
                 break;
             }
-            if (a->mUnk_20C->mBlendFrames != a->mUnk_20C->mBlendFrameCount) {
+            if (a->mCamera->mBlendFrames != a->mCamera->mBlendFrameCount) {
                 break;
             }
             StartCharacterApproachAction(&a->mUnk_5f8B);
@@ -5959,7 +5959,7 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             break;
         case 65: {
             Player *p;
-            if (a->mUnk_20C->mBlendFrames != a->mUnk_20C->mBlendFrameCount) {
+            if (a->mCamera->mBlendFrames != a->mCamera->mBlendFrameCount) {
                 break;
             }
             SetCharacterKindOutline(&a->mUnk_5f8B, 0);
@@ -6516,9 +6516,9 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 a->mState = 71;
             } else {
                 if (IsSubScreenFadedOut(a->mModeField) != 0) {
-                    a->mScore = a->mTrial->mScore;
-                    a->mUnk_41c = a->mTrial->mUnk_308;
-                    a->mPlayFrames = a->mTrial->mPlayFrames;
+                    a->mTrialResult.mScore = a->mTrial->mScore;
+                    a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                    a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                     a->mTrialTime = GetTrialTime(a->mTrial);
                 }
                 if (IsMainScreenFadeDone(a->mModeField) != 0) {
@@ -6557,16 +6557,16 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
             }
             g = UpdateTrial(a->mTrial);
             SetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], 7);
-            if (a->mKeepsBestResults != 0) {
-                a->mScore = a->mTrial->mScore;
-                a->mUnk_41c = a->mTrial->mUnk_308;
-                a->mPlayFrames = a->mTrial->mPlayFrames;
+            if (a->mTrialResult.mKeepsBestResults != 0) {
+                a->mTrialResult.mScore = a->mTrial->mScore;
+                a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                 a->mTrialTime = GetTrialTime(a->mTrial);
             }
             if (g == 6 || a->mEndRequested != 0) {
                 if (a->mTrial->mNextTrialId == 0) {
-                    a->mCleared = 0;
-                    a->mUnk_415 = 1;
+                    a->mTrialResult.mCleared = 0;
+                    a->mTrialResult.mUnk_01 = 1;
                     a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                     StartMainFadeToBlack(a->mModeField, 10);
                     a->mState = 73;
@@ -6578,16 +6578,16 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             if (g == 4) {
-                a->mCleared = 1;
-                a->mUnk_415 = 0;
+                a->mTrialResult.mCleared = 1;
+                a->mTrialResult.mUnk_01 = 0;
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                 StartMainFadeToBlack(a->mModeField, 30);
                 a->mState = 73;
                 break;
             }
             if (g == 5) {
-                a->mCleared = 0;
-                a->mUnk_415 = 0;
+                a->mTrialResult.mCleared = 0;
+                a->mTrialResult.mUnk_01 = 0;
                 a->mModeField->CloseLocalMenu(a->mPlayerIndex);
                 StartMainFadeToBlack(a->mModeField, 30);
                 a->mState = 73;
@@ -6641,19 +6641,19 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             SetPriorityLimit(*a->mModeField, gGameData->mPlayerInputIndices[a->mPlayerIndex], a->mUnk_430);
-            if (a->mCleared != 0) {
+            if (a->mTrialResult.mCleared != 0) {
                 func_ov002_021001a4_inline10(GetPlayerRecord(GetGameData(), a->mPlayerIndex), a->mTrialParams.mTrialId,
                                              1);
             }
-            if (a->mKeepsBestResults != 0) {
-                a->mScore = a->mTrial->mScore;
-                a->mUnk_41c = a->mTrial->mUnk_308;
-                a->mPlayFrames = a->mTrial->mPlayFrames;
+            if (a->mTrialResult.mKeepsBestResults != 0) {
+                a->mTrialResult.mScore = a->mTrial->mScore;
+                a->mTrialResult.mUnk_08 = a->mTrial->mUnk_308;
+                a->mTrialResult.mPlayFrames = a->mTrial->mPlayFrames;
                 a->mTrialTime = GetTrialTime(a->mTrial);
-                SetStat(gPlayStats, 0x11200014, a->mScore);
-                SetStat(gPlayStats, 0x11200015, a->mUnk_41c);
-                SetStat64(gPlayStats, 0x13200001, a->mPlayFrames);
-                a->mUnk_417 = GetStat(gPlayStats, 0x11200014) < a->mScore ? 1 : 0;
+                SetStat(gPlayStats, 0x11200014, a->mTrialResult.mScore);
+                SetStat(gPlayStats, 0x11200015, a->mTrialResult.mUnk_08);
+                SetStat64(gPlayStats, 0x13200001, a->mTrialResult.mPlayFrames);
+                a->mTrialResult.mUnk_03 = GetStat(gPlayStats, 0x11200014) < a->mTrialResult.mScore ? 1 : 0;
             }
             if (a->mTrial->mUsedDemoPen == 0) {
                 Map *q = GetTrialMap(a->mTrial);
@@ -6735,8 +6735,8 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                   func_ov002_021001a4_inline4(gGameData, a->mPlayerIndex)->mHpMax);
             a->mModeField->StartScreenTelop(0, 0);
             func_02070788(a->mModeField->mMenuMgr);
-            j = a->mCompeScore;
-            k = a->mCompeCaptureCount;
+            j = a->mCompeResult.mCompeScore;
+            k = a->mCompeResult.mCompeCaptureCount;
             l = a->mMap->mParams->mStatIndex;
             switch (l) {
                 case 20:
@@ -6819,10 +6819,10 @@ s32 func_ov002_021001a4(FieldPlayer *a) {
                 break;
             }
             func_02070788(a->mModeField->mMenuMgr);
-            a->mCompeCancelled = 1;
+            a->mCompeResult.mCompeCancelled = 1;
             a->mCompeStartRequested = 0;
-            j = a->mCompeScore;
-            k = a->mCompeCaptureCount;
+            j = a->mCompeResult.mCompeScore;
+            k = a->mCompeResult.mCompeCaptureCount;
             l = a->mMap->mParams->mStatIndex;
             switch (l) {
                 case 20:
@@ -7586,7 +7586,7 @@ BOOL FieldPlayer::IsHelpIdle() {
 }
 
 // Builds the capture parameters for a position and requests the capture.
-void FieldPlayer::RequestCaptureAt(Vec3 *pos, void *c, u8 singlePokemon) {
+void FieldPlayer::RequestCaptureAt(Vec3 *pos, Character *c, u8 singlePokemon) {
     const CaptureRequest &request = gModeMgr->vfunc_50(pos, c);
     mCaptureOwner.mPartyIndex = request.mPartyIndex;
     mCaptureOwner.mCaptureMapId = request.mCaptureMapId;
@@ -7927,11 +7927,11 @@ void FieldPlayer::ApplyCaptureResult() {
         clearSlot->mCharacter = (Character *) doomedCount;
         clearSlot++;
     } while (clearSlot != &doomed[24]);
-    mUnk_2c4 = mCaptureMap->GetTimeLimit();
-    mUnk_2c6 = mCaptureMap->GetTimeRemaining();
-    mResultPlayerIndex = gGameData->mLocalPlayerIndex;
-    mResultPokemonCount = mCaptureOwner.mPokemonCount;
-    mUnk_2c8 = mCaptureMap->GetMaxCapturedAtOnce();
+    mCaptureResults.mTimeLimit = mCaptureMap->GetTimeLimit();
+    mCaptureResults.mTimeRemaining = mCaptureMap->GetTimeRemaining();
+    mCaptureResults.mResultPlayerIndex = gGameData->mLocalPlayerIndex;
+    mCaptureResults.mResultPokemonCount = mCaptureOwner.mPokemonCount;
+    mCaptureResults.mMaxCapturedAtOnce = mCaptureMap->GetMaxCapturedAtOnce();
     capturedCount = mCaptureMap->GetCaptureRecords(&capturedEntries);
     for (i = 0; i < mCaptureOwner.mPokemonCount; i++) {
         captured = 0;
@@ -7957,9 +7957,9 @@ void FieldPlayer::ApplyCaptureResult() {
                     } else {
                         character = 0;
                     }
-                    mResults[i].mPokemonId = pokemonId;
-                    mResults[i].mCaptured = 1;
-                    SetCharacterHandle(&mResults[i].mUnk_08B, NULL);
+                    mCaptureResults.mResults[i].mPokemonId = pokemonId;
+                    mCaptureResults.mResults[i].mCaptured = 1;
+                    SetCharacterHandle(&mCaptureResults.mResults[i].mUnk_08B, NULL);
                     if (mMap->mIsCompe != 0) {
                         AddCompeScore(pokemonId);
                         removesCharacter = 1;
@@ -8023,10 +8023,10 @@ void FieldPlayer::ApplyCaptureResult() {
                     } else {
                         character = 0;
                     }
-                    mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
-                    mResults[i].mCaptured = 0;
-                    mResults[i].mUnk_08B.mCharacter = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
-                    mResults[i].mUnk_08B.mSerial = mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
+                    mCaptureResults.mResults[i].mPokemonId = mCaptureOwner.mPokemon.mEntries[i].mSpecies;
+                    mCaptureResults.mResults[i].mCaptured = 0;
+                    mCaptureResults.mResults[i].mUnk_08B.mCharacter = mCaptureOwner.mPokemon.mEntries[i].mHandle.mCharacter;
+                    mCaptureResults.mResults[i].mUnk_08B.mSerial = mCaptureOwner.mPokemon.mEntries[i].mHandle.mSerial;
                     if (character != 0) {
                         ((Pokemon *) character)->ApplyPokemonFlags(pokemon->mPokemonFlags);
                     }
@@ -8340,7 +8340,7 @@ s32 FieldPlayer::RequestMapChangeByName(s32 mapId, const char *recordName, s32 e
     return 1;
 }
 
-s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8 fades, u8 setsFlag) {
+s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, bool fades, u8 setsFlag) {
     if (mNextMapId == 0) {
         if (mapId == 0) {
             if (character->GetSpeciesId() == 16) {
@@ -8386,7 +8386,7 @@ s32 FieldPlayer::RequestMapChangeWithCharacter(s32 mapId, Pokemon *character, u8
     return 1;
 }
 
-s32 FieldPlayer::RequestIndexedMapChange(s32 mapIndex, u8 recordIndex, u8 usesRecord) {
+s32 FieldPlayer::RequestIndexedMapChange(s32 mapIndex, s32 recordIndex, bool usesRecord) {
     if (mNextMapId == 0) {
         mUnk_9cB = mapIndex;
         mNextRecordIndex = recordIndex;
@@ -8418,7 +8418,7 @@ s32 FieldPlayer::RequestMapChangeWithArrival(s32 mapId, const char *recordName, 
     return 0;
 }
 
-s32 FieldPlayer::RequestIndexedMapChangeNoScript(s32 mapIndex, u8 recordIndex) {
+s32 FieldPlayer::RequestIndexedMapChangeNoScript(s32 mapIndex, s32 recordIndex) {
     if (mNextMapId == 0) {
         mUnk_9cB = mapIndex;
         mNextRecordIndex = recordIndex;
@@ -8442,7 +8442,7 @@ s32 FieldPlayer::RequestCompe(s32 scriptId) {
 
 s32 FieldPlayer::CancelCompe() {
     func_02070788(mModeField->mMenuMgr);
-    mCompeCancelled = 1;
+    mCompeResult.mCompeCancelled = 1;
     mCompeStartRequested = 0;
     mCompeScriptId = 0;
     GameData *gameData = gGameData;
@@ -8513,7 +8513,7 @@ s32 FieldPlayer::RequestMenuOpen(s32 open) {
     return 1;
 }
 
-void FieldPlayer::SetMenuBlocked(u8 blocked) {
+void FieldPlayer::SetMenuBlocked(bool blocked) {
     mMenuBlocked = blocked;
 }
 
@@ -9288,7 +9288,7 @@ void FieldPlayer::UpdateHelpers() {
                             if (--mHelpers[i].mStartDelay == 0) {
                                 StartCharacterApproachAction(&mHelpers[i].mUnk_00);
                                 if (mCameraMoved == 0) {
-                                    mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
+                                    mCamera->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
                                     mCameraMoved = 1;
                                 }
                             }
@@ -9370,7 +9370,7 @@ void FieldPlayer::UpdateHelpers() {
             character->mUnk_60c = 1;
         }
         RunPlayerTo(mPlayerIndex, &startPos);
-        mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
+        mCamera->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
         mCameraMoved = 1;
         mHelpState = FIELD_HELP_JUMP_ONE_WAIT_PLAYER;
     }
@@ -9389,7 +9389,7 @@ void FieldPlayer::UpdateHelpers() {
         }
         SetPlayerProbeDisabled(mPlayerIndex, 1);
         RunPlayerTo(mPlayerIndex, GetCharacterHandlePosition(&mSelectedMember));
-        mUnk_20C->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
+        mCamera->LookAtPoint(GetCharacterHandlePosition(&mActionObject), 20);
         mCameraMoved = 1;
         mHelpState = FIELD_HELP_JUMP_TWO_WAIT;
     }
@@ -9490,7 +9490,7 @@ void FieldPlayer::UpdateHelpers() {
     }
     if (mHelpState == FIELD_HELP_CAMERA_BACK) {
         if (mCameraMoved != 0) {
-            if (mUnk_20C->mBlendFrames == mUnk_20C->mBlendFrameCount) {
+            if (mCamera->mBlendFrames == mCamera->mBlendFrameCount) {
                 mCameraMoved = 0;
             }
         } else {
@@ -10185,11 +10185,11 @@ BOOL FieldPlayer::IsSaveDone() {
 
 void FieldPlayer::InitCompe(s32 mapId) {
     PlayerRecord *record;
-    mCompeTimeUp = 0;
-    mCompeCancelled = 0;
-    mCompeKnockedOut = 0;
-    mCompeScore = 0;
-    mCompeCaptureCount = 0;
+    mCompeResult.mCompeTimeUp = 0;
+    mCompeResult.mCompeCancelled = 0;
+    mCompeResult.mCompeKnockedOut = 0;
+    mCompeResult.mCompeScore = 0;
+    mCompeResult.mCompeCaptureCount = 0;
     switch (gMapMgr->mMapParams[mapId].mStatIndex) {
         case 20:
             mCompeTimer = 0x2a30;
@@ -10209,8 +10209,8 @@ void FieldPlayer::InitCompe(s32 mapId) {
 void FieldPlayer::AddCompeScore(s32 geneId) {
     s32 geneScore = GetGeneScore(gGeneList, geneId);
     func_02070700(data_020f4724, gPokemonDataTable->mEntries[geneId].mRecord->mSpeciesNo, geneScore);
-    mCompeScore += geneScore;
-    mCompeCaptureCount += 1;
+    mCompeResult.mCompeScore += geneScore;
+    mCompeResult.mCompeCaptureCount += 1;
 }
 
 s32 FieldPlayer::UpdateCompeTimer() {
@@ -10257,8 +10257,8 @@ s32 FieldPlayer::GetTrialScore() {
     if ((u32) (mState - 70) <= 3 && mTrial != 0) {
         return mTrial->mScore;
     }
-    if (mKeepsBestResults != 0) {
-        return mScore;
+    if (mTrialResult.mKeepsBestResults != 0) {
+        return mTrialResult.mScore;
     }
     return 0;
 }
@@ -10273,8 +10273,8 @@ s32 FieldPlayer::GetTrialRemovedCount() {
     if ((u32) (mState - 70) <= 3 && mTrial != 0) {
         return mTrial->mUnk_308;
     }
-    if (mKeepsBestResults != 0) {
-        return mUnk_41c;
+    if (mTrialResult.mKeepsBestResults != 0) {
+        return mTrialResult.mUnk_08;
     }
     return 0;
 }
@@ -10283,7 +10283,7 @@ s32 FieldPlayer::GetPlayerTrialTime() {
     if ((u32) (mState - 70) <= 3 && mTrial != 0) {
         return GetTrialTime(mTrial);
     }
-    if (mKeepsBestResults != 0) {
+    if (mTrialResult.mKeepsBestResults != 0) {
         return mTrialTime;
     }
     return 0;
@@ -10503,13 +10503,13 @@ void FieldPlayer::CreateTrial() {
         SetDeleteOnRelease(GetDataFileCache(), 1);
     }
     u8 z = 0;
-    mCleared = z;
-    mUnk_415 = z;
+    mTrialResult.mCleared = z;
+    mTrialResult.mUnk_01 = z;
     if (gTrialData->mTable[entryOffset].mKeepsBestResults != 0) {
         z = 1;
     }
-    mKeepsBestResults = z;
-    mUnk_417 = 0;
+    mTrialResult.mKeepsBestResults = z;
+    mTrialResult.mUnk_03 = 0;
     r7 = gModeMgr->vfunc_86();
     mTrial = new Trial(&mTrialParams);
     StartTrial(mTrial);
@@ -10986,7 +10986,7 @@ BOOL ModeField::IsHealDone(s32 playerIndex) {
     return TRUE;
 }
 
-void ModeField::AddHealAmount(s32 playerIndex, s32 b, u8 c) {
+void ModeField::AddHealAmount(s32 playerIndex, s32 b, bool c) {
     FieldPlayer *player = mPlayers[playerIndex];
     if (player != NULL) {
         player->mHealAmount += b;
@@ -10998,7 +10998,7 @@ u8 ModeField::IsMenuSaveEnabled() {
     return mMenuSaveEnabled;
 }
 
-void ModeField::SetMenuSaveEnabled(u8 enabled) {
+void ModeField::SetMenuSaveEnabled(bool enabled) {
     mMenuSaveEnabled = enabled;
 }
 
@@ -11006,11 +11006,11 @@ void ModeField::SetMessageCharacter(Character *character) {
     SetCharacterHandle(&mMessageCharacter, character);
 }
 
-void ModeField::SetMessagesDisabled(u8 disabled) {
+void ModeField::SetMessagesDisabled(bool disabled) {
     mMessagesDisabled = disabled;
 }
 
-void ModeField::SetTouchDragDisabled(u8 disabled) {
+void ModeField::SetTouchDragDisabled(bool disabled) {
     mTouchDragDisabled = disabled;
 }
 
@@ -11062,7 +11062,7 @@ s32 ModeField::GetIdleScript(s32 playerIndex) {
     return mPlayers[playerIndex]->mIdleScriptId;
 }
 
-void ModeField::SetIdleScript(s32 playerIndex, s32 b, s32 c, u8 d) {
+void ModeField::SetIdleScript(s32 playerIndex, s32 b, s32 c, bool d) {
     FieldPlayer *player = mPlayers[playerIndex];
     player->mIdleScriptTimer = player->mIdleScriptDelay = c;
     player->mIdleScriptId = b;
@@ -11073,13 +11073,13 @@ s32 ModeField::GetCaptureEndScript(s32 playerIndex) {
     return mPlayers[playerIndex]->mCaptureEndScriptId;
 }
 
-void ModeField::SetCaptureEndScript(s32 playerIndex, s32 b, u8 c) {
+void ModeField::SetCaptureEndScript(s32 playerIndex, s32 b, bool c) {
     FieldPlayer *player = mPlayers[playerIndex];
     player->mCaptureEndScriptId = b;
     player->mKeepsCaptureEndScript = c;
 }
 
-void ModeField::RequestEffects(s32 playerIndex, u8 b) {
+void ModeField::RequestEffects(s32 playerIndex, s32 b) {
     FieldPlayer *player = mPlayers[playerIndex];
     player->mEffectRequested = 1;
     player->mEffectCount = b;
@@ -11103,16 +11103,16 @@ void ModeField::RequestTelop(s32 playerIndex, s32 b) {
     mPlayers[playerIndex]->RequestTelop(b);
 }
 
-u8 *ModeField::GetCompeResult(s32 playerIndex) {
-    return &mPlayers[playerIndex]->mCompeTimeUp;
+Unk020346f0J *ModeField::GetCompeResult(s32 playerIndex) {
+    return &mPlayers[playerIndex]->mCompeResult;
 }
 
 u8 ModeField::IsTrialRequested(s32 playerIndex) {
     return mPlayers[playerIndex]->mTrialRequested;
 }
 
-u8 *ModeField::GetTrialResult(s32 playerIndex) {
-    return &mPlayers[playerIndex]->mCleared;
+Unk020346f0F *ModeField::GetTrialResult(s32 playerIndex) {
+    return &mPlayers[playerIndex]->mTrialResult;
 }
 
 s32 ModeField::IsDraggingOrHelping() {
@@ -11123,8 +11123,8 @@ u8 ModeField::IsCaptureRequested(s32 playerIndex) {
     return mPlayers[playerIndex]->mCaptureRequested;
 }
 
-s32 *ModeField::GetCaptureResult(s32 playerIndex) {
-    return &mPlayers[playerIndex]->mUnk_2bcB;
+CaptureResults *ModeField::GetCaptureResult(s32 playerIndex) {
+    return &mPlayers[playerIndex]->mCaptureResults;
 }
 
 void ModeField::RequestExit() {
@@ -11147,7 +11147,7 @@ void ModeField::ResetCameraToPlayer(s32 playerIndex, s32 b) {
     mPlayers[playerIndex]->ResetCameraToPlayer(b);
 }
 
-s32 ModeField::GetCamera(s32 playerIndex) {
+MapCamera *ModeField::GetCamera(s32 playerIndex) {
     return mPlayers[playerIndex]->mCamera;
 }
 

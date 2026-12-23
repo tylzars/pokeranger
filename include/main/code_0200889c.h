@@ -11,7 +11,7 @@
 struct MapChangeOption {
     /* 00 */ u8 pad_00[0xa];
     /* 0a */ u16 mMapId;
-    /* 0c */ s32 mRecordName;
+    /* 0c */ const char *mRecordName;
 };
 
 struct MapChangeSpawnView {

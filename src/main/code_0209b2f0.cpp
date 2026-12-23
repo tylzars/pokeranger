@@ -20,6 +20,7 @@
 #include "main/code_0200f410.h"
 #include "main/code_0201c424.h"
 #include "main/code_0201dba4.h"
+#include "main/code_020a7828.h"
 #include "main/code_02001afc.h"
 #include "main/code_02003e88.h"
 #include "main/code_020021e8.h"
@@ -1086,7 +1087,7 @@ s32 ScriptThread::ScriptChooseFromMenu(s32 step) {
 s32 ScriptThread::ScriptSetCaptureEndScript(s32) {
     s32 flag = mStack[mStackTop--];
     s32 valueIndex = mStackTop--;
-    gModeMgr->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0 ? 1 : 0);
+    gModeMgr->vfunc_68(mPartyIndex, mStack[valueIndex], flag != 0);
     return 3;
 }
 
@@ -3325,7 +3326,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 33:
-            gModeMgr->vfunc_102(mStack[mStackTop--] != 0 ? TRUE : FALSE);
+            gModeMgr->vfunc_102(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 34:
@@ -3393,7 +3394,7 @@ s32 ScriptThread::ScriptExecIdleAndDelayedScript(s32) {
         case 0: {
             s32 x = mStack[mStackTop--];
             s32 y = mStack[mStackTop--];
-            s32 v = x != 0;
+            bool v = x != 0;
             gModeMgr->vfunc_70(mPartyIndex, mStack[mStackTop--], y, v);
             mStack[++mStackTop] = 0;
             break;
@@ -3813,11 +3814,11 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 27:
-            gModeMgr->vfunc_101(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_101(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 28:
-            gModeMgr->vfunc_105(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_105(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 29: {
@@ -3848,7 +3849,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             return 1;
         }
         case 31:
-            gModeMgr->vfunc_106(mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_106(mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 32: {
@@ -3863,7 +3864,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             mStack[++mStackTop] = 0;
             break;
         case 34:
-            gModeMgr->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0 ? 1 : 0);
+            gModeMgr->vfunc_36(mPartyIndex, mStack[mStackTop--] != 0);
             mStack[++mStackTop] = 0;
             break;
         case 35: {
@@ -4258,7 +4259,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 value = mStack[mStackTop--];
             s32 recordIndex = mStack[mStackTop--];
             s32 j = mStackTop--;
-            BOOL isOn = value != 0 ? TRUE : FALSE;
+            bool isOn = value != 0;
             gModeMgr->vfunc_16(mPartyIndex, mStack[j], recordIndex, isOn);
             mStack[++mStackTop] = 0;
             break;
@@ -4274,7 +4275,7 @@ s32 ScriptThread::ScriptExecMap(s32) {
             s32 mapId = mStack[mStackTop--];
             Character *character = FindCharacter(gCharacterMgr, mStack[mStackTop--]);
             if (character != NULL) {
-                gModeMgr->vfunc_15(mPartyIndex, mapId, character, value != 0 ? TRUE : FALSE, FALSE);
+                gModeMgr->vfunc_15(mPartyIndex, mapId, character, value != 0, FALSE);
             }
             mStack[++mStackTop] = 0;
             break;
@@ -4555,7 +4556,7 @@ s32 ScriptThread::ScriptExecPlayer(s32 isWaiting) {
             if (y == -1) {
                 y = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mHpMax;
             }
-            gModeMgr->vfunc_108(mPartyIndex, y, x != 0 ? 1 : 0);
+            gModeMgr->vfunc_108(mPartyIndex, y, x != 0);
             mStack[++mStackTop] = 0;
             break;
         }
@@ -4844,18 +4845,18 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             mStack[++mStackTop] = gModeMgr->vfunc_65(mPartyIndex);
             break;
         case 3: {
-            Unk020346f0G request;
-            request.mUnk_00 = mPartyIndex;
+            TrialParams request;
+            request.mPlayerIndex = mPartyIndex;
             request.mUnk_08 = mStack[mStackTop--] != 0 ? 1 : 0;
-            request.mUnk_04 = mStack[mStackTop--];
-            request.mUnk_09 = gTrialData->mTable[request.mUnk_04].mUseEndEffect != 0 ? 1 : 0;
-            request.mUnk_0a = 0;
+            request.mTrialId = mStack[mStackTop--];
+            request.mUseEndEffect = gTrialData->mTable[request.mTrialId].mUseEndEffect != 0 ? 1 : 0;
+            request.mCarriesProgress = 0;
             mStack[++mStackTop] = gModeMgr->vfunc_55(&request);
             break;
         }
         case 5: {
             Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
-            if (result->mUnk_00 != 0) {
+            if (result->mCleared != 0) {
                 mStack[++mStackTop] = 1;
             } else if (result->mUnk_01 != 0) {
                 mStack[++mStackTop] = 2;
@@ -4882,18 +4883,18 @@ s32 ScriptThread::ScriptExecTrial(s32) {
             Unk020346f0F *result = gModeMgr->vfunc_56(mPartyIndex);
             switch (mStack[mStackTop--]) {
                 case 0:
-                    if (result->mUnk_02 == 0) {
+                    if (result->mKeepsBestResults == 0) {
                         mStack[++mStackTop] = 0;
                     } else if (result->mUnk_01 != 0) {
                         mStack[++mStackTop] = 2;
-                    } else if (result->mUnk_00 != 0) {
+                    } else if (result->mCleared != 0) {
                         mStack[++mStackTop] = 1;
                     } else {
                         mStack[++mStackTop] = 3;
                     }
                     break;
                 case 1: {
-                    s32 t = result->mUnk_04;
+                    s32 t = result->mScore;
                     mStack[++mStackTop] = t;
                     break;
                 }
@@ -4903,7 +4904,7 @@ s32 ScriptThread::ScriptExecTrial(s32) {
                     break;
                 }
                 case 3: {
-                    s32 t = result->mUnk_0c;
+                    s32 t = result->mPlayFrames;
                     mStack[++mStackTop] = t;
                     break;
                 }
@@ -4950,10 +4951,10 @@ s32 ScriptThread::ScriptExecCompe(s32) {
     s32 i;
     switch (command) {
         case 0: {
-            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
-                    s32 t = q->mUnk_00;
+                    s32 t = q->mCompeTimeUp;
                     mStack[++mStackTop] = t;
                 }
             } else {
@@ -4962,10 +4963,10 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 1: {
-            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
-                    s32 t = q->mUnk_04;
+                    s32 t = q->mCompeScore;
                     mStack[++mStackTop] = t;
                 }
             } else {
@@ -5016,10 +5017,10 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             mStack[++mStackTop] = count;
             break;
         case 5: {
-            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
-                    s32 t = q->mUnk_01;
+                    s32 t = q->mCompeCancelled;
                     mStack[++mStackTop] = t;
                 }
             } else {
@@ -5028,10 +5029,10 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 6: {
-            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
-                    s32 t = q->mUnk_02;
+                    s32 t = q->mCompeKnockedOut;
                     mStack[++mStackTop] = t;
                 }
             } else {
@@ -5040,10 +5041,10 @@ s32 ScriptThread::ScriptExecCompe(s32) {
             break;
         }
         case 7: {
-            Unk020346f0F *q = gModeMgr->vfunc_57(mPartyIndex);
+            Unk020346f0J *q = gModeMgr->vfunc_57(mPartyIndex);
             if (q != NULL) {
                 {
-                    s32 t = q->mUnk_08;
+                    s32 t = q->mCompeCaptureCount;
                     mStack[++mStackTop] = t;
                 }
             } else {

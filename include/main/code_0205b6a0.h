@@ -249,7 +249,7 @@ struct SeaTidePointRow {
     /* 00 */ s16 mX;
     /* 02 */ s16 mZ;
     /* 04 */ s32 mExtent;
-    /* 08 */ s32 mDestPointName;
+    /* 08 */ const char *mDestPointName;
     /* 0c */ u8 mSkippedInFreeMode;
     /* 0d */ u8 pad_0d[0x3];
 };

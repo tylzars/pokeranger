@@ -715,7 +715,7 @@ BOOL ModeMgr::IsHealDone(s32 player) {
     return FALSE;
 }
 
-void ModeMgr::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {
+void ModeMgr::AddHealAmount(s32 player, s32 amount, bool showsEffect) {
     if (mCurrentMode != NULL) {
         mCurrentMode->AddHealAmount(player, amount, showsEffect);
     }
@@ -728,13 +728,13 @@ u8 ModeMgr::IsMenuSaveEnabled() {
     return 1;
 }
 
-void ModeMgr::SetMenuSaveEnabled(u8 value) {
+void ModeMgr::SetMenuSaveEnabled(bool value) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetMenuSaveEnabled(value);
     }
 }
 
-void ModeMgr::SetHpGaugeShowNowRequested(u8 requested) {
+void ModeMgr::SetHpGaugeShowNowRequested(bool requested) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetHpGaugeShowNowRequested(requested);
     }
@@ -746,13 +746,13 @@ void ModeMgr::SetMessageCharacter(Character *character) {
     }
 }
 
-void ModeMgr::SetMessagesDisabled(u8 disabled) {
+void ModeMgr::SetMessagesDisabled(bool disabled) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetMessagesDisabled(disabled);
     }
 }
 
-void ModeMgr::SetTouchDragDisabled(u8 disabled) {
+void ModeMgr::SetTouchDragDisabled(bool disabled) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetTouchDragDisabled(disabled);
     }
@@ -941,7 +941,7 @@ s32 ModeMgr::GetIdleScript(s32 player) {
     return 0;
 }
 
-void ModeMgr::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {
+void ModeMgr::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, bool cancelsOnMove) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetIdleScript(player, scriptId, delayFrames, cancelsOnMove);
     }
@@ -954,7 +954,7 @@ s32 ModeMgr::GetCaptureEndScript(s32 player) {
     return 0;
 }
 
-void ModeMgr::SetCaptureEndScript(s32 player, s32 scriptId, u8 keepsScript) {
+void ModeMgr::SetCaptureEndScript(s32 player, s32 scriptId, bool keepsScript) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetCaptureEndScript(player, scriptId, keepsScript);
     }
@@ -987,7 +987,7 @@ s32 ModeMgr::IsIdle(s32 player) {
     return 0;
 }
 
-void ModeMgr::RequestEffects(s32 player, u8 effectCount) {
+void ModeMgr::RequestEffects(s32 player, s32 effectCount) {
     if (mCurrentMode != NULL) {
         mCurrentMode->RequestEffects(player, effectCount);
     }
@@ -1018,14 +1018,14 @@ void ModeMgr::RequestTelop(s32 player, s32 telopCode) {
     }
 }
 
-u8 *ModeMgr::GetCompeResult(s32 player) {
+Unk020346f0J *ModeMgr::GetCompeResult(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->GetCompeResult(player);
     }
     return NULL;
 }
 
-u8 *ModeMgr::GetTrialResult(s32 player) {
+Unk020346f0F *ModeMgr::GetTrialResult(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->GetTrialResult(player);
     }
@@ -1039,7 +1039,7 @@ s32 ModeMgr::RequestTrial(TrialParams *params) {
     return 0;
 }
 
-s32 *ModeMgr::GetCaptureResult(s32 player) {
+CaptureResults *ModeMgr::GetCaptureResult(s32 player) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->GetCaptureResult(player);
     }
@@ -1053,7 +1053,7 @@ s32 ModeMgr::RequestCapture(CaptureRequest *request) {
     return 0;
 }
 
-CaptureRequest ModeMgr::MakeCaptureRequest(Vec3 *pos, Pokemon *character) {
+CaptureRequest ModeMgr::MakeCaptureRequest(const Vec3 *pos, Pokemon *character) {
     return mCurrentMode != NULL ? mCurrentMode->MakeCaptureRequest(pos, character) : MakeCaptureRequest(pos, character);
 }
 
@@ -1148,7 +1148,7 @@ s32 ModeMgr::RequestReload(s32 player) {
     return 0;
 }
 
-void ModeMgr::SetMenuBlocked(s32 player, u8 blocked) {
+void ModeMgr::SetMenuBlocked(s32 player, bool blocked) {
     if (mCurrentMode != NULL) {
         mCurrentMode->SetMenuBlocked(player, blocked);
     }
@@ -1265,7 +1265,7 @@ s32 ModeMgr::RequestCompe(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeMgr::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, u8 recordIndex) {
+s32 ModeMgr::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, s32 recordIndex) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestIndexedMapChangeNoScript(player, mapIndex, recordIndex);
     }
@@ -1279,7 +1279,8 @@ s32 ModeMgr::RequestMapChangeByName(s32 player, s32 mapId, const char *recordNam
     return 0;
 }
 
-s32 ModeMgr::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
+s32 ModeMgr::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, bool fades,
+                                           u8 isolatesCharacter) {
     if (mCurrentMode != NULL) {
         return mCurrentMode->RequestMapChangeWithCharacter(player, mapId, character, fades, isolatesCharacter);
     }
@@ -1342,7 +1343,7 @@ void ModeMgr::FinishMission() {
     }
 }
 
-void ModeMgr::FinishMissionAndChangeMap(s32 mapIndex, u8 recordIndex) {
+void ModeMgr::FinishMissionAndChangeMap(s32 mapIndex, s32 recordIndex) {
     if (mCurrentMode != NULL) {
         mCurrentMode->FinishMissionAndChangeMap(mapIndex, recordIndex);
     }
@@ -1368,21 +1369,21 @@ BOOL ModeBase::IsHealDone(s32 player) {
     return TRUE;
 }
 
-void ModeBase::AddHealAmount(s32 player, s32 amount, u8 showsEffect) {}
+void ModeBase::AddHealAmount(s32 player, s32 amount, bool showsEffect) {}
 
 u8 ModeBase::IsMenuSaveEnabled() {
     return 1;
 }
 
-void ModeBase::SetMenuSaveEnabled(u8 value) {}
+void ModeBase::SetMenuSaveEnabled(bool value) {}
 
-void ModeBase::SetHpGaugeShowNowRequested(u8 requested) {}
+void ModeBase::SetHpGaugeShowNowRequested(bool requested) {}
 
 void ModeBase::SetMessageCharacter(Character *character) {}
 
-void ModeBase::SetMessagesDisabled(u8 disabled) {}
+void ModeBase::SetMessagesDisabled(bool disabled) {}
 
-void ModeBase::SetTouchDragDisabled(u8 disabled) {}
+void ModeBase::SetTouchDragDisabled(bool disabled) {}
 
 void ModeBase::SetMenuOpenMode(s32 openMode) {}
 
@@ -1462,13 +1463,13 @@ s32 ModeBase::GetIdleScript(s32 player) {
     return 0;
 }
 
-void ModeBase::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, u8 cancelsOnMove) {}
+void ModeBase::SetIdleScript(s32 player, s32 scriptId, s32 delayFrames, bool cancelsOnMove) {}
 
 s32 ModeBase::GetCaptureEndScript(s32 player) {
     return 0;
 }
 
-void ModeBase::SetCaptureEndScript(s32 player, s32 scriptId, u8 keepsScript) {}
+void ModeBase::SetCaptureEndScript(s32 player, s32 scriptId, bool keepsScript) {}
 
 void ModeBase::RequestHelpDone(s32 player) {}
 
@@ -1484,7 +1485,7 @@ s32 ModeBase::IsIdle(s32 player) {
     return 0;
 }
 
-void ModeBase::RequestEffects(s32 player, u8 effectCount) {}
+void ModeBase::RequestEffects(s32 player, s32 effectCount) {}
 
 void ModeBase::RequestItem(s32 player, s32 itemKind) {}
 
@@ -1496,11 +1497,11 @@ s32 ModeBase::IsTelopDone(s32 player) {
 
 void ModeBase::RequestTelop(s32 player, s32 telopCode) {}
 
-u8 *ModeBase::GetCompeResult(s32 player) {
+Unk020346f0J *ModeBase::GetCompeResult(s32 player) {
     return NULL;
 }
 
-u8 *ModeBase::GetTrialResult(s32 player) {
+Unk020346f0F *ModeBase::GetTrialResult(s32 player) {
     return NULL;
 }
 
@@ -1508,7 +1509,7 @@ s32 ModeBase::RequestTrial(TrialParams *params) {
     return 0;
 }
 
-s32 *ModeBase::GetCaptureResult(s32 player) {
+CaptureResults *ModeBase::GetCaptureResult(s32 player) {
     return NULL;
 }
 
@@ -1516,7 +1517,7 @@ s32 ModeBase::RequestCapture(CaptureRequest *request) {
     return 0;
 }
 
-CaptureRequest ModeBase::MakeCaptureRequest(Vec3 *pos, Pokemon *character) {
+CaptureRequest ModeBase::MakeCaptureRequest(const Vec3 *pos, Pokemon *character) {
     return CaptureRequest();
 }
 
@@ -1572,7 +1573,7 @@ s32 ModeBase::RequestReload(s32 player) {
     return 0;
 }
 
-void ModeBase::SetMenuBlocked(s32 player, u8 blocked) {}
+void ModeBase::SetMenuBlocked(s32 player, bool blocked) {}
 
 s32 ModeBase::StopMenuTint(s32 player) {
     return 1;
@@ -1635,7 +1636,7 @@ s32 ModeBase::RequestCompe(s32 player, s32 scriptId) {
     return 0;
 }
 
-s32 ModeBase::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, u8 recordIndex) {
+s32 ModeBase::RequestIndexedMapChangeNoScript(s32 player, s32 mapIndex, s32 recordIndex) {
     return 0;
 }
 
@@ -1643,7 +1644,8 @@ s32 ModeBase::RequestMapChangeByName(s32 player, s32 mapId, const char *recordNa
     return 0;
 }
 
-s32 ModeBase::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, u8 fades, u8 isolatesCharacter) {
+s32 ModeBase::RequestMapChangeWithCharacter(s32 player, s32 mapId, Pokemon *character, bool fades,
+                                            u8 isolatesCharacter) {
     return 0;
 }
 
@@ -1669,7 +1671,7 @@ void ModeBase::FinishAndStartMission(s32 missionId, s32 arg) {}
 
 void ModeBase::FinishMission() {}
 
-void ModeBase::FinishMissionAndChangeMap(s32 mapIndex, u8 recordIndex) {}
+void ModeBase::FinishMissionAndChangeMap(s32 mapIndex, s32 recordIndex) {}
 
 s32 ModeBase::SetPlayerDragVisible(s32 player, u8 visible) {
     return 1;

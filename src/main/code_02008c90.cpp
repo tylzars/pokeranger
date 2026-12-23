@@ -298,11 +298,11 @@ s32 GetCharacterDrawAlpha(Player *character) {
     return alpha;
 }
 
-s32 ModeBase::GetCamera(s32 a) {
+MapCamera *ModeBase::GetCamera(s32 a) {
     return 0;
 }
 
-s32 ModeMgr::GetCamera(s32 a) {
+MapCamera *ModeMgr::GetCamera(s32 a) {
     if (mCurrentMode == NULL) {
         return NULL;
     }

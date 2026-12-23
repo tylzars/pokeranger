@@ -204,20 +204,6 @@ struct HelperSlot {
     /* 08 */ s32 mStartDelay;
 };
 
-struct CaptureResult {
-    CaptureResult() {
-        mCharacter = 0;
-    }
-
-    /* 00 */ s32 mPokemonId;
-    /* 04 */ u8 mCaptured;
-    /* 05 */ u8 pad_05[0x3];
-    union {
-        /* 08 */ s32 mCharacter;
-        /* 08 */ CharacterHandle mUnk_08B;
-    };
-};
-
 struct UsedPokemon {
     /* 00 */ s16 mMemberIndex;
     /* 02 */ u16 mPokemonId;
@@ -289,7 +275,7 @@ struct FieldPlayer {
     void RequestTelop(s32 a);
     s32 RequestReload();
     s32 StopMenuTint();
-    void SetMenuBlocked(u8 a);
+    void SetMenuBlocked(bool a);
     s32 RequestMenuOpen(s32 a);
     s32 SetHelpDoneScript(s32 a);
     s32 SetHelpMessage(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
@@ -298,10 +284,10 @@ struct FieldPlayer {
     BOOL IsCompeRunning();
     s32 CancelCompe();
     s32 RequestCompe(s32 a);
-    s32 RequestIndexedMapChangeNoScript(s32 a, u8 b);
+    s32 RequestIndexedMapChangeNoScript(s32 a, s32 b);
     s32 RequestMapChangeWithArrival(s32 a, const char *b, s32 c);
-    s32 RequestIndexedMapChange(s32 a, u8 b, u8 c);
-    s32 RequestMapChangeWithCharacter(s32 a, Pokemon *b, u8 c, u8 d);
+    s32 RequestIndexedMapChange(s32 a, s32 b, bool c);
+    s32 RequestMapChangeWithCharacter(s32 a, Pokemon *b, bool c, u8 d);
     s32 RequestMapChangeByName(s32 a, const char *b, s32 c);
     s32 RequestMapChangeByEntry(s32 a, s32 b);
     s32 StartSoloAction(u32 a);
@@ -346,7 +332,7 @@ struct FieldPlayer {
     void EndCapturePokemon(s32 b);
     s32 StartCapturePokemon();
     void RequestCapture(CaptureRequest *b, u8 c);
-    void RequestCaptureAt(Vec3 *b, void *c, u8 d);
+    void RequestCaptureAt(Vec3 *b, Character *c, u8 d);
     BOOL IsHelpIdle();
     BOOL AreHelpersReady();
     s32 GetHelpActionKind();
@@ -390,11 +376,7 @@ struct FieldPlayer {
         /* 01c */ Map *mMap;
         /* 01c */ MapSnatch *mUnk_1cC;
     };
-    union {
-        /* 020 */ s32 mCamera;
-        /* 020 */ MapCamera *mUnk_20B;
-        /* 020 */ MapCamera *mUnk_20C;
-    };
+    /* 020 */ MapCamera *mCamera;
     /* 024 */ HSN::FgmHandle mFgmHandles[4];
     /* 064 */ s32 mPrevMapId;
     /* 068 */ s32 mNextMapId;
@@ -461,17 +443,7 @@ struct FieldPlayer {
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ EncountWipe *mEncountWipe;
     /* 1ec */ CaptureRequest mCaptureOwner;
-    union {
-        /* 2bc */ u8 mUnk_2bc;
-        /* 2bc */ s32 mUnk_2bcB;
-    };
-    /* 2c0 */ u16 mResultPlayerIndex;
-    /* 2c2 */ u16 mResultPokemonCount;
-    /* 2c4 */ u16 mUnk_2c4;
-    /* 2c6 */ u16 mUnk_2c6;
-    /* 2c8 */ u16 mUnk_2c8;
-    /* 2ca */ u8 pad_2ca[0x2];
-    /* 2cc */ CaptureResult mResults[8];
+    /* 2bc */ CaptureResults mCaptureResults;
     /* 34c */ s16 mUsedPokemonCount;
     /* 34e */ u16 mNewPokemonCount;
     /* 350 */ s32 mNewPokemonIds[8];
@@ -479,13 +451,7 @@ struct FieldPlayer {
     /* 3f0 */ u8 mTrialRequested;
     /* 3f1 */ u8 pad_3f1[0x3];
     /* 3f4 */ TrialParams mTrialParams;
-    /* 414 */ u8 mCleared;
-    /* 415 */ u8 mUnk_415;
-    /* 416 */ u8 mKeepsBestResults;
-    /* 417 */ u8 mUnk_417;
-    /* 418 */ s32 mScore;
-    /* 41c */ s32 mUnk_41c;
-    /* 420 */ u32 mPlayFrames;
+    /* 414 */ Unk020346f0F mTrialResult;
     /* 424 */ s32 mTrialTime;
     /* 428 */ Trial *mTrial;
     /* 42c */ s32 mUnk_42c;
@@ -541,12 +507,7 @@ struct FieldPlayer {
     /* 600 */ Yakumono *mSoloActionObject;
     /* 604 */ s32 mCompeTimer;
     /* 608 */ s32 mCompeScriptId;
-    /* 60c */ u8 mCompeTimeUp;
-    /* 60d */ u8 mCompeCancelled;
-    /* 60e */ u8 mCompeKnockedOut;
-    /* 60f */ u8 pad_60f;
-    /* 610 */ s32 mCompeScore;
-    /* 614 */ s32 mCompeCaptureCount;
+    /* 60c */ Unk020346f0J mCompeResult;
     /* 618 */ u8 mMissionClearTelopRequested;
     /* 619 */ u8 mTelopRequested;
     /* 61a */ u8 mItemRequested;
@@ -675,15 +636,6 @@ struct MissionState;
 struct TrialParams;
 struct MapRecord;
 
-class Unk0210b404B {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual s32 func_v4();
-};
-
 struct Unk0210b870B {
     Unk0210b870B() {}
     ~Unk0210b870B() {}
@@ -755,7 +707,7 @@ public:
     virtual s32 SetPlayerPriorityLimit(s32 b, s32 c);
     virtual void RequestMission(s32 b, s32 c);
     virtual void FinishMission();
-    virtual void FinishMissionAndChangeMap(s32 b, u8 c);
+    virtual void FinishMissionAndChangeMap(s32 b, s32 c);
     virtual void FinishAndStartMission(s32 b, s32 c);
     virtual void FinishDeliveryMission();
     virtual void FreezeMap();
@@ -766,10 +718,10 @@ public:
     virtual s32 StartSoloAction(s32 a, s32 b);
     virtual s32 RequestMapChangeByEntry(s32 a, s32 b, s32 c);
     virtual s32 RequestMapChangeByName(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, u8 d, u8 e);
-    virtual s32 RequestIndexedMapChange(s32 a, s32 b, u8 c, u8 d);
+    virtual s32 RequestMapChangeWithCharacter(s32 a, s32 b, Pokemon *c, bool d, u8 e);
+    virtual s32 RequestIndexedMapChange(s32 a, s32 b, s32 c, bool d);
     virtual s32 RequestMapChangeWithArrival(s32 a, s32 b, const char *c, s32 d);
-    virtual s32 RequestIndexedMapChangeNoScript(s32 a, s32 b, u8 c);
+    virtual s32 RequestIndexedMapChangeNoScript(s32 a, s32 b, s32 c);
     virtual s32 RequestCompe(s32 a, s32 b);
     virtual s32 CancelCompe(s32 a);
     virtual s32 IsCompeRunning(s32 a);
@@ -787,7 +739,7 @@ public:
     virtual s32 SetHelpDoneScript(s32 a, s32 b);
     virtual s32 RequestMenuOpen(s32 a, s32 b);
     virtual s32 StopMenuTint(s32 a);
-    virtual void SetMenuBlocked(s32 a, u8 b);
+    virtual void SetMenuBlocked(s32 a, bool b);
     virtual s32 RequestReload(s32 a);
     virtual s32 ShowCharacterInMenu(s32 a, Pokemon *b);
     virtual s32 OpenPlayerCaptureMenu(s32 a);
@@ -801,27 +753,27 @@ public:
     virtual s32 SetEnabledFlag2(s32 a);
     virtual s32 SetEnabledFlag4(s32 a);
     virtual s32 SetFreezeFlag4(s32 a);
-    virtual CaptureRequest MakeCaptureRequest(Vec3 *a, Pokemon *b);
-    virtual s32 TryRequestCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
-    virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Unk0210b404B *d);
+    virtual CaptureRequest MakeCaptureRequest(const Vec3 *a, Pokemon *b);
+    virtual s32 TryRequestCaptureAt(s32 b, Vec3 *c, Character *d);
+    virtual s32 ForceCaptureAt(s32 b, Vec3 *c, Character *d);
     virtual s32 RequestCapture(CaptureRequest *b);
-    virtual s32 *GetCaptureResult(s32 a);
+    virtual CaptureResults *GetCaptureResult(s32 a);
     virtual s32 RequestTrial(TrialParams *b);
-    virtual u8 *GetTrialResult(s32 a);
-    virtual u8 *GetCompeResult(s32 a);
+    virtual Unk020346f0F *GetTrialResult(s32 a);
+    virtual Unk020346f0J *GetCompeResult(s32 a);
     virtual void RequestTelop(s32 a, s32 b);
     virtual s32 IsTelopDone(s32 a);
     virtual void RequestMissionClearTelop(s32 a, s32 b);
     virtual void RequestItem(s32 a, s32 b);
-    virtual void RequestEffects(s32 a, u8 b);
+    virtual void RequestEffects(s32 a, s32 b);
     virtual s32 IsIdle(s32 a);
     virtual u8 IsCaptureRequested(s32 a);
     virtual u8 IsTrialRequested(s32 a);
     virtual s32 IsDraggingOrHelping();
     virtual void RequestHelpDone(s32 a);
-    virtual void SetCaptureEndScript(s32 a, s32 b, u8 c);
+    virtual void SetCaptureEndScript(s32 a, s32 b, bool c);
     virtual s32 GetCaptureEndScript(s32 a);
-    virtual void SetIdleScript(s32 a, s32 b, s32 c, u8 d);
+    virtual void SetIdleScript(s32 a, s32 b, s32 c, bool d);
     virtual s32 GetIdleScript(s32 a);
     virtual void SetDelayedScript(s32 a, s32 b, s32 c);
     virtual s32 GetDelayedScript(s32 a);
@@ -845,21 +797,21 @@ public:
     virtual s32 IsPointOnCaptureMenu(s32 a, s32 b);
     virtual void StartScreenTelop(s32 a, s32 b);
     virtual s32 IsScreenTelopDone();
-    virtual s32 GetCamera(s32 a);
+    virtual MapCamera *GetCamera(s32 a);
     virtual void ResetCameraToPlayer(s32 a, s32 b);
     virtual s32 RequestSave(s32 b, s32 c);
     virtual s32 IsSaveDone();
     virtual void FillSaveData(SaveData *b);
     virtual void RequestStaffroll(s32 a);
     virtual void SetMenuOpenMode(s32 a);
-    virtual void SetTouchDragDisabled(u8 a);
-    virtual void SetMessagesDisabled(u8 a);
+    virtual void SetTouchDragDisabled(bool a);
+    virtual void SetMessagesDisabled(bool a);
     virtual void SetMessageCharacter(Character *a);
     virtual void SetHpGaugeEnabled(u8 a);
-    virtual void SetHpGaugeShowNowRequested(u8 a);
-    virtual void SetMenuSaveEnabled(u8 a);
+    virtual void SetHpGaugeShowNowRequested(bool a);
+    virtual void SetMenuSaveEnabled(bool a);
     virtual u8 IsMenuSaveEnabled();
-    virtual void AddHealAmount(s32 a, s32 b, u8 c);
+    virtual void AddHealAmount(s32 a, s32 b, bool c);
     virtual BOOL IsHealDone(s32 a);
     virtual void SetRestartScript(s32 a);
     virtual void StartScriptThread(s32 b, s32 c, Character *d);
