@@ -97,15 +97,11 @@ extern "C" void DrawPokemonDisc(Pokemon *pokemon) {
     }
 }
 
-struct Unk01ffb1d4A {
-    s32 mWords[3];
-};
 extern "C" void DrawPokemonShadow(Pokemon *pokemon) {
-    Vec3 position;
     s32 offsetX, offsetZ;
 
     if ((pokemon->mCharacterFlags & CHARACTER_FLAG_IN_PLAY) != 0 && pokemon->mHiddenInObject == 0) {
-        *(Unk01ffb1d4A *) &position = *(Unk01ffb1d4A *) pokemon->GetPosition();
+        Vec3 position = *pokemon->GetPosition();
         offsetX = pokemon->mRecord->mDrawParams->mShadowOffsetX;
         offsetZ = pokemon->mRecord->mDrawParams->mShadowOffsetZ;
         if (pokemon->GetFacing() >= 2) {

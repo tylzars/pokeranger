@@ -1313,10 +1313,51 @@ BOOL IsAllowedCharacter(Character *character) {
     return FALSE;
 }
 
-static inline void CopyWordsToVec(Vec3 *dest, const Unk020ffd24A &words) {
-    dest->x = words.mWords[0];
-    dest->y = words.mWords[1];
-    dest->z = words.mWords[2];
+static inline Vec3 GetTouchMapPosition(Map *map, ScreenPoint *touchPos) {
+    Vec3 position;
+    position.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
+    position.y = 0;
+    position.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
+    return position;
+}
+
+static inline void SetTouchMapPosition(Vec3 *position, Map *map, ScreenPoint *touchPos) {
+    Vec3 touched = GetTouchMapPosition(map, touchPos);
+    position->x = touched.x;
+    position->y = touched.y;
+    position->z = touched.z;
+}
+
+static inline void AssignVec(Vec3 *vec, const Vec3 &value) {
+    vec->x = value.x;
+    vec->y = value.y;
+    vec->z = value.z;
+}
+
+static inline void SubtractPosition(Vec3 *vec, const Vec3 &position) {
+    Vec3 copy;
+    AssignVec(&copy, position);
+    SubtractFromVec(vec, copy);
+}
+
+static inline void AddScaledVec(Vec3 *vec, const Vec3 &direction, s32 scale) {
+    Vec3 step;
+    Vec3 scaled;
+    scaled = direction;
+    step = *ScaleVec(&scaled, scale);
+    AddToVec(vec, step);
+}
+
+// The map the main camera looks at.
+static inline Map *GetViewedMap(MapMgr *mapMgr) {
+    Vec3Result viewPoint = GetCameraLookAt(mapMgr->mMainCamera);
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&viewPoint) != 0) {
+            return mapMgr->mMaps[i];
+        }
+    }
+    return 0;
 }
 
 // TRUE when a wall lies between the player and the touched point or character.
@@ -1324,46 +1365,22 @@ BOOL IsTouchPathBlocked(s32 playerIndex, ScreenPoint *touchPos, Character *chara
     MapMgr *mapMgr = gMapMgr;
     Map *map;
     Vec3 targetPos;
-    Unk020ffd24A playerPos;
-    Vec3 toTarget;
-    Vec3 samplePos;
-    s32 i;
     s32 distance;
     s32 isTargetBlocked;
     s32 wasBlocked;
     s32 sampleDistance;
     if (mapMgr->mMainCamera != NULL) {
-        Vec3Result viewPoint = GetCameraLookAt(mapMgr->mMainCamera);
-        Unk020ffd24A targetWords;
-        Vec3 fromPos;
-        Vec3 sampleOffset;
-        Vec3 scaledToTarget;
-        Vec3 targetCopy;
-        Vec3 touchMapPos;
-        for (i = 0; i < 4; i++) {
-            if (mapMgr->mMaps[i] != 0 && mapMgr->mMaps[i]->ContainsPoint(&viewPoint) != FALSE) {
-                map = mapMgr->mMaps[i];
-                goto found;
-            }
-        }
-        map = NULL;
-    found:
+        map = GetViewedMap(mapMgr);
         if (map != NULL) {
             if (character != NULL) {
                 targetPos = *character->GetPosition();
             } else {
-                touchMapPos.x = map->mOrigin.x + (map->mLookAtInMap.x + ((touchPos->mX - 0x80) << 9));
-                touchMapPos.y = 0;
-                touchMapPos.z = map->mOrigin.y + (map->mLookAtInMap.z + ((touchPos->mY - 0x60) << 9));
-                targetWords = *(Unk020ffd24A *) &touchMapPos;
-                targetPos.x = targetWords.mWords[0];
-                targetPos.y = targetWords.mWords[1];
-                targetPos.z = targetWords.mWords[2];
+                SetTouchMapPosition(&targetPos, map, touchPos);
             }
-            playerPos = *(Unk020ffd24A *) GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
+            Vec3 playerPos = *GetPlayerCharacter(&gGameData->mParties[playerIndex])->GetPosition();
+            Vec3 toTarget;
             toTarget = targetPos;
-            CopyWordsToVec(&fromPos, playerPos);
-            SubtractFromVec(&toTarget, fromPos);
+            SubtractPosition(&toTarget, playerPos);
             toTarget.y = 0;
             distance = GetVecLengthXZ(&toTarget);
             if (distance > 0x800) {
@@ -1372,14 +1389,12 @@ BOOL IsTouchPathBlocked(s32 playerIndex, ScreenPoint *touchPos, Character *chara
                 NormalizeVec(&toTarget);
                 sampleDistance = 0x800;
                 for (;;) {
-                    CopyWordsToVec(&samplePos, playerPos);
+                    Vec3 samplePos;
+                    AssignVec(&samplePos, playerPos);
                     if (sampleDistance < distance) {
-                        scaledToTarget = toTarget;
-                        sampleOffset = *ScaleVec(&scaledToTarget, sampleDistance);
-                        AddToVec(&samplePos, sampleOffset);
+                        AddScaledVec(&samplePos, toTarget, sampleDistance);
                     } else {
-                        targetCopy = targetPos;
-                        CopyVec(&samplePos, &targetCopy);
+                        CopyPosition(&samplePos, &targetPos);
                     }
                     if (GetMapNonFlowCollisionBitsAt(&samplePos, 2) != 0) {
                         if (isTargetBlocked == 0) {
@@ -3034,9 +3049,9 @@ found:
     result.mPartyIndex = gGameData->mLocalPlayerIndex;
     result.mCaptureMapId = 0;
     result.mTimeLimit = -1;
-    result.mPosX.x = center->x;
-    result.mPosX.y = center->y;
-    result.mPosX.z = center->z;
+    result.mPosition.x = center->x;
+    result.mPosition.y = center->y;
+    result.mPosition.z = center->z;
     result.mCaptureSeqId = 0x91003;
     result.mEncountTextId = 0;
     result.mEncountSpeciesNo = 0;
@@ -7718,27 +7733,7 @@ BOOL FieldPlayer::IsHelpIdle() {
 // Builds the capture parameters for a position and requests the capture.
 void FieldPlayer::RequestCaptureAt(Vec3 *pos, Character *character, u8 singlePokemon) {
     const CaptureRequest &request = gModeMgr->MakeCaptureRequest(pos, character);
-    mCaptureOwner.mPartyIndex = request.mPartyIndex;
-    mCaptureOwner.mCaptureMapId = request.mCaptureMapId;
-    mCaptureOwner.mTimeLimit = request.mTimeLimit;
-    mCaptureOwner.mPokemonCount = request.mPokemonCount;
-    *(Unk020ffd24A *) &mCaptureOwner.mPosX = *(Unk020ffd24A *) &request.mPosX;
-    mCaptureOwner.mEncountTextId = request.mEncountTextId;
-    mCaptureOwner.mEncountSpeciesNo = request.mEncountSpeciesNo;
-    mCaptureOwner.mClearMessageId = request.mClearMessageId;
-    mCaptureOwner.mCaptureSeqId = request.mCaptureSeqId;
-    mCaptureOwner.mEncountKind = request.mEncountKind;
-    mCaptureOwner.mIcon18Forbidden = request.mIcon18Forbidden;
-    mCaptureOwner.mNoPartners = request.mNoPartners;
-    mCaptureOwner.mSkipsJoinParty = request.mSkipsJoinParty;
-    mCaptureOwner.mExperienceDisabled = request.mExperienceDisabled;
-    mCaptureOwner.mUsesRevive = request.mUsesRevive;
-    mCaptureOwner.mForcedCapture = request.mForcedCapture;
-    mCaptureOwner.mDeletesCaptured = request.mDeletesCaptured;
-    mCaptureOwner.mRecordsNewPokemon = request.mRecordsNewPokemon;
-    mCaptureOwner.mShowsNewPokemon = request.mShowsNewPokemon;
-    mCaptureOwner.mUnk_2f = request.mUnk_2f;
-    mCaptureOwner.mPokemon = request.mPokemon;
+    mCaptureOwner = request;
     mCaptureOwner.mPartyIndex = mPlayerIndex;
     mCaptureOwner.mForcedCapture = singlePokemon;
     if (singlePokemon != 0) {
@@ -7754,27 +7749,7 @@ void FieldPlayer::RequestCaptureAt(Vec3 *pos, Character *character, u8 singlePok
 }
 
 void FieldPlayer::RequestCapture(CaptureRequest *request, u8 forced) {
-    mCaptureOwner.mPartyIndex = request->mPartyIndex;
-    mCaptureOwner.mCaptureMapId = request->mCaptureMapId;
-    mCaptureOwner.mTimeLimit = request->mTimeLimit;
-    mCaptureOwner.mPokemonCount = request->mPokemonCount;
-    *(Unk020ffd24A *) &mCaptureOwner.mPosX = *(Unk020ffd24A *) &request->mPosX;
-    mCaptureOwner.mEncountTextId = request->mEncountTextId;
-    mCaptureOwner.mEncountSpeciesNo = request->mEncountSpeciesNo;
-    mCaptureOwner.mClearMessageId = request->mClearMessageId;
-    mCaptureOwner.mCaptureSeqId = request->mCaptureSeqId;
-    mCaptureOwner.mEncountKind = request->mEncountKind;
-    mCaptureOwner.mIcon18Forbidden = request->mIcon18Forbidden;
-    mCaptureOwner.mNoPartners = request->mNoPartners;
-    mCaptureOwner.mSkipsJoinParty = request->mSkipsJoinParty;
-    mCaptureOwner.mExperienceDisabled = request->mExperienceDisabled;
-    mCaptureOwner.mUsesRevive = request->mUsesRevive;
-    mCaptureOwner.mForcedCapture = request->mForcedCapture;
-    mCaptureOwner.mDeletesCaptured = request->mDeletesCaptured;
-    mCaptureOwner.mRecordsNewPokemon = request->mRecordsNewPokemon;
-    mCaptureOwner.mShowsNewPokemon = request->mShowsNewPokemon;
-    mCaptureOwner.mUnk_2f = request->mUnk_2f;
-    mCaptureOwner.mPokemon = request->mPokemon;
+    mCaptureOwner = *request;
     mCaptureRequested = 1;
     mCaptureForced = forced;
 }
@@ -7870,9 +7845,9 @@ void FieldPlayer::StartEncountWipe() {
     wipeParams.mMap = mMap;
     wipeParams.mCaptureMap = mCaptureMap;
     wipeParams.mSoundSeqId = mCaptureOwner.mCaptureSeqId;
-    wipeParams.mPosX = mCaptureOwner.mPosX.x;
-    wipeParams.mPosY = mCaptureOwner.mPosX.y;
-    wipeParams.mPosZ = mCaptureOwner.mPosX.z;
+    wipeParams.mPosX = mCaptureOwner.mPosition.x;
+    wipeParams.mPosY = mCaptureOwner.mPosition.y;
+    wipeParams.mPosZ = mCaptureOwner.mPosition.z;
     if (mCaptureOwner.mEncountSpeciesNo != 0) {
         wipeParams.mSpeciesNo = mCaptureOwner.mEncountSpeciesNo;
     } else {
@@ -8107,9 +8082,9 @@ void FieldPlayer::ApplyCaptureResult() {
                                     (mMap->mSpawnMgr != NULL) ? (FindSpawnId(mMap->mSpawnMgr, character)) : (-1);
                                 insertTag = character->mSpawnCharacterId;
                             } else {
-                                newMember.mPosition.mVec.x = mCaptureOwner.mPosX.x;
-                                newMember.mPosition.mVec.y = mCaptureOwner.mPosX.y;
-                                newMember.mPosition.mVec.z = mCaptureOwner.mPosX.z;
+                                newMember.mPosition.mVec.x = mCaptureOwner.mPosition.x;
+                                newMember.mPosition.mVec.y = mCaptureOwner.mPosition.y;
+                                newMember.mPosition.mVec.z = mCaptureOwner.mPosition.z;
                                 newMember.mHeading = 0x3244;
                                 newMember.mSpawnId = -1;
                                 insertTag = 0;
@@ -8219,7 +8194,7 @@ static inline void CopyOffsetVec(Vec3 *vec, const Vec3 *src) {
 
 // Creates the capture map with the partners and the wild Pokemon.
 Map *FieldPlayer::CreateCaptureMap() {
-    Vec3 *k = &mCaptureOwner.mPosX;
+    Vec3 *k = &mCaptureOwner.mPosition;
     SetMenuStatus(&gGameData->mParties[mPlayerIndex]);
     MapCreateParams mapParams = MakeCaptureMapParams(mPlayerIndex, mMapSnatch, k);
     mapParams.mUsesSmallEffectStore = IsCompeRunning();

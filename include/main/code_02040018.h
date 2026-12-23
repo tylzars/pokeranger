@@ -35,10 +35,6 @@ extern CharacterMgr *gCharacterMgr;
 
 struct MapSpawnMgr;
 
-struct Unk02040480A {
-    /* 00 */ s32 mWords[3];
-};
-
 struct PokemonSpawnParams {
     /* 00 */ s32 mSpecies;
     /* 04 */ s32 mKind;

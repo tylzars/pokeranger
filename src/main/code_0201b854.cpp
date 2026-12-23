@@ -47,15 +47,12 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
     s32 i;
     Vec3 *origin;
     Vec3 offset;
-    Vec3 mapOrigin;
-    Vec3 position;
     AreaTrigger *trigger;
 
     // A pending move event goes off after any step, or once far enough from where the count began.
     if (missionState->mMoveEventId > 0) {
         offset = missionState->mMoveStartPosition;
-        position = *newPos;
-        SubtractFromVec(&offset, position);
+        SubtractVec(&offset, newPos);
         if (missionState->mMoveEventDistance == 0) {
             if (oldPos->x != newPos->x || oldPos->z != newPos->z) {
                 if (fire != 0) {
@@ -72,7 +69,7 @@ BOOL CheckMoveTriggers(MissionState *missionState, s32 playerIndex, Map *map, Ve
     }
     if (missionState->mLoadedData != NULL && missionState->mLoadedData->mEventCount != 0) {
         mapId = map->mMapId;
-        *(Unk02040480A *) &mapOrigin = *(Unk02040480A *) &map->mOrigin;
+        Vec3 mapOrigin = map->mOrigin;
         origin = &mapOrigin;
         trigger = missionState->mLoadedData->mEventList;
         for (i = 0; i < missionState->mLoadedData->mEventCount; i++, trigger++) {

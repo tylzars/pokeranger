@@ -59,11 +59,10 @@ void SetSequenceEffectId(EffectSequence *sequence, u8 *command) {
 void SpawnSequenceEffect(EffectSequence *sequence, EffectMgr *system) {
     Character *owner;
     EffectEmitter *emitter;
-    Vec3 ownerPosition;
     Vec3 *position;
     owner = sequence->mOwner.GetCharacter();
     if ((sequence->mFlags & EFFECT_SEQ_USE_OWNER_POSITION) != 0 && owner != NULL) {
-        *(Unk02040480A *) &ownerPosition = *(Unk02040480A *) owner->GetPosition();
+        Vec3 ownerPosition = *owner->GetPosition();
         position = &ownerPosition;
     } else {
         position = &sequence->mPosition;

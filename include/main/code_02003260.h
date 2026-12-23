@@ -523,9 +523,7 @@ public:
     /* 70c */ s32 mJumpGravity;
     /* 710 */ s32 mJumpHeight;
     /* 714 */ s32 mJumpFrameCount;
-    /* 718 */ s32 mJumpStartX;
-    /* 71c */ s32 mJumpStartY;
-    /* 720 */ s32 mJumpStartZ;
+    /* 718 */ Vec3 mJumpStart;
     /* 724 */ Vec3 mLandingPos;
     /* 730 */ u32 mLandingFrameCount;
     /* 734 */ s32 mRiseOffset;

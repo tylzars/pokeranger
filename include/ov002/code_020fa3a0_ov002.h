@@ -494,10 +494,6 @@ struct EncountHeapSettings {
     /* 09 */ u8 mSavedAllocFromLow;
 };
 
-struct Unk020ffd24A {
-    /* 00 */ s32 mWords[3];
-};
-
 s32 UpdateFieldPlayer(FieldPlayer *fieldPlayer);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void SetPartnerState107(s32 playerIndex);

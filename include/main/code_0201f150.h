@@ -49,7 +49,7 @@ public:
     /* 02 */ s16 mCaptureMapId;
     /* 04 */ s16 mTimeLimit;
     /* 06 */ s16 mPokemonCount;
-    /* 08 */ Vec3 mPosX;
+    /* 08 */ Vec3 mPosition;
     /* 14 */ s32 mEncountTextId;
     /* 18 */ s32 mEncountSpeciesNo;
     /* 1c */ s32 mClearMessageId;

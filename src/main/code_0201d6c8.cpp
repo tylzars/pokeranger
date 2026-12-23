@@ -108,9 +108,9 @@ CaptureRequest::CaptureRequest(const CaptureRequest &source) {
     mCaptureMapId = source.mCaptureMapId;
     mTimeLimit = source.mTimeLimit;
     mPokemonCount = source.mPokemonCount;
-    mPosX.x = source.mPosX.x;
-    mPosX.y = source.mPosX.y;
-    mPosX.z = source.mPosX.z;
+    mPosition.x = source.mPosition.x;
+    mPosition.y = source.mPosition.y;
+    mPosition.z = source.mPosition.z;
     mEncountTextId = source.mEncountTextId;
     mEncountSpeciesNo = source.mEncountSpeciesNo;
     mClearMessageId = source.mClearMessageId;

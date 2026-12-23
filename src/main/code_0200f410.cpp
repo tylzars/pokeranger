@@ -165,10 +165,6 @@ static const RideData gRideData[5] = {
     {4, "", 0, 0},
 };
 
-struct Unk0200fe80A {
-    Vec3 m;
-};
-
 static inline void RemoveCharacterFromList(Player *character) {
     if (character->mListHead != NULL) {
         if (character->mPrevCharacter != NULL) {
@@ -1000,14 +996,14 @@ BOOL Player::SetupJump(s32 cellsX, s32 cellsZ, s32 jumpKind) {
     Vec3 step;
     SetVec(&step, stepX, 0, stepZ);
     Vec3 *position = GetPosition();
-    mJumpStartX = position->x;
-    mJumpStartY = position->y;
-    mJumpStartZ = position->z;
+    mJumpStart.x = position->x;
+    mJumpStart.y = position->y;
+    mJumpStart.z = position->z;
     Vec3 target;
     Vec3 spot;
-    target.x = mJumpStartX;
-    target.y = mJumpStartY;
-    target.z = mJumpStartZ;
+    target.x = mJumpStart.x;
+    target.y = mJumpStart.y;
+    target.z = mJumpStart.z;
     target.x += (cellsX * mPlayerParams->mJumpData[mJumpKind].mDistanceCells) << 12;
     target.z += (cellsZ * mPlayerParams->mJumpData[mJumpKind].mDistanceCells) << 12;
     spot.x = spot.y = spot.z = 0;
@@ -1078,9 +1074,9 @@ BOOL Player::SetupJumpDown() {
 
 BOOL Player::SetupJumpTo(Vec3 *goal) {
     Vec3 *position = GetPosition();
-    mJumpStartX = position->x;
-    mJumpStartY = position->y;
-    mJumpStartZ = position->z;
+    mJumpStart.x = position->x;
+    mJumpStart.y = position->y;
+    mJumpStart.z = position->z;
     mLandingPos.x = goal->x;
     mLandingPos.y = goal->y;
     mLandingPos.z = goal->z;
@@ -1093,50 +1089,35 @@ BOOL Player::SetupJumpTo(Vec3 *goal) {
     return TRUE;
 }
 
+static inline void SetVecToFacing(Vec3 *vec, s32 angle) {
+    Vec3 facing;
+    facing = GetFacingVector(angle);
+    CopyVec(vec, &facing);
+}
+
 // Moves a jump along its arc for a frame; TRUE once the player has landed.
 BOOL Player::UpdateJump() {
     if (mStateFrames < (mJumpFrameCount >> 12)) {
         s32 angle;
         s32 speed;
         Vec3 toGoal;
-        Vec3 flatPosition;
-        Vec3 remaining;
-        Vec3 start;
-        Vec3 goalCopy;
-        Vec3 positionCopy;
-        Vec3 velocityCopy;
-        Vec3 directionCopy;
-        Vec3 direction;
         toGoal.x = mLandingPos.x;
         toGoal.y = mLandingPos.y;
         toGoal.z = mLandingPos.z;
-        start.x = mJumpStartX;
-        start.y = mJumpStartY;
-        start.z = mJumpStartZ;
-        SubtractFromVec(&toGoal, start);
+        SubtractVec(&toGoal, &mJumpStart);
         if (GetVecLengthXZ(&toGoal) > 0) {
             SetCharacterHeading(this, FX_Atan2(-toGoal.x, -toGoal.z));
         }
-        *(Unk02040480A *) &flatPosition = *(Unk02040480A *) GetPosition();
+        Vec3 flatPosition = *GetPosition();
         flatPosition.y = 0;
+        Vec3 remaining;
         remaining.x = remaining.y = remaining.z = 0;
-        goalCopy.x = mLandingPos.x;
-        goalCopy.y = mLandingPos.y;
-        goalCopy.z = mLandingPos.z;
-        CopyVec(&remaining, &goalCopy);
-        positionCopy = flatPosition;
-        SubtractFromVec(&remaining, positionCopy);
+        CopyPosition(&remaining, &mLandingPos);
+        SubtractVecCopy(&remaining, flatPosition);
         // The speed spreads the distance still left over the frames still left.
         speed = DivideFixed(VEC_Mag(&remaining), mJumpFrameCount - (mStateFrames << 12));
         angle = GetHeading();
-        s32 sine;
-        sine = LookupSin(angle);
-        direction.x = -sine;
-        direction.y = 0;
-        direction.z = -LookupCos(angle);
-        *(Unk02040480A *) &directionCopy = *(Unk02040480A *) &direction;
-        velocityCopy = directionCopy;
-        CopyVec(&mVelocity, &velocityCopy);
+        SetVecToFacing(&mVelocity, angle);
         ScaleVec(&mVelocity, speed);
         mJumpRiseSpeed = mJumpRiseSpeed - mJumpGravity;
         mJumpHeight = mJumpHeight + mJumpRiseSpeed;
@@ -1967,26 +1948,21 @@ void Player::EnterLadderState() {
 }
 
 void Player::EnterLadderUpState() {
-    Unk0200fe80A newPosition;
-    Vec3 ladderEnd;
-    Vec3 startPosition;
     mState = PLAYER_STATE_LADDER_UP;
     mStateFrames = 0;
     SetMotion(9);
     ResetStateFields();
     mHitAreaEnabled = 1;
     mTerrainEnabled = 1;
-    ladderEnd = *GetPosition();
-    CopyVec(&mLadderEndPos, &ladderEnd);
+    CopyPosition(&mLadderEndPos, GetPosition());
     mLadderEndPos.z = mLadderEndPos.z - 0x4000;
-    startPosition = *GetPosition();
-    CopyVec(&mLadderCameraOffset, &startPosition);
+    CopyPosition(&mLadderCameraOffset, GetPosition());
     SubtractFromVec(&mLadderCameraOffset, mLadderEndPos);
-    newPosition = *(Unk0200fe80A *) GetPosition();
-    newPosition.m.z = newPosition.m.z - 0x3000;
-    mPos.x = newPosition.m.x;
-    mPos.y = newPosition.m.y;
-    mPos.z = newPosition.m.z;
+    Vec3 newPosition = *GetPosition();
+    newPosition.z = newPosition.z - 0x3000;
+    mPos.x = newPosition.x;
+    mPos.y = newPosition.y;
+    mPos.z = newPosition.z;
 }
 
 void Player::EnterLadderDownState() {

@@ -1754,15 +1754,9 @@ BOOL MapSnatch::AreAllPokemonCaptured() {
     return TRUE;
 }
 
-struct Unk0204e0a4C {
-    Vec3 m;
-};
-
 // Places the party lineup in a row by line type and species, with the partner near the middle.
 void ArrangeLineup(MapSnatch *mapSnatch) {
     RandomState randomState;
-    Vec3 groupStart;
-    Vec3 memberPos;
     LineupPlacement slots[32];
     LineupGroup groups[19];
     s32 i;
@@ -1939,7 +1933,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         scale = 0x80000 / totalWidth;
         halfOrShiftX = 0x8000;
     }
-    *(Unk0204e0a4C *) &groupStart = *(Unk0204e0a4C *) &mapSnatch->mOrigin;
+    Vec3 groupStart = mapSnatch->mOrigin;
     groupStart.x += 0x1000;
     groupStart.z += 0x60800;
     groupStart.x += halfOrShiftX;
@@ -1948,7 +1942,7 @@ void ArrangeLineup(MapSnatch *mapSnatch) {
         placeIndex = groups[placeGroupIndex].mFirstIndex;
         placeEnd = groups[placeGroupIndex].mLastIndex;
         for (; placeIndex <= placeEnd; placeIndex++) {
-            *(Unk0204e0a4C *) &memberPos = *(Unk0204e0a4C *) &groupStart;
+            Vec3 memberPos = groupStart;
             s32 offsetX = slots[placeIndex].mX << 9;
             memberPos.x += MUL_FIXED12_ROUNDED(offsetX, scale);
             memberPos.z -= slots[placeIndex].mZ << 9;
