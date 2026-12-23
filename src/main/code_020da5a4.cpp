@@ -5,6 +5,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 // Looks up the table entry and the action list that cover a code address, for unwinding.
 void LookupUnwindInfo(u32 address, UnwindInfo *info) {

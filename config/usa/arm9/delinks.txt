@@ -904,124 +904,9 @@ src/main/code_0202acd0.cpp:
 // provisional: file name and boundaries
 src/main/code_0202ad04.cpp:
     complete
-    .text       start:0x0202ad04 end:0x0202b5c8
+    .text       start:0x0202ad04 end:0x0202c408
+    .data       start:0x020e64b0 end:0x020e651c
     .bss        start:0x020f3988 end:0x020f398c
-
-// provisional: file name and boundaries
-src/main/code_0202b5c8.cpp:
-    complete
-    .text       start:0x0202b5c8 end:0x0202b61c
-
-// provisional: file name and boundaries
-src/main/code_0202b61c.cpp:
-    complete
-    .text       start:0x0202b61c end:0x0202b644
-
-// provisional: file name and boundaries
-src/main/code_0202b644.cpp:
-    complete
-    .text       start:0x0202b644 end:0x0202b678
-
-// provisional: file name and boundaries
-src/main/code_0202b678.cpp:
-    complete
-    .text       start:0x0202b678 end:0x0202b680
-
-// provisional: file name and boundaries
-src/main/code_0202b680.cpp:
-    complete
-    .text       start:0x0202b680 end:0x0202b688
-
-// provisional: file name and boundaries
-src/main/code_0202b688.cpp:
-    complete
-    .text       start:0x0202b688 end:0x0202b6cc
-
-// provisional: file name and boundaries
-src/main/code_0202b6cc.cpp:
-    complete
-    .text       start:0x0202b6cc end:0x0202b708
-
-// provisional: file name and boundaries
-src/main/code_0202b708.cpp:
-    complete
-    .text       start:0x0202b708 end:0x0202b750
-
-// provisional: file name and boundaries
-src/main/code_0202b750.cpp:
-    complete
-    .text       start:0x0202b750 end:0x0202b7d4
-
-// provisional: file name and boundaries
-src/main/code_0202b7d4.cpp:
-    complete
-    .text       start:0x0202b7d4 end:0x0202b89c
-
-// provisional: file name and boundaries
-src/main/code_0202b89c.cpp:
-    complete
-    .text       start:0x0202b89c end:0x0202b990
-
-// provisional: file name and boundaries
-src/main/code_0202b990.cpp:
-    complete
-    .text       start:0x0202b990 end:0x0202b9a8
-
-// provisional: file name and boundaries
-src/main/code_0202b9a8.cpp:
-    complete
-    .text       start:0x0202b9a8 end:0x0202b9dc
-
-// provisional: file name and boundaries
-src/main/code_0202b9dc.cpp:
-    complete
-    .text       start:0x0202b9dc end:0x0202ba08
-
-// provisional: file name and boundaries
-src/main/code_0202ba08.cpp:
-    complete
-    .text       start:0x0202ba08 end:0x0202bbb0
-
-// provisional: file name and boundaries
-src/main/code_0202bbb0.cpp:
-    complete
-    .text       start:0x0202bbb0 end:0x0202bbcc
-
-// provisional: file name and boundaries
-src/main/code_0202bbcc.cpp:
-    complete
-    .text       start:0x0202bbcc end:0x0202bc5c
-
-// provisional: file name and boundaries
-src/main/code_0202bc5c.cpp:
-    complete
-    .text       start:0x0202bc5c end:0x0202bdc4
-
-// provisional: file name and boundaries
-src/main/code_0202bdc4.cpp:
-    complete
-    .text       start:0x0202bdc4 end:0x0202c174
-
-// provisional: file name and boundaries
-src/main/code_0202c174.cpp:
-    complete
-    .text       start:0x0202c174 end:0x0202c190
-
-// provisional: file name and boundaries
-src/main/code_0202c190.cpp:
-    complete
-    .text       start:0x0202c190 end:0x0202c330
-    .data       start:0x020e64b0 end:0x020e64d4
-
-// provisional: file name and boundaries
-src/main/code_0202c330.cpp:
-    complete
-    .text       start:0x0202c330 end:0x0202c370
-
-// provisional: file name and boundaries
-src/main/code_0202c370.cpp:
-    complete
-    .text       start:0x0202c370 end:0x0202c408
 
 // provisional: file name and boundaries
 src/main/code_0202c408.cpp:
@@ -4974,6 +4859,7 @@ libs/msl/src/init_function_run_and_nops.c:
 src/main/code_020d8fd8.cpp:
     complete
     .text       start:0x020d8fd8 end:0x020d8fe4
+    .exceptix   start:0x020db3ac end:0x020db3b8
 
 // provisional: file name and boundaries
 libs/msl/src/restore_registers_and_rethrow.s:
@@ -4984,6 +4870,7 @@ libs/msl/src/restore_registers_and_rethrow.s:
 src/main/code_020d9060.cpp:
     complete
     .text       start:0x020d9060 end:0x020d91b0
+    .exceptix   start:0x020db3b8 end:0x020db3d0
 
 // provisional: file name and boundaries
 libs/msl/src/swi_runtime_support_2.s:
@@ -4994,6 +4881,7 @@ libs/msl/src/swi_runtime_support_2.s:
 src/main/code_020d91e8.cpp:
     complete
     .text       start:0x020d91e8 end:0x020d93b4
+    .exceptix   start:0x020db3d0 end:0x020db3e8
 
 // provisional: file name and boundaries
 src/main/code_020d93b4.cpp:
@@ -5004,6 +4892,7 @@ src/main/code_020d93b4.cpp:
 src/main/code_020d93dc.cpp:
     complete
     .text       start:0x020d93dc end:0x020d9418
+    .exceptix   start:0x020db3e8 end:0x020db3f4
 
 // provisional: file name and boundaries
 src/main/code_020d9418.cpp:
@@ -5019,6 +4908,8 @@ src/main/code_020d9978.cpp:
 src/main/code_020da1f4.cpp:
     complete
     .text       start:0x020da1f4 end:0x020da588
+    .exception  start:0x020db314 end:0x020db31c
+    .exceptix   start:0x020db43c end:0x020db448
 
 // provisional: file name and boundaries
 libs/msl/src/swi_runtime_support_4.c:
@@ -5029,6 +4920,7 @@ libs/msl/src/swi_runtime_support_4.c:
 src/main/code_020da5a4.cpp:
     complete
     .text       start:0x020da5a4 end:0x020da6b4
+    .exceptix   start:0x020db448 end:0x020db454
 
 // provisional: file name and boundaries
 src/main/code_020da6b4.cpp:
@@ -5039,6 +4931,7 @@ src/main/code_020da6b4.cpp:
 src/main/code_020da718.cpp:
     complete
     .text       start:0x020da718 end:0x020da798
+    .exceptix   start:0x020db454 end:0x020db46c
 
 // provisional: file name and boundaries
 src/main/code_020da798.cpp:
@@ -5055,6 +4948,7 @@ libs/NitroSDK/ctrdg/src/type_string_match_and_global_object_register.c:
 src/main/code_020da9a4.cpp:
     complete
     .text       start:0x020da9a4 end:0x020daa10
+    .exceptix   start:0x020db46c end:0x020db490
     .data       start:0x020f15b8 end:0x020f15bc
 
 // provisional: file name and boundaries
@@ -5103,6 +4997,7 @@ src/main/code_020dad4c.cpp:
 src/main/code_020dadac.cpp:
     complete
     .text       start:0x020dadac end:0x020db178
+    .exceptix   start:0x020db4d8 end:0x020db4f0
 
 // provisional: file name and boundaries
 src/main/code_020db178.cpp:

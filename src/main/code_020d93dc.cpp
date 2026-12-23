@@ -2,6 +2,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 extern "C" void __end__catch(CatchRecord *record) {
     void *object;

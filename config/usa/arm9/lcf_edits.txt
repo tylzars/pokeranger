@@ -2470,10 +2470,6 @@ alias QueueBgPaletteWrapper _Z21QueueBgPaletteWrapperP2BgjPvj 0
 alias GetBgPaletteBlock _Z17GetBgPaletteBlockP2Bg 0
 alias QueueBgPalette _Z14QueueBgPaletteP2BgjPvj 0
 alias func_0202c190 _ZN2BgD0Ev 0
-alias DestructBgMgrBase _Z17DestructBgMgrBaseP9BgMgrBase 0
-alias DeleteBgMgrBase _Z15DeleteBgMgrBaseP9BgMgrBase 0
-alias DestructBgMgr _Z13DestructBgMgrP5BgMgr 0
-alias DeleteBgMgr _Z11DeleteBgMgrP5BgMgr 0
 alias IsExcludedSpecies _ZN16PokemonDataTable17IsExcludedSpeciesEi 0
 alias IsAllowedSpecies _Z16IsAllowedSpeciesP16PokemonDataTablei 0
 alias func_0202c544 _ZN7Pokemon16GetCharacterKindEv 0
@@ -6226,3 +6222,9 @@ alias data_020e7a5c _ZTV16MapSpecialHarbor 148
 alias data_020e7a6c _ZTV15MapSpecialSouth 8
 alias data_020e7af8 _ZTV15MapSpecialSouth 148
 alias data_020e7b3c _ZTV17MapSpecialLaplace 8
+alias func_0202c370 _ZN9BgMgrBaseD1Ev 0
+alias func_0202c380 _ZN9BgMgrBaseD0Ev 0
+alias func_0202c3a0 _ZN5BgMgrD1Ev 0
+alias func_0202c3cc _ZN5BgMgrD0Ev 0
+alias gBgMgrVtable _ZTV5BgMgr 8
+alias gBgMgrBaseVtable _ZTV9BgMgrBase 8

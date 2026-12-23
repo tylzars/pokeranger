@@ -4,6 +4,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 static inline BOOL HasSameTypeName(VtablePrefix *prefix, VtablePrefix *other) {
     VtablePrefix *otherPrefix = other;

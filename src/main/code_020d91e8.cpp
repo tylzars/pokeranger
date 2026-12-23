@@ -2,6 +2,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 u8 *ReadPackedSigned(u8 *data, s32 *out) {
     s32 first;

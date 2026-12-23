@@ -7,6 +7,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 static inline u8 GetActionCode(u8 *cursor) {
     return *cursor & EXCEPTION_ACTION_CODE_MASK;

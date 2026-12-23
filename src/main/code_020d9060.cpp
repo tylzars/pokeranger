@@ -3,6 +3,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 extern "C" UnwindEntry __exception_table_start__;
 extern "C" UnwindEntry __exception_table_end__;

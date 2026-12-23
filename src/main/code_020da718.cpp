@@ -3,6 +3,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 void __call_static_initializers(void) {
     void (**entry)(void);

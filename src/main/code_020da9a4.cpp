@@ -6,6 +6,7 @@
 
 #pragma thumb off
 #pragma optimize_for_size off
+#pragma exceptions on
 
 extern "C" void __cxa_vec_delete(void *array, u32 size, u32 header, void (*destructor)(void *)) {
     if (array == NULL) {

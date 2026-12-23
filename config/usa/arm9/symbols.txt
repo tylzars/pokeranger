@@ -1593,10 +1593,10 @@ _ZN2BgD1Ev kind:function(arm,size=0xa4) addr:0x0202c23c
 _ZN2BgC1Et kind:function(arm,size=0x50) addr:0x0202c2e0
 _Z11AddBgToListP2BgPS0_ kind:function(arm,size=0x2c) addr:0x0202c330
 _Z13GetBgListHeadP2Bg kind:function(arm,size=0x14) addr:0x0202c35c
-_Z17DestructBgMgrBaseP9BgMgrBase kind:function(arm,size=0x10) addr:0x0202c370
-_Z15DeleteBgMgrBaseP9BgMgrBase kind:function(arm,size=0x20) addr:0x0202c380
-_Z13DestructBgMgrP5BgMgr kind:function(arm,size=0x2c) addr:0x0202c3a0
-_Z11DeleteBgMgrP5BgMgr kind:function(arm,size=0x3c) addr:0x0202c3cc
+_ZN9BgMgrBaseD1Ev kind:function(arm,size=0x10) addr:0x0202c370 weak
+_ZN9BgMgrBaseD0Ev kind:function(arm,size=0x20) addr:0x0202c380 weak
+_ZN5BgMgrD1Ev kind:function(arm,size=0x2c) addr:0x0202c3a0 weak
+_ZN5BgMgrD0Ev kind:function(arm,size=0x3c) addr:0x0202c3cc weak
 _Z16GetWazaIconCountP16PokemonDataTablei kind:function(thumb,size=0x24) addr:0x0202c408
 _ZN16PokemonDataTable17IsExcludedSpeciesEi kind:function(thumb,size=0x10) addr:0x0202c42c
 _Z16IsAllowedSpeciesP16PokemonDataTablei kind:function(thumb,size=0x16) addr:0x0202c43c
@@ -6198,40 +6198,40 @@ _ZNSt9type_infoD1Ev kind:function(arm,size=0x10) addr:0x020db2dc
 @ET@020d973c kind:data(any) addr:0x020db2f4
 @ET@020d9828 kind:data(any) addr:0x020db2fc
 @ET@020d9978 kind:data(any) addr:0x020db304
-@ET@020da1f4 kind:data(any) addr:0x020db314
+@ET@020da1f4 kind:data(any) addr:0x020db314 local
 @ET@020daa10 kind:data(any) addr:0x020db31c local
 @ET@020daa78 kind:data(any) addr:0x020db330 local
 @ET@020dab14 kind:data(any) addr:0x020db358 local
 @ET@020dabc8 kind:data(any) addr:0x020db36c local
 @ET@020dac8c kind:data(any) addr:0x020db380 local
 @ET@020dad4c kind:data(any) addr:0x020db398 local
-@EX@020d8fd8 kind:data(word[3]) addr:0x020db3ac
-@EX@020d9060 kind:data(word[3]) addr:0x020db3b8
-@EX@020d90b0 kind:data(word[3]) addr:0x020db3c4
-@EX@020d91f0 kind:data(word[3]) addr:0x020db3d0
-@EX@020d9224 kind:data(word[3]) addr:0x020db3dc
-@EX@020d93dc kind:data(word[3]) addr:0x020db3e8
+@EX@020d8fd8 kind:data(word[3]) addr:0x020db3ac local
+@EX@020d9060 kind:data(word[3]) addr:0x020db3b8 local
+@EX@020d90b0 kind:data(word[3]) addr:0x020db3c4 local
+@EX@020d91f0 kind:data(word[3]) addr:0x020db3d0 local
+@EX@020d9224 kind:data(word[3]) addr:0x020db3dc local
+@EX@020d93dc kind:data(word[3]) addr:0x020db3e8 local
 @EX@020d9418 kind:data(word[3]) addr:0x020db3f4
 @EX@020d9560 kind:data(word[3]) addr:0x020db400
 @EX@020d973c kind:data(word[3]) addr:0x020db40c
 @EX@020d97a4 kind:data(word[3]) addr:0x020db418
 @EX@020d9828 kind:data(word[3]) addr:0x020db424
 @EX@020d9978 kind:data(word[3]) addr:0x020db430
-@EX@020da1f4 kind:data(word[3]) addr:0x020db43c
-@EX@020da5a4 kind:data(word[3]) addr:0x020db448
-@EX@020da718 kind:data(word[3]) addr:0x020db454
-@EX@020da768 kind:data(word[3]) addr:0x020db460
-@EX@020da9a4 kind:data(word[3]) addr:0x020db46c
-@EX@020da9c4 kind:data(word[3]) addr:0x020db478
-@EX@020da9d0 kind:data(word[3]) addr:0x020db484
+@EX@020da1f4 kind:data(word[3]) addr:0x020db43c local
+@EX@020da5a4 kind:data(word[3]) addr:0x020db448 local
+@EX@020da718 kind:data(word[3]) addr:0x020db454 local
+@EX@020da768 kind:data(word[3]) addr:0x020db460 local
+@EX@020da9a4 kind:data(word[3]) addr:0x020db46c local
+@EX@020da9c4 kind:data(word[3]) addr:0x020db478 local
+@EX@020da9d0 kind:data(word[3]) addr:0x020db484 local
 @EX@020daa10 kind:data(word[3]) addr:0x020db490 local
 @EX@020daa78 kind:data(word[3]) addr:0x020db49c local
 @EX@020dab14 kind:data(word[3]) addr:0x020db4a8 local
 @EX@020dabc8 kind:data(word[3]) addr:0x020db4b4 local
 @EX@020dac8c kind:data(word[3]) addr:0x020db4c0 local
 @EX@020dad4c kind:data(word[3]) addr:0x020db4cc local
-@EX@020dadac kind:data(word[3]) addr:0x020db4d8
-@EX@020dae88 kind:data(word[3]) addr:0x020db4e4
+@EX@020dadac kind:data(word[3]) addr:0x020db4d8 local
+@EX@020dae88 kind:data(word[3]) addr:0x020db4e4 local
 @EX@020db178 kind:data(word[3]) addr:0x020db4f0
 @EX@020db1a0 kind:data(word[3]) addr:0x020db4fc
 @EX@020db1c0 kind:data(word[3]) addr:0x020db508
@@ -6827,14 +6827,14 @@ _ZTS2Bg kind:data(any) addr:0x020e64b0 weak
 _ZTI2Bg kind:data(any) addr:0x020e64b4 weak
 _ZTV2Bg kind:data(any) addr:0x020e64bc
 data_020e64c4 kind:data(any) addr:0x020e64c4
-_ZTV5BgMgr kind:data(any) addr:0x020e64d4
+_ZTV5BgMgr kind:data(any) addr:0x020e64d4 weak
 gBgMgrVtable kind:data(any) addr:0x020e64dc
-_ZTS5BgMgr kind:data(any) addr:0x020e64e4
-_ZTI5BgMgr kind:data(any) addr:0x020e64ec
-_ZTV9BgMgrBase kind:data(any) addr:0x020e64f8
+_ZTS5BgMgr kind:data(any) addr:0x020e64e4 weak
+_ZTI5BgMgr kind:data(any) addr:0x020e64ec weak
+_ZTV9BgMgrBase kind:data(any) addr:0x020e64f8 weak
 gBgMgrBaseVtable kind:data(any) addr:0x020e6500
-_ZTS9BgMgrBase kind:data(any) addr:0x020e6508
-_ZTI9BgMgrBase kind:data(any) addr:0x020e6514
+_ZTS9BgMgrBase kind:data(any) addr:0x020e6508 weak
+_ZTI9BgMgrBase kind:data(any) addr:0x020e6514 weak
 @4901 kind:data(any) addr:0x020e651c local
 @4902 kind:data(any) addr:0x020e6530 local
 @4903 kind:data(any) addr:0x020e6538 local
