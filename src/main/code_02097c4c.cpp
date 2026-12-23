@@ -1,9 +1,73 @@
 #include "main/code_02097c4c.h"
 #include "main/code_02097f28.h"
-#include "main/code_02096248.h"
 #include "main/code_02097e70.h"
+#include "main/code_020b20b0.h"
+#include "main/code_020b20e8.h"
+#include "cpu_copy_fill_2.h"
+#include "main/code_02097e5c.h"
+#include "main/code_02098a3c.h"
+#include "main/code_02096248.h"
 
-#pragma thumb on
+static const u16 gSpreadNibbleBits[16] = {
+    0,      0x1000, 0x0100, 0x1100, 0x0010, 0x1010, 0x0110, 0x1110,
+    0x0001, 0x1001, 0x0101, 0x1101, 0x0011, 0x1011, 0x0111, 0x1111,
+};
+
+s32 SpreadByteBits(s32 bits) {
+    return (gSpreadNibbleBits[bits & 15] << 16) | gSpreadNibbleBits[(bits & 0xff) >> 4];
+}
+
+MessageTextMgr *gMessageTextMgr;
+MessageBitmap *gMessageBitmap;
+
+MessageBitmap::MessageBitmap() {
+    gMessageBitmap = this;
+    mFlags = MESSAGE_BITMAP_PROPORTIONAL;
+}
+
+MessageBitmap::~MessageBitmap() {
+    if ((mFlags & MESSAGE_BITMAP_OWNS_PIXELS) != 0) {
+        FreeBlock(mPixels);
+    }
+}
+
+void SetMessageProportional(MessageBitmap *bitmap, BOOL proportional) {
+    if (proportional != 0) {
+        bitmap->mFlags |= MESSAGE_BITMAP_PROPORTIONAL;
+    } else {
+        bitmap->mFlags &= ~MESSAGE_BITMAP_PROPORTIONAL;
+    }
+}
+
+void InitMessageBitmap(MessageBitmap *bitmap, s32 tileWidth, s32 tileHeight, u32 *pixels) {
+    bitmap->mFlags = MESSAGE_BITMAP_PROPORTIONAL;
+    bitmap->mTileWidth = tileWidth;
+    bitmap->mTileHeight = tileHeight;
+    if (pixels == NULL) {
+        bitmap->mPixels = (u32 *) new PixelByte[bitmap->GetPixelsSize()];
+        bitmap->mFlags |= MESSAGE_BITMAP_OWNS_PIXELS;
+    } else {
+        bitmap->mPixels = pixels;
+    }
+}
+
+void MessageBitmap::Reset() {
+    u8 color = mBackColor;
+    s32 size = GetPixelsSize();
+    MI_CpuFill8(mPixels, (u8) (color | (color << 4)), size);
+    mPenX = 0;
+    mPenY = 0;
+}
+
+s32 MessageBitmap::GetPixelsSize() {
+    return mTileWidth * mTileHeight * 32;
+}
+
+void SetMessageColors(MessageBitmap *bitmap, MessageColors colors) {
+    bitmap->mTextColor = colors.mTextColor;
+    bitmap->mSecondColor = colors.mSecondColor;
+    bitmap->mBackColor = colors.mBackColor;
+}
 
 // Draws one 16 pixel wide glyph at the pen, two bytes per row in each of its two color planes.
 void DrawMessageGlyph(MessageBitmap *bitmap, s32 code) {
@@ -96,5 +160,3 @@ void ScrollMessageRows(MessageBitmap *bitmap, s32 destY, s32 srcY, s32 rows, s32
         }
     }
 }
-
-#pragma thumb off

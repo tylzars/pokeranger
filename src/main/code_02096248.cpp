@@ -1,8 +1,29 @@
 #include "main/code_02096248.h"
+#include "main/code_020b20b0.h"
 #include "main/code_020b20e8.h"
 #include "cpu_copy_fill.h"
 
-#pragma thumb on
+TextPrinter::TextPrinter() {
+    mFlags = 0;
+    mPixels = NULL;
+    mOwnsPixels = FALSE;
+    mPenX = 0;
+    mPenY = 0;
+    mStartX = 0;
+    mStartY = 0;
+    mCharSpacing = 1;
+    mLineSpacing = 1;
+    mTextColor = 1;
+    mSecondColor = 0;
+    mBackColor = 0;
+    mScrollRemaining = 0;
+}
+
+TextPrinter::~TextPrinter() {
+    if (mOwnsPixels != FALSE) {
+        FreeBlock(mPixels);
+    }
+}
 
 static const u32 gByteToNibbles[256] = {
     0x00000000, 0x10000000, 0x01000000, 0x11000000, 0x00100000, 0x10100000, 0x01100000, 0x11100000, 0x00010000,
@@ -51,8 +72,6 @@ void SetTextBuffer(TextPrinter *printer, u8 tileWidth, u8 tileHeight, u32 *pixel
     }
 }
 
-#pragma thumb on
-
 void SetTextColors(TextPrinter *printer, u8 textColor, u8 secondColor, u8 backColor) {
     printer->mTextColor = textColor;
     printer->mSecondColor = secondColor;
@@ -66,27 +85,15 @@ void SetTextStart(TextPrinter *printer, u8 x, u8 y) {
     printer->mStartY = printer->mPenY;
 }
 
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
-
 void SetTextPos(TextPrinter *printer, u8 x, u8 y) {
     printer->mPenX = x;
     printer->mPenY = y;
 }
 
-#pragma thumb on
-
 void SetTextSpacing(TextPrinter *printer, u8 charSpacing, u8 lineSpacing) {
     printer->mCharSpacing = charSpacing;
     printer->mLineSpacing = lineSpacing;
 }
-
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
 
 void PrintText(TextPrinter *printer, u16 *text) {
     if (text != NULL) {
@@ -96,8 +103,6 @@ void PrintText(TextPrinter *printer, u16 *text) {
         }
     }
 }
-
-#pragma thumb on
 
 void PrintTextCentered(TextPrinter *printer, u16 *text) {
     u16 width;
@@ -113,8 +118,6 @@ void PrintTextCentered(TextPrinter *printer, u16 *text) {
     }
 }
 
-#pragma thumb on
-
 void PrintTextRightAligned(TextPrinter *printer, u16 *text) {
     u16 width;
 
@@ -129,8 +132,6 @@ void PrintTextRightAligned(TextPrinter *printer, u16 *text) {
     }
 }
 
-#pragma thumb on
-
 void PrintChar(TextPrinter *printer, s32 code) {
     if (code != NULL) {
         if (code == '\n') {
@@ -141,16 +142,12 @@ void PrintChar(TextPrinter *printer, s32 code) {
     }
 }
 
-#pragma thumb on
-
 void ClearTextBuffer(TextPrinter *printer) {
     vu32 fill = printer->mBackColor * 0x11111111;
     MIi_CpuClearFast(fill, printer->mPixels, printer->mPixelsSize);
     printer->mPenX = printer->mStartX;
     printer->mPenY = printer->mStartY;
 }
-
-#pragma thumb on
 
 void PrintTextNewline(TextPrinter *printer) {
     printer->mPenX = printer->mStartX;
@@ -161,8 +158,6 @@ void PrintTextNewline(TextPrinter *printer) {
         ScrollRemainingTextRows(printer);
     }
 }
-
-#pragma thumb on
 
 void ScrollRemainingTextRows(TextPrinter *printer) {
     while (printer->mScrollRemaining != 0) {
@@ -189,18 +184,11 @@ u16 GetTextLineWidth(TextPrinter *printer, u16 *text) {
     return width - printer->mCharSpacing;
 }
 
-#pragma thumb on
-
 void SetTextFont(TextPrinter *printer, FontData *font) {
     printer->mFont = font;
     printer->mCellWidth = printer->mFont->mCellWidth;
     printer->mGlyphHeight = printer->mFont->mGlyphHeight;
 }
-
-#pragma thumb off
-#pragma thumb on
-
-#pragma thumb on
 
 void PrintCharWithWrap(TextPrinter *printer, s32 code) {
     u8 width;
@@ -219,8 +207,6 @@ void PrintCharWithWrap(TextPrinter *printer, s32 code) {
     DrawTextGlyph(printer, code);
     printer->mPenX = printer->mPenX + (width + printer->mCharSpacing);
 }
-
-#pragma thumb on
 
 // a glyph has two bit planes, each with its own color
 void DrawTextGlyph(TextPrinter *printer, s32 code) {
@@ -260,8 +246,6 @@ void DrawTextGlyph(TextPrinter *printer, s32 code) {
         }
     }
 }
-
-#pragma thumb on
 
 void ScrollTextUpOneRow(TextPrinter *printer) {
     u32 *row = printer->mPixels;
@@ -306,6 +290,3 @@ u8 GetGlyphWidth(TextPrinter *printer, s32 code) {
     }
     return width;
 }
-
-#pragma thumb off
-#pragma thumb on
