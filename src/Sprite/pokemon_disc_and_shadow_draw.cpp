@@ -1,6 +1,6 @@
 #include "Sprite/loop_effect_spawn.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 #include "Yakumono/yakumono.h"
 
 #pragma thumb off

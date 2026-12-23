@@ -1,4 +1,4 @@
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 #include "Map/map_and_party_access.h"
 
 void Pokemon::SetCollisionEnabled(BOOL enable) {

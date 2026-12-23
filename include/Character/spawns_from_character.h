@@ -12,7 +12,7 @@
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Pokemon/move_target_and_line_search.h"
 #include "Collision/map_coll_types.h"
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 #include "Pokemon/carry_and_condition_starts.h"
 #include "Graphics/color_fade_class.h"
 #include "Map/map_bg.h"

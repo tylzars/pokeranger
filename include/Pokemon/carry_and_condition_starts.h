@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Pokemon/pokemon.h"
 #include "Character/character_mgr.h"
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 
 
 

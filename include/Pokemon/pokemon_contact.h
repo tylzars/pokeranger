@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 #include "Pokemon/pokemon_effect_spawns.h"
 
 class Pokemon;

@@ -1,5 +1,5 @@
 #include "Pokemon/pokemon.h"
-#include "Pokemon/hit_rate.h"
+#include "Pokemon/pokemon_record.h"
 
 #pragma thumb on
 
