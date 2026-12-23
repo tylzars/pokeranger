@@ -483,7 +483,7 @@ public:
         return ::operator new(a);
     }
     Map(Unk0204efa8A *a, Unk020519ccB *b, s32 c, s32 d, s32 e);
-    Vec3 func_ov002_020fdbd0(Vec3 *b);
+    Vec3 FindRecordPosBelow(Vec3 *b);
     void func_0205088c(s32 a, s32 b);
     void func_0205094c(s32 a, s32 b);
     s32 func_02050970();

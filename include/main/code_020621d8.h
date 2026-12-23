@@ -84,7 +84,7 @@ struct InfoHpGauge {
     InfoHpGauge();
     ~InfoHpGauge();
     s16 GetPartnerGaugeFraction();
-    s8 func_ov002_02106140();
+    s8 GetPartnerGauge();
 
     /* 000 */ HSN::HeapExpBuf mHeap;
 

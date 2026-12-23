@@ -59,7 +59,7 @@ MapSpawnMgr *ConstructMapSpawnMgr(MapSpawnMgr *mgr, Map *map, MapObjectSpawnList
     if (map != NULL && map->mUnk_04 == 29) {
         Unk020f18b4 *missionData = gMissionData;
         if (missionData != NULL) {
-            s32 missionId = missionData->mUnk_000;
+            s32 missionId = missionData->mMissionId;
             if (missionId >= 0x1000) {
                 s32 scenarioIndex = missionId - 0x1000;
                 if (scenarioIndex < 0) {

@@ -57,7 +57,7 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
     if (state->mLoadedData != 0) {
         ScriptMgr *t = (ScriptMgr *) ::operator new(0x46c);
         if (t != 0) {
-            s16 v = gMissionData->mUnk_000;
+            s16 v = gMissionData->mMissionId;
             if (v == -1) {
                 v = 0;
             }
@@ -213,7 +213,7 @@ Map *CreateMissionMap(MissionState *state) {
     } else {
         s32 number;
         params.mUnk_0e = 0;
-        number = missionData->mUnk_000;
+        number = missionData->mMissionId;
         if (number >= 0x1000) {
             number = (s32) (number - 0x1000);
             if (number < 0) {

@@ -9,7 +9,7 @@ struct MapRecord;
 class ModeField;
 
 struct Unk02003260A;
-struct Unk020fb90c;
+struct FieldPlayer;
 struct MapRecord;
 struct MissionState;
 class UnkStruct_02007bc4;
@@ -123,13 +123,13 @@ struct Unk0210b9d8D {
     /* 09 */ u8 mUnk_09;
 };
 
-struct Unk020fb90cF : CharacterHandle {
-    Unk020fb90cF() {
+struct ClearedCharacterHandle : CharacterHandle {
+    ClearedCharacterHandle() {
         mCharacter = 0;
     }
 };
 
-class CharacterJump : public Unk020fb90cF {
+class CharacterJump : public ClearedCharacterHandle {
 public:
     CharacterJump();
     ~CharacterJump();
@@ -145,17 +145,17 @@ public:
     /* 1c */ Vec3 mEndPos;
     /* 28 */ s32 mHeightPerFrame;
     /* 2c */ s32 mHeight;
-    /* 30 */ HSN::FgmHandle mUnk_30;
+    /* 30 */ HSN::FgmHandle mFgmHandle;
 };
 
 struct EncountWipeParams {
     /* 00 */ s32 mKind;
     /* 04 */ Map *mMap;
-    /* 08 */ UnkStruct_0204774c *mUnk_08;
+    /* 08 */ UnkStruct_0204774c *mCaptureMap;
     /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
+    /* 10 */ s32 mPosX;
+    /* 14 */ s32 mPosY;
+    /* 18 */ s32 mPosZ;
     /* 1c */ s32 mPokemonId;
     /* 20 */ s32 mTextId;
 };
@@ -173,7 +173,7 @@ public:
 
     /* 24 */ Billboard *mCharBillboard;
     /* 28 */ Billboard *mBgBillboard;
-    /* 2c */ Billboard *mUnk_2c;
+    /* 2c */ Billboard *mMirroredBgBillboard;
     /* 30 */ Billboard *mStandBillboard;
     /* 34 */ u8 *mEncountFile;
     /* 38 */ u8 *mCaptureonFile;
@@ -196,37 +196,37 @@ struct Unk020af558A;
 class MapCamera;
 class EncountWipe;
 
-struct Unk020fb90cB {
-    Unk020fb90cB() {
+struct HelperSlot {
+    HelperSlot() {
         mUnk_00.mCharacter = 0;
     }
 
     /* 00 */ CharacterHandle mUnk_00;
-    /* 08 */ s32 mUnk_08;
+    /* 08 */ s32 mStartDelay;
 };
 
-struct Unk020fb90cE {
-    Unk020fb90cE() {
-        mUnk_08 = 0;
+struct CaptureResult {
+    CaptureResult() {
+        mCharacter = 0;
     }
 
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04;
+    /* 00 */ s32 mPokemonId;
+    /* 04 */ u8 mCaptured;
     /* 05 */ u8 pad_05[0x3];
     union {
-        /* 08 */ s32 mUnk_08;
+        /* 08 */ s32 mCharacter;
         /* 08 */ CharacterHandle mUnk_08B;
     };
 };
 
-struct Unk020fb90cK {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+struct UsedPokemon {
+    /* 00 */ s16 mMemberIndex;
+    /* 02 */ u16 mPokemonId;
 };
 
-struct Unk020fb90cL {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+struct MessagePair {
+    /* 00 */ s32 mFirstNameId;
+    /* 04 */ s32 mSecondNameId;
 };
 
 class Unk020fdeb4B;
@@ -260,342 +260,342 @@ struct QueuedScript {
     /* 08 */ Unk02003260A *mOwner;
 };
 
-struct Unk020fb90c {
-    Unk020fb90c(s32 b, ModeField *c);
-    ~Unk020fb90c();
+struct FieldPlayer {
+    FieldPlayer(s32 b, ModeField *c);
+    ~FieldPlayer();
 
     void func_ov002_020fe8b8_inline() {
-        func_020d59ac(mUnk_6c, "");
+        func_020d59ac(mNextRecordName, "");
     }
-    void func_ov002_020fb8f4();
-    void func_ov002_020fb908(s32 b);
+    void SetRestartScript();
+    void NopFieldPlayer(s32 b);
     s32 func_ov002_020fb128();
-    void func_ov002_020fb14c();
-    void func_ov002_020fb350();
+    void CreatePartyMap();
+    void CreateTrial();
     void func_ov002_020fb74c();
-    void func_ov002_020fb778();
+    void RequestRecall();
     BOOL StartQueuedScripts();
     BOOL HasQueuedScript();
     void ClearQueuedScripts(BOOL a);
     void QueueScript(s32 a, Unk02003260A *b, u8 c);
-    s32 func_ov002_020fdeb4();
-    s32 func_ov002_020fe284(MapRecord *a, MapSnatch *b);
-    s32 func_ov002_020fe4a4(s32 a);
-    s32 func_ov002_020fe4c8(s32 a);
-    s32 func_ov002_020fe4ec(s32 a);
-    s32 func_ov002_020fe510(s32 a);
-    s32 func_ov002_020fe534(s32 a);
-    s32 func_ov002_020fe558(s32 a);
-    void func_ov002_020fe57c();
-    void func_ov002_020fe580(s32 a);
-    s32 func_ov002_020fe5a0();
-    void func_ov002_020fe5c0(s32 a);
-    s32 func_ov002_020fe5d4();
+    s32 UpdateSoloAction();
+    s32 SpawnCarriedPokemon(MapRecord *a, MapSnatch *b);
+    s32 SetEnabledFlag16(s32 a);
+    s32 SetEnabledFlag8(s32 a);
+    s32 SetEnabledFlag4(s32 a);
+    s32 SetEnabledFlag2(s32 a);
+    s32 SetEnabledFlag32(s32 a);
+    s32 SetEnabledFlag1(s32 a);
+    void NopMissionClearTelop();
+    void RequestMissionClearTelop(s32 a);
+    BOOL IsTelopDone();
+    void RequestTelop(s32 a);
+    s32 RequestReload();
     s32 func_ov002_020fe5dc();
-    void func_ov002_020fe610(u8 a);
-    s32 func_ov002_020fe614(s32 a);
-    s32 func_ov002_020fe65c(s32 a);
-    s32 func_ov002_020fe668(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
-    s32 func_ov002_020fe6c8(Pokemon *a, Pokemon *b);
-    s32 func_ov002_020fe710(s32 a, Unk02003260A *b);
-    s32 func_ov002_020fe738();
-    s32 func_ov002_020fe764();
-    s32 func_ov002_020fe7c8(s32 a);
-    s32 func_ov002_020fe7e8(s32 a, u8 b);
-    s32 func_ov002_020fe81c(s32 a, const char *b, s32 c);
-    s32 func_ov002_020fe880(s32 a, u8 b, u8 c);
-    s32 func_ov002_020fe8b8(s32 a, Pokemon *b, u8 c, u8 d);
-    s32 func_ov002_020fe9e4(s32 a, const char *b, s32 c);
-    s32 func_ov002_020feac0(s32 a, s32 b);
-    s32 func_ov002_020febf0(u32 a);
-    s32 func_ov002_020feca0(u32 a, s32 b);
-    Map *func_ov002_020fed34();
-    s32 func_ov002_020ff694();
-    void func_ov002_020ff7ec();
-    void func_ov002_020ff938();
-    BOOL func_ov002_020ff9ac();
-    s32 func_ov002_020fb90c();
+    void SetMenuBlocked(u8 a);
+    s32 RequestMenuOpen(s32 a);
+    s32 SetHelpDoneScript(s32 a);
+    s32 SetHelpMessage(s32 a, Pokemon *b, Pokemon *c, Pokemon *d);
+    s32 AddMessagePair(Pokemon *a, Pokemon *b);
+    s32 StartTalk(s32 a, Unk02003260A *b);
+    BOOL IsCompeRunning();
+    s32 CancelCompe();
+    s32 RequestCompe(s32 a);
+    s32 RequestIndexedMapChangeNoScript(s32 a, u8 b);
+    s32 RequestMapChangeWithArrival(s32 a, const char *b, s32 c);
+    s32 RequestIndexedMapChange(s32 a, u8 b, u8 c);
+    s32 RequestMapChangeWithCharacter(s32 a, Pokemon *b, u8 c, u8 d);
+    s32 RequestMapChangeByName(s32 a, const char *b, s32 c);
+    s32 RequestMapChangeByEntry(s32 a, s32 b);
+    s32 StartSoloAction(u32 a);
+    s32 RequestMemberAsk(u32 a, s32 b);
+    Map *CreateCaptureMap();
+    s32 RecordNewPokemon();
+    void StartCapture();
+    void EndEncountWipe();
+    BOOL UpdateEncountWipe();
+    s32 GetPlayerTrialTime();
     s32 func_ov002_020fb948();
-    void func_ov002_020fb980(s32 b);
-    s32 func_ov002_020fb99c();
-    u8 func_ov002_020fb9d4();
-    s32 func_ov002_020fb9f0();
+    void AddTrialScore(s32 b);
+    s32 GetTrialScore();
+    u8 IsKeepingBestResults();
+    s32 UpdateCompeTimer();
     void AddCompeScore(s32 b);
     void InitCompe(s32 b);
-    s32 func_ov002_020fbbac();
-    s32 func_ov002_020fbbbc(s32 b, s32 c);
-    void func_ov002_020fbbd4(Unk020fb90cC *b);
-    s32 func_ov002_020fbc38();
-    s32 func_ov002_020fbca0();
-    s32 func_ov002_020fbdac();
-    Unk02003260A *func_ov002_020fbf24(s32 b, s32 c);
+    BOOL IsSaveDone();
+    s32 RequestSave(s32 b, s32 c);
+    void RequestTrial(Unk020fb90cC *b);
+    s32 UpdateSelectionTimer();
+    s32 UpdateDelayedScripts();
+    s32 TryStartMemberAction();
+    Unk02003260A *FindActionObject(s32 b, s32 c);
     void func_ov002_020fc014(s32 b, Unk02003260A *c, Unk02003260A *d, s32 f, s32 e);
-    s32 func_ov002_020fc164(s32 b);
-    s32 func_ov002_020fc1e4(s32 b);
-    s32 func_ov002_020fc264(s32 *b, s32 c);
-    void func_ov002_020fc460(u32 b);
-    s32 func_ov002_020fc544(u32 b, s32 c);
-    s32 func_ov002_020fc5dc(u32 b);
+    s32 SetMenuItem18Enabled(s32 b);
+    s32 SetMenuItem19Enabled(s32 b);
+    s32 PickRandomMember(s32 *b, s32 c);
+    void AddLeavingMember(u32 b);
+    s32 TryRemoveMember(u32 b, s32 c);
+    s32 RequestRemoveMember(u32 b);
     void func_ov002_020fc654(s32 b);
     s32 func_ov002_020fc6e4(Unk02003260A *b);
-    s32 func_ov002_020fc6e8(Unk02003260A *b);
-    void func_ov002_020fc738(Unk02003260A *b);
-    s32 func_ov002_020fc784(Unk02003260A *b);
+    BOOL IsHelper(Unk02003260A *b);
+    void RemoveHelper(Unk02003260A *b);
+    s32 AddHelper(Unk02003260A *b);
     s32 func_ov002_020fd920();
-    s32 func_ov002_020fd924();
-    s32 func_ov002_020fd938();
-    void func_ov002_020ff090();
-    void func_ov002_020ff9c8();
-    void func_ov002_020ffb50(s32 b);
-    s32 func_ov002_020ffbe8();
-    void func_ov002_020ffd24(CaptureRequest *b, u8 c);
-    void func_ov002_020ffe4c(Vec3 *b, void *c, u8 d);
-    s32 func_ov002_020fff98();
-    s32 func_ov002_020fffac();
-    s32 func_ov002_0210004c();
-    s32 func_ov002_02100084();
-    s32 func_ov002_0210009c();
-    void func_ov002_021000ac();
+    BOOL IsNotHelping();
+    BOOL IsHelpRunning();
+    void ApplyCaptureResult();
+    void StartEncountWipe();
+    void EndCapturePokemon(s32 b);
+    s32 StartCapturePokemon();
+    void RequestCapture(CaptureRequest *b, u8 c);
+    void RequestCaptureAt(Vec3 *b, void *c, u8 d);
+    BOOL IsHelpIdle();
+    BOOL AreHelpersReady();
+    s32 GetHelpActionKind();
+    BOOL IsDraggingOrHelping();
+    BOOL IsIdle();
+    void Draw();
     void func_ov002_021000f0();
-    void func_ov002_02100110();
+    void NopByState();
     ModeField *func_ov002_02106034();
     ModeField *func_ov002_021061b4();
     s32 func_ov002_0210623c();
-    void func_ov002_02106240();
-    void func_ov002_021063cc();
+    void UpdateHealing();
+    void UpdateTelop();
     s32 func_ov002_02106558();
-    void func_ov002_0210655c();
-    void func_ov002_02106564();
-    void func_ov002_02106748(Unk020519ccB *b);
-    void func_ov002_021067f8(Unk020519ccB *b);
-    s32 func_ov002_02106d04(s32 b);
-    void func_ov002_02108e14(s32 b);
-    void func_ov002_02108e3c(u32 b);
-    s32 func_ov002_020fc3a8();
-    void func_ov002_020fc814();
+    void RequestMapLoad();
+    void ReleaseMap();
+    void LoadScriptFields(Unk020519ccB *b);
+    void StoreScriptFields(Unk020519ccB *b);
+    s32 ResetCameraToPlayer(s32 b);
+    void ClearSelectionsIfIdle(s32 b);
+    void ClearSelections(u32 b);
+    s32 UpdateLeavingCharacters();
+    void UpdateHelpers();
 
     /* 000 */ ModeField *mModeField;
     /* 004 */ s32 mState;
-    /* 008 */ s32 mUnk_08;
+    /* 008 */ s32 mStep;
     /* 00c */ u8 mPlayerIndex;
     /* 00d */ u8 mDisabledFlags;
-    /* 00e */ u8 mUnk_0e;
-    /* 00f */ u8 mUnk_0f;
-    /* 010 */ u8 mUnk_10;
-    /* 011 */ u8 mUnk_11;
-    /* 012 */ u8 mUnk_12;
-    /* 013 */ u8 mUnk_13;
-    /* 014 */ u8 mUnk_14;
-    /* 015 */ u8 mUnk_15;
+    /* 00e */ u8 mDraggingMember;
+    /* 00f */ u8 mPrevDraggingMember;
+    /* 010 */ u8 mCaptureRequested;
+    /* 011 */ u8 mCaptureForced;
+    /* 012 */ u8 mMenuOpenRequested;
+    /* 013 */ u8 mMenuBlocked;
+    /* 014 */ u8 mReloadRequested;
+    /* 015 */ u8 mRecallRequested;
     /* 016 */ u8 pad_016[0x2];
     /* 018 */ s32 mUnk_18;
     union {
-        /* 01c */ Map *mUnk_1c;
+        /* 01c */ Map *mMap;
         /* 01c */ MapSnatch *mUnk_1cC;
     };
     union {
-        /* 020 */ s32 mUnk_20;
+        /* 020 */ s32 mCamera;
         /* 020 */ MapCamera *mUnk_20B;
         /* 020 */ MapCamera *mUnk_20C;
     };
-    /* 024 */ HSN::FgmHandle mUnk_24[4];
-    /* 064 */ s32 mUnk_64;
-    /* 068 */ s32 mUnk_68;
-    /* 06c */ char mUnk_6c[0x10];
-    /* 07c */ u8 mUnk_7c;
-    /* 07d */ u8 mUnk_7d;
+    /* 024 */ HSN::FgmHandle mFgmHandles[4];
+    /* 064 */ s32 mPrevMapId;
+    /* 068 */ s32 mNextMapId;
+    /* 06c */ char mNextRecordName[0x10];
+    /* 07c */ u8 mFadesOnExit;
+    /* 07d */ u8 mMapExitKind;
     /* 07e */ u8 mUnk_7e;
     /* 07f */ u8 mUnk_7f;
     /* 080 */ BgAnimCommand *mUnk_80;
-    /* 084 */ s16 mUnk_84;
-    /* 086 */ s16 mUnk_86;
+    /* 084 */ s16 mExitKind;
+    /* 086 */ s16 mNextArrivalKind;
     union {
-        /* 088 */ s32 mUnk_88;
+        /* 088 */ s32 mCarriedCharacter;
         /* 088 */ CharacterHandle mUnk_88B;
     };
     union {
         struct {
-            /* 090 */ s32 mUnk_90;
-            /* 094 */ s32 mUnk_94;
-            /* 098 */ s32 mUnk_98;
+            /* 090 */ s32 mExitPosX;
+            /* 094 */ s32 mExitPosY;
+            /* 098 */ s32 mExitPosZ;
         };
         /* 090 */ Vec3 mUnk_90B;
     };
     union {
-        /* 09c */ Unk0210b9d8C *mUnk_9c;
+        /* 09c */ Unk0210b9d8C *mNextMapIndex;
         /* 09c */ s32 mUnk_9cB;
     };
-    /* 0a0 */ s8 mUnk_a0;
-    /* 0a1 */ u8 mUnk_a1;
-    /* 0a2 */ s16 mUnk_a2;
+    /* 0a0 */ s8 mNextRecordIndex;
+    /* 0a1 */ u8 mArrivalDelay;
+    /* 0a2 */ s16 mArrivalKind;
     union {
-        /* 0a4 */ s32 mUnk_a4;
+        /* 0a4 */ s32 mCarriedPokemonId;
         /* 0a4 */ Unk02003260A *mUnk_a4B;
     };
-    /* 0a8 */ u8 mUnk_a8;
-    /* 0a9 */ u8 mUnk_a9;
-    /* 0aa */ u8 mUnk_aa;
-    /* 0ab */ u8 mUnk_ab;
-    /* 0ac */ s32 mUnk_ac;
+    /* 0a8 */ u8 mUsesArrivalRecord;
+    /* 0a9 */ u8 mRunsEntryScript;
+    /* 0aa */ u8 mCompeStartRequested;
+    /* 0ab */ u8 mFollowersRecalled;
+    /* 0ac */ s32 mTalkMessageId;
     union {
-        /* 0b0 */ s32 mUnk_b0;
+        /* 0b0 */ s32 mTalkCharacter;
         /* 0b0 */ CharacterHandle mUnk_b0B;
     };
     union {
-        /* 0b8 */ s32 mUnk_b8;
+        /* 0b8 */ s32 mTalkPlayerCharacter;
         /* 0b8 */ CharacterHandle mUnk_b8B;
     };
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ Unk020fb90cL mUnk_c4[0x18];
-    /* 184 */ u8 mUnk_184;
+    /* 0c0 */ s32 mMessagePairCount;
+    /* 0c4 */ MessagePair mMessagePairs[0x18];
+    /* 184 */ u8 mCancelsIdleScript;
     /* 185 */ u8 pad_185[0x3];
-    /* 188 */ s32 mUnk_188;
-    /* 18c */ s32 mUnk_18c;
-    /* 190 */ s32 mUnk_190;
-    /* 194 */ s32 mUnk_194;
-    /* 198 */ s32 mUnk_198;
+    /* 188 */ s32 mIdleScriptId;
+    /* 18c */ s32 mIdleScriptDelay;
+    /* 190 */ s32 mIdleScriptTimer;
+    /* 194 */ s32 mDelayedScriptTimer;
+    /* 198 */ s32 mDelayedScriptId;
     /* 19c */ QueuedScript mQueuedScripts[4];
-    /* 1cc */ u8 mUnk_1cc;
+    /* 1cc */ u8 mKeepsCaptureEndScript;
     /* 1cd */ u8 pad_1cd[0x3];
-    /* 1d0 */ s32 mUnk_1d0;
-    /* 1d4 */ u8 mUnk_1d4;
+    /* 1d0 */ s32 mCaptureEndScriptId;
+    /* 1d4 */ u8 mEndRequested;
     /* 1d5 */ u8 pad_1d5[0x3];
     union {
-        /* 1d8 */ Map *mUnk_1d8;
+        /* 1d8 */ Map *mCaptureMap;
         /* 1d8 */ UnkStruct_0204774c *mUnk_1d8B;
     };
     /* 1dc */ u8 pad_1dc[0xc];
     /* 1e8 */ EncountWipe *mEncountWipe;
-    /* 1ec */ CaptureRequest mUnk_1ec;
+    /* 1ec */ CaptureRequest mCaptureOwner;
     union {
         /* 2bc */ u8 mUnk_2bc;
         /* 2bc */ s32 mUnk_2bcB;
     };
-    /* 2c0 */ u16 mUnk_2c0;
-    /* 2c2 */ u16 mUnk_2c2;
+    /* 2c0 */ u16 mResultPlayerIndex;
+    /* 2c2 */ u16 mResultPokemonCount;
     /* 2c4 */ u16 mUnk_2c4;
     /* 2c6 */ u16 mUnk_2c6;
     /* 2c8 */ u16 mUnk_2c8;
     /* 2ca */ u8 pad_2ca[0x2];
-    /* 2cc */ Unk020fb90cE mUnk_2cc[8];
-    /* 34c */ s16 mUnk_34c;
-    /* 34e */ u16 mUnk_34e;
-    /* 350 */ s32 mUnk_350[8];
-    /* 370 */ Unk020fb90cK mUnk_370[32];
-    /* 3f0 */ u8 mUnk_3f0;
+    /* 2cc */ CaptureResult mResults[8];
+    /* 34c */ s16 mUsedPokemonCount;
+    /* 34e */ u16 mNewPokemonCount;
+    /* 350 */ s32 mNewPokemonIds[8];
+    /* 370 */ UsedPokemon mUsedPokemon[32];
+    /* 3f0 */ u8 mTrialRequested;
     /* 3f1 */ u8 pad_3f1[0x3];
-    /* 3f4 */ Unk020fb90cC mUnk_3f4;
-    /* 414 */ u8 mUnk_414;
+    /* 3f4 */ Unk020fb90cC mTrialParams;
+    /* 414 */ u8 mCleared;
     /* 415 */ u8 mUnk_415;
-    /* 416 */ u8 mUnk_416;
+    /* 416 */ u8 mKeepsBestResults;
     /* 417 */ u8 mUnk_417;
-    /* 418 */ s32 mUnk_418;
+    /* 418 */ s32 mScore;
     /* 41c */ s32 mUnk_41c;
-    /* 420 */ u32 mUnk_420;
-    /* 424 */ s32 mUnk_424;
-    /* 428 */ Trial *mUnk_428;
+    /* 420 */ u32 mPlayFrames;
+    /* 424 */ s32 mTrialTime;
+    /* 428 */ Trial *mTrial;
     /* 42c */ s32 mUnk_42c;
     /* 430 */ s32 mUnk_430;
-    /* 434 */ Unk020fb90cF mUnk_434;
-    /* 43c */ Unk020fb90cF mUnk_43c;
-    /* 444 */ Unk020fb90cF mUnk_444;
-    /* 44c */ Unk020fb90cF mUnk_44c;
-    /* 454 */ Unk020fb90cF mUnk_454;
+    /* 434 */ ClearedCharacterHandle mUnk_434;
+    /* 43c */ ClearedCharacterHandle mPressedCharacter;
+    /* 444 */ ClearedCharacterHandle mPointedCharacter;
+    /* 44c */ ClearedCharacterHandle mSelectedMember;
+    /* 454 */ ClearedCharacterHandle mActionObject;
     /* 45c */ u8 pad_45c[0xc];
-    /* 468 */ MapFgmHandle mUnk_468;
-    /* 488 */ u16 mUnk_488;
+    /* 468 */ MapFgmHandle mFgmHandle;
+    /* 488 */ u16 mSelectionTimer;
     /* 48a */ u16 mUnk_48a;
-    /* 48c */ Unk020fb90cB mUnk_48c[6];
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ Yakumono *mUnk_4d8;
-    /* 4dc */ u8 mUnk_4dc;
-    /* 4dd */ u8 mUnk_4dd;
-    /* 4de */ u8 mUnk_4de;
-    /* 4df */ u8 mUnk_4df;
-    /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ s32 mUnk_4e4;
-    /* 4e8 */ s32 mUnk_4e8;
-    /* 4ec */ s32 mUnk_4ec;
-    /* 4f0 */ s32 mUnk_4f0;
+    /* 48c */ HelperSlot mHelpers[6];
+    /* 4d4 */ s32 mHelpState;
+    /* 4d8 */ Yakumono *mActionYakumono;
+    /* 4dc */ u8 mHelpDoneRequested;
+    /* 4dd */ u8 mHelpSucceeded;
+    /* 4de */ u8 mCameraMoved;
+    /* 4df */ u8 mHelpFrames;
+    /* 4e0 */ s32 mHelpMessageId;
+    /* 4e4 */ s32 mHelpMessageArg3;
+    /* 4e8 */ s32 mHelpMessageArg4;
+    /* 4ec */ s32 mHelpMessageArg2;
+    /* 4f0 */ s32 mHelpDoneScriptId;
     /* 4f4 */ CharacterJump mJumps[2];
-    /* 574 */ Vec3 mUnk_574;
+    /* 574 */ Vec3 mJumpEndPos;
     /* 580 */ s32 mUnk_580;
     /* 584 */ s32 mUnk_584;
-    /* 588 */ s32 mUnk_588;
-    /* 58c */ Unk020fb90cF mUnk_58c[8];
-    /* 5cc */ s16 mUnk_5cc[8];
-    /* 5dc */ Map *mUnk_5dc;
-    /* 5e0 */ u8 mUnk_5e0;
+    /* 588 */ s32 mRemoveMemberIndex;
+    /* 58c */ ClearedCharacterHandle mLeavingCharacters[8];
+    /* 5cc */ s16 mLeavingFrames[8];
+    /* 5dc */ Map *mPartyMap;
+    /* 5e0 */ u8 mPartyOverLimit;
     /* 5e1 */ u8 pad_5e1;
-    /* 5e2 */ s16 mUnk_5e2;
-    /* 5e4 */ s32 mUnk_5e4;
+    /* 5e2 */ s16 mRemoveMemberTimer;
+    /* 5e4 */ s32 mEntryScriptId;
     union {
-        /* 5e8 */ void *mUnk_5e8;
+        /* 5e8 */ void *mLoadedSave;
         /* 5e8 */ GameData *mUnk_5e8B;
     };
-    /* 5ec */ s32 mUnk_5ec;
+    /* 5ec */ s32 mRestartScriptId;
     /* 5f0 */ u8 mUnk_5f0;
     /* 5f1 */ u8 mUnk_5f1;
-    /* 5f2 */ u8 mUnk_5f2;
+    /* 5f2 */ u8 mMemberAskRequested;
     /* 5f3 */ u8 pad_5f3;
-    /* 5f4 */ s16 mUnk_5f4;
+    /* 5f4 */ s16 mAskedMemberIndex;
     /* 5f6 */ u8 pad_5f6[0x2];
     union {
-        /* 5f8 */ s32 mUnk_5f8;
+        /* 5f8 */ s32 mSoloMember;
         /* 5f8 */ CharacterHandle mUnk_5f8B;
     };
-    /* 600 */ HSN::FgmHandle *mUnk_600;
+    /* 600 */ HSN::FgmHandle *mSoloActionObject;
     /* 604 */ s32 mCompeTimer;
-    /* 608 */ s32 mUnk_608;
-    /* 60c */ u8 mUnk_60c;
-    /* 60d */ u8 mUnk_60d;
-    /* 60e */ u8 mUnk_60e;
+    /* 608 */ s32 mCompeScriptId;
+    /* 60c */ u8 mCompeTimeUp;
+    /* 60d */ u8 mCompeCancelled;
+    /* 60e */ u8 mCompeKnockedOut;
     /* 60f */ u8 pad_60f;
     /* 610 */ s32 mCompeScore;
-    /* 614 */ s32 mUnk_614;
-    /* 618 */ u8 mUnk_618;
-    /* 619 */ u8 mUnk_619;
-    /* 61a */ u8 mUnk_61a;
-    /* 61b */ u8 mUnk_61b;
-    /* 61c */ u8 mUnk_61c;
+    /* 614 */ s32 mCompeCaptureCount;
+    /* 618 */ u8 mMissionClearTelopRequested;
+    /* 619 */ u8 mTelopRequested;
+    /* 61a */ u8 mItemRequested;
+    /* 61b */ u8 mEffectRequested;
+    /* 61c */ u8 mEffectCount;
     /* 61d */ u8 pad_61d;
     /* 61e */ u16 mUnk_61e;
-    /* 620 */ Unk020af558A *mUnk_620;
-    /* 624 */ s32 mUnk_624;
-    /* 628 */ u16 mUnk_628;
-    /* 62a */ u16 mUnk_62a;
-    /* 62c */ s32 mUnk_62c;
-    /* 630 */ Item *mUnk_630;
-    /* 634 */ s32 mUnk_634;
-    /* 638 */ s32 mUnk_638;
-    /* 63c */ s32 mUnk_63c;
-    /* 640 */ s16 mUnk_640;
-    /* 642 */ u8 mUnk_642;
+    /* 620 */ Unk020af558A *mEffects;
+    /* 624 */ s32 mPrevHeading;
+    /* 628 */ u16 mTelopCode;
+    /* 62a */ u16 mTelopStep;
+    /* 62c */ s32 mItemKind;
+    /* 630 */ Item *mItem;
+    /* 634 */ s32 mMenuCloseScriptId;
+    /* 638 */ s32 mCaptureBlockScriptId;
+    /* 63c */ s32 mHealAmount;
+    /* 640 */ s16 mHealTimer;
+    /* 642 */ u8 mHealShowsEffect;
     /* 643 */ u8 pad_643;
-    /* 644 */ s32 mUnk_644;
+    /* 644 */ s32 mSaveKind;
     /* 648 */ u32 mUnk_648;
     /* 64c */ s32 mUnk_64c;
-    /* 650 */ GameData *mUnk_650;
+    /* 650 */ GameData *mSaveCommonData;
     union {
-        /* 654 */ SaveData *mUnk_654;
+        /* 654 */ SaveData *mSaveData;
         /* 654 */ SaveDataView *mUnk_654B;
     };
     /* 658 */ u8 pad_658[0x4];
 };
 
-void func_ov002_020ff76c(s32 a);
-Vec3 RoundDownVec(Vec3 *a);
+void MakeRoomInParty(s32 playerIndex);
+Vec3 RoundDownVec(Vec3 *pos);
 
 #include "main/code_02090d04.h"
 #include "main/code_020346f0.h"
 #include "main/code_02040018.h"
 
-Vec3 func_ov002_020fd94c(Map *a, Vec3 *b, Vec3 *c);
-void func_ov002_020fdb80(Yakumono *yakumono, Character *b);
+Vec3 FindFreePosBeside(Map *map, Vec3 *from, Vec3 *center);
+void func_ov002_020fdb80(Yakumono *yakumono, Character *character);
 s32 func_ov002_020fdb88(Yakumono *yakumono);
-void func_ov002_020fdb90(Yakumono *yakumono, Character *b);
-void func_ov002_020fdc80(void *a, Unk02003260A *b, Unk02003260A *c);
-void func_ov002_020fdcb4(void *a, Unk02003260A *b, Unk02003260A *c);
+void func_ov002_020fdb90(Yakumono *yakumono, Character *character);
+void MoveCharacterTo(void *unused, Unk02003260A *character, Unk02003260A *anchor);
+void MoveCharacterNear(void *unused, Unk02003260A *character, Unk02003260A *anchor);
 
 class Unk020fdeb4B {
 public:
@@ -682,7 +682,7 @@ public:
     virtual s32 vfunc_80(Vec3 **a);
 };
 
-void func_ov002_020ff76c(s32 a);
+void MakeRoomInParty(s32 playerIndex);
 
 #include "main/code_0201a654.h"
 #include "main/code_0201dba4.h"
@@ -705,7 +705,7 @@ struct Unk020ffd24A {
 
 class Unk0210b9d8C;
 
-s32 func_ov002_021001a4(Unk020fb90c *a);
+s32 func_ov002_021001a4(FieldPlayer *a);
 s32 GetPokemonCountOverLimit(s32 playerIndex);
 void func_ov002_021088dc(s32 playerIndex);
 void RunPlayerToOffsetZ(s32 playerIndex, Vec3 *pos);
@@ -730,22 +730,22 @@ class UnkStruct_020f18c8;
 
 StreamSound *func_ov002_02105fa8();
 UnkStruct_020f18c8 *func_ov002_02105fb4();
-void func_ov002_02105ff8(Unk02003260A *a, s32 b);
-void func_ov002_02106038(Map *a, u8 b);
+void func_ov002_02105ff8(Unk02003260A *character, s32 enabled);
+void func_ov002_02106038(Map *character, u8 value);
 MenuMgr *GetMenuMgr();
 MapMgr *GetMapMgr();
-Unk020f18b4 *func_ov002_02106114();
-MissionState *func_ov002_02106120();
+Unk020f18b4 *GetMissionData();
+MissionState *GetMissionState();
 PlayStats *GetPlayStats();
-TrialData *func_ov002_02106158();
-void func_ov002_021061d0(Unk02003260A *a, u8 b);
-Party *GetPartyAt(Party *parties, s32 b);
+TrialData *GetTrialData();
+void func_ov002_021061d0(Unk02003260A *character, u8 value);
+Party *GetPartyAt(Party *parties, s32 playerIndex);
 Party *GetParties(GameData *gameData);
-u16 func_ov002_021061f4(GameData *gameData, s32 b);
+u16 func_ov002_021061f4(GameData *gameData, s32 playerIndex);
 InputMgr *GetInputMgr();
-PlayerRecord *GetPlayerRecord(GameData *gameData, s32 b);
+PlayerRecord *GetPlayerRecord(GameData *gameData, s32 playerIndex);
 GameData *GetGameData();
-void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);
+void LoadPlayerMap(FieldPlayer *fieldPlayer, Unk020519ccB *saveData);
 
 BOOL IsTouchPathBlocked(s32 playerIndex, Unk020346f0D *touchPos, Unk02003260A *character);
 s32 func_ov002_0210a7d4(UnkStruct_02007bc4 *character);
@@ -1067,7 +1067,7 @@ public:
         s32 mUnk_bfa0;
         u8 mUnk_bfa0B;
     };
-    /* bfa4 */ Unk020fb90c *mPlayers[1];
+    /* bfa4 */ FieldPlayer *mPlayers[1];
     /* bfa8 */ MenuMgr *mMenuMgr;
     /* bfac */ TPTargetHpgauge mTPTargetHpgauge;
 };

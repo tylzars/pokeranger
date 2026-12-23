@@ -706,7 +706,7 @@ MapSpecialDragonFire::MapSpecialDragonFire(Map *map, const DragonFireEntry *entr
     SetDisabled(TRUE);
     Unk020f18b4 *const missionData = gMissionData;
     mission = missionData;
-    missionId = mission->mUnk_000;
+    missionId = mission->mMissionId;
     if (missionId >= 0x1000) {
         recordIndex = missionId - 0x1000;
         if (recordIndex < 0) {

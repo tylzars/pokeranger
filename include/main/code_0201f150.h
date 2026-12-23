@@ -36,7 +36,7 @@ struct CaptureRequestEntry {
     /* 0c */ CharacterHandle mHandle;
 };
 
-struct Unk020fb90cI {
+struct CapturePokemonArray {
     /* 00 */ CaptureRequestEntry mUnk_00[8];
 };
 
@@ -65,7 +65,7 @@ public:
     /* 2d */ u8 mUnk_2d;
     /* 2e */ u8 mUnk_2e;
     /* 2f */ u8 mUnk_2f;
-    /* 30 */ Unk020fb90cI mPokemon;
+    /* 30 */ CapturePokemonArray mPokemon;
 };
 
 inline CaptureRequest::CaptureRequest() {

@@ -3682,7 +3682,7 @@ s32 ScriptThread::func_0209e674(s32 isResumed) {
             break;
         }
         case 6: {
-            s32 v = gMissionData->mUnk_000;
+            s32 v = gMissionData->mMissionId;
             if (v >= 0x1000) {
                 s32 t = v - 0x1000;
                 if (t < 0) {

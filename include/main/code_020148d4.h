@@ -28,7 +28,7 @@ s32 GetPokemonMemberLimit(Party *party);
 struct Unk020f398cC;
 
 typedef struct PokemonDataTable {
-    Unk020f398cC *func_ov002_0210612c(s32 b);
+    Unk020f398cC *GetPokemonRecord(s32 b);
     /* 00 */ PokemonDataEntry *mEntries;
     /* 04 */ void *mPokemonCsv;
     /* 08 */ u8 *mTypeLines;

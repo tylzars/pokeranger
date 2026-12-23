@@ -226,7 +226,7 @@ u8 *ReadBufferedMessageText(MessageTextReader *reader, s32 textId, s32 fileId) {
         if (fileId == 0) {
             Unk020f18b4 *const r = gMissionData;
             missionData = r;
-            fileId = missionData->mUnk_000;
+            fileId = missionData->mMissionId;
             if (fileId >= 0x1000) {
                 g = fileId - 0x1000;
                 if (g < 0) {
