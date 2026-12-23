@@ -207,7 +207,7 @@ s32 BigNumberSetWord(BigNumber *number, u32 value) {
 }
 
 // Reads a number from bytes, most significant first.
-BigNumber *BigNumberFromBytes(u8 *bytes, s32 length, BigNumber *number) {
+BigNumber *BigNumberFromBytes(const u8 *bytes, s32 length, BigNumber *number) {
     u32 word;
     s32 bitTotal;
     s32 wordIndex;

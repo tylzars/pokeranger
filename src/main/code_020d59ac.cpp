@@ -22,14 +22,14 @@ char *func_020d59ac(char *dest, const char *src) {
     if (srcAlign != 0) {
         *out = *srcBytes;
         if (*out == 0) {
-            return (char *) destBytes;
+            return dest;
         }
         srcAlign = 3 - srcAlign;
         if (srcAlign != 0) {
             do {
                 *++out = *++srcBytes;
                 if (*out == 0) {
-                    return (char *) destBytes;
+                    return dest;
                 }
                 srcAlign--;
             } while (srcAlign != 0);
@@ -55,10 +55,10 @@ char *func_020d59ac(char *dest, const char *src) {
 L_bytes:
     *out = *srcBytes;
     if (*out == 0) {
-        return (char *) destBytes;
+        return dest;
     }
     do {
         *++out = *++srcBytes;
     } while (*out != 0);
-    return (char *) destBytes;
+    return dest;
 }

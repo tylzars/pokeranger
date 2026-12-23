@@ -70,5 +70,5 @@ void FreeSignatureWork(void *block) {
 
 BOOL VerifySignature(u8 *data, s32 size, u8 *signature) {
     func_020b7f44(AllocSignatureWork, FreeSignatureWork);
-    return func_020b7ff0(data, size, signature, (u8 *) gSignatureKey) != 0;
+    return func_020b7ff0(data, size, signature, gSignatureKey) != 0;
 }

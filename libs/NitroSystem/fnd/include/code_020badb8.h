@@ -28,7 +28,7 @@ s32 BigNumberTestBit(BigNumber *number, s32 bit);
 s32 BigNumberSetBit(BigNumber *number, s32 bit);
 s32 BigNumberCompareMagnitude(BigNumber *left, BigNumber *right);
 s32 BigNumberToBytes(BigNumber *number, u8 *output);
-BigNumber *BigNumberFromBytes(u8 *bytes, s32 length, BigNumber *number);
+BigNumber *BigNumberFromBytes(const u8 *bytes, s32 length, BigNumber *number);
 s32 BigNumberSetWord(BigNumber *number, u32 value);
 void BigNumberWipe(BigNumber *number);
 BigNumber *BigNumberCopy(BigNumber *dest, BigNumber *source);

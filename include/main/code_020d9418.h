@@ -28,4 +28,4 @@ void StoreCaughtException(Unk020da588D *state, s32 recordOffset, u32 baseOffset)
 u8 *FindMatchingCatch(Unk020da588D *state, Unk020da588B *info, u32 *baseOffset);
 void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec *spec, u8 *action);
 BOOL IsTypeListed(const u8 *typeName, ExceptionSpec *spec);
-u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info);
+CatchRecord *FindActiveCatch(Unk020da588D *state, Unk020da588B *info);

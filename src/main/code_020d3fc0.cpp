@@ -59,8 +59,8 @@ u8 *FormatInteger(s32 value, u8 *bufferEnd, FmtSpec spec) {
             break;
     }
     do {
-        digit = (u32) value % base;
-        value = (u32) value / base;
+        digit = value % base;
+        value = value / base;
         if (digit < 10) {
             digit += '0';
         } else if (conversion == 'x') {

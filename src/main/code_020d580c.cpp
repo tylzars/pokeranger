@@ -19,7 +19,7 @@ char *func_020d5918(char *dest, const char *src) {
         written = end;
         *end++ = letter;
     } while (*written != 0);
-    return (char *) out;
+    return dest;
 }
 
 s32 func_020d580c(const char *first, const char *second) {

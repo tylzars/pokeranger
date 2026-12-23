@@ -27,8 +27,8 @@ public:
     }
     virtual BOOL HasFreedSpace() = 0;
     virtual BOOL HasBlockWithSpan(u32 span) = 0;
-    virtual s32 IsHeapEndBlock(u32 block) = 0;
-    virtual BOOL IsAddressInUse(u32 address) = 0;
+    virtual s32 IsHeapEndBlock(u32 *block) = 0;
+    virtual BOOL IsAddressInUse(u32 *address) = 0;
 
     /* 20 */ u8 mAlignment;
     /* 21 */ u8 mReuseFreed;
@@ -61,10 +61,10 @@ public:
     virtual BOOL HasBlockWithSpan(u32 span) {
         return HasBlockOfSpan(&mTwoEndHeap, span);
     }
-    virtual s32 IsHeapEndBlock(u32 block) {
+    virtual s32 IsHeapEndBlock(u32 *block) {
         return IsEndBlock(&mTwoEndHeap, block);
     }
-    virtual BOOL IsAddressInUse(u32 address) {
+    virtual BOOL IsAddressInUse(u32 *address) {
         return IsInUsedBlock(&mTwoEndHeap, address);
     }
     virtual s32 GetStart() {

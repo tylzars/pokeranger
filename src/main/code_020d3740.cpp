@@ -170,7 +170,7 @@ s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format
                         if (wide == NULL) {
                             wide = (u16 *) L"";
                         }
-                        if ((s32) func_020d32d8(buffer, wide, 512) < 0) {
+                        if (func_020d32d8(buffer, wide, 512) < 0) {
                             goto L_default;
                         }
                         text = buffer;

@@ -28,7 +28,7 @@ BOOL OpenCompressibleFile(CompressibleFile *file, const char *path, ...) {
         FS_CloseFile(file);
     }
     fullPath = (u8 *) AllocPathBuffer(strlen(*(const u8 **) (&file + 1)) + 5, 1);
-    func_020d59ac((char *) fullPath, *(const char **) (&file + 1));
+    func_020d59ac((char *) fullPath, path);
     extension = func_020d5758((char *) fullPath, 46);
     if (extension == NULL) {
         extension = (char *) (fullPath + strlen(fullPath));

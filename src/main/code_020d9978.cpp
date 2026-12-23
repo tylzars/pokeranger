@@ -91,8 +91,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 break;
             case EXCEPTION_ACTION_DESTROY_LOCAL:
                 data = ReadPackedSigned(cursor + 1, &localOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 destroy((s32) state->mUnk_18 + localOffset, dtorArg);
                 info->mUnk_08 = data + 4;
                 break;
@@ -100,8 +99,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 inRegister = info->mUnk_08[0] & EXCEPTION_CONDITION_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &condition);
                 data = ReadPackedSigned(data, &condObjectOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 if ((inRegister != 0 ? (u8) state->mUnk_1c.mUnk_00[condition] : state->mUnk_18[condition]) != 0) {
                     destroy((s32) state->mUnk_18 + condObjectOffset, dtorArg);
@@ -111,8 +109,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
             case EXCEPTION_ACTION_DESTROY_POINTEE:
                 inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &pointerAt);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 destroy(inRegister != 0 ? state->mUnk_1c.mUnk_00[pointerAt] : *(s32 *) (state->mUnk_18 + pointerAt),
                         dtorArg);
@@ -122,8 +119,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 data = ReadPackedSigned(cursor + 1, &arrayOffset);
                 data = ReadPackedUnsigned(data, &arrayCount);
                 data = ReadPackedUnsigned(data, &arrayStride);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 object = (s32) state->mUnk_18 + arrayOffset;
                 count = arrayCount;
@@ -141,8 +137,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &flagZeroPointer);
                 data = ReadPackedSigned(data, &flagZeroOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 object = inRegister != 0 ? state->mUnk_1c.mUnk_00[flagZeroPointer]
                                          : *(s32 *) (state->mUnk_18 + flagZeroPointer);
@@ -153,8 +148,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &partPointer);
                 data = ReadPackedSigned(data, &partOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 object =
                     inRegister != 0 ? state->mUnk_1c.mUnk_00[partPointer] : *(s32 *) (state->mUnk_18 + partPointer);
@@ -166,8 +160,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 data = ReadPackedSigned(cursor + 1, &partCondition);
                 data = ReadPackedSigned(data, &partIfPointer);
                 data = ReadPackedSigned(data, &partIfOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 if (((action & EXCEPTION_CONDITION_IN_REGISTER) != 0
                          ? (s16) state->mUnk_1c.mUnk_00[partCondition]
@@ -184,8 +177,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 data = ReadPackedSigned(data, &arrayMember);
                 data = ReadPackedUnsigned(data, &memberCount);
                 data = ReadPackedUnsigned(data, &memberStride);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 if (inRegister != 0) {
                     object = state->mUnk_1c.mUnk_00[arrayOwner];
@@ -208,8 +200,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
             case EXCEPTION_ACTION_CALL_ON_POINTER:
                 inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &argPointer);
-                callee =
-                    (void (*)(s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24);
+                callee = (void (*)(s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 callee((inRegister != 0 ? state->mUnk_1c.mUnk_00[argPointer] : *(s32 *) (state->mUnk_18 + argPointer)));
                 info->mUnk_08 = cursor;
@@ -218,8 +209,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 argInRegister = action & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &callCondition);
                 data = ReadPackedSigned(data, &argIfPointer);
-                callee =
-                    (void (*)(s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24);
+                callee = (void (*)(s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 if (((action & EXCEPTION_CONDITION_IN_REGISTER) != 0 ? (u8) state->mUnk_1c.mUnk_00[callCondition]
                                                                      : state->mUnk_18[callCondition]) != 0) {
@@ -260,10 +250,9 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 inRegister = info->mUnk_08[0] & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(cursor + 1, &objectPointer);
                 data = ReadPackedSigned(data, &objectOffset);
-                addends[1] = (u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 | (u32) data[3] << 24;
+                addends[1] = data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24;
                 data = ReadPackedSigned(data + 4, &addends[0]);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 object =
                     inRegister != 0 ? state->mUnk_1c.mUnk_00[objectPointer] : *(s32 *) (state->mUnk_18 + objectPointer);
@@ -277,8 +266,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 secondInRegister = *data++ & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(data, &secondAt);
                 data = ReadPackedSigned(data, &secondOffset);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 object = inRegister != 0 ? state->mUnk_1c.mUnk_00[firstAt] : *(s32 *) (state->mUnk_18 + firstAt);
                 value = secondInRegister != 0 ? state->mUnk_1c.mUnk_00[secondAt] : *(s32 *) (state->mUnk_18 + secondAt);
@@ -291,8 +279,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 lengthInRegister = *data++ & EXCEPTION_VALUE_IN_REGISTER;
                 data = ReadPackedSigned(data, &lengthAt);
                 data = ReadPackedUnsigned(data, &stride);
-                destroy = (void (*)(s32, s32))((u32) data[0] | (u32) data[1] << 8 | (u32) data[2] << 16 |
-                                               (u32) data[3] << 24);
+                destroy = (void (*)(s32, s32))(data[0] | data[1] << 8 | data[2] << 16 | data[3] << 24);
                 cursor = data + 4;
                 if (inRegister != 0) {
                     element = state->mUnk_1c.mUnk_00[startAt];
@@ -302,7 +289,7 @@ void RunUnwindActions(Unk020da588D *state, Unk020da588B *info, u8 *target) {
                 value =
                     (lengthInRegister != 0 ? state->mUnk_1c.mUnk_00[lengthAt] : *(s32 *) (state->mUnk_18 + lengthAt));
                 element = element + value;
-                left = (u32) value / stride;
+                left = value / stride;
                 if (left != 0) {
                     do {
                         element = element - stride;

@@ -33,7 +33,7 @@ u32 WideCharToBytes(u8 *dest, u16 wide) {
     return sLocale.mEncoding->mFromWide((char *) dest, wide);
 }
 
-u32 func_020d32d8(u8 *dest, const u16 *source, u32 limit) {
+s32 func_020d32d8(u8 *dest, const u16 *source, u32 limit) {
     u32 length;
     u32 bytes;
     u8 temp[4];

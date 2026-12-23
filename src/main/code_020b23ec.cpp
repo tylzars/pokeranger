@@ -75,9 +75,9 @@ BOOL HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
     return FALSE;
 }
 
-s32 IsEndBlock(TwoEndHeap *heap, u32 block) {
+s32 IsEndBlock(TwoEndHeap *heap, u32 *block) {
     s32 result = TRUE;
-    u32 *header = (u32 *) (block - 4);
+    u32 *header = block - 1;
     if (*heap->mLowEnd != (u32) header) {
         if (heap->mHighEnd != header) {
             result = FALSE;
@@ -86,11 +86,11 @@ s32 IsEndBlock(TwoEndHeap *heap, u32 block) {
     return result;
 }
 
-BOOL IsInUsedBlock(TwoEndHeap *heap, u32 address) {
+BOOL IsInUsedBlock(TwoEndHeap *heap, u32 *address) {
     u32 *header = heap->mLowEnd;
     u32 *next = (u32 *) (*header & ~BLOCK_TAG_MASK);
     while (next != NULL) {
-        if ((u32) next <= address && address < (u32) header) {
+        if (next <= address && address < header) {
             if ((*next & BLOCK_FREE) == 0) {
                 return TRUE;
             }
@@ -101,7 +101,7 @@ BOOL IsInUsedBlock(TwoEndHeap *heap, u32 address) {
     u32 *highHeader = heap->mHighEnd;
     u32 *highNext = (u32 *) (*highHeader & ~BLOCK_TAG_MASK);
     while (highNext != NULL) {
-        if ((u32) highHeader <= address && address < (u32) highNext) {
+        if (highHeader <= address && address < highNext) {
             if (((u32) highHeader & 1) == 0) {
                 return TRUE;
             }

@@ -16,7 +16,7 @@ void ClearDataFile(DataFile *dataFile) {
 // Turns stored offsets into pointers and zeroes every link of the listed chains.
 void RelocateDataFile(DataFile *dataFile) {
     u32 index;
-    u32 slot;
+    u8 *slot;
     u32 word;
     u8 *source;
     u8 *dest;
@@ -31,9 +31,9 @@ void RelocateDataFile(DataFile *dataFile) {
     u8 *link;
     s32 zeroByte;
     for (index = 0; index < dataFile->mRelocCount; index++) {
-        slot = (u32) (dataFile->mData + dataFile->mRelocOffsets[index]);
-        if ((slot & 3) != 0) {
-            source = (u8 *) slot;
+        slot = dataFile->mData + dataFile->mRelocOffsets[index];
+        if (((u32) slot & 3) != 0) {
+            source = slot;
             dest = (u8 *) &word;
             for (byteIndex = 0; byteIndex < 4; byteIndex++) {
                 dest[byteIndex] = source[byteIndex];
@@ -59,14 +59,14 @@ void RelocateDataFile(DataFile *dataFile) {
                 for (zeroByte = 0; zeroByte < 4; zeroByte++) {
                     linkSource[zeroByte] = 0;
                 }
-                if (next == (u32) -1) {
+                if (next == -1) {
                     break;
                 }
                 link = dataFile->mData + next;
             } else {
                 next = *(u32 *) link;
                 *(u32 *) link = 0;
-                if (next == (u32) -1) {
+                if (next == -1) {
                     break;
                 }
                 link = dataFile->mData + next;

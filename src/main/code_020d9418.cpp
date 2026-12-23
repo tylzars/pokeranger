@@ -4,11 +4,10 @@
 #pragma thumb off
 #pragma optimize_for_size off
 
-u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
+CatchRecord *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
     Unk020da588E walk;
     s32 offset;
-    u8 *record;
-    CatchRecord *words;
+    CatchRecord *record;
     u8 code;
 
     walk.mUnk_00 = *info;
@@ -45,12 +44,11 @@ u8 *FindActiveCatch(Unk020da588D *state, Unk020da588B *info) {
     }
 done:
     ReadPackedSigned(walk.mUnk_00.mUnk_08 + 1, &offset);
-    record = walk.mUnk_18.mUnk_18 + offset;
-    words = (CatchRecord *) record;
-    state->mUnk_00 = words->mTypeName;
-    state->mUnk_04 = words->mObject;
+    record = (CatchRecord *) (walk.mUnk_18.mUnk_18 + offset);
+    state->mUnk_00 = record->mTypeName;
+    state->mUnk_04 = record->mObject;
     state->mUnk_08 = 0;
-    state->mUnk_0c = (u32) record;
+    state->mUnk_0c = record;
     return record;
 }
 
@@ -78,7 +76,7 @@ void EnterUnexpectedBlock(Unk020da588D *state, Unk020da588B *info, ExceptionSpec
     record->mObject = state->mUnk_04;
     record->mTypeName = state->mUnk_00;
     record->mDestructor = state->mUnk_08;
-    record->mUnk_14 = (u32) action;
+    record->mUnk_14 = action;
     RestoreSavedRegistersAndJump(state, info, info->mUnk_00 + spec->mCodeOffset);
 }
 
@@ -172,7 +170,7 @@ void DispatchThrow(Unk020da588D *state) {
     if (state->mUnk_00 != 0) {
         state->mUnk_0c = 0;
     } else {
-        state->mUnk_0c = (u32) FindActiveCatch(state, &info);
+        state->mUnk_0c = FindActiveCatch(state, &info);
     }
     action = FindMatchingCatch(state, &info, &baseOffset);
     catchBlock.mUnk_00 = action[1] | action[2] << 8 | action[3] << 16 | action[4] << 24;

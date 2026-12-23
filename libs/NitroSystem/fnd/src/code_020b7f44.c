@@ -7,7 +7,7 @@
 void (*data_020f5014)(void *);
 void *(*data_020f5010)(u32);
 
-s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, u8 *e, s32 f, u32 g) {
+s32 func_020b8470(u8 *a, s32 b, u8 *c, s32 d, const u8 *e, s32 f, u32 g) {
     BigNumber h;
     BigNumber i;
     BigNumber j;
@@ -171,7 +171,7 @@ s32 func_020b8134(u8 *a, u32 b, u8 **c, u32 *d, u8 **e, u32 *f) {
     return 1;
 }
 
-s32 func_020b8034(u8 *a, u8 *b, u8 *c) {
+s32 func_020b8034(u8 *a, u8 *b, const u8 *c) {
     u8 d[256];
     u8 *e;
     u32 f = 0;
@@ -199,7 +199,7 @@ s32 func_020b8034(u8 *a, u8 *b, u8 *c) {
     return 1;
 }
 
-s32 func_020b7ff0(u8 *a, s32 b, u8 *c, u8 *d) {
+s32 func_020b7ff0(u8 *a, s32 b, u8 *c, const u8 *d) {
     u8 e[20];
     ComputeHashDigest(e, a, b);
     return func_020b8034(e, c, d);

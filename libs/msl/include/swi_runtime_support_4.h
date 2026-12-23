@@ -32,7 +32,7 @@ typedef struct Unk020da588D {
     /* 00 */ const u8 *mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ void (*mUnk_08)(s32, s32);
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ struct CatchRecord *mUnk_0c;
     /* 10 */ u32 mUnk_10;
     /* 14 */ u8 *mUnk_14;
     /* 18 */ u8 *mUnk_18;

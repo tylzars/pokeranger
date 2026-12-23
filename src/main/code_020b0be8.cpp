@@ -67,7 +67,7 @@ s32 CreateArenaHeap(void *arenaHeaps, OSArenaId arenaId, u32 size, ...) {
 
 // A size of 0 takes all of the free arena.
 u32 *AllocArenaRegion(ArenaHeap *arenaHeaps, u32 size, OSArenaId arenaId, ...) {
-    void *region;
+    u32 *region;
     u32 heapSize;
     s32 heap;
     u32 *words;
@@ -79,12 +79,12 @@ u32 *AllocArenaRegion(ArenaHeap *arenaHeaps, u32 size, OSArenaId arenaId, ...) {
         heapSize = size + 0x4c;
     }
     heap = CreateArenaHeap(arenaHeaps, arenaId, heapSize);
-    region = OS_AllocFromHeap(arenaId, heap, size);
-    words = (u32 *) region;
+    region = (u32 *) OS_AllocFromHeap(arenaId, heap, size);
+    words = region;
     for (i = 0; i < size / 4; i++) {
         words[i] = 0xffff0000;
     }
-    return (u32 *) region;
+    return region;
 }
 
 u32 *AllocMainArenaRegion(ArenaHeap *arenaHeaps, u32 size, ...) {
