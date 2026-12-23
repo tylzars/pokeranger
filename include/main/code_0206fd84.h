@@ -183,18 +183,18 @@ typedef struct Unk020701d0 {
     /* a8 */ void *mPicture;
 } Unk020701d0;
 
-void func_020701d0(MenuMgr *p, s32 q, s32 r);
-void func_020701e4(MenuMgr *a);
-void func_02070208(MenuMgr *a, s32 b, s32 c);
-void func_02070318(MenuMgr *a, s32 b);
-void func_02070418(MenuMgr *a, s32 b, const char *c, s32 d);
-void func_02070578(MenuMgr *a, s32 b, s32 c);
-void ClearMenuYesChosen(MenuMgr *a);
+void func_020701d0(MenuMgr *mgr, s32 x, s32 y);
+void func_020701e4(MenuMgr *mgr);
+void func_02070208(MenuMgr *mgr, s32 yakumonoPictureId, s32 reload);
+void func_02070318(MenuMgr *mgr, s32 deoxysIndex);
+void func_02070418(MenuMgr *mgr, s32 pokemonPictureId, const char *entryName, s32 reload);
+void func_02070578(MenuMgr *mgr, s32 pokemonPictureId, s32 reload);
+void ClearMenuYesChosen(MenuMgr *mgr);
 void func_02070700(MenuMgr *a, s32 b, s32 c);
-void func_02070750(MenuMgr *a);
-void func_02070788(MenuMgr *a);
-void func_02070798(MenuMgr *a, s32 b);
-void func_020707c8(MenuMgr *a);
+void func_02070750(MenuMgr *mgr);
+void func_02070788(MenuMgr *mgr);
+void func_02070798(MenuMgr *mgr, s32 showMode);
+void func_020707c8(MenuMgr *mgr);
 
 typedef struct YakumonoRow {
     /* 00 */ s32 mSecondYakumonoId;
@@ -210,30 +210,30 @@ typedef struct YakumonoRow {
 } YakumonoRow;
 
 extern YakumonoCsv *gYakumonoCsv;
-void func_02070808(MenuMgr *a, s32 b);
-void func_02070814(MenuMgr *a, s32 b);
-void func_02070820(MenuMgr *a, s32 b);
-void func_0207082c(MenuMgr *a, s32 b);
-void func_02070838(MenuMgr *a);
-void func_0207085c(MenuMgr *a);
-void func_02070878(MenuMgr *a, s32 b);
-void func_02070884(MenuMgr *a, s32 b);
-void func_0207089c(MenuMgr *a, s32 b, s32 c);
-int IsMenuMgrChoiceOpen(MenuMgr *a);
-int func_020708cc(MenuMgr *a, s32 b, s32 c);
-int func_020708f0(MenuMgr *a);
-int IsNonDetailMenuOpen(MenuMgr *a);
-void func_02070950(MenuMgr *a);
-int func_02070968(MenuMgr *a);
-void func_020709c4(MenuMgr *a, s32 b);
-void func_020709e4(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070a8c(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 e);
-void func_02070bfc(MenuMgr *a);
-void func_02070c4c(MenuMgr *a, s32 b);
-void func_02070c74(MenuMgr *a, s32 b);
-void func_02070c90(MenuMgr *a, s32 b, const Unk020737c8D &c);
-void func_02070fc4(MenuMgr *a, s32 b);
+void func_02070808(MenuMgr *mgr, s32 amount);
+void func_02070814(MenuMgr *mgr, s32 max);
+void func_02070820(MenuMgr *mgr, s32 fraction);
+void func_0207082c(MenuMgr *mgr, s32 value);
+void func_02070838(MenuMgr *mgr);
+void func_0207085c(MenuMgr *mgr);
+void func_02070878(MenuMgr *mgr, s32 hpMax);
+void func_02070884(MenuMgr *mgr, s32 hitPoints);
+void func_0207089c(MenuMgr *mgr, s32 hitPoints, s32 hpMax);
+int IsMenuMgrChoiceOpen(MenuMgr *mgr);
+int func_020708cc(MenuMgr *mgr, s32 x, s32 y);
+int func_020708f0(MenuMgr *mgr);
+int IsNonDetailMenuOpen(MenuMgr *mgr);
+void func_02070950(MenuMgr *mgr);
+int func_02070968(MenuMgr *mgr);
+void func_020709c4(MenuMgr *mgr, s32 trialIndex);
+void func_020709e4(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden);
+void func_02070a8c(MenuMgr *mgr, s32 kind, s32 species, s32 entryNo, u8 detailsHidden);
+void func_02070aac(MenuMgr *a, s32 b, s32 c, s32 d, u8 pokeIconOnly);
+void func_02070bfc(MenuMgr *mgr);
+void func_02070c4c(MenuMgr *mgr, s32 mapId);
+void func_02070c74(MenuMgr *mgr, s32 mapId);
+void func_02070c90(MenuMgr *mgr, s32 menuId, const Unk020737c8D &params);
+void func_02070fc4(MenuMgr *mgr, s32 menuId);
 
 struct Unk020737c8D {
     /* 00 */ s32 mMapId;
@@ -263,21 +263,21 @@ public:
 };
 
 void func_0207107c(MenuMgr *a, s32 b);
-void DrawMenuMgr(MenuMgr *a);
-void func_02071104(MenuMgr *a);
-void SetDictionaryView(MenuDictionary *a, s32 b);
-s32 UpdateDictionaryEntry(MenuDictionary *a, u16 b, u16 c);
-void PrintDictionaryTitle(MenuDictionary *a, u16 *b);
-void PrintDictionaryRow(MenuDictionary *a, s32 b, u16 *c);
-void PrintDictionaryListText(MenuDictionary *a, u16 *b);
-s32 GetTouchedDictionaryRow(MenuDictionary *a, u16 b, u16 c);
-s32 IsDictionaryCloseChosen(MenuDictionary *a, u16 b, u16 c);
-void DeleteDictionaryRowButtons(MenuDictionary *a);
-s32 GetDictionaryArrowInput(MenuDictionary *a, u16 b, u16 c);
-void PrintDictionaryButtonLabel(MenuDictionary *a);
-void PrintDictionaryBody(MenuDictionary *a, u16 *b);
-void DeleteDictionaryArrows(MenuDictionary *a);
-void CreateDictionaryArrows(MenuDictionary *a);
+void DrawMenuMgr(MenuMgr *mgr);
+void func_02071104(MenuMgr *mgr);
+void SetDictionaryView(MenuDictionary *menu, s32 view);
+s32 UpdateDictionaryEntry(MenuDictionary *menu, u16 x, u16 y);
+void PrintDictionaryTitle(MenuDictionary *menu, u16 *text);
+void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text);
+void PrintDictionaryListText(MenuDictionary *menu, u16 *text);
+s32 GetTouchedDictionaryRow(MenuDictionary *menu, u16 x, u16 y);
+s32 IsDictionaryCloseChosen(MenuDictionary *menu, u16 x, u16 y);
+void DeleteDictionaryRowButtons(MenuDictionary *menu);
+s32 GetDictionaryArrowInput(MenuDictionary *menu, u16 x, u16 y);
+void PrintDictionaryButtonLabel(MenuDictionary *menu);
+void PrintDictionaryBody(MenuDictionary *menu, u16 *text);
+void DeleteDictionaryArrows(MenuDictionary *menu);
+void CreateDictionaryArrows(MenuDictionary *menu);
 
 typedef struct FontHolder {
     FontHolder();
@@ -285,10 +285,10 @@ typedef struct FontHolder {
     /* 00 */ FontData *mFont;
 } FontHolder;
 
-void PrintContestLabels(MenuContest *a);
-void LoadContestObjs(MenuContest *a);
-void LoadContestBg(MenuContest *a);
-s32 GetContestPick(MenuContest *a, s32 b, s32 c);
+void PrintContestLabels(MenuContest *menu);
+void LoadContestObjs(MenuContest *owner);
+void LoadContestBg(MenuContest *menu);
+s32 GetContestPick(MenuContest *menu, s32 x, s32 y);
 extern s32 gMenuKeysEnabled;
 
 class Unk0207890cB {
@@ -379,10 +379,10 @@ inline MessageWindowMgr::~MessageWindowMgr() {
     ReleaseMessageWindowMgr(this);
 }
 
-void PrintPlayerData(MenuPlayerSub *a);
+void PrintPlayerData(MenuPlayerSub *menu);
 void PrintPlayerDataIfLoaded(MenuPlayerSub *menu);
 void ClosePlayerTitleIcon(MenuPlayerSub *menu);
-void func_0208c9d4(MenuBase *a, s32 b);
+void func_0208c9d4(MenuBase *menu, s32 moveKind);
 s32 GetMenuLimitExceptPartner(void *menu);
 s32 GetMenuPartyLimit();
 s32 CountMenuPartyExceptPartner(void *menu);
@@ -397,7 +397,7 @@ typedef struct WazaKindAnim {
 
 s32 LookupWazaKindAnim(void *menu, s32 wazaKind);
 void ClearMenuParams(Unk020737c8D *params);
-void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int e);
+void FadeOutMenuScreens(MenuBase *menu, int fadeMain, int fadeSub, int frames, int skipsFadeOut);
 
 class CursorObjBase : public TouchObj {
 public:
@@ -420,12 +420,12 @@ public:
     /* 80 */ TouchShadowObj *mUnk_80;
 };
 
-void func_0208cd18(MenuCompeTimer *a);
-void func_0208cd44(MenuCompeTimer *a);
-void func_0208cd80(MenuCompeTimer *a, s32 b);
-void func_0208ce24(MenuCompeTimer *a);
+void func_0208cd18(MenuCompeTimer *timer);
+void func_0208cd44(MenuCompeTimer *timer);
+void func_0208cd80(MenuCompeTimer *timer, s32 showMode);
+void func_0208ce24(MenuCompeTimer *timer);
 void func_0208cf98(MenuCompeTimer *a, s32 b);
-void func_0208e238(ZukanIcon *a);
+void func_0208e238(ZukanIcon *icon);
 
 class ZukanIcon {
 public:
@@ -458,16 +458,16 @@ public:
     /* 58 */ s32 mUnk_58;
 };
 
-void CreateDictionaryRowButtons(MenuDictionary *a);
-void LoadDictionaryIcons(MenuDictionary *a);
-void LoadDictionaryPicture(MenuDictionary *a, s32 b);
-void SetupDictionaryEntryBg(MenuDictionary *a);
-void SetupDictionaryListBg(MenuDictionary *a);
-void LoadDictionaryBgs(MenuDictionary *a);
-void LoadDictionaryZitenBg(MenuDictionary *a);
-void LoadDictionaryData(MenuDictionary *a);
-void StartClearCheckerScroll(MenuClearChecker *a, int b);
-void UpdateClearCheckerScroll(MenuClearChecker *a);
+void CreateDictionaryRowButtons(MenuDictionary *menu);
+void LoadDictionaryIcons(MenuDictionary *menu);
+void LoadDictionaryPicture(MenuDictionary *menu, s32 pictureIndex);
+void SetupDictionaryEntryBg(MenuDictionary *menu);
+void SetupDictionaryListBg(MenuDictionary *menu);
+void LoadDictionaryBgs(MenuDictionary *menu);
+void LoadDictionaryZitenBg(MenuDictionary *menu);
+void LoadDictionaryData(MenuDictionary *menu);
+void StartClearCheckerScroll(MenuClearChecker *menu, int scrollState);
+void UpdateClearCheckerScroll(MenuClearChecker *menu);
 
 class ScrollBarBase {
 public:
@@ -556,13 +556,13 @@ public:
     /* 30 */ s16 mUnk_30;
 };
 
-void func_0208daf4(ScrollBarBase::ArrowObj *a, s32 b, s32 c, s32 d);
+void func_0208daf4(ScrollBarBase::ArrowObj *arrow, s32 animId, s32 targetOffsetX, s32 targetOffsetY);
 void SetScrollArrowRestAnim(ScrollBarBase::ArrowObj *arrow, s32 animId);
-u8 func_0208db44(ScrollBarBase *a, u32 b, s32 c, s32 d);
-s32 func_0208dba8(ScrollBarBase *a, s32 b);
-s32 func_0208dbd4(ScrollBarBase *a, s32 b);
-void func_0208dc04(ScrollBarBase *a, u8 b, u8 c);
-void func_0208dc20(ScrollBarBase *a, s32 b, s32 c);
+u8 func_0208db44(ScrollBarBase *scrollBar, u32 touchY, s32 top, s32 bottom);
+s32 func_0208dba8(ScrollBarBase *scrollBar, s32 rows);
+s32 func_0208dbd4(ScrollBarBase *scrollBar, s32 rows);
+void func_0208dc04(ScrollBarBase *scrollBar, u8 scrollMax, u8 scroll);
+void func_0208dc20(ScrollBarBase *scrollBar, s32 touchX, s32 touchY);
 
 class UnkStruct_0208e818 {
 public:
@@ -586,10 +586,10 @@ public:
     /* e56 */ s16 mUnk_0e56;
 };
 
-void func_0208e818(UnkStruct_0208e818 *a, const char *b);
-void func_0208e6f4(UnkStruct_0208e818 *a);
-BOOL func_0208e8bc(UnkStruct_0208eebc *p);
-BOOL func_0208e8e8(UnkStruct_0208eebc *p);
+void func_0208e818(UnkStruct_0208e818 *icon, const char *path);
+void func_0208e6f4(UnkStruct_0208e818 *icon);
+BOOL func_0208e8bc(UnkStruct_0208eebc *group);
+BOOL func_0208e8e8(UnkStruct_0208eebc *group);
 s32 func_0208eac8(UnkStruct_0208eebc *p, s32 q);
 s32 func_0208eaf4(UnkStruct_0208eebc *p);
 
@@ -606,13 +606,13 @@ public:
     /* 6c */ s32 mUnk_6c;
 };
 
-void UpdateCapturePictureBob(MenuCapture *a);
-void LoadCaptureColorPalette(MenuCapture *a, s32 b);
-void LoadCaptureBgPalette(MenuCapture *a, s32 b);
-void PrintCaptureNames(MenuCapture *a);
-void ClearCaptureText(MenuCapture *a);
-void UpdateCapturePicture(MenuCapture *a);
-void ShowCapturePokemon(MenuCapture *a, u16 b, u16 c, u8 d);
+void UpdateCapturePictureBob(MenuCapture *owner);
+void LoadCaptureColorPalette(MenuCapture *owner, s32 lineType);
+void LoadCaptureBgPalette(MenuCapture *owner, s32 lineType);
+void PrintCaptureNames(MenuCapture *owner);
+void ClearCaptureText(MenuCapture *owner);
+void UpdateCapturePicture(MenuCapture *owner);
+void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 species, u8 animated);
 
 class MenuCompeTimer {
 public:
@@ -830,7 +830,7 @@ public:
 s32 GetMiniMapIconInput(MenuMiniMapBase *a, s32 b, s32 c);
 void LoadMiniMapIcons(MenuMiniMapBase *a);
 void LoadMiniMapWazaIcons(MenuMiniMapBase *a);
-void UpdateMiniMap(MenuMiniMapBase *a);
+void UpdateMiniMap(MenuMiniMapBase *menu);
 
 class MenuPlayer : public MenuPlayerSub {
 public:
@@ -854,7 +854,7 @@ public:
     /* 4dbd */ u8 mPickedIcon;
 };
 
-s32 func_0208e910(UnkStruct_0208eebc *a);
+s32 func_0208e910(UnkStruct_0208eebc *group);
 
 struct Unk0208eb20B {
     /* 00 */ u8 *mUnk_00;
@@ -863,16 +863,17 @@ struct Unk0208eb20B {
     /* 09 */ u8 mPriority;
 };
 
-void func_0208eb20(UnkStruct_0208eebc *a, s32 b);
+void func_0208eb20(UnkStruct_0208eebc *group, s32 townStatIndex);
 void func_0208ec74(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, s32 f);
-void func_0208edf8(UnkStruct_0208eebc *a, s32 b, s32 c, u8 d, u8 e);
+void func_0208edf8(UnkStruct_0208eebc *a, s32 b, s32 c, u8 d, u8 priority);
 void func_0208ee40(UnkStruct_0208eebc *a, s32 b, s32 c);
 void func_0208ee58(UnkStruct_0208eebc *a, s32 b, s16 c, s16 d, s32 e, u8 f);
 void func_0208f5ec(UnkStruct_0208fbf8 *p, s16 q, s16 r);
 void func_0208f600(UnkStruct_0208fbf8 *p, u16 q, u16 r);
-BOOL func_0208f614(UnkStruct_0208fbf8 *p);
+BOOL func_0208f614(UnkStruct_0208fbf8 *icon);
 void func_0208f674(UnkStruct_0208fbf8 *a, u8 b);
-void func_0208f6ec(UnkStruct_0208fbf8 *a, s32 b, signed char c, s32 d, signed char e);
+void func_0208f6ec(UnkStruct_0208fbf8 *icon, s32 pressOffset, signed char paletteRow, s32 pushFrameCount,
+                   signed char returnFrameCount);
 void func_0208f724(UnkStruct_0208fbf8 *p, s32 q);
 void func_0208f75c(UnkStruct_0208fbf8 *a, s32 b, s32 c, s32 d);
 void func_0208f7d4(UnkStruct_0208fbf8 *p, u16 q, u16 r);
@@ -1190,7 +1191,7 @@ public:
     /* 4812 */ u8 pad_4812[2];
 };
 
-s32 IsMenuPictureAnimDone(MenuMgr *a);
+s32 IsMenuPictureAnimDone(MenuMgr *mgr);
 
 class MenuRangerTestRanking : public MenuRankingBase {
 public:
@@ -1895,32 +1896,36 @@ public:
     /* 14a1 */ u8 pad_14a1[3];
 };
 
-void func_0208ddd4(SubTextureObj *a);
-void func_0208de00(SubTextureObj *a, s32 b);
-void func_0208de18(SubTextureObj *a, const char *b, s32 c);
-void func_0208dea0(SubTextureObj *a, const char *b, const char *c, s32 d);
+void func_0208ddd4(SubTextureObj *obj);
+void func_0208de00(SubTextureObj *obj, s32 paletteCount);
+void func_0208de18(SubTextureObj *obj, const char *path, s32 paletteCount);
+void func_0208dea0(SubTextureObj *obj, const char *path, const char *entryName, s32 paletteCount);
 void ClearCursorObjRestorePaletteOffset(CursorObjBase *cursor);
-void func_0208df34(CursorObjBase *a, s32 b);
-void func_0208df3c(CursorObjBase *a, u8 b);
-void func_0208df44(CursorObjBase *a, s32 b, s32 c, signed char d, signed char e, u8 f);
-void func_0208df64(CursorObjBase *a, s32 b, s32 c, s32 d);
+void func_0208df34(CursorObjBase *cursor, s32 paletteOffset);
+void func_0208df3c(CursorObjBase *cursor, u8 holdsPress);
+void func_0208df44(CursorObjBase *cursor, s32 targetOffsetX, s32 targetOffsetY, signed char paletteOffset,
+                   signed char restorePaletteOffset, u8 holdsPress);
+void func_0208df64(CursorObjBase *cursor, s32 shadowOffsetX, s32 shadowOffsetY, s32 animId);
 void func_0208e020(CursorObjBase *a, s32 b);
-void func_0208e040(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
-void func_0208e074(CursorObjBase *a, u8 *b, s32 c, s32 d, s32 e, u8 f, u8 g);
-void SetCursorObjPriority(CursorObjBase *a, u32 b, s32 c);
+void func_0208e040(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY, s32 paletteCount, u8 upload,
+                   u8 hasShadow);
+void func_0208e074(CursorObjBase *cursor, u8 *desc, s32 shadowOffsetX, s32 shadowOffsetY, s32 paletteCount, u8 upload,
+                   u8 hasShadow);
+void SetCursorObjPriority(CursorObjBase *cursor, u32 priority, s32 offsetShadowPriority);
 void func_0208e140(CursorObjBase *p, s32 q, s32 r);
 void SetCursorObjAnim(CursorObjBase *cursor, s32 animId);
 CursorObjBase *func_0208e19c(CursorObjBase *a);
-void func_0208e1d4(ZukanIcon *a, s32 b, s32 c, s32 d, signed char e);
-void func_0208e2a8(ZukanIcon *a, u8 *b, s32 c);
-void SetZukanIconPriority(ZukanIcon *a, u8 b);
-void func_0208e2fc(ZukanIcon *a, s32 b, s32 c);
-void func_0208e334(ZukanIcon *a, s32 b);
+void func_0208e1d4(ZukanIcon *icon, s32 targetOffsetX, s32 targetOffsetY, s32 pushFrameCount,
+                   signed char returnFrameCount);
+void func_0208e2a8(ZukanIcon *icon, u8 *desc, s32 paletteCount);
+void SetZukanIconPriority(ZukanIcon *icon, u8 priority);
+void func_0208e2fc(ZukanIcon *icon, s32 x, s32 y);
+void func_0208e334(ZukanIcon *icon, s32 parked);
 void SetZukanIconAnim(ZukanIcon *icon, s32 animId);
 void func_0208e448(CursorObjBase *a, Obj *b, s32 c, s32 d);
-void func_0208e458(CursorObjBase *a);
+void func_0208e458(CursorObjBase *cursor);
 void func_0208e468(CursorObjBase *a, s16 b, s16 c, u8 d, s16 e);
-void func_0208e6e0(UnkStruct_0208e818 *a, s16 b, s16 c);
+void func_0208e6e0(UnkStruct_0208e818 *icon, s16 targetX, s16 targetY);
 
 struct MenuCaptureColor {
     /* 00 */ s8 mFileIndex;
@@ -1934,11 +1939,11 @@ struct ClearCheckerRow {
     /* 0c */ u32 mStatId;
 };
 
-void PrintClearCheckerValue(MenuClearChecker *a, int b, signed char c);
-void PrintClearCheckerButtonLabel(MenuClearChecker *a);
-void PrintClearCheckerTitle(MenuClearChecker *a);
-void LoadClearCheckerBg(MenuClearChecker *a);
-void LoadClearCheckerIcons(MenuClearChecker *a);
+void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineIndex);
+void PrintClearCheckerButtonLabel(MenuClearChecker *menu);
+void PrintClearCheckerTitle(MenuClearChecker *menu);
+void LoadClearCheckerBg(MenuClearChecker *menu);
+void LoadClearCheckerIcons(MenuClearChecker *owner);
 
 struct Unk02001af4 {
     Unk02001af4();
@@ -2021,7 +2026,7 @@ public:
 extern InputMgr *gInputMgr;
 int IsMainScreenFadeDone(void *fade);
 int IsSubScreenFadeDone(void *fade);
-void func_0208cc78(MenuBase *a, int b);
+void func_0208cc78(MenuBase *menu, int frames);
 void operator delete(void *block);
 void DeactivateBgHandle(BgHandle &handle);
 void SetObjAnim(Obj *obj, int anim);
@@ -2092,14 +2097,14 @@ public:
     /* 764e */ u8 mRowsMoving;
 };
 
-void func_0207018c(MenuMgr *a, s32 b);
-s32 func_020701a0(MenuMgr *a);
-s32 func_020701b8(MenuMgr *a);
-void func_020707e8(MenuMgr *a);
+void func_0207018c(MenuMgr *mgr, s32 parked);
+s32 func_020701a0(MenuMgr *mgr);
+s32 func_020701b8(MenuMgr *mgr);
+void func_020707e8(MenuMgr *mgr);
 void func_0208e938(UnkStruct_0208eebc *a, signed char b, s32 c, s32 d, signed char e, signed char f, signed char g);
-s32 func_0208ea0c(UnkStruct_0208eebc *a);
+s32 func_0208ea0c(UnkStruct_0208eebc *group);
 u8 func_0208ea70(UnkStruct_0208eebc *a, s32 b, s32 c);
-int func_0208f0e8(UnkStruct_0208fbf8 *a);
+int func_0208f0e8(UnkStruct_0208fbf8 *icon);
 
 typedef struct MenuMgr : public ModeFade {
     MenuMgr();
