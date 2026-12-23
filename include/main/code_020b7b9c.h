@@ -5,9 +5,9 @@
 
 struct Unk020f500c;
 
-void func_020b7b9c(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...);
-void func_020b7bcc(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...);
-void func_020b7bf0(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...);
-s32 func_020b7c0c(Unk020f500c *sound, NNSSndSeqPlayer **handle);
-void func_020b7c28(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...);
-s32 func_020b7c44(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...);
+void SetSoundHandlePan(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pan, ...);
+void SetSoundHandlePitch(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 pitch, ...);
+void SetSoundHandleVolume(Unk020f500c *sound, NNSSndSeqPlayer **handle, s32 volume, ...);
+s32 IsSoundHandlePlaying(Unk020f500c *sound, NNSSndSeqPlayer **handle);
+void StopSoundHandle(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 fadeFrames, ...);
+s32 StartSoundSeqArc(Unk020f500c *sound, NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index, ...);

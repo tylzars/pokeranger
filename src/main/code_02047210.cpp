@@ -623,9 +623,9 @@ void Map::func_02051100() {
         reg_G2_BG3CNT |= 0x40;
         if (mUnk_1a33 < 43) {
             s32 q = (mUnk_1a33 / 3) & 7;
-            func_020b66c8(data_020f5008, 93, q, q);
+            QueueCallTwoArgs(gCallQueue, 93, q, q);
         } else {
-            func_020b66c8(data_020f5008, 93, 0, 0);
+            QueueCallTwoArgs(gCallQueue, 93, 0, 0);
         }
         u8 t = mUnk_1a33;
         if (t == 0) {
@@ -2574,7 +2574,7 @@ void func_0204cdc8(MapSnatch *a) {
         }
     }
     reg_G2_BG3CNT |= 0x40;
-    func_020b66c8(data_020f5008, 0x5d, v, v);
+    QueueCallTwoArgs(gCallQueue, 0x5d, v, v);
 }
 
 void func_0204cd5c(MapSnatch *a) {

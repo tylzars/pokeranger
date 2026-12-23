@@ -6,7 +6,7 @@
 #include "code_020cf470.h"
 
 struct Unk02000b88B;
-struct Unk020b6714;
+struct CallQueue;
 class TextureVramMgr;
 class FileSystem;
 class Microphone;
@@ -15,7 +15,7 @@ extern "C" {
 u32 OS_GetLockID();
 }
 
-extern Unk020b6714 *data_020f5008;
+extern CallQueue *gCallQueue;
 
 void func_020b0dc0();
 void func_020b0e14();
@@ -48,7 +48,7 @@ public:
     /* 38 */ TextureVramMgr *mUnk_38;
     /* 3c */ ControllerStd *mUnk_3c;
     /* 40 */ FileSystem *mUnk_40;
-    /* 44 */ Unk020b6714 *mUnk_44;
+    /* 44 */ CallQueue *mUnk_44;
     /* 48 */ u8 pad_48[0x4];
     /* 4c */ Microphone *mUnk_4c;
 };

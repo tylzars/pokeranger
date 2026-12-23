@@ -175,7 +175,7 @@ HSN::InitializeStd::InitializeStd(Unk02000b88B *a) : Initialize(a) {
 void HSN::InitializeStd::func_020b0c68() {
     mUnk_3c = new (0) HSN::ControllerStd();
     mUnk_40 = new (0) FileSystem(-1);
-    mUnk_44 = new (0) Unk020b6714();
+    mUnk_44 = new (0) CallQueue();
     mUnk_4c = new (0) Microphone();
     mUnk_38 = 0;
     func_02000fe0();

@@ -126,24 +126,24 @@ ModeTitleInit::ModeTitleInit() {
     func_0201f054(*this, 0x100);
     func_02020114(this, 0x11);
     func_020200cc(this, 0);
-    func_020b6674(data_020f5008, 0x27, 1, 4, 1);
-    func_020b6714(data_020f5008, 0x55, 0);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
+    QueueCallOneArg(gCallQueue, 0x55, 0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG0CNT &= ~3;
-    func_020b6714(data_020f5008, 0x79, 0);
+    QueueCallOneArg(gCallQueue, 0x79, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x108;
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
-    func_020b6714(data_020f5008, 0x7a, 0);
+    QueueCallOneArg(gCallQueue, 0x7a, 0);
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x210;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
-    func_020b6714(data_020f5008, 0x7b, 0);
+    QueueCallOneArg(gCallQueue, 0x7b, 0);
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x31c;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
-    func_020b6714(data_020f5008, 0x7c, 0);
+    QueueCallOneArg(gCallQueue, 0x7c, 0);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
     func_0201ca90(data_020f18bc, 0, 0, 0, 0, 0, 0, 0, 0, 0x4000, 0x8000, 0x8000, 0x10000, 0x10000, 0x1c000, 0x1c000,
                   0x20000);
@@ -309,7 +309,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
     z = 0;
     MIi_CpuClear16(z, mUnk_1840, 32);
     mUnk_1848 = func_0201cf80(data_020f18c0, 32, 0);
-    func_020b6674(data_020f5008, 103, (s32) mUnk_1840, (s32) (*mUnk_1848)->mStart, 32);
+    QueueCallThreeArgs(gCallQueue, 103, (s32) mUnk_1840, (s32) (*mUnk_1848)->mStart, 32);
     for (i = 0; i < 10; i++) {
         mUnk_6fcc[i] = 0;
     }

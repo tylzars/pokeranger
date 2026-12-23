@@ -302,7 +302,7 @@ public:
         ((u8 *) &reg_G2_MOSAIC)[1] = a | (b << 4);
     }
     virtual void func_v3(s32 a, s32 b) {
-        func_020b6674(data_020f5008, 53, a, 0, b);
+        QueueCallThreeArgs(gCallQueue, 53, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramMainMgr mUnk_3c3c;
@@ -318,7 +318,7 @@ public:
         ((u8 *) &reg_G2S_DB_MOSAIC)[1] = a | (b << 4);
     }
     virtual void func_v3(s32 a, s32 b) {
-        func_020b6674(data_020f5008, 102, a, 0, b);
+        QueueCallThreeArgs(gCallQueue, 102, a, 0, b);
     }
 
     /* 3c3c */ ObjPlttVramSubMgr mUnk_3c3c;

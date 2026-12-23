@@ -130,8 +130,8 @@ ModeCopyright::ModeCopyright() {
 }
 
 ModeCopyright::~ModeCopyright() {
-    func_020b6750(data_020f5008, 26);
-    func_020b6750(data_020f5008, 33);
+    QueueCall(gCallQueue, 26);
+    QueueCall(gCallQueue, 33);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffffe0ff;
 }

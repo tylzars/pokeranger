@@ -20,9 +20,9 @@ void func_020b603c(TextureVram *a, VramRef *b, const void *c, u32 d) {
     }
     e = b->mBlock->mStart;
     if ((a->mFlags & TEXTURE_VRAM_UPLOAD_NOW) == 0) {
-        func_020b6750(data_020f5008, 0x88);
-        func_020b6674(data_020f5008, 0x89, (s32) c, e, d);
-        func_020b6750(data_020f5008, 0x8a);
+        QueueCall(gCallQueue, 0x88);
+        QueueCallThreeArgs(gCallQueue, 0x89, (s32) c, e, d);
+        QueueCall(gCallQueue, 0x8a);
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTexPltt();

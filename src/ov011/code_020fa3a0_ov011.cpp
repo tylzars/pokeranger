@@ -170,8 +170,8 @@ ModeTravelInit::ModeTravelInit() {
     func_0201f094(*this, 0x10);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1100;
     func_020200cc(this, 0);
-    func_020b6674(data_020f5008, 0x27, 1, 4, 1);
-    func_020b6714(data_020f5008, 0x55, 0);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 4, 1);
+    QueueCallOneArg(gCallQueue, 0x55, 0);
     reg_GX_POWCNT = reg_GX_POWCNT & 0xffff7fff;
     func_0201f0f4(*this, 0x60);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
@@ -215,7 +215,7 @@ ModeTravel::~ModeTravel() {
     DisableBankForTexPltt();
     DisableBankForOBJ();
     func_020b1074(1, 0);
-    func_020b7d1c(data_020f500c, 0x50);
+    StopSoundSeq(data_020f500c, 0x50);
     func_020b1074(1, 0);
 }
 

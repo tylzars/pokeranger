@@ -125,13 +125,13 @@ void func_0209aaa0(s32 a, void *b, u32 c, s32 d) {
         case 1:
         case 2:
         case 3:
-            func_020b6674(data_020f5008, 0x36, (s32) b, c, d);
+            QueueCallThreeArgs(gCallQueue, 0x36, (s32) b, c, d);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
-            func_020b6674(data_020f5008, 0x67, (s32) b, c, d);
+            QueueCallThreeArgs(gCallQueue, 0x67, (s32) b, c, d);
             break;
         case 8:
         case 9:
@@ -1203,11 +1203,11 @@ void func_02098e70(Unk020f4754 *a, MessageWindow *b, s32 c) {
     if (IsMainScreenBg(b->mUnk_4e) != 0) {
         if (a->mUnk_54 == 0) {
             a->mUnk_54 = func_0201cf80(data_020f18c0, 32, 1);
-            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), (*a->mUnk_54)->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 54, (s32) func_02098da8(a, 1), (*a->mUnk_54)->mStart, 32);
         }
     } else if (a->mUnk_5c == 0) {
         a->mUnk_5c = func_0201cf80(data_020f18c0, 32, 0);
-        func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 1), (*a->mUnk_5c)->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, 103, (s32) func_02098da8(a, 1), (*a->mUnk_5c)->mStart, 32);
     }
     if (c == 0) {
         for (i = 0; i < 8; i++) {
@@ -1329,16 +1329,16 @@ void func_02098b48(Unk020f4754 *a) {
             func_02098d1c(a, d, k);
         }
         if (a->mUnk_54 != 0) {
-            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 1), d = (*a->mUnk_54)->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 54, (s32) func_02098da8(a, 1), d = (*a->mUnk_54)->mStart, 32);
         }
         if (a->mUnk_58 != 0) {
-            func_020b6674(data_020f5008, 54, (s32) func_02098da8(a, 0), d = (*a->mUnk_58)->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 54, (s32) func_02098da8(a, 0), d = (*a->mUnk_58)->mStart, 32);
         }
         if (a->mUnk_5c != 0) {
-            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 1), d = (*a->mUnk_5c)->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 103, (s32) func_02098da8(a, 1), d = (*a->mUnk_5c)->mStart, 32);
         }
         if (a->mUnk_60 != 0) {
-            func_020b6674(data_020f5008, 103, (s32) func_02098da8(a, 0), d = (*a->mUnk_60)->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 103, (s32) func_02098da8(a, 0), d = (*a->mUnk_60)->mStart, 32);
         }
     }
     for (f = 0; f < 8; f++) {

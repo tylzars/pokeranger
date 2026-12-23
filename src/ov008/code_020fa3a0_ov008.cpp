@@ -169,7 +169,7 @@ ModeStaffroll::ModeStaffroll() {
     func_0201f0b4(*this, 1);
     func_0201f094(*this, 16);
     GX_SetGraphicsMode(1, 0, 1);
-    func_020b6714(data_020f5008, 50, 0x00200010);
+    QueueCallOneArg(gCallQueue, 50, 0x00200010);
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x00200010;
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 0x84;
     reg_G2_BG0CNT = reg_G2_BG0CNT & ~3;
@@ -223,8 +223,8 @@ ModeStaffroll::ModeStaffroll() {
     GXS_LoadOBJ(r7, 0, 0x9880);
     func_020b20b0(r7);
     u16 pal[4] = {0, 0x7fff, 0x318c, 0x7fff};
-    func_020b6674(data_020f5008, 55, (s32) pal, 0, 8);
-    func_020b6674(data_020f5008, 104, (s32) pal, 0, 8);
+    QueueCallThreeArgs(gCallQueue, 55, (s32) pal, 0, 8);
+    QueueCallThreeArgs(gCallQueue, 104, (s32) pal, 0, 8);
     for (i = 0; i < 128; i += 4) {
         s32 t = (s32) (i << 9) >> 4;
         v1 = data_020df688[t * 2];
@@ -420,12 +420,12 @@ ModeStaffroll::~ModeStaffroll() {
     func_020b20b0(mUnk_54);
     func_020b20b0(mUnk_58);
     func_020b20b0(mUnk_34);
-    func_020b6750(data_020f5008, 27);
-    func_020b6750(data_020f5008, 26);
-    func_020b6750(data_020f5008, 34);
-    func_020b6750(data_020f5008, 30);
-    func_020b6750(data_020f5008, 31);
-    func_020b7d1c(data_020f500c, 0);
+    QueueCall(gCallQueue, 27);
+    QueueCall(gCallQueue, 26);
+    QueueCall(gCallQueue, 34);
+    QueueCall(gCallQueue, 30);
+    QueueCall(gCallQueue, 31);
+    StopSoundSeq(data_020f500c, 0);
     func_020b1074(1, 0);
     data_ov008_020fd320 = 0;
     mUnk_48.func_t0();
@@ -485,8 +485,8 @@ void ModeStaffroll::func_v119() {
     u32 x = mUnk_40;
     if (x < 0x1860) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 8;
-        func_020b6714(data_020f5008, 40, 19);
-        func_020b6714(data_020f5008, 44, 16);
+        QueueCallOneArg(gCallQueue, 40, 19);
+        QueueCallOneArg(gCallQueue, 44, 16);
         x = mUnk_40;
     }
     if (x >= 540 && x < 0x1860) {
@@ -527,7 +527,7 @@ void ModeStaffroll::func_v119() {
     }
     if (mUnk_40 >= 0x1860 && mUnk_40 < 0x1a8a) {
         reg_G2_BLDCNT = 0;
-        func_020b6714(data_020f5008, 40, 1);
+        QueueCallOneArg(gCallQueue, 40, 1);
         func_ov008_020fc8d8(mUnk_44, mUnk_40 - 0x1860);
     }
 }

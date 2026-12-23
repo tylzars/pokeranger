@@ -47,7 +47,7 @@ int func_020d35ac(u8 *a, ...) {
         data_020f9f50.mUnk_0c = gThreadSystem.mUnk_04B->mId;
         data_020f9f74.mUnk_0c = 1;
     }
-    r = func_020d3740(func_020d370c, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
+    r = FormatToWriter(func_020d370c, &data_020f123c, a, (u8 *) (((int) &a & ~3) + 4));
     data_020f9f74.mUnk_0c = data_020f9f74.mUnk_0c - 1;
     if (data_020f9f74.mUnk_0c == 0) {
         UnlockMutex(&data_020f9f98[3].mMutex);
@@ -61,7 +61,7 @@ int func_020d3544(char *a, u32 b, const char *c, u8 *d) {
     s.mUnk_00 = a;
     s.mUnk_04 = b;
     s.mUnk_08 = 0;
-    r = func_020d3740(func_020d36c0, &s, (u8 *) c, d);
+    r = FormatToWriter(func_020d36c0, &s, (u8 *) c, d);
     if (a != 0) {
         if ((u32) r < b) {
             a[r] = 0;

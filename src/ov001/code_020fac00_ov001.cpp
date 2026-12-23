@@ -1090,8 +1090,8 @@ UnkStruct_020fb6cc::UnkStruct_020fb6cc()
 UnkStruct_020fb6cc::~UnkStruct_020fb6cc() {
     func_020b20b0(mUnk_04);
     delete mUnk_00;
-    func_020b6750(data_020f5008, 30);
-    func_020b6750(data_020f5008, 31);
+    QueueCall(gCallQueue, 30);
+    QueueCall(gCallQueue, 31);
     StopSharedStream(&mUnk_10, 10);
 }
 

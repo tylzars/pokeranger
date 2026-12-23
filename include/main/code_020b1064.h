@@ -3,9 +3,9 @@
 #include "types.h"
 #include "interrupt_control_4.h"
 
-struct Unk020b6714;
+struct CallQueue;
 
-extern Unk020b6714 *data_020f5008;
+extern CallQueue *gCallQueue;
 
 extern void (*data_027c0000[22])(void);
 

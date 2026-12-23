@@ -252,7 +252,7 @@ ModeDistselectInit::ModeDistselectInit() {
     func_0201f114(*this, 2);
     func_0201f094(*this, 0x10);
     func_0201f0f4(*this, 0x60);
-    func_020b6674(data_020f5008, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;

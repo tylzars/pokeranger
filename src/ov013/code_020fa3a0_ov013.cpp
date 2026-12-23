@@ -1729,7 +1729,7 @@ ModeCommuInit::ModeCommuInit() {
     func_0201f094(*this, 0x10);
     func_0201f0f4(*this, 0x60);
     func_0201f054(*this, 0x100);
-    func_020b6674(data_020f5008, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -2400,9 +2400,9 @@ void ModeCommu::func_ov013_021029d0() {
 }
 
 void ModeCommu::func_ov013_02102964(s32 b) {
-    func_020b6674(data_020f5008, 0x67, (s32) mUnk_b538 + (b << 5), (*GetBgPaletteBlock(&mUnk_b494))->mStart, 0x20);
-    func_020b6674(data_020f5008, 0x67, (s32) mUnk_b53c + ((b + 2) << 5),
-                  (*GetBgPaletteBlock(&mUnk_b4bc))->mStart + 0x40, 0x20);
+    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mUnk_b538 + (b << 5), (*GetBgPaletteBlock(&mUnk_b494))->mStart, 0x20);
+    QueueCallThreeArgs(gCallQueue, 0x67, (s32) mUnk_b53c + ((b + 2) << 5),
+                       (*GetBgPaletteBlock(&mUnk_b4bc))->mStart + 0x40, 0x20);
 }
 
 void ModeCommu::func_ov013_02102570() {
@@ -2854,8 +2854,8 @@ void ModeCommu::func_ov013_02101878(u32 a) {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b600->mUnk_20->mBlock->mStart + 0x3c0, mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b600->mUnk_20->mBlock->mStart + 0x3c0, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
@@ -2871,10 +2871,10 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     ClearTextBuffer(&mUnk_61b8);
     PrintText(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  a != 2 ? a * 0xe60 + mUnk_b5d8[a]->mUnk_20->mBlock->mStart
-                         : mUnk_b5d8[a]->mUnk_20->mBlock->mStart + 0x14a0,
-                  mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      a != 2 ? a * 0xe60 + mUnk_b5d8[a]->mUnk_20->mBlock->mStart
+                             : mUnk_b5d8[a]->mUnk_20->mBlock->mStart + 0x14a0,
+                      mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
@@ -2886,8 +2886,8 @@ void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
     ClearTextBuffer(&mUnk_61b8);
     PrintText(&mUnk_61b8, b);
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  ((a * 0x26 + 0x40) << 5) + mUnk_b5e4[a]->mUnk_20->mBlock->mStart, mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      ((a * 0x26 + 0x40) << 5) + mUnk_b5e4[a]->mUnk_20->mBlock->mStart, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_021013d0(u32 a) {
@@ -2899,8 +2899,8 @@ void ModeCommu::func_ov013_021013d0(u32 a) {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, a));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b5f8->mUnk_20->mBlock->mStart + 0x600, mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b5f8->mUnk_20->mBlock->mStart + 0x600, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02101260() {
@@ -2912,8 +2912,8 @@ void ModeCommu::func_ov013_02101260() {
     ClearTextBuffer(&mUnk_61b8);
     PrintText(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d5002b));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b5fc->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b5fc->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100f94() {
@@ -2925,8 +2925,8 @@ void ModeCommu::func_ov013_02100f94() {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50026));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels, mUnk_b624->mUnk_20->mBlock->mStart,
-                  mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels, mUnk_b624->mUnk_20->mBlock->mStart,
+                      mUnk_61b8.mPixelsSize);
     gMessageTextMgr->mNumber1 = mUnk_bd90;
     SetTextBuffer(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
     SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
@@ -2940,8 +2940,8 @@ void ModeCommu::func_ov013_02100f94() {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50027));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b624->mUnk_20->mBlock->mStart + 0x380, mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b624->mUnk_20->mBlock->mStart + 0x380, mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100cc0() {
@@ -2953,9 +2953,9 @@ void ModeCommu::func_ov013_02100cc0() {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50045));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
-                  mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
+                      mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
     SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
@@ -2964,9 +2964,9 @@ void ModeCommu::func_ov013_02100cc0() {
     ClearTextBuffer(&mUnk_61b8);
     PrintTextCentered(&mUnk_61b8, GetKindText(gMessageTextMgr, 17, 0x00d50046));
     DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                  mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x24)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
-                  mUnk_61b8.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                      mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x24)]->mUnk_0c24.mUnk_20->mBlock->mStart + 0x380,
+                      mUnk_61b8.mPixelsSize);
 }
 
 void ModeCommu::func_ov013_02100b00(u16 *b) {
@@ -2994,8 +2994,8 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
             PrintText(&mUnk_61b8, &d[0]);
         }
         DC_FlushRange(mUnk_61b8.mPixels, mUnk_61b8.mPixelsSize);
-        func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) mUnk_61b8.mPixels,
-                      mUnk_bc34->mUnk_1c->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mUnk_61b8.mPixels,
+                          mUnk_bc34->mUnk_1c->mUnk_20->mBlock->mStart + 0x900, mUnk_61b8.mPixelsSize);
     }
 }
 
@@ -3245,7 +3245,7 @@ void ModeCommu::func_ov013_020ff940() {
                 mUnk_bd68 = 0;
             }
             mUnk_bd64 &= 0x1ff;
-            func_020b66c8(data_020f5008, 0x60, 0, mUnk_bd64);
+            QueueCallTwoArgs(gCallQueue, 0x60, 0, mUnk_bd64);
             break;
         case 2:
             mUnk_bd64 -= 10;
@@ -3254,7 +3254,7 @@ void ModeCommu::func_ov013_020ff940() {
                 mUnk_bd68 = 0;
             }
             mUnk_bd64 &= 0x1ff;
-            func_020b66c8(data_020f5008, 0x60, 0, mUnk_bd64);
+            QueueCallTwoArgs(gCallQueue, 0x60, 0, mUnk_bd64);
             break;
     }
 }
@@ -3263,16 +3263,16 @@ void ModeCommu::func_ov013_020ff89c() {
     switch (mUnk_bd69) {
         case 1:
             mUnk_bd66 = (mUnk_bd66 - 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x7f, mUnk_bd66, 0);
-            func_020b66c8(data_020f5008, 0x80, mUnk_bd66, 0);
+            QueueCallTwoArgs(gCallQueue, 0x7f, mUnk_bd66, 0);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_bd66, 0);
             if (mUnk_bd66 == 0x100) {
                 mUnk_bd69 = 0;
             }
             break;
         case 2:
             mUnk_bd66 = (mUnk_bd66 - 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x7f, mUnk_bd66, 0);
-            func_020b66c8(data_020f5008, 0x80, mUnk_bd66, 0);
+            QueueCallTwoArgs(gCallQueue, 0x7f, mUnk_bd66, 0);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_bd66, 0);
             if (mUnk_bd66 == 0) {
                 mUnk_bd69 = 0;
             }

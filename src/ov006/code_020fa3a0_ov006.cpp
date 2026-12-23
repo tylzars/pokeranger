@@ -99,11 +99,11 @@ ModeLetter::ModeLetter() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1CNT &= ~3;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 3;
-    func_020b6714(data_020f5008, 0x28, 3);
+    QueueCallOneArg(gCallQueue, 0x28, 3);
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 4;
     reg_G2S_DB_BG0CNT &= ~3;
-    func_020b6714(data_020f5008, 0x2c, 1);
+    QueueCallOneArg(gCallQueue, 0x2c, 1);
     GX_LoadBGPltt(gLetterPalette, 0, 8);
     GXS_LoadBGPltt(gLetterPalette, 0, 8);
     u16 *screen1 = (u16 *) G2_GetBG1ScrPtr();
@@ -227,10 +227,10 @@ ModeLetter::ModeLetter() {
 }
 
 ModeLetter::~ModeLetter() {
-    func_020b6750(data_020f5008, 30);
-    func_020b6750(data_020f5008, 31);
-    func_020b6750(data_020f5008, 26);
-    func_020b6750(data_020f5008, 33);
+    QueueCall(gCallQueue, 30);
+    QueueCall(gCallQueue, 31);
+    QueueCall(gCallQueue, 26);
+    QueueCall(gCallQueue, 33);
     func_020b1074(1, NULL);
     func_020b1074(1, NULL);
     gModeLetter = NULL;

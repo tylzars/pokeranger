@@ -567,9 +567,9 @@ Unk020fc4f4B *func_ov008_020fbf0c(Unk020fc4f4B *a, u32 b) {
 }
 
 void func_ov008_020fbe94(Unk020fc4f4B *a) {
-    func_020b6674(data_020f5008, 63, (s32) a->mUnk_00.mUnk_00, 0, a->mUnk_00.mUnk_04);
-    func_020b6674(data_020f5008, 54, (s32) a->mUnk_18.mUnk_00, 0, a->mUnk_18.mUnk_04);
-    func_020b6674(data_020f5008, 57, (s32) a->mUnk_0c.mUnk_00, 0, a->mUnk_0c.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 63, (s32) a->mUnk_00.mUnk_00, 0, a->mUnk_00.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 54, (s32) a->mUnk_18.mUnk_00, 0, a->mUnk_18.mUnk_04);
+    QueueCallThreeArgs(gCallQueue, 57, (s32) a->mUnk_0c.mUnk_00, 0, a->mUnk_0c.mUnk_04);
 }
 
 void func_ov008_020fbe64(Unk020fa8b0B *a) {

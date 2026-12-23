@@ -53,7 +53,7 @@ ModeSaveCompleteInit::ModeSaveCompleteInit() {
     func_0201f0f4(*this, 2);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
-    func_020b6674(data_020f5008, 39, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 0, 1);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

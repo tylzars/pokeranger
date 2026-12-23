@@ -44,7 +44,7 @@ void func_02062244(Unk02063384 *a);
 
 #include "main/code_020b6508.h"
 
-extern Unk020b6714 *data_020f5008;
+extern CallQueue *gCallQueue;
 
 void func_02062280(Unk02063384 *a, u16 b);
 

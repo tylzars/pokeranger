@@ -902,12 +902,12 @@ void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
         e = f + 18;
     }
     if (c != 0) {
-        func_020b6674(data_020f5008, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 50, 14);
-        func_020b6674(data_020f5008, 55, e, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 18, 14);
-        func_020b6674(data_020f5008, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 162,
-                      a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 34, 14);
-        func_020b6674(data_020f5008, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 242,
-                      a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 66, 14);
+        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 50, 14);
+        QueueCallThreeArgs(gCallQueue, 55, e, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 18, 14);
+        QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 162,
+                           a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 34, 14);
+        QueueCallThreeArgs(gCallQueue, 55, a->mUnk_040->mUnk_0c->mUnk_00 + 242,
+                           a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 66, 14);
     }
     if (a->mUnk_14f != 0) {
         a->mUnk_14b = 0;
@@ -943,7 +943,7 @@ void func_020623e4(Unk02063384 *a, s32 b, s32 c) {
         a->mUnk_14b++;
     }
     if (c != 0) {
-        func_020b6674(data_020f5008, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 2, 14);
+        QueueCallThreeArgs(gCallQueue, 55, d, a->mUnk_074[0]->mUnk_24->mEntry->mBlock->mStart + 2, 14);
     }
 }
 
@@ -998,8 +998,8 @@ void func_02062280(Unk02063384 *a, u16 b) {
         } else if (i < b) {
             func_0202a148(a->mUnk_0ec[i], (data_020e7d60 + j)[1]);
         } else if (i == b) {
-            func_020b6674(data_020f5008, 55, h, e, g);
-            func_020b6674(data_020f5008, 55, n, m, k);
+            QueueCallThreeArgs(gCallQueue, 55, h, e, g);
+            QueueCallThreeArgs(gCallQueue, 55, n, m, k);
             func_0202a148(a->mUnk_0ec[i], data_020e7d60[j]);
         } else {
             func_0202a148(a->mUnk_0ec[i], (data_020e7d60 + j)[2]);

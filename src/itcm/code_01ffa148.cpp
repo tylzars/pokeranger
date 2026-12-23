@@ -164,11 +164,11 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
                     n <<= 2;
                     DC_FlushRange(buf, n);
                     if ((a->mUnk_28 & 0x20) != 0) {
-                        func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) buf,
-                                      off + a->mUnk_20->mBlock->mStart, n);
+                        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf,
+                                          off + a->mUnk_20->mBlock->mStart, n);
                     } else {
-                        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart,
-                                      n);
+                        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf,
+                                          off + a->mUnk_20->mBlock->mStart, n);
                     }
                     off += n;
                     n = 0;
@@ -185,9 +185,9 @@ extern "C" void func_01ffaf24(Obj *a, s32 b) {
     n <<= 2;
     DC_FlushRange(buf, n);
     if ((a->mUnk_28 & 0x20) != 0) {
-        func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
     } else {
-        func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
+        QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) buf, off + a->mUnk_20->mBlock->mStart, n);
     }
 }
 

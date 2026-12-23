@@ -797,11 +797,11 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
         if ((a & 0x20) != 0) {
             mUnk_40 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
-            func_020b6674(data_020f5008, 0x68, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 0x68, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
         } else {
             mUnk_40 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, (signed char *) this, 16, 32);
             DC_FlushRange(this, 32);
-            func_020b6674(data_020f5008, 0x37, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 0x37, (s32) this, mUnk_40->mEntry->mBlock->mStart, 32);
         }
     }
     if (mUnk_44 == 0) {
@@ -811,11 +811,11 @@ UnkStruct_0208eebc::UnkStruct_0208eebc(u16 a, s32 b) {
         if ((a & 0x20) != 0) {
             mUnk_44 = AllocPaletteVram(&data_020f1984->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
             DC_FlushRange(mUnk_20, 32);
-            func_020b6674(data_020f5008, 0x68, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 0x68, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
         } else {
             mUnk_44 = AllocPaletteVram(&data_020f197c->mUnk_3c3c, (signed char *) mUnk_20, 16, 32);
             DC_FlushRange(mUnk_20, 32);
-            func_020b6674(data_020f5008, 0x37, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
+            QueueCallThreeArgs(gCallQueue, 0x37, (s32) mUnk_20, mUnk_44->mEntry->mBlock->mStart, 32);
         }
     }
     for (i = 0; i < 9; i++) {
@@ -1533,11 +1533,11 @@ void func_0208e074(CursorObjBase *a, s32 b, s32 c, s32 d, s32 e, u8 f, u8 g) {
     }
     DC_FlushRange(OFFSET_PTR(u16, a, 0x84), 32);
     if ((a->mUnk_1c != 0 && (a->mUnk_28 & 0x20) != 0 ? 1 : 0) == 0) {
-        func_020b6674(data_020f5008, 0x37, (s32) OFFSET_PTR(u16, a, 0x84),
-                      ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, 0x37, (s32) OFFSET_PTR(u16, a, 0x84),
+                           ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
     } else {
-        func_020b6674(data_020f5008, 0x68, (s32) OFFSET_PTR(u16, a, 0x84),
-                      ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, 0x68, (s32) OFFSET_PTR(u16, a, 0x84),
+                           ((e - 1) << 5) + a->mUnk_24->mEntry->mBlock->mStart, 32);
     }
 }
 
@@ -2614,7 +2614,7 @@ MenuMiniMapBase::~MenuMiniMapBase() {
     if (mUnk_585c != 0) {
         func_020b20b0(mUnk_585c);
     }
-    func_020b66c8(data_020f5008, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     if (func_02098a3c(data_020f4754, mUnk_59a4) != 0) {
         MessageWindow *p = mUnk_59a4;
         if (p != 0) {
@@ -2772,7 +2772,7 @@ void func_0208b920(MenuMiniMapBase *a) {
     Vec3 b;
     v2 = (u32) v.x << 7 >> 16;
     v3 = (u32) v.z << 7 >> 16;
-    func_020b66c8(data_020f5008, 129, (u16) (v2 >> 2 & 255), (u16) (v3 >> 2 & 255));
+    QueueCallTwoArgs(gCallQueue, 129, (u16) (v2 >> 2 & 255), (u16) (v3 >> 2 & 255));
     if (a->mUnk_585c != 0) {
         func_0202a148(a->mUnk_58b4[0],
                       ((0x388c - func_02017b34(data_020f18ac->mUnk_60dc)->vfunc_138()) / 0xc91 & 7) + 5);
@@ -3087,7 +3087,7 @@ void MenuMiniMapNormal::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x180;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     SetTextBuffer(&mUnk_2f84, 14, 2, (u32 *) ((u8 *) mUnk_0044 + 0x380));
     SetTextStart(&mUnk_2f84, 0, 0);
     SetTextSpacing(&mUnk_2f84, 0, 3);
@@ -3102,7 +3102,7 @@ void MenuMiniMapNormal::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x500;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     p = mUnk_0044;
     SetTextBuffer(&mUnk_2f84, 28, 4, p + 0x1c0);
     g2 = data_020f4fd0;
@@ -3151,7 +3151,7 @@ void MenuMiniMapNormal::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x880;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     func_020b20b0(buf);
 }
 
@@ -3295,7 +3295,7 @@ s32 MenuMiniMapNormal::func_v29(s32 b) {
         DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
         z = mUnk_2f84.mPixelsSize;
         q2 = func_0201cf50(GetBgCharsBlock(&mUnk_5808)) + (s << 5);
-        func_020b6674(data_020f5008, 112, (s32) mUnk_2f84.mPixels, q2, z);
+        QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2f84.mPixels, q2, z);
         s += 30;
         t += 30;
     }
@@ -3436,7 +3436,7 @@ void MenuMiniMapCapture::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x180;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     func_02090248(func_020901d4(0, buf, data_020f4724->mUnk_2a8, 3, 0, 0), buf, 0xd40016, 1);
     p = mUnk_0044;
     SetTextBuffer(&mUnk_2f84, 14, 2, p + 0xe0);
@@ -3450,7 +3450,7 @@ void MenuMiniMapCapture::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x500;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     x = GetKindText(gMessageTextMgr, 22, 0xd40017);
     p = mUnk_0044;
     SetTextBuffer(&mUnk_2f84, 28, 4, p + 0x1c0);
@@ -3500,7 +3500,7 @@ void MenuMiniMapCapture::func_v28() {
     DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
     z = mUnk_2f84.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&mUnk_57e0)) + 0x880;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2f84.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2f84.mPixels, q2, z);
     func_020b20b0(buf);
 }
 
@@ -3594,7 +3594,7 @@ s32 MenuMiniMapCapture::func_v29(s32 b) {
             DC_FlushRange(mUnk_2f84.mPixels, mUnk_2f84.mPixelsSize);
             z = mUnk_2f84.mPixelsSize;
             q2 = func_0201cf50(GetBgCharsBlock(&mUnk_5808)) + (s << 5);
-            func_020b6674(data_020f5008, 112, (s32) mUnk_2f84.mPixels, q2, z);
+            QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2f84.mPixels, q2, z);
             s += 30;
             t += 30;
         }
@@ -3612,8 +3612,8 @@ MenuPlayerSub::MenuPlayerSub(const Unk020737c8D &a)
     for (i = 0; i < 10; i++) {
         mUnk_368c[i] = 0;
     }
-    func_020b66c8(data_020f5008, 128, 0, 0);
-    func_020b66c8(data_020f5008, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
 }
 
 MenuPlayerSub::~MenuPlayerSub() {
@@ -3889,7 +3889,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x1600;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     u32 *p1 = a->mUnk_0044;
     SetTextBuffer(&a->mUnk_1e04, 19, 2, p1 + 0x180);
     a->mUnk_1e04.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3903,7 +3903,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x1c00;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     p = a->mUnk_0044;
     SetTextBuffer(&a->mUnk_1e04, 19, 2, p + 0x2b0);
     a->mUnk_1e04.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -3921,7 +3921,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x20c0;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     p = a->mUnk_0044;
     SetTextBuffer(&a->mUnk_1e04, 19, 2, p + 0x3e0);
     ClearTextBuffer(&a->mUnk_1e04);
@@ -3933,7 +3933,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x2580;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     k = func_02019754(data_020f18ac->mUnk_56ec + data_020f18ac->mUnk_56e6[0]);
     r4 = ((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0))->mUnk_9d4;
     l = func_0201979c((Unk020194b0 *) ((u8 *) data_020f18ac + 0x56ec + data_020f18ac->mUnk_56e6[0] * 0x9f0));
@@ -3971,7 +3971,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x2a40;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     p = a->mUnk_0044;
     SetTextBuffer(&a->mUnk_1e04, 19, 2, p + 0x640);
     ClearTextBuffer(&a->mUnk_1e04);
@@ -3983,7 +3983,7 @@ void func_020893d8(MenuPlayerSub *a) {
     DC_FlushRange(a->mUnk_1e04.mPixels, a->mUnk_1e04.mPixelsSize);
     z = a->mUnk_1e04.mPixelsSize;
     q2 = func_0201cf50(GetBgCharsBlock(&a->mUnk_3630)) + 0x2f00;
-    func_020b6674(data_020f5008, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) a->mUnk_1e04.mPixels, q2, z);
     func_020b20b0(r6);
 }
 
@@ -4522,7 +4522,7 @@ void MenuNoteBase::func_0208802c() {
     void *w = mUnk_0404.mPixels;
     u16 z = mUnk_0404.mPixelsSize;
     u32 q = func_0201cf50(GetBgCharsBlock(&mUnk_1c30)) + 0xfa0;
-    func_020b6674(data_020f5008, 0x70, (s32) w, q, z);
+    QueueCallThreeArgs(gCallQueue, 0x70, (s32) w, q, z);
 }
 
 static inline u32 func_02087dbc_inline(FSFile *f, s32 n) {
@@ -4734,7 +4734,7 @@ MenuMissionQuestBase::MenuMissionQuestBase(const Unk020737c8D &a)
 
 MenuMissionQuestBase::~MenuMissionQuestBase() {
     s32 i;
-    func_020b66c8(data_020f5008, 0x81, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 0x81, 0, 0);
     if (mUnk_54ec != 0) {
         delete mUnk_54ec;
     }
@@ -4972,7 +4972,7 @@ void MenuMissionQuestBase::func_02086cec() {
     switch (mUnk_54f4) {
         case 1:
             mUnk_54f0 = (mUnk_54f0 - 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x80, mUnk_54f0, mUnk_54f2);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_54f0, mUnk_54f2);
             if (mUnk_54f0 == 0x100) {
                 mUnk_54f4 = 3;
                 func_v27(1);
@@ -4985,7 +4985,7 @@ void MenuMissionQuestBase::func_02086cec() {
             break;
         case 2:
             mUnk_54f0 = (mUnk_54f0 + 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x80, mUnk_54f0, mUnk_54f2);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_54f0, mUnk_54f2);
             if (mUnk_54f0 == 0x100) {
                 mUnk_54f4 = 4;
                 func_v27(2);
@@ -4998,7 +4998,7 @@ void MenuMissionQuestBase::func_02086cec() {
             break;
         case 3:
             mUnk_54f0 = (mUnk_54f0 - 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x80, mUnk_54f0, mUnk_54f2);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_54f0, mUnk_54f2);
             if (mUnk_54f0 == 0) {
                 mUnk_54f4 = 0;
                 func_02086b78(0);
@@ -5006,7 +5006,7 @@ void MenuMissionQuestBase::func_02086cec() {
             break;
         case 4:
             mUnk_54f0 = (mUnk_54f0 + 32) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x80, mUnk_54f0, mUnk_54f2);
+            QueueCallTwoArgs(gCallQueue, 0x80, mUnk_54f0, mUnk_54f2);
             if (mUnk_54f0 == 0) {
                 mUnk_54f4 = 0;
                 func_02086b78(0);
@@ -5972,9 +5972,9 @@ void MenuSetUpBase::func_02084888() {
         DC_FlushRange(mUnk_1e04.mPixels, mUnk_1e04.mPixelsSize);
         w = ((k + 20) << 5) + mUnk_7044[0]->mUnk_20->mBlock->mStart;
         if (mUnk_7059 == 2) {
-            func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_1e04.mPixels, w, mUnk_1e04.mPixelsSize);
+            QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_1e04.mPixels, w, mUnk_1e04.mPixelsSize);
         } else if (mUnk_7059 == 7) {
-            func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) mUnk_1e04.mPixels, w, mUnk_1e04.mPixelsSize);
+            QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) mUnk_1e04.mPixels, w, mUnk_1e04.mPixelsSize);
         }
         y = v1->mUnk_04 * v1->mUnk_05;
         k = k + y;
@@ -6113,7 +6113,7 @@ MenuSetUp::MenuSetUp(const Unk020737c8D &a) : MenuSetUpBase(a) {
 }
 
 MenuSetUp::~MenuSetUp() {
-    func_020b66c8(data_020f5008, 96, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 96, 0, 0);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
     DeactivateBgHandle(*this);
@@ -6124,8 +6124,8 @@ void MenuSetUp::vfunc_2() {
     FSFile d;
     ClearDataFile(&c);
     InitFile(&d);
-    func_020b6674(data_020f5008, 39, 1, 3, 1);
-    func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&d, "menubg/menu_create.dat");
     mUnk_6fdc = func_020b20e8(func_020834ec_inline2(&d, 1));
     ReadFileData(&d, mUnk_6fdc, 0);
@@ -6142,8 +6142,8 @@ void MenuSetUp::vfunc_2() {
 }
 
 void MenuSetUp::ReleaseBg() {
-    func_020b6674(data_020f5008, 39, 1, 5, 1);
-    func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
 }
 
 s32 MenuSetUp::func_v26() {
@@ -6495,7 +6495,7 @@ static inline void func_02082234_inline(Unk020f4fd0 *g) {
 
 MenuPokemon::~MenuPokemon() {
     s32 i;
-    func_020b66c8(data_020f5008, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
     for (i = 0; i < 5; i++) {
         if (mUnk_5fc8[i] != 0) {
             delete mUnk_5fc8[i];
@@ -6775,7 +6775,7 @@ void MenuPokemon::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, b);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
     p = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, p + 0x100);
     ClearTextBuffer(&mUnk_2804);
@@ -6792,7 +6792,7 @@ void MenuPokemon::func_v28() {
         PrintText(&mUnk_2804, t);
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
     p = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, p + 0x200);
     ClearTextBuffer(&mUnk_2804);
@@ -6809,7 +6809,7 @@ void MenuPokemon::func_v28() {
         PrintText(&mUnk_2804, t);
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
     p = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, p + 0x300);
     ClearTextBuffer(&mUnk_2804);
@@ -6826,7 +6826,7 @@ void MenuPokemon::func_v28() {
         PrintText(&mUnk_2804, t);
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
     p = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 10, 2, p + 0x400);
     if (mUnk_0014.mUnk_20 == 0) {
@@ -6837,7 +6837,7 @@ void MenuPokemon::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintTextCentered(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
     func_020b20b0(b);
 }
 
@@ -6890,7 +6890,7 @@ void MenuPokemon::func_v29() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     r = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 32;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mPixels, q, r);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
     p = &mUnk_11d0 + 0x3d;
     SetTextBuffer(&mUnk_2804, 28, 5, p + 0xf0);
     g = data_020f4fd0;
@@ -6911,7 +6911,7 @@ void MenuPokemon::func_v29() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     r = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mPixels, q, r);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
     func_020b20b0(b);
 }
 
@@ -7212,7 +7212,7 @@ void func_02081c00(MenuPokemon *a) {
             }
             break;
     }
-    func_020b66c8(data_020f5008, 128, a->mUnk_60e8 & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, 128, a->mUnk_60e8 & 0x1ff, 0);
 }
 
 void func_02081bc8(MenuPokemon *a, s32 b) {
@@ -7437,7 +7437,7 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, r);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
     buf = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, buf + 0x100);
     ClearTextBuffer(&mUnk_2804);
@@ -7452,7 +7452,7 @@ void MenuPokemonTap::func_v28() {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
     buf = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, buf + 0x200);
     ClearTextBuffer(&mUnk_2804);
@@ -7469,7 +7469,7 @@ void MenuPokemonTap::func_v28() {
         }
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
     buf = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 16, 2, buf + 0x300);
     ClearTextBuffer(&mUnk_2804);
@@ -7484,7 +7484,7 @@ void MenuPokemonTap::func_v28() {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40070));
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
     buf = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 10, 2, buf + 0x400);
     if (mUnk_0014.mUnk_20 == 0) {
@@ -7495,7 +7495,7 @@ void MenuPokemonTap::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintTextCentered(&mUnk_2804, t);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
     func_020b20b0(r);
 }
 
@@ -7518,7 +7518,7 @@ void MenuPokemonTap::func_v29() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     r = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 32;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mPixels, q, r);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
     p = &mUnk_11d0 + 0x3d;
     SetTextBuffer(&mUnk_2804, 28, 5, p + 0xf0);
     g = data_020f4fd0;
@@ -7539,7 +7539,7 @@ void MenuPokemonTap::func_v29() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     r = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
-    func_020b6674(data_020f5008, 111, (s32) mUnk_2804.mPixels, q, r);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) mUnk_2804.mPixels, q, r);
     func_020b20b0(b);
 }
 
@@ -7850,7 +7850,7 @@ void MenuPokemonNewEntry::func_v28() {
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, r);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0xfa0, mUnk_2804.mPixelsSize);
     SetTextBuffer(&mUnk_2804, 16, 2, (u32 *) &mUnk_0044 + 0x100);
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40079));
@@ -7858,7 +7858,7 @@ void MenuPokemonNewEntry::func_v28() {
     Unk0207f60cA l = (Unk0207f60cA) mUnk_0014.mUnk_10;
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, data_020e94d0[data_020f398c->mUnk_00[l].mUnk_00->mUnk_02]));
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x13a0, mUnk_2804.mPixelsSize);
     mUnk_2804.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mUnk_2804, 2, 3, 1);
     SetTextBuffer(&mUnk_2804, 16, 2, (u32 *) &mUnk_0044 + 0x200);
@@ -7870,7 +7870,7 @@ void MenuPokemonNewEntry::func_v28() {
         PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40056));
     }
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x17a0, mUnk_2804.mPixelsSize);
     SetTextBuffer(&mUnk_2804, 16, 2, (u32 *) &mUnk_0044 + 0x300);
     ClearTextBuffer(&mUnk_2804);
     PrintText(&mUnk_2804, GetKindText(gMessageTextMgr, 22, 0xd40076));
@@ -7879,12 +7879,12 @@ void MenuPokemonNewEntry::func_v28() {
     mUnk_2804.mPenX = 75;
     PrintText(&mUnk_2804, r);
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1ba0, mUnk_2804.mPixelsSize);
     SetTextBuffer(&mUnk_2804, 10, 2, (u32 *) &mUnk_0044 + 0x400);
     ClearTextBuffer(&mUnk_2804);
     PrintTextCentered(&mUnk_2804, GetPokemonName(gMessageTextMgr, mUnk_0014.mUnk_0c, 0));
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, 0x1fa0, mUnk_2804.mPixelsSize);
     func_020b20b0(r);
 }
 
@@ -7906,7 +7906,7 @@ void MenuPokemonNewEntry::func_v29() {
     w = mUnk_2804.mPixels;
     v = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 0x20;
-    func_020b6674(data_020f5008, 111, (s32) w, q, v);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) w, q, v);
     p = &mUnk_11d0 + 0x3d;
     SetTextBuffer(&mUnk_2804, 28, 5, p + 0xf0);
     u16 *t = GetKindText(gMessageTextMgr, 20, mUnk_0014.mUnk_0c);
@@ -7920,7 +7920,7 @@ void MenuPokemonNewEntry::func_v29() {
     w = mUnk_2804.mPixels;
     v = mUnk_2804.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_5060)) + 0x3e0;
-    func_020b6674(data_020f5008, 111, (s32) w, q, v);
+    QueueCallThreeArgs(gCallQueue, 111, (s32) w, q, v);
     func_020b20b0(r);
 }
 
@@ -8106,7 +8106,7 @@ void MenuYakumono::func_v28() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     Unk0207fbd0A t = (Unk0207fbd0A) mUnk_2804.mPixelsSize;
     u32 w = func_0201cf50(GetBgCharsBlock(&mUnk_5088)) + 0x1560;
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, w, (u16) t);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, w, (u16) t);
     buf = &mUnk_0044;
     SetTextBuffer(&mUnk_2804, 13, 2, buf + 0x1c0);
     g = func_0207f60c_inline2();
@@ -8121,7 +8121,7 @@ void MenuYakumono::func_v28() {
     DC_FlushRange(mUnk_2804.mPixels, mUnk_2804.mPixelsSize);
     Unk0207fbd0B t2 = (Unk0207fbd0B) mUnk_2804.mPixelsSize;
     u32 w2 = func_0201cf50(GetBgCharsBlock(&mUnk_5088)) + 0x1c60;
-    func_020b6674(data_020f5008, 112, (s32) mUnk_2804.mPixels, w2, (u16) t2);
+    QueueCallThreeArgs(gCallQueue, 112, (s32) mUnk_2804.mPixels, w2, (u16) t2);
 }
 
 static inline u32 func_0207e270_inline(FSFile *f, s32 n) {
@@ -8503,10 +8503,10 @@ MenuFile::~MenuFile() {
     }
     DeactivateBgHandle(*this);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
-    func_020b6714(data_020f5008, 86, 1);
-    func_020b66c8(data_020f5008, 97, 0, 0);
-    func_020b66c8(data_020f5008, 128, 0, 0);
-    func_020b66c8(data_020f5008, 129, 0, 0);
+    QueueCallOneArg(gCallQueue, 86, 1);
+    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     ((ModeMgr *) data_020f18c8)->func_0201e7f8(0, 1);
     StopLineScrollsOfKind((s32) gLineScrollMgr, 16, 2);
     SetupLineScrollSplit(gLineScrollMgr, 16, 8, 7, 127);
@@ -8587,8 +8587,8 @@ void MenuFile::vfunc_2() {
     s32 m = 1;
     ClearDataFile(&u);
     InitFile(&f);
-    func_020b6674(data_020f5008, 39, 1, 3, 1);
-    func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_zukan3.dat");
     if (mUnk_6fb8 == 0) {
         mUnk_6fb8 = func_020b20e8(func_0207e270_inline(&f, m));
@@ -8601,14 +8601,14 @@ void MenuFile::vfunc_2() {
     SetBgScreenMap(&mUnk_6fec, mUnk_47b4);
     InitBg(&mUnk_6fec, 2, 0x2c00, 32, 0x800);
     SetupBg(&mUnk_6fec, (BgDesc *) q, 2, 0, 0);
-    func_020b6714(data_020f5008, 87, 3);
+    QueueCallOneArg(gCallQueue, 87, 3);
     if (func_0207e270_inline2(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 static inline void func_0207e270_inline4(s32 c, u16 e, s32 d) {
-    func_020b6674(data_020f5008, 111, c, d, e);
+    QueueCallThreeArgs(gCallQueue, 111, c, d, e);
 }
 
 static inline Unk02003260P *func_0207e270_inline5(s32 n) {
@@ -8616,10 +8616,10 @@ static inline Unk02003260P *func_0207e270_inline5(s32 n) {
 }
 
 void MenuFile::ReleaseBg() {
-    func_020b6674(data_020f5008, 39, 1, 5, 1);
-    func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
     reg_G2_BG1OFS = 0;
-    func_020b6714(data_020f5008, 87, 1);
+    QueueCallOneArg(gCallQueue, 87, 1);
 }
 
 void MenuFile::func_0207e20c() {
@@ -8705,7 +8705,7 @@ void MenuFile::func_0207dae0() {
     ClearDataFile(&u);
     InitFile(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    func_020b66c8(data_020f5008, 96, 0, 4);
+    QueueCallTwoArgs(gCallQueue, 96, 0, 4);
     OpenCompressibleFile(&f, "menubg/menu_zukan2.dat");
     mUnk_6fb4 = func_020b20e8(func_0207dae0_inline2(&f, 1));
     ReadFileData(&f, mUnk_6fb4, 0);
@@ -8716,7 +8716,7 @@ void MenuFile::func_0207dae0() {
     SetBgScreenMap(&mUnk_6fc4, &mUnk_3fb4);
     InitBg(&mUnk_6fc4, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&mUnk_6fc4, b, 1, 0, 0);
-    func_020b6714(data_020f5008, 86, 1);
+    QueueCallOneArg(gCallQueue, 86, 1);
     ActivateBgHandle(&(BgHandle &) *this);
     OpenCompressibleFile(&f, "menu/icon_zukanmoji.dat");
     mUnk_706c = func_020b20e8(func_0207dae0_inline2(&f, 1));
@@ -10282,7 +10282,7 @@ void MenuFile::func_0207b038() {
     DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
     h = mUnk_3f90.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_6fc4)) + 0x260;
-    func_020b6674(data_020f5008, 63, (s32) mUnk_3f90.mPixels, q, h);
+    QueueCallThreeArgs(gCallQueue, 63, (s32) mUnk_3f90.mPixels, q, h);
     if ((u32) mUnk_8188 <= 1) {
         p = GetKindText(gMessageTextMgr, 22, 0xd4007b);
     } else if (mUnk_8188 == 11) {
@@ -10303,7 +10303,7 @@ void MenuFile::func_0207b038() {
     DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
     h = mUnk_3f90.mPixelsSize;
     q = func_0201cf50(GetBgCharsBlock(&mUnk_6fc4)) + 0x560;
-    func_020b6674(data_020f5008, 63, (s32) mUnk_3f90.mPixels, q, h);
+    QueueCallThreeArgs(gCallQueue, 63, (s32) mUnk_3f90.mPixels, q, h);
 
     func_020b20b0(r);
 }
@@ -10435,7 +10435,7 @@ void MenuFile::func_0207acdc() {
         DC_FlushRange(mUnk_3f90.mPixels, mUnk_3f90.mPixelsSize);
         v = mUnk_3f90.mPixelsSize;
         q = func_0201cf50(GetBgCharsBlock(&mUnk_6fec)) + (a << 5);
-        func_020b6674(data_020f5008, 64, (s32) mUnk_3f90.mPixels, q, v);
+        QueueCallThreeArgs(gCallQueue, 64, (s32) mUnk_3f90.mPixels, q, v);
         a += 38;
         b += 38;
     }
@@ -11090,7 +11090,7 @@ void MenuFile::func_0207a074() {
             }
             break;
     }
-    func_020b66c8(data_020f5008, 97, mUnk_8190 & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, 97, mUnk_8190 & 0x1ff, 0);
 }
 
 s32 MenuFile::func_0207a018(s32 a) {
@@ -11580,7 +11580,7 @@ void MenuFile::func_02078cdc() {
         case 5:
             break;
     }
-    func_020b66c8(data_020f5008, 128, mUnk_8194 & 0x1ff, 0);
+    QueueCallTwoArgs(gCallQueue, 128, mUnk_8194 & 0x1ff, 0);
 }
 
 void MenuFile::func_02078c98(u8 a) {
@@ -12144,8 +12144,8 @@ MenuCapture::MenuCapture(const Unk020737c8D &a)
     ClearDataFile(&c);
     InitFile(&d);
     func_020200cc(this, 22);
-    func_020b66c8(data_020f5008, 128, 0, 0);
-    func_020b66c8(data_020f5008, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 2;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 1;
     OpenCompressibleFile(&d, "menubg/menu_capture1.dat");
@@ -12218,9 +12218,9 @@ MenuCapture::~MenuCapture() {
     if (t->mUnk_3b6c != 0) {
         func_020b20b0(t->mUnk_3b6c);
     }
-    func_020b66c8(data_020f5008, 127, 0, 4);
-    func_020b66c8(data_020f5008, 128, 0, 0);
-    func_020b66c8(data_020f5008, 129, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 127, 0, 4);
+    QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 129, 0, 0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 2;
 }
@@ -12740,8 +12740,8 @@ void func_0207675c(MenuCapture *a) {
     ClearTextBuffer(&t->mUnk_1344);
     PrintTextCentered(&t->mUnk_1344, e);
     DC_FlushRange(t->mUnk_1344.mPixels, t->mUnk_1344.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
-                  t->mUnk_3c5c.mUnk_04->mUnk_20->mBlock->mStart + 0x1a0, t->mUnk_1344.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
+                      t->mUnk_3c5c.mUnk_04->mUnk_20->mBlock->mStart + 0x1a0, t->mUnk_1344.mPixelsSize);
     SetTextBuffer(&t->mUnk_1344, 10, 2, t->mUnk_0044 + 0x420);
     SetTextColors(&t->mUnk_1344, 2, 3, 1);
     t->mUnk_1344.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -12753,8 +12753,8 @@ void func_0207675c(MenuCapture *a) {
     ClearTextBuffer(&t->mUnk_1344);
     PrintTextCentered(&t->mUnk_1344, e);
     DC_FlushRange(t->mUnk_1344.mPixels, t->mUnk_1344.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
-                  t->mUnk_3c34.mUnk_04->mUnk_20->mBlock->mStart + 0xc0, t->mUnk_1344.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) t->mUnk_1344.mPixels,
+                      t->mUnk_3c34.mUnk_04->mUnk_20->mBlock->mStart + 0xc0, t->mUnk_1344.mPixelsSize);
 }
 
 void MenuCapture::func_v23(s32 *a) {
@@ -12764,8 +12764,8 @@ void MenuCapture::func_v23(s32 *a) {
     t->mUnk_3dc5 = 1;
     b = a[0] >> 8;
     c = a[2] >> 8;
-    func_020b66c8(data_020f5008, 128, b, c);
-    func_020b66c8(data_020f5008, 129, b, c);
+    QueueCallTwoArgs(gCallQueue, 128, b, c);
+    QueueCallTwoArgs(gCallQueue, 129, b, c);
     t->mUnk_3c34.mUnk_16 = b;
     t->mUnk_3c34.mUnk_18 = c;
     t->mUnk_3c5c.mUnk_16 = b;
@@ -12778,8 +12778,8 @@ void MenuCapture::func_v24() {
     MenuCapture *t = this;
     if (t->mUnk_3dc5 != 0) {
         t->mUnk_3dc5 = 0;
-        func_020b66c8(data_020f5008, 128, 0, 0);
-        func_020b66c8(data_020f5008, 129, 0, 0);
+        QueueCallTwoArgs(gCallQueue, 128, 0, 0);
+        QueueCallTwoArgs(gCallQueue, 129, 0, 0);
         t->mUnk_3c34.mUnk_16 = 0;
         t->mUnk_3c34.mUnk_18 = 0;
         t->mUnk_3c5c.mUnk_16 = 0;
@@ -12867,7 +12867,7 @@ void func_02076424(MenuCapture *a) {
         }
     }
     t->mUnk_3cd4 += 1;
-    func_020b66c8(data_020f5008, 129, 0, t->mUnk_3cd2);
+    QueueCallTwoArgs(gCallQueue, 129, 0, t->mUnk_3cd2);
 }
 
 MenuContest::MenuContest(const Unk020737c8D &a)
@@ -13236,31 +13236,31 @@ void func_020756c4(MenuContest *a) {
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40028));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
     e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1280;
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 8, 2, OFFSET_PTR(u32, a, 0x44) + 0xc0);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd40029));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
     e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1580;
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x140);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002a));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
     e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1780;
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 13, 2, OFFSET_PTR(u32, a, 0x44) + 0x190);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002b));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
     e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x18c0;
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
     SetTextBuffer(&a->mUnk_0b04, 5, 2, OFFSET_PTR(u32, a, 0x44) + 0x260);
     ClearTextBuffer(&a->mUnk_0b04);
     PrintTextCentered(&a->mUnk_0b04, GetKindText(gMessageTextMgr, 22, 0xd4002c));
     DC_FlushRange(a->mUnk_0b04.mPixels, a->mUnk_0b04.mPixelsSize);
     e = a->mUnk_1440->mUnk_20->mBlock->mStart + 0x1c00;
-    func_020b6618(data_020f5008, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GXS_LoadOBJ, (s32) a->mUnk_0b04.mPixels, e, a->mUnk_0b04.mPixelsSize);
 }
 
 void MenuContest::func_02075528() {
@@ -13426,7 +13426,7 @@ MenuClearChecker::~MenuClearChecker() {
         func_020b20b0(mUnk_874c);
     }
     DeactivateBgHandle(*this);
-    func_020b6714(data_020f5008, 0x56, 1);
+    QueueCallOneArg(gCallQueue, 0x56, 1);
 }
 
 s32 MenuClearChecker::func_v2() {
@@ -13675,8 +13675,8 @@ void MenuClearChecker::vfunc_2() {
     ClearDataFile(&u);
     InitFile(&f);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1600;
-    func_020b6674(data_020f5008, 39, 1, 3, 1);
-    func_020b6618(data_020f5008, 74, 1, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 3, 1);
+    QueueCallFourArgs(gCallQueue, 74, 1, 0, 1, 4);
     OpenCompressibleFile(&f, "menubg/menu_record2_R.dat");
     if (mUnk_874c == 0) {
         mUnk_874c = func_020b20e8(func_020745ec_inline(&f, 1));
@@ -13689,16 +13689,16 @@ void MenuClearChecker::vfunc_2() {
     SetBgScreenMap(&mUnk_8778, &mUnk_6f48[0x800]);
     InitBg(&mUnk_8778, 2, 0x2c00, 0x20, 0x800);
     SetupBg(&mUnk_8778, b, 2, 0, 0);
-    func_020b66c8(data_020f5008, 97, 0, 0);
+    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
     if (func_02073eb8_inline(&f) != 0) {
         FS_CloseFile(&f);
     }
 }
 
 void MenuClearChecker::ReleaseBg() {
-    func_020b66c8(data_020f5008, 97, 0, 0);
-    func_020b6674(data_020f5008, 39, 1, 5, 1);
-    func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
+    QueueCallTwoArgs(gCallQueue, 97, 0, 0);
+    QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
+    QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
 }
 
@@ -13779,7 +13779,7 @@ void func_020745ec(MenuClearChecker *a) {
     SetBgScreenMap(&a->mUnk_8750, &a->mUnk_6f48);
     InitBg(&a->mUnk_8750, 1, 0x2c00, 0x20, 0x400);
     SetupBg(&a->mUnk_8750, b, 1, 0, 0);
-    func_020b6714(data_020f5008, 86, 0);
+    QueueCallOneArg(gCallQueue, 86, 0);
     func_02074480(a);
     ActivateBgHandle(&(BgHandle &) *a);
     if (func_02073eb8_inline(&f) != 0) {
@@ -13816,8 +13816,8 @@ void func_02074308(MenuClearChecker *a) {
     ClearTextBuffer(&a->mUnk_6f24);
     PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 22, 0xd40013));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                  a->mUnk_a2c8->mUnk_20->mBlock->mStart + 0x480, a->mUnk_6f24.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
+                      a->mUnk_a2c8->mUnk_20->mBlock->mStart + 0x480, a->mUnk_6f24.mPixelsSize);
 }
 
 void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
@@ -13886,8 +13886,8 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     ClearTextBuffer(&a->mUnk_6f24);
     PrintTextCentered(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_00));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                  n + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
+                      n + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
     b = b * 0x4c + 0x30;
     n2 = b;
     n2 <<= 5;
@@ -13899,8 +13899,8 @@ void func_02073eb8(MenuClearChecker *a, int b, signed char c) {
     ClearTextBuffer(&a->mUnk_6f24);
     PrintTextRightAligned(&a->mUnk_6f24, GetKindText(gMessageTextMgr, 19, data_020ea6d4[c].mUnk_04));
     DC_FlushRange(a->mUnk_6f24.mPixels, a->mUnk_6f24.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
-                  n2 + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) a->mUnk_6f24.mPixels,
+                      n2 + a->mUnk_a2cc[0]->mUnk_20->mBlock->mStart, a->mUnk_6f24.mPixelsSize);
 }
 
 static inline s32 func_02072d54_inline(FSFile *f) {
@@ -13915,14 +13915,14 @@ void func_02073e3c(MenuClearChecker *a) {
     switch (a->mUnk_a313) {
         case 1:
             a->mUnk_a310 = (a->mUnk_a310 - 16) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x61, 0, a->mUnk_a310);
+            QueueCallTwoArgs(gCallQueue, 0x61, 0, a->mUnk_a310);
             if (a->mUnk_a310 == 0) {
                 a->mUnk_a313 = 0;
             }
             break;
         case 2:
             a->mUnk_a310 = (a->mUnk_a310 + 16) & 0x1ff;
-            func_020b66c8(data_020f5008, 0x61, 0, a->mUnk_a310);
+            QueueCallTwoArgs(gCallQueue, 0x61, 0, a->mUnk_a310);
             if (a->mUnk_a310 == 0x30) {
                 a->mUnk_a313 = 0;
             }
@@ -13938,7 +13938,7 @@ void func_02073e00(MenuClearChecker *a, int b) {
     if (b == 2) {
         a->mUnk_a310 = 0;
     }
-    func_020b66c8(data_020f5008, 0x61, 0, a->mUnk_a310);
+    QueueCallTwoArgs(gCallQueue, 0x61, 0, a->mUnk_a310);
 }
 
 MenuDictionary::MenuDictionary(const Unk020737c8D &a)
@@ -14048,8 +14048,8 @@ void MenuDictionary::vfunc_2() {
     FSFile f;
     ClearDataFile(&u);
     InitFile(&f);
-    func_020b6674(data_020f5008, 0x27, 1, 3, 1);
-    func_020b6618(data_020f5008, 0x4a, 1, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 3, 1);
+    QueueCallFourArgs(gCallQueue, 0x4a, 1, 0, 1, 4);
     SetBgScreenEntryCount(&mUnk_74c0, 0x800);
     SetBgScreenMap(&mUnk_74c0, mUnk_4c84);
     InitBg(&mUnk_74c0, 2, 0x4000, 0x20, 0x800);
@@ -14059,8 +14059,8 @@ void MenuDictionary::vfunc_2() {
 }
 
 void MenuDictionary::ReleaseBg() {
-    func_020b6674(data_020f5008, 0x27, 1, 5, 1);
-    func_020b6618(data_020f5008, 0x4c, 2, 0, 1, 4);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 5, 1);
+    QueueCallFourArgs(gCallQueue, 0x4c, 2, 0, 1, 4);
 }
 
 s32 MenuDictionary::func_v2() {
@@ -14692,8 +14692,8 @@ void func_02072390(MenuDictionary *a) {
     ClearTextBuffer((&a->mUnk_4460));
     PrintText((&a->mUnk_4460), GetKindText(gMessageTextMgr, 18, 0x00d80002));
     DC_FlushRange((&a->mUnk_4460)->mPixels, (&a->mUnk_4460)->mPixelsSize);
-    func_020b6618(data_020f5008, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels,
-                  a->mUnk_75a0->mUnk_20->mBlock->mStart + 0x400, (&a->mUnk_4460)->mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels,
+                      a->mUnk_75a0->mUnk_20->mBlock->mStart + 0x400, (&a->mUnk_4460)->mPixelsSize);
 }
 
 void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
@@ -14759,8 +14759,8 @@ void func_020721ec(MenuDictionary *a, s32 b, u16 *c) {
     } else {
         e2 = a->mUnk_7570[0]->mUnk_20->mBlock->mStart + 0x580;
     }
-    func_020b6618(data_020f5008, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels, e2,
-                  (&a->mUnk_4460)->mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 0x96, (s32) GX_LoadOBJ, (s32) (&a->mUnk_4460)->mPixels, e2,
+                      (&a->mUnk_4460)->mPixelsSize);
 }
 
 s32 func_0207218c(MenuDictionary *a, u16 b, u16 c) {

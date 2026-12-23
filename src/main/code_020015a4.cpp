@@ -17,10 +17,10 @@ Unk020011fc::Unk020011fc() : mUnk_04(), mUnk_0c(), mUnk_cc() {
     b = b + (0x40 - (b & 0x3f));
     Unk020f500c *c = (Unk020f500c *) ::operator new(0xa8);
     if (c != 0) {
-        c = func_020b7ee4(c, (void *) b, 0x6df40);
+        c = InitSound(c, (void *) b, 0x6df40);
     }
     mUnk_00 = c;
-    func_020b7e90(mUnk_00, (s32) "tycho.sad");
+    LoadSoundArchive(mUnk_00, (s32) "tycho.sad");
     StreamSound *d = (StreamSound *) ::operator new(0x18);
     if (d != 0) {
         d = InitStreamSound(d);

@@ -41,12 +41,12 @@ void func_02020130(void *a, s32 b) {
 
 void func_02020114(void *a, s32 b) {
     data_020f190c = b;
-    func_020b6714(data_020f5008, 40, data_020f190c);
+    QueueCallOneArg(gCallQueue, 40, data_020f190c);
 }
 
 void func_020200f4(s32 a, s32 b) {
     data_020f190c |= b;
-    func_020b6714(data_020f5008, 40, data_020f190c);
+    QueueCallOneArg(gCallQueue, 40, data_020f190c);
 }
 
 s32 func_020200e8(UnkStruct_020f18c8 *a) {
@@ -55,7 +55,7 @@ s32 func_020200e8(UnkStruct_020f18c8 *a) {
 
 void func_020200cc(void *a, s32 b) {
     data_020f1910 = b;
-    func_020b6714(data_020f5008, 0x2c, b);
+    QueueCallOneArg(gCallQueue, 0x2c, b);
 }
 
 void func_0202004c() {
@@ -205,9 +205,9 @@ void func_0201ff7c(void *a, s32 b) {
 void func_0201ff40(void *a, s32 b, s32 c) {
     if (c != data_020f1914[b]) {
         if (b == 0) {
-            func_020b6714(data_020f5008, 145, c);
+            QueueCallOneArg(gCallQueue, 145, c);
         } else {
-            func_020b6714(data_020f5008, 146, c);
+            QueueCallOneArg(gCallQueue, 146, c);
         }
         data_020f1914[b] = c;
     }

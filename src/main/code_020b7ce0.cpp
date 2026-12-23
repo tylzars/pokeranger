@@ -15,7 +15,7 @@
 #pragma thumb on
 #pragma optimization_level 0
 
-Unk020f500c *func_020b7ee4(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
+Unk020f500c *InitSound(Unk020f500c *sound, void *heapStart, u32 heapSize, ...) {
     sound->mUnk_90 = 0;
     sound->mUnk_9c = heapStart;
     sound->mUnk_a0 = heapSize;
@@ -34,19 +34,19 @@ Unk020f500c *ReleaseSound(Unk020f500c *sound) {
     return sound;
 }
 
-s32 func_020b7e90(Unk020f500c *sound, s32 path, ...) {
+s32 LoadSoundArchive(Unk020f500c *sound, s32 path, ...) {
     s32 isSetUp;
     ArcInit((Unk020f5a6c *) sound, (const u8 *) path, sound->mUnk_8c, 0);
     isSetUp = NNS_SndArcPlayerSetup(sound->mUnk_8c) != 0;
     return isSetUp;
 }
 
-void func_020b7e74(Unk020f500c *sound) {
+void ReloadSoundArchive(Unk020f500c *sound) {
     NNS_SndHeapClear(sound->mUnk_8c);
     ArcSetup((Unk020f5a6c *) sound, sound->mUnk_8c, 0);
 }
 
-s32 func_020b7e40(Unk020f500c *sound, s32 groupNo, ...) {
+s32 LoadSoundGroup(Unk020f500c *sound, s32 groupNo, ...) {
     s32 isLoaded;
     SetCurrentSoundArchive((s32) sound);
     isLoaded = NNS_SndArcLoadGroup(groupNo, sound->mUnk_8c);
@@ -58,7 +58,7 @@ s32 func_020b7e40(Unk020f500c *sound, s32 groupNo, ...) {
     return isLoaded != 0;
 }
 
-s32 func_020b7e20(Unk020f500c *sound) {
+s32 SaveSoundHeapState(Unk020f500c *sound) {
     s32 level = NNS_SndHeapSaveState(sound->mUnk_8c);
     if (level == -1) {
         0;
@@ -66,11 +66,11 @@ s32 func_020b7e20(Unk020f500c *sound) {
     return level;
 }
 
-void func_020b7dfc(Unk020f500c *sound, s32 level) {
+void LoadSoundHeapState(Unk020f500c *sound, s32 level) {
     if (level > 0) {
         NNS_SndHeapLoadState(sound->mUnk_8c, level);
     } else {
-        func_020b7e74(sound);
+        ReloadSoundArchive(sound);
     }
 }
 
@@ -78,7 +78,7 @@ void UpdateSound() {
     NNS_SndMain();
 }
 
-s32 func_020b7d44(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
+s32 StartSoundSeq(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
     s32 isLoaded;
     s32 isStarted;
     SetCurrentSoundArchive((s32) sound);
@@ -101,17 +101,17 @@ s32 func_020b7d44(Unk020f500c *sound, s32 seqNo, s32 fadeFrames, ...) {
     return isStarted;
 }
 
-u32 func_020b7d1c(Unk020f500c *sound, u32 fadeFrames, ...) {
+u32 StopSoundSeq(Unk020f500c *sound, u32 fadeFrames, ...) {
     SetCurrentSoundArchive((s32) sound);
     return NNS_SndPlayerStopSeq(&sound->mUnk_94[sound->mUnk_90], fadeFrames);
 }
 
-s32 func_020b7cfc(Unk020f500c *sound) {
+s32 IsSoundSeqPlaying(Unk020f500c *sound) {
     SetCurrentSoundArchive((s32) sound);
-    return func_020b7c0c(sound, &sound->mUnk_94[sound->mUnk_90]);
+    return IsSoundHandlePlaying(sound, &sound->mUnk_94[sound->mUnk_90]);
 }
 
-void func_020b7ce0(Unk020f500c *sound, ...) {
+void StopAllSoundSeqs(Unk020f500c *sound, ...) {
     SetCurrentSoundArchive(*(s32 *) &sound);
     NNS_SndPlayerStopSeqAll(*(u32 *) (&sound + 1));
 }

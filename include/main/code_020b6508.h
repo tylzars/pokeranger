@@ -15,17 +15,17 @@ typedef struct QueuedCall {
 
 void RunQueuedCall(void *queue, QueuedCall *call);
 
-struct Unk020b6714;
-extern Unk020b6714 *data_020f5008;
+struct CallQueue;
+extern CallQueue *gCallQueue;
 
 // Ring of calls made later, drained from the vblank handler
-typedef struct Unk020b6714 {
-    Unk020b6714() {
+typedef struct CallQueue {
+    CallQueue() {
         mHeld = 0;
         mRunSkipped = 0;
         mWriteIndex = 0;
         mReadIndex = 0;
-        data_020f5008 = this;
+        gCallQueue = this;
     }
 
     /* 00 */ u8 mHeld;
@@ -34,15 +34,15 @@ typedef struct Unk020b6714 {
     /* 04 */ u32 mWriteIndex;
     /* 08 */ u32 mReadIndex;
     /* 0c */ QueuedCall mCalls[CALL_QUEUE_SIZE];
-} Unk020b6714;
+} CallQueue;
 
-void func_020b6750(Unk020b6714 *queue, s32 code);
-void func_020b6714(Unk020b6714 *queue, s32 code, s32 arg);
-void func_020b6618(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour);
-void func_020b6674(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree);
-void func_020b66c8(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo);
+void QueueCall(CallQueue *queue, s32 code);
+void QueueCallOneArg(CallQueue *queue, s32 code, s32 arg);
+void QueueCallFourArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour);
+void QueueCallThreeArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree);
+void QueueCallTwoArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo);
 
 void *AllocFromIndexedHeap(u32 size, s32 heapIndex);
-void FlushCallQueue(Unk020b6714 *queue);
-void RunCallQueue(Unk020b6714 *queue);
-void func_020b65b4(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive);
+void FlushCallQueue(CallQueue *queue);
+void RunCallQueue(CallQueue *queue);
+void QueueCallFiveArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive);

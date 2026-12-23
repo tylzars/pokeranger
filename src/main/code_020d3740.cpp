@@ -10,7 +10,7 @@
 #pragma optimize_for_size off
 
 // Expands a format string, passing each piece to the writer
-s32 func_020d3740(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format, u8 *args) {
+s32 FormatToWriter(s32 (*writer)(void *, u8 *, s32), void *writerArg, u8 *format, u8 *args) {
     FmtSpec spec;
     u8 buffer[513];
     u8 pad[2];

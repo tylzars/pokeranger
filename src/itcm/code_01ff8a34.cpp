@@ -515,14 +515,14 @@ void QueueBillboardCellLoad(Billboard *billboard, u32 cell) {
     partCount = billboard->mUnk_38[cell].mSize;
     irqMask = reg_OS_IE;
     OS_SetIrqMask(irqMask & ~1);
-    func_020b6750(data_020f5008, 0x84);
+    QueueCall(gCallQueue, 0x84);
     for (i = 0; i < partCount; i++) {
         texture = &billboard->mUnk_34[parts[i].mUnk_00];
         size = texture->mSize;
-        func_020b6674(data_020f5008, 0x85, (s32) billboard->mUnk_34[parts[i].mUnk_00].mData, texAddress + loadedSize,
-                      size);
+        QueueCallThreeArgs(gCallQueue, 0x85, (s32) billboard->mUnk_34[parts[i].mUnk_00].mData, texAddress + loadedSize,
+                           size);
         loadedSize += size;
     }
-    func_020b6750(data_020f5008, 0x86);
+    QueueCall(gCallQueue, 0x86);
     OS_SetIrqMask(irqMask);
 }

@@ -404,7 +404,7 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
         if (mapBg->mUnk_46 == 2) {
             u32 layers = dispCnt.mUnk_00C.mUnk_00_8;
             if ((layers & 4) == 0) {
-                func_020b6714(data_020f5008, 40, layers | 4);
+                QueueCallOneArg(gCallQueue, 40, layers | 4);
             }
         }
     }
@@ -468,20 +468,20 @@ extern "C" void AdvanceMapBgScroll(MapBg *mapBg) {
     }
     if (mapBg->mUnk_46 == 2) {
         func_020c141c(gBg2Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
-        func_020b65b4(data_020f5008, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
+        QueueCallFiveArgs(gCallQueue, 99, (s32) &gBg2Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
         Unk020f44cc *bgStates = data_020f44cc;
         bgStates->mUnk_60.mUnk_00[2] = gBg2Matrix;
         bgStates->mUnk_a0.mUnk_00[2] = scrollX;
         bgStates->mUnk_b0.mUnk_00[2] = scrollY;
-        func_020b6714(data_020f5008, 87, mapBg->mUnk_10.mUnk_04);
+        QueueCallOneArg(gCallQueue, 87, mapBg->mUnk_10.mUnk_04);
     } else if (mapBg->mUnk_46 == 3) {
         func_020c141c(gBg3Matrix.mUnk_00, mapBg->mUnk_e0, mapBg->mUnk_e0);
-        func_020b65b4(data_020f5008, 100, (s32) &gBg3Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
+        QueueCallFiveArgs(gCallQueue, 100, (s32) &gBg3Matrix, scrollX, scrollY, scrollX - 128, scrollY - 96);
         Unk020f44cc *bgStates = data_020f44cc;
         bgStates->mUnk_60.mUnk_00[3] = gBg3Matrix;
         bgStates->mUnk_a0.mUnk_00[3] = scrollX;
         bgStates->mUnk_b0.mUnk_00[3] = scrollY;
-        func_020b6714(data_020f5008, 88, mapBg->mUnk_10.mUnk_04);
+        QueueCallOneArg(gCallQueue, 88, mapBg->mUnk_10.mUnk_04);
     }
 }
 

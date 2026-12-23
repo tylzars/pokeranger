@@ -23,8 +23,8 @@ void NopAfterVBlankWait() {}
 void NopAfterVBlankIntr() {}
 
 void RunVBlankIntr() {
-    if (data_020f5008 != NULL) {
-        FlushCallQueue(data_020f5008);
+    if (gCallQueue != NULL) {
+        FlushCallQueue(gCallQueue);
     }
     if (gVBlankCallback != NULL) {
         gVBlankCallback();

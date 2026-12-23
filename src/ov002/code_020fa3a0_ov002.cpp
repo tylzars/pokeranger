@@ -290,22 +290,22 @@ ModeFieldInit::ModeFieldInit() {
     func_0201f094(*this, 32);
     func_0201f0f4(*this, 16);
     func_0201f0d4(*this, 64);
-    func_020b6674(data_020f5008, 0x27, 1, 5, 1);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 5, 1);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x10;
     func_02020114(this, 31);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    func_020b6714(data_020f5008, 0x55, 2);
+    QueueCallOneArg(gCallQueue, 0x55, 2);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 8, 16, 16);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 12, 16, 16);
-    func_020b65b4(data_020f5008, 0x49, 0, 0, 0, 2, 0);
-    func_020b6714(data_020f5008, 0x56, 1);
-    func_020b6618(data_020f5008, 0x4c, 2, 0, 1, 4);
-    func_020b6714(data_020f5008, 0x57, 1);
-    func_020b6618(data_020f5008, 0x52, 2, 0, 5, 8);
-    func_020b6714(data_020f5008, 0x58, 2);
+    QueueCallFiveArgs(gCallQueue, 0x49, 0, 0, 0, 2, 0);
+    QueueCallOneArg(gCallQueue, 0x56, 1);
+    QueueCallFourArgs(gCallQueue, 0x4c, 2, 0, 1, 4);
+    QueueCallOneArg(gCallQueue, 0x57, 1);
+    QueueCallFourArgs(gCallQueue, 0x52, 2, 0, 5, 8);
+    QueueCallOneArg(gCallQueue, 0x58, 2);
     ResetVramHeaps(gTextureVramMgr, 0x40000, 0x4000);
     func_0201ca90(data_020f18bc, 0, 0, 0x8000, 0x10000, 0x10000, 0x20000, 0x20000, 0x40000, 0, 0x8000, 0, 0x8000, 0,
                   0x8000, 0, 0x8000);
@@ -904,7 +904,7 @@ FactoryBase *ModeField::func_v118() {
             func_ov002_0210b530();
             func_02019cf8(data_020f18ac);
             mUnk_b9a8 = func_0201cf80(data_020f18c0, 2, 1);
-            func_020b6674(data_020f5008, 54, (s32) data_ov002_0210c4e0, (**mUnk_b9a8).mStart, 2);
+            QueueCallThreeArgs(gCallQueue, 54, (s32) data_ov002_0210c4e0, (**mUnk_b9a8).mStart, 2);
             func_020202dc(this, 1);
             if (mUnk_b9b4 == 3) {
                 ShowMessageWithArgs(3, 0x012e0065, 0, 0, 0, 0);
@@ -10656,9 +10656,9 @@ UnkStruct_020fae10::~UnkStruct_020fae10() {
     func_020b20b0(mUnk_34);
     func_020b20b0(mUnk_38);
     func_0204f9b8(mUnk_04, 0, 0);
-    func_020b6714(data_020f5008, 88, 2);
+    QueueCallOneArg(gCallQueue, 88, 2);
     if (mUnk_04->mUnk_1a68->mUnk_17 == 1) {
-        func_020b6714(data_020f5008, 87, 1);
+        QueueCallOneArg(gCallQueue, 87, 1);
     }
 }
 
@@ -10771,9 +10771,9 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
 }
 
 void UnkStruct_020fae10::func_ov002_020fa95c() {
-    func_020b6714(data_020f5008, 88, 2);
+    QueueCallOneArg(gCallQueue, 88, 2);
     if (mUnk_04->mUnk_1a68->mUnk_17 == 1) {
-        func_020b6714(data_020f5008, 87, 2);
+        QueueCallOneArg(gCallQueue, 87, 2);
     }
     if (mUnk_24 != NULL) {
         func_01ff8b04(mUnk_24);

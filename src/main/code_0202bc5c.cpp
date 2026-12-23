@@ -11,28 +11,28 @@ void QueueBgScreenMap(Bg *background, u32 bgNumber, void *src, s32 dest, u32 siz
     }
     switch (bgNumber) {
         case 0:
-            func_020b6674(data_020f5008, 56, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 56, (s32) src, dest, size);
             break;
         case 1:
-            func_020b6674(data_020f5008, 57, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 57, (s32) src, dest, size);
             break;
         case 2:
-            func_020b6674(data_020f5008, 58, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 58, (s32) src, dest, size);
             break;
         case 3:
-            func_020b6674(data_020f5008, 59, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 59, (s32) src, dest, size);
             break;
         case 4:
-            func_020b6674(data_020f5008, 105, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 105, (s32) src, dest, size);
             break;
         case 5:
-            func_020b6674(data_020f5008, 106, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 106, (s32) src, dest, size);
             break;
         case 6:
-            func_020b6674(data_020f5008, 107, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 107, (s32) src, dest, size);
             break;
         case 7:
-            func_020b6674(data_020f5008, 108, (s32) src, dest, size);
+            QueueCallThreeArgs(gCallQueue, 108, (s32) src, dest, size);
             break;
     }
 }

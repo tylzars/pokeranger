@@ -110,9 +110,9 @@ s32 AdvanceBgAnim(BgAnim *anim, s32 background, s32 vramOffset) {
                             MI_CpuCopy8(anim->mSourceChars + anim->mTileBytes * (v * (f + u) + m), y, x);
                             DC_FlushRange(y, x);
                             if (background == 2) {
-                                func_020b6674(data_020f5008, 64, (s32) y, vramOffset + w, x);
+                                QueueCallThreeArgs(gCallQueue, 64, (s32) y, vramOffset + w, x);
                             } else if (background == 3) {
-                                func_020b6674(data_020f5008, 65, (s32) y, vramOffset + w, x);
+                                QueueCallThreeArgs(gCallQueue, 65, (s32) y, vramOffset + w, x);
                             }
                         }
                     }

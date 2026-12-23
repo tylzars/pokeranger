@@ -1033,7 +1033,7 @@ public:
     /* 54fc */ u8 mUnk_54fc;
 };
 
-struct Unk020b6714;
+struct CallQueue;
 
 struct UnkStruct_020e89dc {
     /* 00 */ s32 mUnk_00;

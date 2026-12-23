@@ -494,13 +494,13 @@ ModeNameselectInit::ModeNameselectInit() {
     func_0201f094(*this, 0x10);
     func_0201f0f4(*this, 0x60);
     func_0201f054(*this, 0x100);
-    func_020b6674(data_020f5008, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcfff) | 0x10;
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    func_020b6714(data_020f5008, 0x55, 1);
+    QueueCallOneArg(gCallQueue, 0x55, 1);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x3f, 0x10, 0x10);
     reg_G2_BG1CNT = (reg_G2_BG1CNT & 0x43) | 4;
     reg_G2_BG1OFS = 0;
@@ -893,7 +893,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(7), mUnk_1128(0),
       mUnk_112c(600), mUnk_114e(0), mUnk_114f(0) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    func_020b6714(data_020f5008, 87, 0);
+    QueueCallOneArg(gCallQueue, 87, 0);
     vu16 z = 0;
     MIi_CpuClear16(z, mUnk_112e, 32);
     func_ov005_020fadd4(0);
@@ -965,7 +965,7 @@ MenuNameselectInput::~MenuNameselectInput() {
     if (mUnk_1048 != 0) {
         func_020b20b0(mUnk_1048);
     }
-    func_020b6714(data_020f5008, 87, 2);
+    QueueCallOneArg(gCallQueue, 87, 2);
 }
 
 s32 MenuNameselectInput::func_v2() {
@@ -1111,7 +1111,7 @@ void MenuNameselectInput::func_ov005_020fadd4(s32 a) {
     SetupBg(&mUnk_1074, q, 3, 0, 0);
     if (data_020f18ac->mUnk_56ec[data_020f18ac->mUnk_56e6[0]].mUnk_000 == 1) {
         s32 t = (s32) q->mPalette->mData;
-        func_020b6674(data_020f5008, 54, t + 32, (*GetBgPaletteBlock(&mUnk_1074))->mStart, 32);
+        QueueCallThreeArgs(gCallQueue, 54, t + 32, (*GetBgPaletteBlock(&mUnk_1074))->mStart, 32);
     }
     if (func_020fcac8_inline(&f) != 0) {
         FS_CloseFile(&f);
@@ -1122,7 +1122,7 @@ MenuNameselectConfirm::MenuNameselectConfirm(const Unk020737c8D &a)
     : MenuBase(a), mUnk_1044(0), mUnk_1048(0), mUnk_104c(0), mUnk_1074(0), mUnk_109c(0), mUnk_10a0(0, 2), mUnk_1174(0),
       mUnk_1178(0) {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1d00;
-    func_020b6714(data_020f5008, 87, 0);
+    QueueCallOneArg(gCallQueue, 87, 0);
     func_ov005_020fa6fc();
     mUnk_1110.mUnk_40 = 2;
     mUnk_1110.mUnk_30 = data_ov005_020fd690.mUnk_00;
@@ -1163,7 +1163,7 @@ MenuNameselectConfirm::~MenuNameselectConfirm() {
     if (mUnk_1170 != 0) {
         delete mUnk_1170;
     }
-    func_020b6714(data_020f5008, 87, 2);
+    QueueCallOneArg(gCallQueue, 87, 2);
 }
 
 s32 MenuNameselectConfirm::func_v2() {

@@ -283,9 +283,9 @@ s32 func_020552dc(MapBg *a) {
     }
     if (a->mUnk_0c != 0) {
         if (a->mUnk_46 == 2) {
-            func_020b6674(data_020f5008, 64, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
+            QueueCallThreeArgs(gCallQueue, 64, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
         } else if (a->mUnk_46 == 3) {
-            func_020b6674(data_020f5008, 65, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
+            QueueCallThreeArgs(gCallQueue, 65, (s32) a->mUnk_6c, func_0201cf50(a->mUnk_0c), c);
         }
         return 1;
     }
@@ -370,11 +370,11 @@ s32 func_02055080(MapBg *a, s32 b) {
 }
 
 void func_02055050(s32 a, s32 b, s32 c) {
-    func_020b6674(data_020f5008, 64, a, b, c);
+    QueueCallThreeArgs(gCallQueue, 64, a, b, c);
 }
 
 void func_02055020(s32 a, s32 b, s32 c) {
-    func_020b6674(data_020f5008, 65, a, b, c);
+    QueueCallThreeArgs(gCallQueue, 65, a, b, c);
 }
 
 s32 func_02054fd0(MapBg *a) {
@@ -401,33 +401,33 @@ s32 func_02054f8c(MapBg *a) {
 }
 
 void func_02054efc(MapBg *a) {
-    func_020b6750(data_020f5008, 66);
+    QueueCall(gCallQueue, 66);
     if (a->mUnk_46 == 2) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
     } else if (a->mUnk_46 == 3) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
     }
-    func_020b6750(data_020f5008, 68);
+    QueueCall(gCallQueue, 68);
 }
 
 void func_02054e6c(MapBg *a) {
-    func_020b6750(data_020f5008, 66);
+    QueueCall(gCallQueue, 66);
     if (a->mUnk_46 == 2) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
     } else if (a->mUnk_46 == 3) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
     }
-    func_020b6750(data_020f5008, 68);
+    QueueCall(gCallQueue, 68);
 }
 
 void func_02054ddc(MapBg *a) {
-    func_020b6750(data_020f5008, 66);
+    QueueCall(gCallQueue, 66);
     if (a->mUnk_46 == 2) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x4000, a->mUnk_10.mUnk_18);
     } else if (a->mUnk_46 == 3) {
-        func_020b6674(data_020f5008, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
+        QueueCallThreeArgs(gCallQueue, 67, (s32) a->mUnk_dc, 0x6000, a->mUnk_10.mUnk_18);
     }
-    func_020b6750(data_020f5008, 68);
+    QueueCall(gCallQueue, 68);
 }
 
 s32 func_02054d9c(MapBg *a) {
@@ -516,9 +516,9 @@ void func_02054be0(MapBg *a, s32 b, s32 c) {
             s32 p = (s32) (n + a->mUnk_10.mUnk_20 * (h + i) + f);
             s32 q = (d + a->mUnk_48 * (e + i)) * 2;
             if (a->mUnk_46 == 2) {
-                func_020b6674(data_020f5008, 58, p, q, l * 2);
+                QueueCallThreeArgs(gCallQueue, 58, p, q, l * 2);
             } else if (a->mUnk_46 == 3) {
-                func_020b6674(data_020f5008, 59, p, q, l * 2);
+                QueueCallThreeArgs(gCallQueue, 59, p, q, l * 2);
             }
         }
     }
@@ -654,19 +654,19 @@ void func_02054714(MapBg *a, s32 b, s32 c) {
         s32 x = (s32) a->mUnk_74 + k3 * f3 * 2;
         s32 y = k3 * a->mUnk_48 * 2;
         if (a->mUnk_46 == 2) {
-            func_020b6674(data_020f5008, 58, x, y, f3 * 2);
+            QueueCallThreeArgs(gCallQueue, 58, x, y, f3 * 2);
         } else if (a->mUnk_46 == 3) {
-            func_020b6674(data_020f5008, 59, x, y, f3 * 2);
+            QueueCallThreeArgs(gCallQueue, 59, x, y, f3 * 2);
         }
     }
 }
 
 void func_020546e4(s32 a, s32 b, s32 c) {
-    func_020b6674(data_020f5008, 58, a, b, c);
+    QueueCallThreeArgs(gCallQueue, 58, a, b, c);
 }
 
 void func_020546b4(s32 a, s32 b, s32 c) {
-    func_020b6674(data_020f5008, 59, a, b, c);
+    QueueCallThreeArgs(gCallQueue, 59, a, b, c);
 }
 
 void func_020545e0(MapBg *a, s32 b, s32 c) {
@@ -712,24 +712,24 @@ void MapBg::vfunc_2() {
     s32 t = mUnk_46;
     if (t == 2) {
         if (b.mUnk_00C.mUnk_00_0 != 5 || b.mUnk_00C.mUnk_00_3 != 1) {
-            func_020b6674(data_020f5008, 39, 1, 5, 1);
+            QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
         }
         u32 f = b.mUnk_00C.mUnk_00_8;
         if ((f & 4) == 0) {
-            func_020b6714(data_020f5008, 40, f | 4);
+            QueueCallOneArg(gCallQueue, 40, f | 4);
         }
-        func_020b6618(data_020f5008, 76, 2, 0, 1, 4);
-        func_020b6714(data_020f5008, 87, mUnk_10.mUnk_04);
+        QueueCallFourArgs(gCallQueue, 76, 2, 0, 1, 4);
+        QueueCallOneArg(gCallQueue, 87, mUnk_10.mUnk_04);
     } else if (t == 3) {
         if (b.mUnk_00C.mUnk_00_0 != 5 || b.mUnk_00C.mUnk_00_3 != 1) {
-            func_020b6674(data_020f5008, 39, 1, 5, 1);
+            QueueCallThreeArgs(gCallQueue, 39, 1, 5, 1);
         }
         u32 f = b.mUnk_00C.mUnk_00_8;
         if ((f & 8) == 0) {
-            func_020b6714(data_020f5008, 40, f | 8);
+            QueueCallOneArg(gCallQueue, 40, f | 8);
         }
-        func_020b6618(data_020f5008, 82, 2, 0, 5, 8);
-        func_020b6714(data_020f5008, 88, mUnk_10.mUnk_04);
+        QueueCallFourArgs(gCallQueue, 82, 2, 0, 5, 8);
+        QueueCallOneArg(gCallQueue, 88, mUnk_10.mUnk_04);
     }
     s32 r = 1;
     if (func_0205459c(this, mUnk_50, mUnk_52) == 0) {

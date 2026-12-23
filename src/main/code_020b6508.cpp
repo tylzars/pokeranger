@@ -545,7 +545,7 @@ void RunQueuedCall(void *queue, QueuedCall *call) {
 
 #pragma thumb off
 
-void func_020b6750(Unk020b6714 *queue, s32 code) {
+void QueueCall(CallQueue *queue, s32 code) {
     queue->mCalls[queue->mWriteIndex].mCode = code;
     queue->mWriteIndex++;
     if (queue->mWriteIndex >= CALL_QUEUE_SIZE) {
@@ -553,7 +553,7 @@ void func_020b6750(Unk020b6714 *queue, s32 code) {
     }
 }
 
-void func_020b6714(Unk020b6714 *queue, s32 code, s32 arg) {
+void QueueCallOneArg(CallQueue *queue, s32 code, s32 arg) {
     QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
 
     call->mCode = code;
@@ -567,7 +567,7 @@ void func_020b6714(Unk020b6714 *queue, s32 code, s32 arg) {
 
 #pragma thumb off
 
-void func_020b66c8(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo) {
+void QueueCallTwoArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo) {
     QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
@@ -578,7 +578,7 @@ void func_020b66c8(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo) {
     }
 }
 
-void func_020b6674(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree) {
+void QueueCallThreeArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree) {
     QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
@@ -590,7 +590,7 @@ void func_020b6674(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThr
     }
 }
 
-void func_020b6618(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour) {
+void QueueCallFourArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour) {
     QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
@@ -607,7 +607,7 @@ void func_020b6618(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThr
 #pragma thumb off
 #pragma optimize_for_size off
 
-void func_020b65b4(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive) {
+void QueueCallFiveArgs(CallQueue *queue, s32 code, s32 arg, s32 argTwo, s32 argThree, s32 argFour, s32 argFive) {
     QueuedCall *call = &queue->mCalls[queue->mWriteIndex];
     call->mCode = code;
     call->mArg = arg;
@@ -621,7 +621,7 @@ void func_020b65b4(Unk020b6714 *queue, s32 code, s32 arg, s32 argTwo, s32 argThr
     }
 }
 
-void RunCallQueue(Unk020b6714 *queue) {
+void RunCallQueue(CallQueue *queue) {
     while (queue->mReadIndex != queue->mWriteIndex &&
            (queue->mReadIndex != 0 || queue->mWriteIndex != CALL_QUEUE_SIZE)) {
         RunQueuedCall(queue, &queue->mCalls[queue->mReadIndex]);
@@ -632,7 +632,7 @@ void RunCallQueue(Unk020b6714 *queue) {
     }
 }
 
-void FlushCallQueue(Unk020b6714 *queue) {
+void FlushCallQueue(CallQueue *queue) {
     if (queue->mHeld != 0) {
         queue->mRunSkipped = 1;
         return;

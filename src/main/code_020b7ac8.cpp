@@ -7,9 +7,9 @@
 #pragma optimization_level 0
 
 UnkStruct_020b7ac8::UnkStruct_020b7ac8() : mUnk_04(0), mUnk_08(-1) {
-    func_020b7cb8((s32) data_020f500c, &mUnk_0c);
+    InitSoundHandle((s32) data_020f500c, &mUnk_0c);
 }
 
 UnkStruct_020b7ac8::~UnkStruct_020b7ac8() {
-    func_020b7ca4((s32) data_020f500c, &mUnk_0c);
+    ReleaseSoundHandle((s32) data_020f500c, &mUnk_0c);
 }

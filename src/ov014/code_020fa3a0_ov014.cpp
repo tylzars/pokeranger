@@ -148,7 +148,7 @@ ModeDictionaryInit::ModeDictionaryInit() {
     func_0201f094(*this, 0x10);
     func_0201f0f4(*this, 0x60);
     func_0201f054(*this, 0x100);
-    func_020b6674(data_020f5008, 0x27, 1, 0, 1);
+    QueueCallThreeArgs(gCallQueue, 0x27, 1, 0, 1);
     GXS_SetGraphicsMode(0);
     reg_GX_DISPCNT = reg_GX_DISPCNT & 0xffffe0ff;
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & 0xffffcffd) | 2;
@@ -756,8 +756,8 @@ void ModeDictionary::func_ov014_020fb1d8() {
     ClearTextBuffer(&mUnk_449c);
     PrintText(&mUnk_449c, GetKindText(gMessageTextMgr, 18, 0xd80002));
     DC_FlushRange(mUnk_449c.mPixels, mUnk_449c.mPixelsSize);
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels,
-                  mUnk_9be8->mUnk_20->mBlock->mStart + 0x400, mUnk_449c.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels,
+                      mUnk_9be8->mUnk_20->mBlock->mStart + 0x400, mUnk_449c.mPixelsSize);
 }
 
 void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
@@ -783,7 +783,7 @@ void ModeDictionary::func_ov014_020fb038(s32 a, u16 *b) {
     } else {
         x = mUnk_9bb8[0]->mUnk_20->mBlock->mStart + 0x580;
     }
-    func_020b6618(data_020f5008, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels, x, mUnk_449c.mPixelsSize);
+    QueueCallFourArgs(gCallQueue, 150, (s32) GX_LoadOBJ, (s32) mUnk_449c.mPixels, x, mUnk_449c.mPixelsSize);
 }
 
 s32 ModeDictionary::func_ov014_020fafd8(s32 a, s32 b) {

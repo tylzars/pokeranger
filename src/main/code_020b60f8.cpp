@@ -12,22 +12,22 @@ void UploadOrQueueTexture(TextureVram *handle, VramRef *ref, s32 format, const v
                           TexturePiece *pieces, s32 indexSize) {
     u32 address = ref->mBlock->mStart;
     if (!(handle->mFlags & 0x10)) {
-        func_020b6750(data_020f5008, 0x84);
+        QueueCall(gCallQueue, 0x84);
         if (format == TEXTURE_FORMAT_TWO_PART) {
-            func_020b6674(data_020f5008, 0x85, (s32) texels, address, size);
-            func_020b6674(data_020f5008, 0x85, (s32) pieces, (address >> 1) + 0x20000, indexSize);
+            QueueCallThreeArgs(gCallQueue, 0x85, (s32) texels, address, size);
+            QueueCallThreeArgs(gCallQueue, 0x85, (s32) pieces, (address >> 1) + 0x20000, indexSize);
         } else if (pieces != NULL) {
             do {
-                func_020b6674(data_020f5008, 0x85, (s32) pieces->mData, address + pieces->mOffset, pieces->mSize);
+                QueueCallThreeArgs(gCallQueue, 0x85, (s32) pieces->mData, address + pieces->mOffset, pieces->mSize);
                 if (pieces->mSize + pieces->mOffset >= size) {
                     break;
                 }
                 pieces++;
             } while (1);
         } else {
-            func_020b6674(data_020f5008, 0x85, (s32) texels, address, size);
+            QueueCallThreeArgs(gCallQueue, 0x85, (s32) texels, address, size);
         }
-        func_020b6750(data_020f5008, 0x86);
+        QueueCall(gCallQueue, 0x86);
     } else {
         MI_WaitDma(GXi_DmaId);
         GX_BeginLoadTex();

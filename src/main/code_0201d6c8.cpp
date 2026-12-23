@@ -237,42 +237,42 @@ ModeBank::ModeBank() {
 }
 
 void func_0201f114(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 1, b);
+    QueueCallOneArg(gCallQueue, 1, b);
     a.mUnk_00 = b;
 }
 
 void func_0201f0f4(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 2, b);
+    QueueCallOneArg(gCallQueue, 2, b);
     a.mUnk_04 = b;
 }
 
 void func_0201f0d4(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 3, b);
+    QueueCallOneArg(gCallQueue, 3, b);
     a.mUnk_08 = b;
 }
 
 void func_0201f0b4(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 5, b);
+    QueueCallOneArg(gCallQueue, 5, b);
     a.mUnk_10 = b;
 }
 
 void func_0201f094(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 6, b);
+    QueueCallOneArg(gCallQueue, 6, b);
     a.mUnk_14 = b;
 }
 
 void func_0201f074(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 8, b);
+    QueueCallOneArg(gCallQueue, 8, b);
     a.mUnk_1c = b;
 }
 
 void func_0201f054(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 9, b);
+    QueueCallOneArg(gCallQueue, 9, b);
     a.mUnk_20 = b;
 }
 
 void func_0201f034(ModeBank &a, s32 b) {
-    func_020b6714(data_020f5008, 10, b);
+    QueueCallOneArg(gCallQueue, 10, b);
     a.mUnk_24 = b;
 }
 
@@ -295,31 +295,31 @@ enum Unk0201ef40B { Unk0201ef40B_0 };
 enum Unk0201ef40C { Unk0201ef40C_0 };
 enum Unk0201ef40D { Unk0201ef40D_0 };
 void func_0201ef40(ModeBank &a) {
-    func_020b6714(data_020f5008, 13, 0x1ff);
+    QueueCallOneArg(gCallQueue, 13, 0x1ff);
     Unk0201ef40A f = (Unk0201ef40A) (s32) func_0201f008;
-    func_020b6674(data_020f5008, 149, (s32) f, 0x6800000, 0xa4000);
-    func_020b6750(data_020f5008, 38);
+    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x6800000, 0xa4000);
+    QueueCall(gCallQueue, 38);
     Unk0201ef40D k = (Unk0201ef40D) 0x400;
     Unk0201ef40C c = (Unk0201ef40C) 0xc0;
     Unk0201ef40B g = (Unk0201ef40B) (s32) func_0201efe8;
-    func_020b6618(data_020f5008, 150, (s32) g, 0x7000000, (s32) c, (s32) k);
-    func_020b6674(data_020f5008, 149, (s32) f, 0x5000000, (s32) k);
-    func_020b6618(data_020f5008, 150, (s32) g, 0x7000400, (s32) c, (s32) k);
-    func_020b6674(data_020f5008, 149, (s32) f, 0x5000400, (s32) k);
+    QueueCallFourArgs(gCallQueue, 150, (s32) g, 0x7000000, (s32) c, (s32) k);
+    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x5000000, (s32) k);
+    QueueCallFourArgs(gCallQueue, 150, (s32) g, 0x7000400, (s32) c, (s32) k);
+    QueueCallThreeArgs(gCallQueue, 149, (s32) f, 0x5000400, (s32) k);
 }
 
 void func_0201eec4(ModeBank *a) {
-    func_020b6750(data_020f5008, 26);
-    func_020b6750(data_020f5008, 27);
-    func_020b6750(data_020f5008, 28);
-    func_020b6750(data_020f5008, 29);
-    func_020b6750(data_020f5008, 30);
-    func_020b6750(data_020f5008, 31);
-    func_020b6750(data_020f5008, 32);
-    func_020b6750(data_020f5008, 33);
-    func_020b6750(data_020f5008, 34);
-    func_020b6750(data_020f5008, 35);
-    func_020b6750(data_020f5008, 36);
+    QueueCall(gCallQueue, 26);
+    QueueCall(gCallQueue, 27);
+    QueueCall(gCallQueue, 28);
+    QueueCall(gCallQueue, 29);
+    QueueCall(gCallQueue, 30);
+    QueueCall(gCallQueue, 31);
+    QueueCall(gCallQueue, 32);
+    QueueCall(gCallQueue, 33);
+    QueueCall(gCallQueue, 34);
+    QueueCall(gCallQueue, 35);
+    QueueCall(gCallQueue, 36);
 }
 
 inline ModeSoundLoad::~ModeSoundLoad() {}
@@ -341,8 +341,8 @@ ModeMgr::ModeMgr() : mUnk_00064(NULL), mUnk_00068(0), mUnk_0006c(0) {
     mUnk_14607 = 0;
     mUnk_14608 = 0;
     data_020f18c8 = (UnkStruct_020f18c8 *) this;
-    func_020b6750(data_020f5008, 42);
-    func_020b6750(data_020f5008, 46);
+    QueueCall(gCallQueue, 42);
+    QueueCall(gCallQueue, 46);
     GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, 16);
     GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, 16);
     StartMainScreenFadeToWhite(this, 0);
@@ -495,8 +495,8 @@ s32 ModeSoundLoad::func_0201e784(s32 b) {
 
 void ModeSoundLoad::func_0201e754() {
     s32 i;
-    func_020b7ce0(data_020f500c, 0);
-    func_020b7e74(data_020f500c);
+    StopAllSoundSeqs(data_020f500c, 0);
+    ReloadSoundArchive(data_020f500c);
     mUnk_04 = -1;
     mUnk_08 = 0;
     for (i = 0; i < 4; i++) {
@@ -512,7 +512,7 @@ void ModeSoundLoad::func_0201e6fc(s32 b) {
         s32 i;
         s32 n;
         mUnk_04 = v;
-        func_020b7dfc(data_020f500c, mUnk_04);
+        LoadSoundHeapState(data_020f500c, mUnk_04);
         for (i = 0, n = mUnk_08; i < n; i++) {
             if (b == mUnk_1c[i].mUnk_00) {
                 mUnk_08 = i;
@@ -573,7 +573,7 @@ s32 ModeSoundLoad::func_0201e5d0(s32 b, s32 c) {
         if (mUnk_0c[b] == -1) {
             v = mUnk_04;
             if (v == -1) {
-                v = func_020b7e20(data_020f500c);
+                v = SaveSoundHeapState(data_020f500c);
             }
             for (i = 0; i <= b; i++) {
                 if (mUnk_0c[i] == -1) {
@@ -581,7 +581,7 @@ s32 ModeSoundLoad::func_0201e5d0(s32 b, s32 c) {
                 }
             }
         }
-        func_020b7e40(data_020f500c, c);
+        LoadSoundGroup(data_020f500c, c);
         mUnk_1c[mUnk_08].mUnk_00 = b;
         mUnk_1c[mUnk_08].mUnk_04 = c;
         mUnk_08++;
@@ -620,22 +620,22 @@ void ModeSoundLoad::func_0201e54c(s32 b) {
 void ModeSoundLoad::func_0201e4d4(s32 b, s32 c, s32 d) {
     func_0201e54c(b);
     c &= 0xffff0fff;
-    if (func_020b7d44(data_020f500c, c, d) == 0) {
+    if (StartSoundSeq(data_020f500c, c, d) == 0) {
         data_020f18c8->mUnk_08.func_0201e754();
         data_020f18c8->mUnk_08.func_0201e590(3);
         data_020f18c8->mUnk_08.func_0201e590(2);
         data_020f18c8->mUnk_08.func_0201e584(6);
         func_0201e54c(b);
-        func_020b7d44(data_020f500c, c, d);
+        StartSoundSeq(data_020f500c, c, d);
     }
 }
 
 s32 ModeSoundLoad::func_0201e4c4(s32 b) {
-    return func_020b7d1c(data_020f500c, b);
+    return StopSoundSeq(data_020f500c, b);
 }
 
 s32 ModeSoundLoad::func_0201e4b4() {
-    return func_020b7cfc(data_020f500c);
+    return IsSoundSeqPlaying(data_020f500c);
 }
 
 void ModeBase::func_v82(s32 a, s32 b) {

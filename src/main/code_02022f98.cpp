@@ -50,8 +50,8 @@ void func_02022f98(CaptureLine *a) {
     if (a->mUnk_e2c0 != 0) {
         a->mUnk_e2c0 = a->mUnk_e2c0 - 1;
         s32 t = a->mUnk_e2c0 >> 2;
-        func_020b66c8(data_020f5008, 0x5d, t, t);
+        QueueCallTwoArgs(gCallQueue, 0x5d, t, t);
     } else {
-        func_020b66c8(data_020f5008, 0x5d, 0, 0);
+        QueueCallTwoArgs(gCallQueue, 0x5d, 0, 0);
     }
 }

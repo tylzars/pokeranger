@@ -1110,8 +1110,8 @@ UnkStruct_020fdb7c::UnkStruct_020fdb7c()
 UnkStruct_020fdb7c::~UnkStruct_020fdb7c() {
     func_020b20b0(mUnk_04);
     delete mUnk_00;
-    func_020b6750(data_020f5008, 30);
-    func_020b6750(data_020f5008, 31);
+    QueueCall(gCallQueue, 30);
+    QueueCall(gCallQueue, 31);
 }
 
 #pragma thumb on
