@@ -40,9 +40,6 @@
 - `-O4,s` vs `-O3,s` vs `-O2` for game code; `-O4,p` vs `-O4,s` for the probed library functions (`-O4,p` is used).
 - `-inline on,noauto` vs `-inline auto` (no probed function makes a same-file call).
 
-## Open
-- Library functions not yet in `libs/` are not checked against 1.2 base.
-
 ## Method
 - Small functions are written as plain C or C++ and compiled with every installed build and flag set; a function
   matches when its bytes equal the ROM's with only relocated words masked (`tools/probe_compilers.py`).

@@ -19,8 +19,7 @@
 - A declaration enters a header only when the code uses it.
 
 ## Naming
-- Placeholders until a name is known: `func_<addr>`, `data_<addr>`, `Unk<addr>` and `UnkStruct_<addr>` types,
-  `mUnk_<offset>` members.
+- A member whose use is not known is named `mUnk_<offset>`.
 - Members start with m and a capital letter.
 - Files are named in snake_case for what they hold; a file's module is the `delinks.txt` that lists it.
 

@@ -36,7 +36,7 @@ _Last updated 2026-12-23. Over time: [graph](progress/usa/progress.svg), [`progr
 - [INSTALL.md](INSTALL.md): setting up and building
 - [CONTRIBUTING.md](CONTRIBUTING.md): repository layout, naming and workflow
 - [docs/compiler.md](docs/compiler.md): how the compiler and flags were identified
-- [docs/decompiling.md](docs/decompiling.md): workflow, units and placeholders
+- [docs/decompiling.md](docs/decompiling.md): workflow and units
 
 Built with [ds-decomp](https://github.com/AetiasHax/ds-decomp), Metrowerks CodeWarrior for DS run through
 [wibo](https://github.com/decompals/wibo), and [objdiff](https://github.com/encounter/objdiff).
