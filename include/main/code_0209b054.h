@@ -10,5 +10,5 @@ typedef struct MapPoint {
     /* 00 */ u16 mMapId;
     /* 02 */ u16 mX;
     /* 04 */ u16 mZ;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mThreadNo;
 } MapPoint;

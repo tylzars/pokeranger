@@ -330,7 +330,7 @@ void SetEffectAnimByOwnerAnim(EffectControl *effect, s32 ownerAnimIndex, s32 dir
 }
 
 void ConstructEffectEmitter(Unk0206e77c *emitter) {
-    emitter->mUnk_50 = 0;
+    emitter->mOwner = 0;
 }
 
 Unk020519ccH::Unk020519ccH(s32 effectCount, s32 emitterCount, s32 fileCacheSize, HitAreaPool *hitAreas)

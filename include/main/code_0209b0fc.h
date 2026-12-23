@@ -40,7 +40,7 @@ struct ScriptMgr : public NodeList {
     /* 0x2c */ s32 mUnk_2c;
     /* 0x30 */ MapPoint mUnk_30[0x80];
     /* 0x430 */ s32 mUnk_430;
-    /* 0x434 */ s32 mUnk_434[8];
+    /* 0x434 */ s32 mPokemonEntries[8];
     /* 0x454 */ s32 mUnk_454;
     /* 0x458 */ s32 mUnk_458;
     /* 0x45c */ s32 mUnk_45c;
@@ -79,15 +79,15 @@ struct ScriptThread {
         return ::operator new(a);
     }
 
-    s32 func_0209c824(s32 b);
+    s32 ScriptProcessMessage(s32 b);
     s32 func_0209c508(s32 b);
     s32 func_0209c4d4(s32 b);
     s32 func_0209c498(s32 b);
-    s32 func_0209c41c(s32 b);
+    s32 ScriptStartMoveToMapPoint(s32 b);
     s32 func_0209c18c(s32 b);
     s32 func_0209c094(s32 b);
-    s32 func_0209bc7c(s32 b);
-    s32 func_0209bb10(s32 b);
+    s32 ScriptProcessCharacter(s32 b);
+    s32 ScriptPushMidpoint(s32 b);
     s32 func_0209e674(s32 b);
     s32 func_0209cfd4(s32 b);
     s32 ScriptResetCameraToPlayer(s32 b);

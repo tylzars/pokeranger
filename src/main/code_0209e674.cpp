@@ -132,11 +132,11 @@ s32 ScriptThread::func_0209e674(s32 b) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 12:
-            if (data_020f475c->mUnk_2c == 0) {
-                data_020f475c->mUnk_2c = RandomBelow(&gMapMgr->mUnk_04, 0x00010000);
+            if (gScriptMgr->mUnk_2c == 0) {
+                gScriptMgr->mUnk_2c = RandomBelow(&gMapMgr->mUnk_04, 0x00010000);
             }
             {
-                s32 v = data_020f475c->mUnk_2c;
+                s32 v = gScriptMgr->mUnk_2c;
                 mUnk_34[++mStackTop] = v;
             }
             break;

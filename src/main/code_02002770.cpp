@@ -9,8 +9,8 @@
 void SetCharacterScript(CharacterMgr *manager, Unk02003260A *character, s32 scriptId) {
     RemoveCharacterScript(manager, character);
     if (scriptId < CHARACTER_SCRIPT_FIRST_BUILTIN) {
-        if (data_020f475c != NULL) {
-            character->mUnk_474 = StartScriptThread(data_020f475c, scriptId, character, 0);
+        if (gScriptMgr != NULL) {
+            character->mUnk_474 = StartScriptThread(gScriptMgr, scriptId, character, 0);
         }
     } else {
         character->mUnk_468 = CreateScriptControl(manager, scriptId);

@@ -620,7 +620,7 @@ void Map::func_02051100() {
         } else if (t == 50) {
             mUnk_1a2a = 1;
         } else if (t == 60) {
-            func_02065ac4(&mUnk_1948);
+            ResetScreenShake(&mUnk_1948);
         } else if (t > 60) {
             mUnk_1a29 = 0;
             mUnk_1a2a = 0;
@@ -754,7 +754,7 @@ s32 Map::vfunc_3() {
     UpdateEffectMgr(&mUnk_19b0);
     UpdateHitAreas(&mUnk_0798);
     UpdateCollisions(&gCollisionList);
-    func_020657c4(&mUnk_1948);
+    UpdateScreenShake(&mUnk_1948);
     MoveMapCharacters((CharacterHandle *) &mUnk_1920);
     UpdatePokemonMovement((PokemonList *) &mUnk_1924);
     UpdateMapCharactersAfterMove((CharacterHandle *) &mUnk_1920);
@@ -2250,7 +2250,7 @@ void func_0204d690(MapSnatch *a) {
     g->mUnk_54.mDisabled = 0;
     q = &g->mUnk_54;
     q->mKeysDisabled = q->mDisabled;
-    func_02065ac4(&a->mUnk_1948);
+    ResetScreenShake(&a->mUnk_1948);
     a->mUnk_1b78 = 0;
 }
 
@@ -3427,7 +3427,7 @@ s32 MapSnatch::vfunc_3() {
             UpdateEffectMgr(&mUnk_19b0);
             UpdateCollisions(&gCollisionList);
             UpdateHitAreas(&mUnk_0798);
-            func_020657c4(&mUnk_1948);
+            UpdateScreenShake(&mUnk_1948);
             if (b != 0) {
                 UpdatePokemonMovement((PokemonList *) &mUnk_1924);
             }

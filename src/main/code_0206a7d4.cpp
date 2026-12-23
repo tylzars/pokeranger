@@ -30,7 +30,7 @@ void InitEffectEmitter(Unk020519ccH *manager, u32 effectId, Unk02003260A *owner,
         emitter->mEndSoundId = request->mEndSoundId;
         emitter->mHitBonus = request->mHitBonus;
         emitter->mUseSoundQueue = request->mUseSoundQueue;
-        emitter->mKeptOnHit = request->mUnk_00_19;
+        emitter->mKeptOnHit = request->mKeptOnHit;
     } else {
         emitter->mStrength = strength;
         emitter->mEmitPattern = EFFECT_EMIT_NONE;

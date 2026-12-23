@@ -109,12 +109,12 @@ ModeCheckSystemInit::ModeCheckSystemInit() {
 
 ModeCheckSystem::ModeCheckSystem() : mMessageWindow(0), mSaveBlackFile(0), mSaveBlackBg(0) {
     mUnk_6038 = 0;
-    mUnk_603c = NULL;
+    mBeaconDownloadWork = NULL;
     mUnk_6040 = NULL;
     mState = CHECK_STATE_READ_DATA0;
     mDelayTimer = 0;
     LoadSaveBlackBg();
-    mUnk_603c = new PixelByte[GetBeaconDownloadWorkSize()];
+    mBeaconDownloadWork = new PixelByte[GetBeaconDownloadWorkSize()];
     mUnk_6040 = AllocBlock(0xf000);
     data_020f18c8->mUnk_08.func_0201e754();
     data_020f18c8->mUnk_08.func_0201e584(3);
@@ -130,8 +130,8 @@ ModeCheckSystem::~ModeCheckSystem() {
             ::operator delete(p);
         }
     }
-    if (mUnk_603c != NULL) {
-        FreeBlock(mUnk_603c);
+    if (mBeaconDownloadWork != NULL) {
+        FreeBlock(mBeaconDownloadWork);
     }
     if (mUnk_6040 != NULL) {
         FreeBlock(mUnk_6040);
@@ -220,11 +220,11 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
-                s32 r;
+                s32 result;
                 InitCommonData((GameData *) mSaveData0);
                 SetCommonData(gGameData, (GameData *) mSaveData0);
-                r = WriteSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0, 0);
-                switch (r) {
+                result = WriteSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0, 0);
+                switch (result) {
                     case 3:
                     case 4:
                     case 5:
@@ -237,14 +237,14 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case CHECK_STATE_WAIT_WRITE0: {
-            s32 r = AdvanceSaveRequests(gSaveFileMgr);
-            if (r == 0) {
+            s32 result = AdvanceSaveRequests(gSaveFileMgr);
+            if (result == 0) {
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                r = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
+                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
                 mState = CHECK_STATE_WAIT_WRITE1;
             }
-            switch (r) {
+            switch (result) {
                 case 3:
                 case 4:
                 case 5:
@@ -323,11 +323,11 @@ FactoryBase *ModeCheckSystem::func_v118() {
                     mMessageWindow = ShowMessageWithArgs(6, 0x12e0067, 0, 0, 0, 0);
                 }
             } else {
-                s32 r;
+                s32 result;
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                r = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
-                switch (r) {
+                result = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
+                switch (result) {
                     case 3:
                     case 4:
                     case 5:

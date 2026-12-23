@@ -5,60 +5,62 @@
 
 #pragma thumb on
 
-s32 func_0209b00c(ScriptMgr *a, s32 b, s32 c, s32 d, s32 e) {
-    s32 f;
-    a->mUnk_30[a->mUnk_430].mX = b;
-    a->mUnk_30[a->mUnk_430].mZ = c;
-    a->mUnk_30[a->mUnk_430].mMapId = d;
-    a->mUnk_30[a->mUnk_430].mUnk_06 = (u8) e;
-    f = a->mUnk_430 + 0x1000;
-    func_0209af3c(a);
-    return f;
+// Script-made map points go into a ring of 128; the returned id is 0x1000 plus the ring index
+s32 PushMapPoint(ScriptMgr *mgr, s32 mapX, s32 mapZ, s32 mapId, s32 threadNo) {
+    s32 pointId;
+    mgr->mUnk_30[mgr->mUnk_430].mX = mapX;
+    mgr->mUnk_30[mgr->mUnk_430].mZ = mapZ;
+    mgr->mUnk_30[mgr->mUnk_430].mMapId = mapId;
+    mgr->mUnk_30[mgr->mUnk_430].mThreadNo = (u8) threadNo;
+    pointId = mgr->mUnk_430 + 0x1000;
+    IncrementMapPointIndex(mgr);
+    return pointId;
 }
 
-static inline Map *func_0209af74_inline(s32 g, MapMgr *p) {
+static inline Map *FindMapById(s32 mapId, MapMgr *mapMgr) {
     s32 i;
-    Map *t;
+    Map *map;
     for (i = 0; i < 4; i++) {
-        t = p->mUnk_6f1c[i];
-        if (t != 0 && g == t->mUnk_04) {
-            return t;
+        map = mapMgr->mUnk_6f1c[i];
+        if (map != 0 && mapId == map->mUnk_04) {
+            return map;
         }
     }
     return 0;
 }
 
-static inline MapMgr *func_0209af74_inline2(void) {
+static inline MapMgr *GetMapPointMapMgr(void) {
     return gMapMgr;
 }
 
-s32 func_0209af74(ScriptMgr *a, Vec3 b, s32 c, s32 d, s32 e, s32 f) {
-    Vec3 v;
-    Vec3 w;
-    Map *t;
-    s32 z = b.z;
-    SetVec(&v, 0, 0, 0);
-    t = func_0209af74_inline((s64) e, func_0209af74_inline2());
-    if (t != 0) {
-        Vec3 u = t->mUnk_19ec;
-        w = u;
-        CopyVec(&v, &w);
+s32 PushMapPointAtPosition(ScriptMgr *mgr, Vec3 position, s32 offsetX, s32 offsetZ, s32 mapId, s32 threadNo) {
+    Vec3 mapOrigin;
+    Vec3 originCopy;
+    Map *map;
+    s32 positionZ = position.z;
+    SetVec(&mapOrigin, 0, 0, 0);
+    map = FindMapById((s64) mapId, GetMapPointMapMgr());
+    if (map != 0) {
+        Vec3 mapPos = map->mUnk_19ec;
+        originCopy = mapPos;
+        CopyVec(&mapOrigin, &originCopy);
     }
-    return func_0209b00c(a, c + (b.x - v.x >> 9), d + (z - v.z >> 9), e, f);
+    return PushMapPoint(mgr, offsetX + (position.x - mapOrigin.x >> 9), offsetZ + (positionZ - mapOrigin.z >> 9), mapId,
+                        threadNo);
 }
 
-void func_0209af58(ScriptMgr *a) {
+void ClearMapPoints(ScriptMgr *mgr) {
     s32 i;
     for (i = 0; i < 128; i++) {
-        a->mUnk_30[i].mUnk_06 = 0;
+        mgr->mUnk_30[i].mThreadNo = 0;
     }
-    a->mUnk_430 = 0;
+    mgr->mUnk_430 = 0;
 }
 
-void func_0209af3c(ScriptMgr *a) {
-    a->mUnk_430 = a->mUnk_430 + 1;
-    if (a->mUnk_430 >= 128) {
-        a->mUnk_430 = 0;
+void IncrementMapPointIndex(ScriptMgr *mgr) {
+    mgr->mUnk_430 = mgr->mUnk_430 + 1;
+    if (mgr->mUnk_430 >= 128) {
+        mgr->mUnk_430 = 0;
     }
 }
 

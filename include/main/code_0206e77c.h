@@ -14,14 +14,14 @@ struct Unk0206e77c {
     /* 0x08 */ u8 pad_08[8];
     /* 0x10 */ s32 mPolygonEffectId;
     /* 0x14 */ u8 pad_14[0x2a];
-    /* 0x3e */ u8 mUnk_3e_0 : 5;
+    /* 0x3e */ u8 mAlphaMax : 5;
     /* 0x3e */ u8 mHidden : 1;
-    /* 0x3e */ u8 mUnk_3e_6 : 1;
+    /* 0x3e */ u8 mHitAreaDisabled : 1;
     /* 0x3e */ u8 mCullDisabled : 1;
     /* 0x3f */ u8 pad_3f[9];
     /* 0x48 */ s32 mPlayingSoundId;
     /* 0x4c */ s32 mSerial;
-    /* 0x50 */ s32 mUnk_50;
+    /* 0x50 */ s32 mOwner;
     /* 0x54 */ u8 mUnk_54[0x8];
     /* 0x5c */ void (*mHitCallback)(Unk02024a4c *, Unk020655e0 *);
 };

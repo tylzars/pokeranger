@@ -1,19 +1,19 @@
 _ZN16DistselectPlayerD1Ev kind:function(thumb,size=0x1c) addr:0x020fa3a0 weak
 _ZN16DistselectPlayerD0Ev kind:function(thumb,size=0x24) addr:0x020fa3bc weak
 _ZN14EffectFadeBase7func_v5Ev kind:function(thumb,size=0x8) addr:0x020fa3e0 weak
-_ZN14ModeDistselect13func_020fa3e8Eii kind:function(thumb,size=0x8c) addr:0x020fa3e8
+_ZN14ModeDistselect15GetPromptButtonEii kind:function(thumb,size=0x8c) addr:0x020fa3e8
 _ZN14ModeDistselect9func_v119Ev kind:function(thumb,size=0x38) addr:0x020fa474
 _ZN14ModeDistselect9func_v118Ev kind:function(thumb,size=0x428) addr:0x020fa4ac
 _ZN14ModeDistselectD0Ev kind:function(thumb,size=0x164) addr:0x020fa8d4
 _ZN14ModeDistselectD1Ev kind:function(thumb,size=0x15c) addr:0x020faa38
 _ZN14ModeDistselectC1Ev kind:function(thumb,size=0x264) addr:0x020fab94
 _ZN18ModeDistselectInitC2Ev kind:function(thumb,size=0x1bc) addr:0x020fadf8
-_Z19func_ov007_020fafb4v kind:function(thumb,size=0x18) addr:0x020fafb4
-_ZN16DistselectPlayer13func_020fafccEv kind:function(thumb,size=0x40) addr:0x020fafcc
-_ZN16DistselectPlayer13func_020fb00cEv kind:function(thumb,size=0x2c) addr:0x020fb00c
-_ZN16DistselectPlayer13func_020fb038Ev kind:function(thumb,size=0x88) addr:0x020fb038
-_ZN16DistselectPlayer13func_020fb0c0Ei kind:function(thumb,size=0x124) addr:0x020fb0c0
-_ZN16DistselectPlayer13func_020fb1e4Ev kind:function(thumb,size=0xa0) addr:0x020fb1e4
+_Z20ModeDistselectVBlankv kind:function(thumb,size=0x18) addr:0x020fafb4
+_ZN16DistselectPlayer15UpdateColorFadeEv kind:function(thumb,size=0x40) addr:0x020fafcc
+_ZN16DistselectPlayer11StartShrinkEv kind:function(thumb,size=0x2c) addr:0x020fb00c
+_ZN16DistselectPlayer12UpdateShrinkEv kind:function(thumb,size=0x88) addr:0x020fb038
+_ZN16DistselectPlayer9StartMoveEi kind:function(thumb,size=0x124) addr:0x020fb0c0
+_ZN16DistselectPlayer10UpdateMoveEv kind:function(thumb,size=0xa0) addr:0x020fb1e4
 _ZN16DistselectPlayer7func_v6Ev kind:function(thumb,size=0x40) addr:0x020fb284
 _ZN16DistselectPlayer7func_v4Ev kind:function(thumb,size=0x54) addr:0x020fb2c4
 _ZN16DistselectPlayerC1Ei kind:function(thumb,size=0x114) addr:0x020fb318
@@ -23,8 +23,8 @@ _ZN14EffectFadeBaseD1Ev kind:function(thumb,size=0x14) addr:0x020fb45c weak
 _ZN14EffectFadeBase7func_v4Ev kind:function(thumb,size=0x44) addr:0x020fb470 weak
 _ZN14EffectFadeBase7func_v6Ev kind:function(thumb,size=0x8) addr:0x020fb4b4 weak
 _ZN14EffectFadeBaseD0Ev kind:function(thumb,size=0x1c) addr:0x020fb4bc weak
-data_ov007_020fb4d8 kind:data(any) addr:0x020fb4d8 local
-data_ov007_020fb500 kind:data(any) addr:0x020fb500 local
+gDistselectOrthoBounds kind:data(any) addr:0x020fb4d8 local
+gDistselectIconPositions kind:data(any) addr:0x020fb500 local
 _ZTI14ModeDistselect kind:data(any) addr:0x020fb508 weak
 _ZTI18ModeDistselectInit kind:data(any) addr:0x020fb514 weak
 _ZTI14EffectFadeBase kind:data(any) addr:0x020fb520 weak
@@ -33,8 +33,8 @@ _ZTS14ModeDistselect kind:data(any) addr:0x020fb538 weak
 _ZTS14EffectFadeBase kind:data(any) addr:0x020fb54c weak
 _ZTS16DistselectPlayer kind:data(any) addr:0x020fb560 weak
 _ZTS18ModeDistselectInit kind:data(any) addr:0x020fb574 weak
-data_ov007_020fb58c kind:data(any) addr:0x020fb58c local
-data_ov007_020fb5a4 kind:data(any) addr:0x020fb5a4 local
+gHeroIconPositions kind:data(any) addr:0x020fb58c local
+gHeroineIconPositions kind:data(any) addr:0x020fb5a4 local
 _ZTV16DistselectPlayer kind:data(any) addr:0x020fb5bc
 data_ov007_020fb5c4 kind:data(any) addr:0x020fb5c4
 _ZTV14ModeDistselect kind:data(any) addr:0x020fb5e0

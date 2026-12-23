@@ -62,7 +62,7 @@ MissionState *InitMissionState(MissionState *state, MissionState *request, SaveD
             if (v == -1) {
                 v = 0;
             }
-            t = func_0209b45c(t, 5, v);
+            t = InitScriptMgr(t, 5, v);
         }
         state->mUnk_14 = t;
     }
@@ -131,7 +131,7 @@ MissionState *ReleaseMissionState(MissionState *state) {
     p = state->mUnk_14;
     if (p != NULL) {
         if (p != NULL) {
-            func_0209b3c8(p);
+            ReleaseScriptMgr(p);
             ::operator delete(p);
         }
     }
@@ -277,6 +277,6 @@ s32 func_0201c43c(MissionState *a) {
 
 void func_0201c424(MissionState *a) {
     if (a->mUnk_10 != 0 && a->mUnk_14 != 0) {
-        func_0209b390(a->mUnk_14);
+        ExecScriptThreads(a->mUnk_14);
     }
 }

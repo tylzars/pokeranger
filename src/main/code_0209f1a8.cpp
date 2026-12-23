@@ -162,30 +162,30 @@ s32 ScriptThread::func_0209f2c4(s32) {
     s32 operation = mUnk_34[mStackTop--];
     switch (operation) {
         case 0: {
-            s32 v = func_0209ba74(data_020f475c, mUnk_34[mStackTop--]);
+            s32 v = AddPokemonEntryOrReset(gScriptMgr, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 1: {
             s32 x = mUnk_34[mStackTop--];
             s32 y = mUnk_34[mStackTop--];
-            func_0209b7a8(data_020f475c, mPartyIndex, y, x);
+            func_0209b7a8(gScriptMgr, mPartyIndex, y, x);
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 2:
-            data_020f475c->mUnk_454 |= mUnk_34[mStackTop--];
+            gScriptMgr->mUnk_454 |= mUnk_34[mStackTop--];
             ++mStackTop;
             mUnk_34[mStackTop] = 0;
             break;
         case 3: {
-            s32 v = func_0209ba30(data_020f475c, mUnk_34[mStackTop--]);
+            s32 v = AddSpeciesEntry(gScriptMgr, mUnk_34[mStackTop--]);
             mUnk_34[++mStackTop] = v;
             break;
         }
         case 4: {
             s32 x = mUnk_34[mStackTop--];
-            data_020f475c->mUnk_458 = x;
+            gScriptMgr->mUnk_458 = x;
             ++mStackTop;
             mUnk_34[mStackTop] = 0;
             break;
@@ -193,21 +193,21 @@ s32 ScriptThread::func_0209f2c4(s32) {
         case 5: {
             Unk02003260A *p = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
             if (p != NULL) {
-                data_020f475c->mUnk_460 = p->vfunc_30();
+                gScriptMgr->mUnk_460 = p->vfunc_30();
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 6: {
             s32 x = mUnk_34[mStackTop--];
-            data_020f475c->mUnk_464 = x;
+            gScriptMgr->mUnk_464 = x;
             ++mStackTop;
             mUnk_34[mStackTop] = 0;
             break;
         }
         case 7: {
             s32 x = mUnk_34[mStackTop--];
-            data_020f475c->mUnk_468 = x;
+            gScriptMgr->mUnk_468 = x;
             ++mStackTop;
             mUnk_34[mStackTop] = 0;
             break;
@@ -220,7 +220,7 @@ s32 ScriptThread::func_0209f2c4(s32) {
         }
         case 9: {
             s32 x = mUnk_34[mStackTop--];
-            data_020f475c->mUnk_45c = x;
+            gScriptMgr->mUnk_45c = x;
             ++mStackTop;
             mUnk_34[mStackTop] = 0;
             break;

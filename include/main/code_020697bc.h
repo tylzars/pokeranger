@@ -13,7 +13,7 @@ typedef struct EffectReqCsvRow {
     /* 00 */ u32 mUnk_00_0 : 11;
     /* 00 */ u32 mUnk_00_11 : 4;
     /* 00 */ u32 mMoveKind : 4;
-    /* 00 */ u32 mUnk_00_19 : 5;
+    /* 00 */ u32 mKeptOnHit : 5;
     /* 03 */ u32 mPriority : 8;
     /* 04 */ s32 mHitTypeBits;
     /* 08 */ s16 mHitOffsetX;

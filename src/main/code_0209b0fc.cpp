@@ -45,14 +45,14 @@ s32 IsScriptThreadFinished(ScriptMgr *mgr, s32 threadNo) {
     ScriptThread *thread = (ScriptThread *) mgr->mFirst;
     s32 i;
     for (i = 0; i < mgr->mCount; i++) {
-        if (thread->mThreadNo == threadNo && func_0209b758(thread) != 0) {
+        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
             return TRUE;
         }
         thread = thread->mNext;
     }
     thread = (ScriptThread *) mgr->mFreeThreads.mFirst;
     for (i = 0; i < mgr->mFreeThreads.mCount; i++) {
-        if (thread->mThreadNo == threadNo && func_0209b758(thread) != 0) {
+        if (thread->mThreadNo == threadNo && IsThreadAtScriptEnd(thread) != 0) {
             return TRUE;
         }
         thread = thread->mNext;

@@ -54,7 +54,7 @@ s32 ScriptThread::ScriptPlaceNpcAtMapPoint(s32) {
     s32 stackIndex = mStackTop--;
     CharacterMgr *mgr = gCharacterMgr;
     Unk02003260A *npc = func_02003758(mgr, func_02003568(mgr, mUnk_34[stackIndex]));
-    Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     npc->vfunc_128(&position);
     return 3;
 }
@@ -62,7 +62,7 @@ s32 ScriptThread::ScriptPlaceNpcAtMapPoint(s32) {
 s32 ScriptThread::ScriptPlacePlayerAtMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     Unk02003260A *player = GetMemberCharacter(&gGameData->mParties[0], 0);
-    Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     player->vfunc_128(&position);
     return 3;
 }
@@ -149,7 +149,7 @@ s32 ScriptThread::ScriptWalkCharacterToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
-        Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+        Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetWalkControl(gCharacterMgr, character, &position);
         character->mUnk_418 = character->mUnk_418 | 2;
     }
@@ -160,7 +160,7 @@ s32 ScriptThread::ScriptRunCharacterToMapPoint(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (character != NULL) {
-        Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+        Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
         SetRunControl(gCharacterMgr, character, &position);
         character->mUnk_418 = character->mUnk_418 | 2;
     }
@@ -288,7 +288,7 @@ s32 ScriptThread::ScriptSetCharacterHeadingToPoint(s32) {
         position.y = positionPointer->y;
         position.z = positionPointer->z;
         Vec3 direction;
-        direction = GetMapPointPosition(data_020f475c, pointId);
+        direction = GetMapPointPosition(gScriptMgr, pointId);
         SubtractFromVec(&direction, &position);
         NormalizeVec(&direction);
         character->vfunc_134(FX_Atan2(-direction.x, -direction.z));
@@ -402,7 +402,7 @@ s32 ScriptThread::ScriptFindNearbyYakumono(s32) {
     s32 maxDistance = mUnk_34[mStackTop--];
     s32 pointId = mUnk_34[mStackTop--];
     s32 yakumonoId = mUnk_34[mStackTop--];
-    Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     mUnk_34[++mStackTop] = func_02003260(gCharacterMgr, yakumonoId, &position, maxDistance);
     return 3;
 }
@@ -467,7 +467,7 @@ s32 ScriptThread::ScriptSpawnPokemonMember(s32) {
 s32 ScriptThread::ScriptSpawnNpc(s32) {
     s32 pointId = mUnk_34[mStackTop--];
     s32 npcId = mUnk_34[mStackTop--];
-    Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     s32 index = func_02003674(gCharacterMgr, npcId, &position);
     CharacterMgr *mgr = gCharacterMgr;
     func_02002e00(mgr, func_02003758(mgr, index));
@@ -507,7 +507,7 @@ s32 ScriptThread::ScriptSpawnEffect(s32) {
     if (player != NULL) {
         Map *map = player->mUnk_2f8;
         if (map != NULL) {
-            Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+            Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
             SetEffectHandle(
                 &effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) duration, 0, 0, 6));
@@ -524,7 +524,7 @@ s32 ScriptThread::ScriptSpawnAnimLoopEffect(s32) {
     if (player != NULL) {
         Map *map = player->mUnk_2f8;
         if (map != NULL) {
-            Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+            Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
             Unk0206a318C effect;
             SetEffectHandle(&effect, SpawnEffect(&map->mUnk_19b0, effectId, NULL, &position, NULL, NULL, (u16) loops, 0,
                                                  0, EFFECT_END_ANIM_LOOPS));

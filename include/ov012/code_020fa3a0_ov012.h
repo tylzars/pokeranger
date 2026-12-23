@@ -40,7 +40,7 @@ public:
     /* 600c */ void *mSaveBlackFile;
     /* 6010 */ Bg mSaveBlackBg;
     /* 6038 */ s32 mUnk_6038;
-    /* 603c */ PixelByte *mUnk_603c;
+    /* 603c */ PixelByte *mBeaconDownloadWork;
     /* 6040 */ void *mUnk_6040;
     /* 6044 */ u16 mState;
     /* 6046 */ u8 mDelayTimer;

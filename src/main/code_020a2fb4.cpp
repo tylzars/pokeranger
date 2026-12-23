@@ -41,7 +41,7 @@ s32 ScriptThread::func_020a3b44(s32) {
             Unk020519ccH *f = &q->mUnk_19b0;
             if (c != 0) {
                 if (b != -1) {
-                    Vec3 w = GetMapPointPosition(data_020f475c, b);
+                    Vec3 w = GetMapPointPosition(gScriptMgr, b);
                     Unk0206a318C g1;
                     SetEffectHandle(&g1, SpawnEffect(f, e, (Pokemon *) u, 0, 0, &w, (u16) a, 0, 0, 6));
                 } else {
@@ -66,7 +66,7 @@ s32 ScriptThread::func_020a3adc(s32) {
     s32 n = mUnk_34[mStackTop--];
     Unk02003260A *u = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (u != 0) {
-        Vec3 v = GetMapPointPosition(data_020f475c, n);
+        Vec3 v = GetMapPointPosition(gScriptMgr, n);
         u->vfunc_128(&v);
     }
     return 3;
@@ -220,7 +220,7 @@ s32 ScriptThread::func_020a3600(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        Vec3 v = GetMapPointPosition(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
         SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -231,7 +231,7 @@ s32 ScriptThread::func_020a3580(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
     if (o != 0) {
-        Vec3 v = GetMapPointPosition(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
         SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }

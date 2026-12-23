@@ -19,8 +19,8 @@ void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character) {
     }
     if (active != 0) {
         if (thread != NULL) {
-            if (data_020f475c != NULL) {
-                StopScriptThread(data_020f475c, thread);
+            if (gScriptMgr != NULL) {
+                StopScriptThread(gScriptMgr, thread);
             }
             character->mUnk_474 = NULL;
         }

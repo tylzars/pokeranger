@@ -589,7 +589,7 @@ s32 ModeField::func_v55(Unk020fb90cC *b) {
 }
 
 void ModeField::func_v111(s32 b, s32 c, Unk02003260A *d) {
-    func_0209b2f0(data_020f475c, c, b, d);
+    StartPartyScriptThread(gScriptMgr, c, b, d);
 }
 
 void ModeField::func_v112(s32 b, s32 c, Unk02003260A *d, u8 e) {
@@ -4716,7 +4716,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_10 = a->mUnk_11;
                 SetCharacterHandle(&a->mUnk_5f8B, 0);
                 a->func_ov002_02108e3c(1);
-                func_0209b34c(data_020f475c);
+                ExecNewScriptThreads(gScriptMgr);
                 break;
             }
             if (f == 0) {
@@ -8198,7 +8198,7 @@ s32 Unk020fb90c::func_ov002_020feac0(s32 a, s32 b) {
             if (f != 0) {
                 if (e != 0) {
                     data_020f18c8->vfunc_111(mUnk_0c, f, 0);
-                    func_0209b34c(data_020f475c);
+                    ExecNewScriptThreads(gScriptMgr);
                 } else {
                     data_020f18c8->vfunc_112(mUnk_0c, f, 0, 0);
                 }
@@ -8227,7 +8227,7 @@ s32 Unk020fb90c::func_ov002_020fe9e4(s32 a, const char *b, s32 c) {
             if (f != 0) {
                 if (e != 0) {
                     data_020f18c8->vfunc_111(mUnk_0c, f, 0);
-                    func_0209b34c(data_020f475c);
+                    ExecNewScriptThreads(gScriptMgr);
                 } else {
                     data_020f18c8->vfunc_112(mUnk_0c, f, 0, 0);
                 }
@@ -8271,7 +8271,7 @@ s32 Unk020fb90c::func_ov002_020fe8b8(s32 a, Pokemon *b, u8 c, u8 d) {
             if (f != 0) {
                 if (e != 0) {
                     data_020f18c8->vfunc_111(mUnk_0c, f, 0);
-                    func_0209b34c(data_020f475c);
+                    ExecNewScriptThreads(gScriptMgr);
                 } else {
                     data_020f18c8->vfunc_112(mUnk_0c, f, 0, 0);
                 }
@@ -10244,7 +10244,7 @@ BOOL Unk020fb90c::func_ov002_020fb780() {
     s32 y;
     for (i = 0; i < 4; i++) {
         if (mUnk_19c[i].mUnk_04 != 0 && mUnk_19c[i].mUnk_00 == 0) {
-            func_0209b2f0(data_020f475c, mUnk_19c[i].mUnk_04, mUnk_0c, mUnk_19c[i].mUnk_08);
+            StartPartyScriptThread(gScriptMgr, mUnk_19c[i].mUnk_04, mUnk_0c, mUnk_19c[i].mUnk_08);
             r7 = 1;
             mUnk_19c[i].mUnk_04 = z;
             mUnk_19c[i].mUnk_08 = (Unk02003260A *) z;
@@ -10260,7 +10260,7 @@ BOOL Unk020fb90c::func_ov002_020fb780() {
     y = 0;
     for (j = 0; j < 4; j++) {
         if (mUnk_19c[j].mUnk_04 != 0 && mUnk_19c[j].mUnk_00 != 0) {
-            func_0209b2f0(data_020f475c, mUnk_19c[j].mUnk_04, mUnk_0c, mUnk_19c[j].mUnk_08);
+            StartPartyScriptThread(gScriptMgr, mUnk_19c[j].mUnk_04, mUnk_0c, mUnk_19c[j].mUnk_08);
             r7 = 1;
             mUnk_19c[j].mUnk_04 = y;
             mUnk_19c[j].mUnk_08 = (Unk02003260A *) y;

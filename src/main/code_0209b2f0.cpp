@@ -48,124 +48,132 @@
 #include "main/code_020b44a0.h"
 #include "main/code_0201f150.h"
 
-struct Unk020eef24 {
-    /* 00 */ const char *mUnk_00;
-    /* 04 */ const char *mUnk_04;
+struct ScriptFileNames {
+    /* 00 */ const char *mScriptName;
+    /* 04 */ const char *mParamName;
 };
 
-ScriptMgr *data_020f475c;
+ScriptMgr *gScriptMgr;
 
-static char data_020ee45c[] = "mission/param_arena.dat";
-static char data_020ee474[] = "mission/param_quest.dat";
-static char data_020ee48c[] = "mission/script_arena.dat";
-static char data_020ee4a8[] = "mission/script_quest.dat";
-static char data_020ee5dc[] = "mission/param_m011m012.dat";
-static char data_020ee5a4[] = "mission/param_m008m009.dat";
-static char data_020ee588[] = "mission/param_m007m008.dat";
-static char data_020ee5f8[] = "mission/param_m012m013.dat";
-static char data_020ee534[] = "mission/param_m004m005.dat";
-static char data_020ee668[] = "mission/param_m018m020.dat";
-static char data_020ee56c[] = "mission/param_m006m007.dat";
-static char data_020ee614[] = "mission/param_m013m014.dat";
-static char data_020ee630[] = "mission/param_m014m016.dat";
-static char data_020ee4e0[] = "mission/param_m001m002.dat";
-static char data_020ee4c4[] = "mission/param_m000m001.dat";
-static char data_020ee64c[] = "mission/param_m016m018.dat";
-static char data_020ee5c0[] = "mission/param_m010m011.dat";
-static char data_020ee4fc[] = "mission/param_m002m003.dat";
-static char data_020ee518[] = "mission/param_m003m004.dat";
-static char data_020ee550[] = "mission/param_m005m006.dat";
-static char data_020ee764[] = "mission/script_m008m009.dat";
-static char data_020ee710[] = "mission/script_m005m006.dat";
-static char data_020ee79c[] = "mission/script_m011m012.dat";
-static char data_020ee6a0[] = "mission/script_m001m002.dat";
-static char data_020ee7b8[] = "mission/script_m012m013.dat";
-static char data_020ee6bc[] = "mission/script_m002m003.dat";
-static char data_020ee7d4[] = "mission/script_m013m014.dat";
-static char data_020ee7f0[] = "mission/script_m014m016.dat";
-static char data_020ee80c[] = "mission/script_m016m018.dat";
-static char data_020ee780[] = "mission/script_m010m011.dat";
-static char data_020ee6d8[] = "mission/script_m003m004.dat";
-static char data_020ee748[] = "mission/script_m007m008.dat";
-static char data_020ee684[] = "mission/script_m000m001.dat";
-static char data_020ee828[] = "mission/script_m018m020.dat";
-static char data_020ee72c[] = "mission/script_m006m007.dat";
-static char data_020ee6f4[] = "mission/script_m004m005.dat";
-static char data_020ee884[] = "mission/param_mission002.dat";
-static char data_020eea44[] = "mission/param_mission016.dat";
-static char data_020ee8a4[] = "mission/param_mission003.dat";
-static char data_020ee8c4[] = "mission/param_mission004.dat";
-static char data_020ee8e4[] = "mission/param_mission005.dat";
-static char data_020ee904[] = "mission/param_mission006.dat";
-static char data_020ee924[] = "mission/param_mission007.dat";
-static char data_020ee944[] = "mission/param_mission008.dat";
-static char data_020ee964[] = "mission/param_mission009.dat";
-static char data_020ee984[] = "mission/param_mission010.dat";
-static char data_020ee9a4[] = "mission/param_mission011.dat";
-static char data_020ee9c4[] = "mission/param_mission012.dat";
-static char data_020ee9e4[] = "mission/param_mission013.dat";
-static char data_020eea04[] = "mission/param_mission014.dat";
-static char data_020eea24[] = "mission/param_mission015.dat";
-static char data_020eea64[] = "mission/param_mission017.dat";
-static char data_020eea84[] = "mission/param_mission018.dat";
-static char data_020eeaa4[] = "mission/param_mission019.dat";
-static char data_020eeac4[] = "mission/param_mission020.dat";
-static char data_020eeae4[] = "mission/param_mission021.dat";
-static char data_020eeb04[] = "mission/param_mission022.dat";
-static char data_020eeb24[] = "mission/param_mission023.dat";
-static char data_020eeb44[] = "mission/param_mission024.dat";
-static char data_020eeb64[] = "mission/param_rangertest.dat";
-static char data_020eeb84[] = "mission/param_rangerbase.dat";
-static char data_020ee844[] = "mission/param_mission100.dat";
-static char data_020ee864[] = "mission/param_mission001.dat";
-static char data_020eebc4[] = "mission/script_mission001.dat";
-static char data_020eebe4[] = "mission/script_mission002.dat";
-static char data_020eec44[] = "mission/script_mission005.dat";
-static char data_020eec64[] = "mission/script_mission006.dat";
-static char data_020eeca4[] = "mission/script_mission008.dat";
-static char data_020eecc4[] = "mission/script_mission009.dat";
-static char data_020eed44[] = "mission/script_mission013.dat";
-static char data_020eed64[] = "mission/script_mission014.dat";
-static char data_020eeda4[] = "mission/script_mission016.dat";
-static char data_020eedc4[] = "mission/script_mission017.dat";
-static char data_020eee24[] = "mission/script_mission020.dat";
-static char data_020eee44[] = "mission/script_mission021.dat";
-static char data_020eee84[] = "mission/script_mission023.dat";
-static char data_020eeea4[] = "mission/script_mission024.dat";
-static char data_020eeba4[] = "mission/script_mission100.dat";
-static char data_020eec04[] = "mission/script_mission003.dat";
-static char data_020eec84[] = "mission/script_mission007.dat";
-static char data_020eece4[] = "mission/script_mission010.dat";
-static char data_020eed84[] = "mission/script_mission015.dat";
-static char data_020eede4[] = "mission/script_mission018.dat";
-static char data_020eee64[] = "mission/script_mission022.dat";
-static char data_020eeec4[] = "mission/script_rangertest.dat";
-static char data_020eec24[] = "mission/script_mission004.dat";
-static char data_020eed04[] = "mission/script_mission011.dat";
-static char data_020eee04[] = "mission/script_mission019.dat";
-static char data_020eeee4[] = "mission/script_rangerbase.dat";
-static char data_020eed24[] = "mission/script_mission012.dat";
-static s32 data_020eef04[8] = {0x0, 0xc91, 0x1922, 0x25b3, 0x3244, -0x25b3, -0x1922, -0xc91};
+static char gParamArenaDatName[] = "mission/param_arena.dat";
+static char gParamQuestDatName[] = "mission/param_quest.dat";
+static char gScriptArenaDatName[] = "mission/script_arena.dat";
+static char gScriptQuestDatName[] = "mission/script_quest.dat";
+static char gParamM011m012DatName[] = "mission/param_m011m012.dat";
+static char gParamM008m009DatName[] = "mission/param_m008m009.dat";
+static char gParamM007m008DatName[] = "mission/param_m007m008.dat";
+static char gParamM012m013DatName[] = "mission/param_m012m013.dat";
+static char gParamM004m005DatName[] = "mission/param_m004m005.dat";
+static char gParamM018m020DatName[] = "mission/param_m018m020.dat";
+static char gParamM006m007DatName[] = "mission/param_m006m007.dat";
+static char gParamM013m014DatName[] = "mission/param_m013m014.dat";
+static char gParamM014m016DatName[] = "mission/param_m014m016.dat";
+static char gParamM001m002DatName[] = "mission/param_m001m002.dat";
+static char gParamM000m001DatName[] = "mission/param_m000m001.dat";
+static char gParamM016m018DatName[] = "mission/param_m016m018.dat";
+static char gParamM010m011DatName[] = "mission/param_m010m011.dat";
+static char gParamM002m003DatName[] = "mission/param_m002m003.dat";
+static char gParamM003m004DatName[] = "mission/param_m003m004.dat";
+static char gParamM005m006DatName[] = "mission/param_m005m006.dat";
+static char gScriptM008m009DatName[] = "mission/script_m008m009.dat";
+static char gScriptM005m006DatName[] = "mission/script_m005m006.dat";
+static char gScriptM011m012DatName[] = "mission/script_m011m012.dat";
+static char gScriptM001m002DatName[] = "mission/script_m001m002.dat";
+static char gScriptM012m013DatName[] = "mission/script_m012m013.dat";
+static char gScriptM002m003DatName[] = "mission/script_m002m003.dat";
+static char gScriptM013m014DatName[] = "mission/script_m013m014.dat";
+static char gScriptM014m016DatName[] = "mission/script_m014m016.dat";
+static char gScriptM016m018DatName[] = "mission/script_m016m018.dat";
+static char gScriptM010m011DatName[] = "mission/script_m010m011.dat";
+static char gScriptM003m004DatName[] = "mission/script_m003m004.dat";
+static char gScriptM007m008DatName[] = "mission/script_m007m008.dat";
+static char gScriptM000m001DatName[] = "mission/script_m000m001.dat";
+static char gScriptM018m020DatName[] = "mission/script_m018m020.dat";
+static char gScriptM006m007DatName[] = "mission/script_m006m007.dat";
+static char gScriptM004m005DatName[] = "mission/script_m004m005.dat";
+static char gParamMission002DatName[] = "mission/param_mission002.dat";
+static char gParamMission016DatName[] = "mission/param_mission016.dat";
+static char gParamMission003DatName[] = "mission/param_mission003.dat";
+static char gParamMission004DatName[] = "mission/param_mission004.dat";
+static char gParamMission005DatName[] = "mission/param_mission005.dat";
+static char gParamMission006DatName[] = "mission/param_mission006.dat";
+static char gParamMission007DatName[] = "mission/param_mission007.dat";
+static char gParamMission008DatName[] = "mission/param_mission008.dat";
+static char gParamMission009DatName[] = "mission/param_mission009.dat";
+static char gParamMission010DatName[] = "mission/param_mission010.dat";
+static char gParamMission011DatName[] = "mission/param_mission011.dat";
+static char gParamMission012DatName[] = "mission/param_mission012.dat";
+static char gParamMission013DatName[] = "mission/param_mission013.dat";
+static char gParamMission014DatName[] = "mission/param_mission014.dat";
+static char gParamMission015DatName[] = "mission/param_mission015.dat";
+static char gParamMission017DatName[] = "mission/param_mission017.dat";
+static char gParamMission018DatName[] = "mission/param_mission018.dat";
+static char gParamMission019DatName[] = "mission/param_mission019.dat";
+static char gParamMission020DatName[] = "mission/param_mission020.dat";
+static char gParamMission021DatName[] = "mission/param_mission021.dat";
+static char gParamMission022DatName[] = "mission/param_mission022.dat";
+static char gParamMission023DatName[] = "mission/param_mission023.dat";
+static char gParamMission024DatName[] = "mission/param_mission024.dat";
+static char gParamRangertestDatName[] = "mission/param_rangertest.dat";
+static char gParamRangerbaseDatName[] = "mission/param_rangerbase.dat";
+static char gParamMission100DatName[] = "mission/param_mission100.dat";
+static char gParamMission001DatName[] = "mission/param_mission001.dat";
+static char gScriptMission001DatName[] = "mission/script_mission001.dat";
+static char gScriptMission002DatName[] = "mission/script_mission002.dat";
+static char gScriptMission005DatName[] = "mission/script_mission005.dat";
+static char gScriptMission006DatName[] = "mission/script_mission006.dat";
+static char gScriptMission008DatName[] = "mission/script_mission008.dat";
+static char gScriptMission009DatName[] = "mission/script_mission009.dat";
+static char gScriptMission013DatName[] = "mission/script_mission013.dat";
+static char gScriptMission014DatName[] = "mission/script_mission014.dat";
+static char gScriptMission016DatName[] = "mission/script_mission016.dat";
+static char gScriptMission017DatName[] = "mission/script_mission017.dat";
+static char gScriptMission020DatName[] = "mission/script_mission020.dat";
+static char gScriptMission021DatName[] = "mission/script_mission021.dat";
+static char gScriptMission023DatName[] = "mission/script_mission023.dat";
+static char gScriptMission024DatName[] = "mission/script_mission024.dat";
+static char gScriptMission100DatName[] = "mission/script_mission100.dat";
+static char gScriptMission003DatName[] = "mission/script_mission003.dat";
+static char gScriptMission007DatName[] = "mission/script_mission007.dat";
+static char gScriptMission010DatName[] = "mission/script_mission010.dat";
+static char gScriptMission015DatName[] = "mission/script_mission015.dat";
+static char gScriptMission018DatName[] = "mission/script_mission018.dat";
+static char gScriptMission022DatName[] = "mission/script_mission022.dat";
+static char gScriptRangertestDatName[] = "mission/script_rangertest.dat";
+static char gScriptMission004DatName[] = "mission/script_mission004.dat";
+static char gScriptMission011DatName[] = "mission/script_mission011.dat";
+static char gScriptMission019DatName[] = "mission/script_mission019.dat";
+static char gScriptRangerbaseDatName[] = "mission/script_rangerbase.dat";
+static char gScriptMission012DatName[] = "mission/script_mission012.dat";
+static s32 gEightWayHeadings[8] = {0x0, 0xc91, 0x1922, 0x25b3, 0x3244, -0x25b3, -0x1922, -0xc91};
 
-static Unk020eef24 data_020eef24[45] = {
-    {data_020eeba4, data_020ee844}, {data_020eebc4, data_020ee864}, {data_020eebe4, data_020ee884},
-    {data_020eec04, data_020ee8a4}, {data_020eec24, data_020ee8c4}, {data_020eec44, data_020ee8e4},
-    {data_020eec64, data_020ee904}, {data_020eec84, data_020ee924}, {data_020eeca4, data_020ee944},
-    {data_020eecc4, data_020ee964}, {data_020eece4, data_020ee984}, {data_020eed04, data_020ee9a4},
-    {data_020eed24, data_020ee9c4}, {data_020eed44, data_020ee9e4}, {data_020eed64, data_020eea04},
-    {data_020eed84, data_020eea24}, {data_020eeda4, data_020eea44}, {data_020eedc4, data_020eea64},
-    {data_020eede4, data_020eea84}, {data_020eee04, data_020eeaa4}, {data_020eee24, data_020eeac4},
-    {data_020eee44, data_020eeae4}, {data_020eee64, data_020eeb04}, {data_020eee84, data_020eeb24},
-    {data_020eeea4, data_020eeb44}, {data_020eeec4, data_020eeb64}, {data_020ee48c, data_020ee45c},
-    {data_020eeee4, data_020eeb84}, {data_020ee684, data_020ee4c4}, {data_020ee6a0, data_020ee4e0},
-    {data_020ee6bc, data_020ee4fc}, {data_020ee6d8, data_020ee518}, {data_020ee6f4, data_020ee534},
-    {data_020ee710, data_020ee550}, {data_020ee72c, data_020ee56c}, {data_020ee748, data_020ee588},
-    {data_020ee764, data_020ee5a4}, {data_020ee780, data_020ee5c0}, {data_020ee79c, data_020ee5dc},
-    {data_020ee7b8, data_020ee5f8}, {data_020ee7d4, data_020ee614}, {data_020ee7f0, data_020ee630},
-    {data_020ee80c, data_020ee64c}, {data_020ee828, data_020ee668}, {data_020ee4a8, data_020ee474},
+static ScriptFileNames gScriptFileNames[45] = {
+    {gScriptMission100DatName, gParamMission100DatName}, {gScriptMission001DatName, gParamMission001DatName},
+    {gScriptMission002DatName, gParamMission002DatName}, {gScriptMission003DatName, gParamMission003DatName},
+    {gScriptMission004DatName, gParamMission004DatName}, {gScriptMission005DatName, gParamMission005DatName},
+    {gScriptMission006DatName, gParamMission006DatName}, {gScriptMission007DatName, gParamMission007DatName},
+    {gScriptMission008DatName, gParamMission008DatName}, {gScriptMission009DatName, gParamMission009DatName},
+    {gScriptMission010DatName, gParamMission010DatName}, {gScriptMission011DatName, gParamMission011DatName},
+    {gScriptMission012DatName, gParamMission012DatName}, {gScriptMission013DatName, gParamMission013DatName},
+    {gScriptMission014DatName, gParamMission014DatName}, {gScriptMission015DatName, gParamMission015DatName},
+    {gScriptMission016DatName, gParamMission016DatName}, {gScriptMission017DatName, gParamMission017DatName},
+    {gScriptMission018DatName, gParamMission018DatName}, {gScriptMission019DatName, gParamMission019DatName},
+    {gScriptMission020DatName, gParamMission020DatName}, {gScriptMission021DatName, gParamMission021DatName},
+    {gScriptMission022DatName, gParamMission022DatName}, {gScriptMission023DatName, gParamMission023DatName},
+    {gScriptMission024DatName, gParamMission024DatName}, {gScriptRangertestDatName, gParamRangertestDatName},
+    {gScriptArenaDatName, gParamArenaDatName},           {gScriptRangerbaseDatName, gParamRangerbaseDatName},
+    {gScriptM000m001DatName, gParamM000m001DatName},     {gScriptM001m002DatName, gParamM001m002DatName},
+    {gScriptM002m003DatName, gParamM002m003DatName},     {gScriptM003m004DatName, gParamM003m004DatName},
+    {gScriptM004m005DatName, gParamM004m005DatName},     {gScriptM005m006DatName, gParamM005m006DatName},
+    {gScriptM006m007DatName, gParamM006m007DatName},     {gScriptM007m008DatName, gParamM007m008DatName},
+    {gScriptM008m009DatName, gParamM008m009DatName},     {gScriptM010m011DatName, gParamM010m011DatName},
+    {gScriptM011m012DatName, gParamM011m012DatName},     {gScriptM012m013DatName, gParamM012m013DatName},
+    {gScriptM013m014DatName, gParamM013m014DatName},     {gScriptM014m016DatName, gParamM014m016DatName},
+    {gScriptM016m018DatName, gParamM016m018DatName},     {gScriptM018m020DatName, gParamM018m020DatName},
+    {gScriptQuestDatName, gParamQuestDatName},
 };
 
-s32 ScriptThread::func_0209c824(s32 b) {
+s32 ScriptThread::ScriptProcessMessage(s32 isWaiting) {
     switch (mUnk_34[mStackTop--]) {
         case 0: {
             s32 x = mUnk_34[mStackTop--];
@@ -189,19 +197,19 @@ s32 ScriptThread::func_0209c824(s32 b) {
             break;
         }
         case 1: {
-            s32 r6 = mUnk_34[mStackTop--];
-            s32 s = mUnk_34[mStackTop--];
-            s32 r7 = mUnk_34[mStackTop--];
-            if (b == 0) {
-                Unk02003260A *o = func_02003758(gCharacterMgr, r7);
-                if (o != 0) {
-                    o->mUnk_418 &= 0xfffffc1f;
-                    o->mUnk_418 |= 0x100;
-                    MessageWindow *u = mMessageWindow;
-                    if (u != 0) {
-                        delete u;
+            s32 textIndex = mUnk_34[mStackTop--];
+            s32 textFile = mUnk_34[mStackTop--];
+            s32 speakerId = mUnk_34[mStackTop--];
+            if (isWaiting == 0) {
+                Unk02003260A *speaker = func_02003758(gCharacterMgr, speakerId);
+                if (speaker != NULL) {
+                    speaker->mUnk_418 &= 0xfffffc1f;
+                    speaker->mUnk_418 |= 0x100;
+                    MessageWindow *oldWindow = mMessageWindow;
+                    if (oldWindow != NULL) {
+                        delete oldWindow;
                     }
-                    mMessageWindow = ShowCharacterMessage(1, r7, (s << 16) | r6);
+                    mMessageWindow = ShowCharacterMessage(1, speakerId, (textFile << 16) | textIndex);
                     if ((mUnk_198 | mUnk_19c) != 0) {
                         mMessageWindow->func_02099b80(mUnk_19c, mUnk_198);
                         mUnk_198 = 0;
@@ -210,21 +218,21 @@ s32 ScriptThread::func_0209c824(s32 b) {
                 }
                 return 1;
             }
-            u8 f = mMessageWindow->mUnk_4d;
-            if ((f & 2) <= 0 && (f & 8) <= 0) {
+            u8 windowBits = mMessageWindow->mUnk_4d;
+            if ((windowBits & 2) <= 0 && (windowBits & 8) <= 0) {
                 return 1;
             }
             return 3;
         }
         case 2: {
-            s32 r6 = mUnk_34[mStackTop--];
-            s32 r7 = mUnk_34[mStackTop--];
-            if (b == 0) {
-                MessageWindow *u = mMessageWindow;
-                if (u != 0) {
-                    delete u;
+            s32 textIndex = mUnk_34[mStackTop--];
+            s32 textFile = mUnk_34[mStackTop--];
+            if (isWaiting == 0) {
+                MessageWindow *oldWindow = mMessageWindow;
+                if (oldWindow != NULL) {
+                    delete oldWindow;
                 }
-                mMessageWindow = ShowCharacterMessage(2, 0, (r7 << 16) | r6);
+                mMessageWindow = ShowCharacterMessage(2, 0, (textFile << 16) | textIndex);
                 if ((mUnk_198 | mUnk_19c) != 0) {
                     mMessageWindow->func_02099b80(mUnk_19c, mUnk_198);
                     mUnk_198 = 0;
@@ -232,8 +240,8 @@ s32 ScriptThread::func_0209c824(s32 b) {
                 }
                 return 1;
             }
-            u8 f = mMessageWindow->mUnk_4d;
-            if ((f & 2) <= 0 && (f & 8) <= 0) {
+            u8 windowBits = mMessageWindow->mUnk_4d;
+            if ((windowBits & 2) <= 0 && (windowBits & 8) <= 0) {
                 return 1;
             }
             return 3;
@@ -245,20 +253,20 @@ s32 ScriptThread::func_0209c824(s32 b) {
             break;
         case 4: {
             s32 x = mUnk_34[mStackTop--];
-            UnkStruct_020f18c8 *g = data_020f18c8;
-            g->vfunc_103(func_02003758(gCharacterMgr, x));
+            UnkStruct_020f18c8 *modeMgr = data_020f18c8;
+            modeMgr->vfunc_103(func_02003758(gCharacterMgr, x));
             break;
         }
         case 5: {
             s32 x = mUnk_34[mStackTop--];
-            if (b == 0) {
-                if (mMessageWindow != 0) {
+            if (isWaiting == 0) {
+                if (mMessageWindow != NULL) {
                     mMessageWindow->func_02099df4(x);
                 }
                 return 1;
             }
-            u8 f = mMessageWindow->mUnk_4d;
-            if ((f & 2) <= 0 && (f & 8) <= 0) {
+            u8 windowBits = mMessageWindow->mUnk_4d;
+            if ((windowBits & 2) <= 0 && (windowBits & 8) <= 0) {
                 return 1;
             }
             break;
@@ -278,13 +286,12 @@ s32 ScriptThread::func_0209c508(s32) {
                 func_020190bc(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[mPartyIndex]);
             break;
         case 1: {
-            s32 k = mStackTop;
+            s32 top = mStackTop;
             mStackTop--;
-            mUnk_34[++mStackTop] =
-                gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]].mTrialClearFlags[mUnk_34[k]] !=
-                        0
-                    ? 1
-                    : 0;
+            mUnk_34[++mStackTop] = gGameData->mPlayerRecords[gGameData->mPlayerRecordIndices[mPartyIndex]]
+                                               .mTrialClearFlags[mUnk_34[top]] != 0
+                                       ? 1
+                                       : 0;
             break;
         }
         case 2:
@@ -295,20 +302,21 @@ s32 ScriptThread::func_0209c508(s32) {
             mUnk_34[++mStackTop] = data_020f18c8->vfunc_65(mPartyIndex);
             break;
         case 3: {
-            Unk020346f0G v1;
-            v1.mUnk_00 = mPartyIndex;
-            v1.mUnk_08 = mUnk_34[mStackTop--] != 0 ? 1 : 0;
-            v1.mUnk_04 = mUnk_34[mStackTop--];
-            v1.mUnk_09 = OFFSET_PTR(Unk020f4fbcB, gTrialData->mUnk_0c, v1.mUnk_04 * 40)->mUseEndEffect != 0 ? 1 : 0;
-            v1.mUnk_0a = 0;
-            mUnk_34[++mStackTop] = data_020f18c8->vfunc_55(&v1);
+            Unk020346f0G request;
+            request.mUnk_00 = mPartyIndex;
+            request.mUnk_08 = mUnk_34[mStackTop--] != 0 ? 1 : 0;
+            request.mUnk_04 = mUnk_34[mStackTop--];
+            request.mUnk_09 =
+                OFFSET_PTR(Unk020f4fbcB, gTrialData->mUnk_0c, request.mUnk_04 * 40)->mUseEndEffect != 0 ? 1 : 0;
+            request.mUnk_0a = 0;
+            mUnk_34[++mStackTop] = data_020f18c8->vfunc_55(&request);
             break;
         }
         case 5: {
-            Unk020346f0F *q = data_020f18c8->vfunc_56(mPartyIndex);
-            if (q->mUnk_00 != 0) {
+            Unk020346f0F *result = data_020f18c8->vfunc_56(mPartyIndex);
+            if (result->mUnk_00 != 0) {
                 mUnk_34[++mStackTop] = 1;
-            } else if (q->mUnk_01 != 0) {
+            } else if (result->mUnk_01 != 0) {
                 mUnk_34[++mStackTop] = 2;
             } else {
                 mUnk_34[++mStackTop] = 0;
@@ -330,31 +338,31 @@ s32 ScriptThread::func_0209c508(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 9: {
-            Unk020346f0F *q = data_020f18c8->vfunc_56(mPartyIndex);
+            Unk020346f0F *result = data_020f18c8->vfunc_56(mPartyIndex);
             switch (mUnk_34[mStackTop--]) {
                 case 0:
-                    if (q->mUnk_02 == 0) {
+                    if (result->mUnk_02 == 0) {
                         mUnk_34[++mStackTop] = 0;
-                    } else if (q->mUnk_01 != 0) {
+                    } else if (result->mUnk_01 != 0) {
                         mUnk_34[++mStackTop] = 2;
-                    } else if (q->mUnk_00 != 0) {
+                    } else if (result->mUnk_00 != 0) {
                         mUnk_34[++mStackTop] = 1;
                     } else {
                         mUnk_34[++mStackTop] = 3;
                     }
                     break;
                 case 1: {
-                    s32 t = q->mUnk_04;
+                    s32 t = result->mUnk_04;
                     mUnk_34[++mStackTop] = t;
                     break;
                 }
                 case 2: {
-                    s32 t = q->mUnk_08;
+                    s32 t = result->mUnk_08;
                     mUnk_34[++mStackTop] = t;
                     break;
                 }
                 case 3: {
-                    s32 t = q->mUnk_0c;
+                    s32 t = result->mUnk_0c;
                     mUnk_34[++mStackTop] = t;
                     break;
                 }
@@ -380,124 +388,124 @@ s32 ScriptThread::func_0209c498(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_0209c41c(s32) {
-    s32 r5 = mUnk_34[mStackTop--];
-    s32 r6 = mUnk_34[mStackTop--];
-    s32 r7 = mUnk_34[mStackTop--];
-    Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-    Vec3 w;
-    w = GetMapPointPosition(data_020f475c, r7);
-    w.y = r5 << 9;
-    if (o != 0) {
-        o->vfunc_e4(&w, r6);
+s32 ScriptThread::ScriptStartMoveToMapPoint(s32) {
+    s32 height = mUnk_34[mStackTop--];
+    s32 callCount = mUnk_34[mStackTop--];
+    s32 pointId = mUnk_34[mStackTop--];
+    Unk02003260A *character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+    Vec3 position;
+    position = GetMapPointPosition(gScriptMgr, pointId);
+    position.y = height << 9;
+    if (character != NULL) {
+        character->vfunc_e4(&position, callCount);
     }
     return 3;
 }
 
 s32 ScriptThread::func_0209c18c(s32) {
-    Map *r6 = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
-    s32 k = mUnk_34[mStackTop--];
-    s32 n = 0;
+    Map *map = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8;
+    s32 command = mUnk_34[mStackTop--];
+    s32 count = 0;
     s32 i;
-    switch (k) {
+    switch (command) {
         case 0: {
             Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
-            if (q != 0) {
+            if (q != NULL) {
                 {
                     s32 t = q->mUnk_00;
                     mUnk_34[++mStackTop] = t;
                 }
             } else {
-                mUnk_34[++mStackTop] = n;
+                mUnk_34[++mStackTop] = count;
             }
             break;
         }
         case 1: {
             Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
-            if (q != 0) {
+            if (q != NULL) {
                 {
                     s32 t = q->mUnk_04;
                     mUnk_34[++mStackTop] = t;
                 }
             } else {
-                mUnk_34[++mStackTop] = n;
+                mUnk_34[++mStackTop] = count;
             }
             break;
         }
         case 2:
-            if (r6->mUnk_1a38 != 0) {
+            if (map->mUnk_1a38 != NULL) {
                 for (i = 0; i < 214; i++) {
-                    r6->mUnk_1a38[i] = r6->mUnk_1a38 != 0 ? ((r6->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
+                    map->mUnk_1a38[i] = map->mUnk_1a38 != NULL ? ((map->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
                 }
             }
             for (i = 0; i < 214; i++) {
-                u8 *t = r6->mUnk_1a38;
-                s32 f = t != 0 ? ((t[i] & 1) > 0 ? 1 : 0) : 0;
+                u8 *t = map->mUnk_1a38;
+                s32 f = t != NULL ? ((t[i] & 1) > 0 ? 1 : 0) : 0;
                 if (f != 0) {
-                    n++;
+                    count++;
                 }
             }
-            mUnk_34[++mStackTop] = n;
+            mUnk_34[++mStackTop] = count;
             break;
         case 3: {
             u8 *t2 = (u8 *) AllocBlock(214);
-            func_020d342c(t2, n, 214);
+            func_020d342c(t2, count, 214);
             for (i = 0; i < 214; i++) {
-                s32 f = r6->mUnk_1a38 != 0 ? ((r6->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
+                s32 f = map->mUnk_1a38 != NULL ? ((map->mUnk_1a38[i] & 1) > 0 ? 1 : 0) : 0;
                 if (f != 0) {
                     t2[i] = 1;
-                    n++;
+                    count++;
                 }
             }
             for (i = 0; i < 214; i++) {
                 if (t2[i] != 0) {
-                    s32 f = r6->mUnk_1a38 != 0 ? (r6->mUnk_1a38[i] >> 1) : 0;
+                    s32 f = map->mUnk_1a38 != NULL ? (map->mUnk_1a38[i] >> 1) : 0;
                     if (f != 0) {
-                        n--;
+                        count--;
                     }
                 }
             }
-            mUnk_34[++mStackTop] = n;
+            mUnk_34[++mStackTop] = count;
             ::operator delete(t2);
             break;
         }
         case 4:
             data_020f18c8->vfunc_20(mPartyIndex);
-            mUnk_34[++mStackTop] = n;
+            mUnk_34[++mStackTop] = count;
             break;
         case 5: {
             Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
-            if (q != 0) {
+            if (q != NULL) {
                 {
                     s32 t = q->mUnk_01;
                     mUnk_34[++mStackTop] = t;
                 }
             } else {
-                mUnk_34[++mStackTop] = n;
+                mUnk_34[++mStackTop] = count;
             }
             break;
         }
         case 6: {
             Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
-            if (q != 0) {
+            if (q != NULL) {
                 {
                     s32 t = q->mUnk_02;
                     mUnk_34[++mStackTop] = t;
                 }
             } else {
-                mUnk_34[++mStackTop] = n;
+                mUnk_34[++mStackTop] = count;
             }
             break;
         }
         case 7: {
             Unk020346f0F *q = data_020f18c8->vfunc_57(mPartyIndex);
-            if (q != 0) {
+            if (q != NULL) {
                 {
                     s32 t = q->mUnk_08;
                     mUnk_34[++mStackTop] = t;
                 }
             } else {
-                mUnk_34[++mStackTop] = n;
+                mUnk_34[++mStackTop] = count;
             }
             break;
         }
@@ -506,14 +514,14 @@ s32 ScriptThread::func_0209c18c(s32) {
 }
 
 s32 ScriptThread::func_0209c094(s32) {
-    s32 k = mUnk_34[mStackTop--];
-    s32 n = 0;
+    s32 command = mUnk_34[mStackTop--];
+    s32 countOrId = 0;
     s32 i;
-    switch (k) {
+    switch (command) {
         case 0:
-            for (i = 0x200015; n == 0 && i < 0x200033; i++) {
+            for (i = 0x200015; countOrId == 0 && i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 1) {
-                    n = i;
+                    countOrId = i;
                 }
             }
             mUnk_34[++mStackTop] = i;
@@ -533,107 +541,108 @@ s32 ScriptThread::func_0209c094(s32) {
             for (i = 0x200015; i < 0x200033; i++) {
                 if (GetVariable(gMissionState, i) == 1) {
                     SetVariable(gMissionState, i, 2);
-                    n++;
+                    countOrId++;
                 }
             }
-            mUnk_34[++mStackTop] = n;
+            mUnk_34[++mStackTop] = countOrId;
             break;
     }
     return 3;
 }
 
-s32 func_0209c084(s32 a) {
-    return data_020eef04[a & 7];
+s32 GetEightWayHeading(s32 direction) {
+    return gEightWayHeadings[direction & 7];
 }
 
-s32 ScriptThread::func_0209bc7c(s32) {
-    Unk02040018S v1;
-    s32 x = mUnk_34[mStackTop--];
-    if (x == 5) {
-        UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-        v1.mUnk_00 = mUnk_34[mStackTop--];
-        v1.mUnk_08 = 0;
-        v1.mUnk_0c = *p->vfunc_130();
-        v1.mUnk_24 = 0;
-        v1.mUnk_26 = -1;
-        v1.mUnk_2c = 0;
-        v1.mUnk_04 = 1;
-        v1.mUnk_28 = mPartyIndex;
-        v1.mUnk_2a = 0;
-        Unk02003260A *o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&v1, p->mUnk_2f8);
-        func_02002e00(gCharacterMgr, o);
-        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
-        o->mUnk_418 |= 0x80000;
-        o->mUnk_478 = 0;
+s32 ScriptThread::ScriptProcessCharacter(s32) {
+    Unk02040018S request;
+    s32 command = mUnk_34[mStackTop--];
+    if (command == 5) {
+        UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+        request.mUnk_00 = mUnk_34[mStackTop--];
+        request.mUnk_08 = 0;
+        request.mUnk_0c = *leader->vfunc_130();
+        request.mUnk_24 = 0;
+        request.mUnk_26 = -1;
+        request.mUnk_2c = 0;
+        request.mUnk_04 = 1;
+        request.mUnk_28 = mPartyIndex;
+        request.mUnk_2a = 0;
+        Unk02003260A *character =
+            (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
+        func_02002e00(gCharacterMgr, character);
+        mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+        character->mUnk_418 |= 0x80000;
+        character->mUnk_478 = 0;
         return 3;
     }
-    Unk02003260A *o;
-    if (x <= 8) {
-        o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
-        if (o == 0) {
+    Unk02003260A *character;
+    if (command <= 8) {
+        character = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
+        if (character == NULL) {
             mUnk_34[++mStackTop] = 0;
             return 3;
         }
-        if (o->vfunc_08() != 3 && o->vfunc_08() != 4) {
+        if (character->vfunc_08() != 3 && character->vfunc_08() != 4) {
             mUnk_34[++mStackTop] = 0;
             return 3;
         }
     }
     {
-        switch (x) {
+        switch (command) {
             case 0:
-                ((Pokemon *) o)->StartState18Ahead(func_0209c084(mUnk_34[mStackTop--] & 7));
+                ((Pokemon *) character)->StartState18Ahead(GetEightWayHeading(mUnk_34[mStackTop--] & 7));
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 1:
-                ((Pokemon *) o)->SetState15();
+                ((Pokemon *) character)->SetState15();
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 2:
-                o->vfunc_f0();
+                character->vfunc_f0();
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 3:
-                o->vfunc_f4();
+                character->vfunc_f4();
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 4:
-                mUnk_34[++mStackTop] = ((Pokemon *) o)->IsNotInState15To18();
+                mUnk_34[++mStackTop] = ((Pokemon *) character)->IsNotInState15To18();
                 break;
             case 6: {
-                UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-                v1.mUnk_00 = o->vfunc_10();
-                v1.mUnk_08 = 0;
-                v1.mUnk_0c = *o->vfunc_130();
-                v1.mUnk_24 = o->vfunc_2c();
-                v1.mUnk_26 = o->vfunc_28();
-                v1.mUnk_2c = 0;
-                v1.mUnk_04 = 1;
-                v1.mUnk_28 = mPartyIndex;
-                v1.mUnk_2a = 0;
-                u16 v2 = o->mUnk_478;
-                if (o != 0) {
-                    o->vfunc_04();
+                UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
+                request.mUnk_00 = character->vfunc_10();
+                request.mUnk_08 = 0;
+                request.mUnk_0c = *character->vfunc_130();
+                request.mUnk_24 = character->vfunc_2c();
+                request.mUnk_26 = character->vfunc_28();
+                request.mUnk_2c = 0;
+                request.mUnk_04 = 1;
+                request.mUnk_28 = mPartyIndex;
+                request.mUnk_2a = 0;
+                u16 oldValue = character->mUnk_478;
+                if (character != NULL) {
+                    character->vfunc_04();
                 }
-                o = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&v1, p->mUnk_2f8);
-                func_02002e00(gCharacterMgr, o);
-                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, o);
-                o->mUnk_418 |= 0x80000;
-                o->mUnk_478 = v2;
-                if (v1.mUnk_26 != -1) {
-                    MapSpawnMgr *q = p->mUnk_2f8->mUnk_19e4;
-                    if (q != 0) {
-                        SetSpawnSlotCharacter(q, o, o->vfunc_28());
+                character = (Unk02003260A *) new (func_020038b0(gCharacterMgr)) Pokemon(&request, leader->mUnk_2f8);
+                func_02002e00(gCharacterMgr, character);
+                mUnk_34[++mStackTop] = func_02003810(gCharacterMgr, character);
+                character->mUnk_418 |= 0x80000;
+                character->mUnk_478 = oldValue;
+                if (request.mUnk_26 != -1) {
+                    MapSpawnMgr *spawner = leader->mUnk_2f8->mUnk_19e4;
+                    if (spawner != NULL) {
+                        SetSpawnSlotCharacter(spawner, character, character->vfunc_28());
                     }
                 }
                 break;
             }
             case 7:
-                ((Pokemon *) o)->StartIndexedAction(mUnk_34[mStackTop--]);
+                ((Pokemon *) character)->StartIndexedAction(mUnk_34[mStackTop--]);
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 8:
-                mUnk_34[++mStackTop] = ((Pokemon *) o)->IsInSteeredState();
+                mUnk_34[++mStackTop] = ((Pokemon *) character)->IsInSteeredState();
                 break;
             case 9:
                 StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], 0);
@@ -650,8 +659,8 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 12: {
-                s32 t = mUnk_34[mStackTop--];
-                RecallFollowers(&gGameData->mParties[mPartyIndex], t != 0 ? 1 : 0);
+                s32 plainOnly = mUnk_34[mStackTop--];
+                RecallFollowers(&gGameData->mParties[mPartyIndex], plainOnly != 0 ? 1 : 0);
                 mUnk_34[++mStackTop] = 0;
                 break;
             }
@@ -660,163 +669,165 @@ s32 ScriptThread::func_0209bc7c(s32) {
     return 3;
 }
 
-s32 ScriptThread::func_0209bb10(s32) {
-    Vec3 v;
-    Vec3 u;
-    Vec3 w;
-    s32 q;
-    s32 k;
-    k = mUnk_34[mStackTop--];
-    q = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04;
-    switch (k) {
+s32 ScriptThread::ScriptPushMidpoint(s32) {
+    Vec3 basePosition;
+    Vec3 firstPoint;
+    Vec3 secondPoint;
+    s32 mapId;
+    s32 command;
+    command = mUnk_34[mStackTop--];
+    mapId = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04;
+    switch (command) {
         case 0: {
-            Vec3 *t = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
-            v.x = t->x;
-            v.y = t->y;
-            v.z = t->z;
-            Vec3 *p = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
-            s32 x = (p->x - v.x) / 2;
-            s32 z = (p->z - v.z) / 2;
-            mUnk_34[++mStackTop] = func_0209af74(data_020f475c, v, x >> 9, z >> 9, q, mUnk_34[74]);
+            Vec3 *firstPosition = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
+            basePosition.x = firstPosition->x;
+            basePosition.y = firstPosition->y;
+            basePosition.z = firstPosition->z;
+            Vec3 *secondPosition = func_02003758(gCharacterMgr, mUnk_34[mStackTop--])->vfunc_130();
+            s32 x = (secondPosition->x - basePosition.x) / 2;
+            s32 z = (secondPosition->z - basePosition.z) / 2;
+            mUnk_34[++mStackTop] = PushMapPointAtPosition(gScriptMgr, basePosition, x >> 9, z >> 9, mapId, mUnk_34[74]);
             break;
         }
         case 1: {
-            u = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
-            v.x = u.x;
-            v.y = u.y;
-            v.z = u.z;
-            w = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
-            s32 x = (w.x - v.x) / 2;
-            s32 z = (w.z - v.z) / 2;
-            mUnk_34[++mStackTop] = func_0209af74(data_020f475c, v, x >> 9, z >> 9, q, mUnk_34[74]);
+            firstPoint = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+            basePosition.x = firstPoint.x;
+            basePosition.y = firstPoint.y;
+            basePosition.z = firstPoint.z;
+            secondPoint = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+            s32 x = (secondPoint.x - basePosition.x) / 2;
+            s32 z = (secondPoint.z - basePosition.z) / 2;
+            mUnk_34[++mStackTop] = PushMapPointAtPosition(gScriptMgr, basePosition, x >> 9, z >> 9, mapId, mUnk_34[74]);
             break;
         }
     }
     return 3;
 }
 
-s32 func_0209ba74(ScriptMgr *a, s32 b) {
+// Adds a character id to the Pokemon entries once; -1 empties them and resets their options
+BOOL AddPokemonEntryOrReset(ScriptMgr *mgr, s32 characterId) {
     s32 i;
-    if (b != -1) {
-        if (func_02003758(gCharacterMgr, b) != 0) {
+    if (characterId != -1) {
+        if (func_02003758(gCharacterMgr, characterId) != NULL) {
             for (i = 0; i < 8; i++) {
-                s32 v = a->mUnk_434[i];
-                if (b == v) {
-                    return 0;
+                s32 entry = mgr->mPokemonEntries[i];
+                if (characterId == entry) {
+                    return FALSE;
                 }
-                if (v == -1) {
-                    a->mUnk_434[i] = b;
-                    return 1;
+                if (entry == -1) {
+                    mgr->mPokemonEntries[i] = characterId;
+                    return TRUE;
                 }
             }
         }
     } else {
         for (i = 0; i < 8; i++) {
-            a->mUnk_434[i] = -1;
+            mgr->mPokemonEntries[i] = -1;
         }
-        a->mUnk_454 = 0;
-        a->mUnk_458 = 0;
-        a->mUnk_45c = 0;
-        a->mUnk_460 = 0;
-        a->mUnk_464 = 0;
-        a->mUnk_468 = -1;
-        return 1;
+        mgr->mUnk_454 = 0;
+        mgr->mUnk_458 = 0;
+        mgr->mUnk_45c = 0;
+        mgr->mUnk_460 = 0;
+        mgr->mUnk_464 = 0;
+        mgr->mUnk_468 = -1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0209ba30(ScriptMgr *a, s32 b) {
+// Adds a species number as an entry with no character; the top byte marks it
+BOOL AddSpeciesEntry(ScriptMgr *mgr, s32 speciesNo) {
     s32 i;
-    if (b <= 0 || b >= 236) {
-        return 0;
+    if (speciesNo <= 0 || speciesNo >= 236) {
+        return FALSE;
     }
     for (i = 0; i < 8; i++) {
-        if (a->mUnk_434[i] == -1) {
-            a->mUnk_434[i] = b | 0xff000000;
-            return 1;
+        if (mgr->mPokemonEntries[i] == -1) {
+            mgr->mPokemonEntries[i] = speciesNo | 0xff000000;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0209b7a8(ScriptMgr *a, s32 b, s32 c, s32 d) {
-    s32 n = 0;
+void func_0209b7a8(ScriptMgr *mgr, s32 partyIndex, s32 c, s32 d) {
+    s32 entryCount = 0;
     s32 i;
     for (i = 0; i < 8; i++) {
-        n += a->mUnk_434[i] != -1 ? 1 : 0;
+        entryCount += mgr->mPokemonEntries[i] != -1 ? 1 : 0;
     }
-    if (n == 0) {
+    if (entryCount == 0) {
         return;
     }
-    UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[b], 0);
-    UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(b);
+    UnkStruct_02007bc4 *leader = GetMemberCharacter(&gGameData->mParties[partyIndex], 0);
+    UnkStruct_02053f40 *t = data_020f18c8->vfunc_94(partyIndex);
     UnkStruct_020f18c8 *g = data_020f18c8;
-    Unk02053e88A v = func_02053dd0(t, p->mUnk_2f8);
-    UnkStruct_0201f3d0 e = g->vfunc_50(&v, 0);
-    e.mPartyIndex = b;
-    e.mPokemonCount = n;
-    e.mUnk_14 = a->mUnk_458;
-    e.mUnk_1c = a->mUnk_45c;
-    e.mUnk_18 = a->mUnk_460;
-    e.mUnk_20 = a->mUnk_464;
-    if (a->mUnk_468 == -1) {
-        if (p->vfunc_10() == 1) {
-            e.mUnk_24 = 0;
+    Unk02053e88A v = func_02053dd0(t, leader->mUnk_2f8);
+    UnkStruct_0201f3d0 request = g->vfunc_50(&v, 0);
+    request.mPartyIndex = partyIndex;
+    request.mPokemonCount = entryCount;
+    request.mUnk_14 = mgr->mUnk_458;
+    request.mUnk_1c = mgr->mUnk_45c;
+    request.mUnk_18 = mgr->mUnk_460;
+    request.mUnk_20 = mgr->mUnk_464;
+    if (mgr->mUnk_468 == -1) {
+        if (leader->vfunc_10() == 1) {
+            request.mUnk_24 = 0;
         }
-        if (p->vfunc_10() == 2) {
-            e.mUnk_24 = 1;
+        if (leader->vfunc_10() == 2) {
+            request.mUnk_24 = 1;
         }
     } else {
-        e.mUnk_24 = a->mUnk_468;
+        request.mUnk_24 = mgr->mUnk_468;
     }
     if (c != 0) {
-        e.mUnk_02 = c;
+        request.mUnk_02 = c;
     }
     if (d == -1) {
         d = 0x91003;
     }
-    e.mUnk_20 = d;
-    if ((a->mUnk_454 & 1) != 0) {
-        e.mUnk_26 = 1;
+    request.mUnk_20 = d;
+    if ((mgr->mUnk_454 & 1) != 0) {
+        request.mUnk_26 = 1;
     }
-    if ((a->mUnk_454 & 2) != 0) {
-        e.mUnk_27 = 1;
+    if ((mgr->mUnk_454 & 2) != 0) {
+        request.mUnk_27 = 1;
     }
-    if ((a->mUnk_454 & 4) != 0) {
-        e.mUnk_28 = 1;
+    if ((mgr->mUnk_454 & 4) != 0) {
+        request.mUnk_28 = 1;
     }
-    if ((a->mUnk_454 & 8) != 0) {
-        e.mUnk_2a = 1;
+    if ((mgr->mUnk_454 & 8) != 0) {
+        request.mUnk_2a = 1;
     }
-    if ((a->mUnk_454 & 16) != 0) {
-        e.mUnk_2c = 1;
+    if ((mgr->mUnk_454 & 16) != 0) {
+        request.mUnk_2c = 1;
     }
-    if ((a->mUnk_454 & 128) != 0) {
-        e.mUnk_29 = 1;
+    if ((mgr->mUnk_454 & 128) != 0) {
+        request.mUnk_29 = 1;
     }
-    if ((a->mUnk_454 & 32) != 0) {
-        e.mUnk_2d = 0;
-        e.mUnk_2e = 0;
+    if ((mgr->mUnk_454 & 32) != 0) {
+        request.mUnk_2d = 0;
+        request.mUnk_2e = 0;
     }
-    for (i = 0; i < n; i++) {
-        s32 r = a->mUnk_434[i];
-        if ((r & 0xff000000) == 0) {
-            Unk02003260A *o = func_02003758(gCharacterMgr, r);
-            e.mPokemon.mUnk_00[i].mUnk_00 = o->vfunc_10();
-            e.mPokemon.mUnk_00[i].mUnk_09 = 1;
-            SetCharacterHandle(&e.mPokemon.mUnk_00[i].mUnk_0c, o);
-            e.mPokemon.mUnk_00[i].mUnk_04 = o->vfunc_138();
-            e.mPokemon.mUnk_00[i].mUnk_08 = (o->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
+    for (i = 0; i < entryCount; i++) {
+        s32 entry = mgr->mPokemonEntries[i];
+        if ((entry & 0xff000000) == 0) {
+            Unk02003260A *character = func_02003758(gCharacterMgr, entry);
+            request.mPokemon.mUnk_00[i].mUnk_00 = character->vfunc_10();
+            request.mPokemon.mUnk_00[i].mUnk_09 = 1;
+            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mUnk_0c, character);
+            request.mPokemon.mUnk_00[i].mUnk_04 = character->vfunc_138();
+            request.mPokemon.mUnk_00[i].mUnk_08 = (character->mUnk_418 & 0x1000000) != 0 ? 1 : 0;
         } else {
-            e.mPokemon.mUnk_00[i].mUnk_00 = r & 0xffffff;
-            e.mPokemon.mUnk_00[i].mUnk_09 = 0;
-            SetCharacterHandle(&e.mPokemon.mUnk_00[i].mUnk_0c, 0);
-            e.mPokemon.mUnk_00[i].mUnk_04 = 0x3244;
-            e.mPokemon.mUnk_00[i].mUnk_08 = 0;
+            request.mPokemon.mUnk_00[i].mUnk_00 = entry & 0xffffff;
+            request.mPokemon.mUnk_00[i].mUnk_09 = 0;
+            SetCharacterHandle(&request.mPokemon.mUnk_00[i].mUnk_0c, NULL);
+            request.mPokemon.mUnk_00[i].mUnk_04 = 0x3244;
+            request.mPokemon.mUnk_00[i].mUnk_08 = 0;
         }
     }
-    data_020f18c8->vfunc_53(&e);
-    func_0209ba74(a, -1);
+    data_020f18c8->vfunc_53(&request);
+    AddPokemonEntryOrReset(mgr, -1);
 }
 
 inline MapFgmHandle::MapFgmHandle() {
@@ -830,38 +841,38 @@ inline MapFgmHandle::~MapFgmHandle() {
     RemoveMapFgmHandleFromList(this);
 }
 
-void func_0209b7a0(ScriptThread *a) {
-    func_020a52fc(a);
+void ExecScriptMgrThread(ScriptThread *thread) {
+    func_020a52fc(thread);
 }
 
-void func_0209b788(ScriptThread *a, Unk02003260A *b) {
-    SetCharacterHandle(&a->mOwner, b);
-    func_020a52fc(a);
+void SetThreadOwnerAndExec(ScriptThread *thread, Unk02003260A *owner) {
+    SetCharacterHandle(&thread->mOwner, owner);
+    func_020a52fc(thread);
 }
 
-s32 func_0209b770(ScriptThread *a) {
-    if (a->mPc == a->mCode && a->mWaitTimer == 0) {
-        return 1;
+BOOL IsThreadAtScriptStart(ScriptThread *thread) {
+    if (thread->mPc == thread->mCode && thread->mWaitTimer == 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0209b758(ScriptThread *a) {
-    if ((u32) a->mPc >= (u32) a->mCode + a->mCodeSize - 1) {
-        return 1;
+BOOL IsThreadAtScriptEnd(ScriptThread *thread) {
+    if ((u32) thread->mPc >= (u32) thread->mCode + thread->mCodeSize - 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0209b748(ScriptThread *a, s32 b) {
-    SetThreadScript(a->mScriptMgr, a, b);
+void JumpThreadToScript(ScriptThread *thread, s32 scriptId) {
+    SetThreadScript(thread->mScriptMgr, thread, scriptId);
 }
 
-static inline s32 func_0209b45c_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline BOOL IsScriptFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
+ScriptMgr *InitScriptMgr(ScriptMgr *a, s32 b, s32 c) {
     CompressibleFile f;
     DataFile g;
     DataFile h;
@@ -876,14 +887,14 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
     s32 j;
     s32 m;
     ScriptThread *e;
-    a->mScriptData = 0;
-    a->mScripts = 0;
-    a->mParamData = 0;
-    a->mParams = 0;
+    a->mScriptData = NULL;
+    a->mScripts = NULL;
+    a->mParamData = NULL;
+    a->mParams = NULL;
     a->mScriptCount = 0;
     a->mUnk_2c = 0;
-    data_020f475c = a;
-    func_0209af58(a);
+    gScriptMgr = a;
+    ClearMapPoints(a);
     v = c;
     if (c > 0) {
         if (c < DELIVERY_MISSION_FIRST_ID || c > DELIVERY_MISSION_LAST_ID) {
@@ -903,8 +914,8 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 if (c >= 50 && c < 100) {
                     v = c - 22;
                 }
-                r4 = data_020eef24[v].mUnk_00;
-                r6 = data_020eef24[v].mUnk_04;
+                r4 = gScriptFileNames[v].mScriptName;
+                r6 = gScriptFileNames[v].mParamName;
             } else {
                 r4 = OFFSET_PTR(const char, gMissionData, 0x1a4);
                 r6 = OFFSET_PTR(const char, gMissionData, 0x1e4);
@@ -931,7 +942,7 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
                 LoadDataFileData(&h, q, n);
                 a->mParams = (s32 *) FindDataFileEntry(&h, "paramlist");
             }
-            if (func_0209b45c_inline(&f) != 0) {
+            if (IsScriptFileOpen(&f) != 0) {
                 FS_CloseFile(&f);
             }
         } else {
@@ -948,11 +959,11 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
             a->mParams = (s32 *) FindDataFileEntry(&l, "paramlist");
         }
     }
-    a->mFirst = 0;
-    a->mLast = 0;
+    a->mFirst = NULL;
+    a->mLast = NULL;
     a->mCount = 0;
-    a->mFreeThreads.mFirst = 0;
-    a->mFreeThreads.mLast = 0;
+    a->mFreeThreads.mFirst = NULL;
+    a->mFreeThreads.mLast = NULL;
     a->mFreeThreads.mCount = 0;
     m = 1;
     for (i = 0; i < b; i++) {
@@ -960,7 +971,7 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
         AppendListNode(a, &a->mFreeThreads, (ListNode *) e);
     }
     for (j = 0; j < 8; j++) {
-        a->mUnk_434[j] = -1;
+        a->mPokemonEntries[j] = -1;
     }
     a->mUnk_454 = 0;
     a->mUnk_458 = 0;
@@ -971,78 +982,78 @@ ScriptMgr *func_0209b45c(ScriptMgr *a, s32 b, s32 c) {
     return a;
 }
 
-ScriptMgr *func_0209b3c8(ScriptMgr *a) {
-    ScriptThread *p;
-    if (a->mParamData != 0) {
-        FreeBlock(a->mParamData);
+ScriptMgr *ReleaseScriptMgr(ScriptMgr *mgr) {
+    ScriptThread *thread;
+    if (mgr->mParamData != NULL) {
+        FreeBlock(mgr->mParamData);
     }
-    if (a->mScriptData != 0) {
-        FreeBlock(a->mScriptData);
+    if (mgr->mScriptData != NULL) {
+        FreeBlock(mgr->mScriptData);
     }
-    while (a->mFirst != 0) {
-        p = (ScriptThread *) RemoveLastListNode(a, a);
-        if (p != 0) {
-            p->mMapFgm.MapFgmHandle::~MapFgmHandle();
-            ::operator delete(p);
+    while (mgr->mFirst != NULL) {
+        thread = (ScriptThread *) RemoveLastListNode(mgr, mgr);
+        if (thread != NULL) {
+            thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
+            ::operator delete(thread);
         }
     }
-    while (a->mFreeThreads.mFirst != 0) {
-        p = (ScriptThread *) RemoveLastListNode(a, &a->mFreeThreads);
-        if (p != 0) {
-            p->mMapFgm.MapFgmHandle::~MapFgmHandle();
-            ::operator delete(p);
+    while (mgr->mFreeThreads.mFirst != NULL) {
+        thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
+        if (thread != NULL) {
+            thread->mMapFgm.MapFgmHandle::~MapFgmHandle();
+            ::operator delete(thread);
         }
     }
-    data_020f475c = 0;
-    return a;
+    gScriptMgr = NULL;
+    return mgr;
 }
 
-void func_0209b390(ScriptMgr *a) {
-    ScriptThread *p = (ScriptThread *) a->mFirst;
+void ExecScriptThreads(ScriptMgr *mgr) {
+    ScriptThread *thread = (ScriptThread *) mgr->mFirst;
     s32 i;
-    for (i = 0; i < a->mCount; i++) {
-        if (p->mRunByMgr == 1) {
-            func_0209b7a0(p);
+    for (i = 0; i < mgr->mCount; i++) {
+        if (thread->mRunByMgr == TRUE) {
+            ExecScriptMgrThread(thread);
         }
-        if (func_0209b758(p) != 0) {
-            ScriptThread *q = p;
-            p = p->mNext;
-            StopScriptThread(a, (ListNode *) q);
+        if (IsThreadAtScriptEnd(thread) != 0) {
+            ScriptThread *finished = thread;
+            thread = thread->mNext;
+            StopScriptThread(mgr, (ListNode *) finished);
         } else {
-            p = p->mNext;
+            thread = thread->mNext;
         }
     }
 }
 
-void func_0209b34c(ScriptMgr *a) {
-    ScriptThread *p = (ScriptThread *) a->mFirst;
+void ExecNewScriptThreads(ScriptMgr *mgr) {
+    ScriptThread *thread = (ScriptThread *) mgr->mFirst;
     s32 i;
-    for (i = 0; i < a->mCount; i++) {
-        if (p->mRunByMgr == 1) {
-            if (func_0209b770(p) != 0) {
-                func_0209b7a0(p);
+    for (i = 0; i < mgr->mCount; i++) {
+        if (thread->mRunByMgr == TRUE) {
+            if (IsThreadAtScriptStart(thread) != 0) {
+                ExecScriptMgrThread(thread);
             }
         }
-        if (func_0209b758(p) != 0) {
-            ScriptThread *q = p;
-            p = p->mNext;
-            StopScriptThread(a, (ListNode *) q);
+        if (IsThreadAtScriptEnd(thread) != 0) {
+            ScriptThread *finished = thread;
+            thread = thread->mNext;
+            StopScriptThread(mgr, (ListNode *) finished);
         } else {
-            p = p->mNext;
+            thread = thread->mNext;
         }
     }
 }
 
-s32 func_0209b2f0(ScriptMgr *a, s32 b, s32 c, Unk02003260A *d) {
-    ScriptThread *e = (ScriptThread *) RemoveLastListNode(a, &a->mFreeThreads);
-    if (e != 0) {
-        e->mPartyIndex = c;
-        SetCharacterHandle(&e->mOwner, d);
-        e->mRunByMgr = 1;
-        SetThreadScript(a, e, b);
-        AppendListNode(a, a, (ListNode *) e);
+s32 StartPartyScriptThread(ScriptMgr *mgr, s32 scriptId, s32 partyIndex, Unk02003260A *owner) {
+    ScriptThread *thread = (ScriptThread *) RemoveLastListNode(mgr, &mgr->mFreeThreads);
+    if (thread != NULL) {
+        thread->mPartyIndex = partyIndex;
+        SetCharacterHandle(&thread->mOwner, owner);
+        thread->mRunByMgr = TRUE;
+        SetThreadScript(mgr, thread, scriptId);
+        AppendListNode(mgr, mgr, (ListNode *) thread);
     } else {
         OS_Terminate();
     }
-    return e->mThreadNo;
+    return thread->mThreadNo;
 }

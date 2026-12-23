@@ -236,7 +236,7 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mUnk_34[++mStackTop] = 0;
             break;
         case 32:
-            pointPosition = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
+            pointPosition = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
             pointCopy = pointPosition;
             CopyVec(&position, &pointCopy);
             SetRunSpeedControl(gCharacterMgr, character, &position, mUnk_34[mStackTop--] << 16);

@@ -7,7 +7,7 @@ void RemoveEffectEmittersByIdOwner(Unk020519ccH *manager, u32 effectId, s32 owne
     u32 i;
     for (i = 0; i < manager->mEmitterCount; i++) {
         u32 byteOffset = i * 96;
-        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mUnk_50;
+        s32 *ownerWord = &((Unk0206e77c *) ((u8 *) manager->mEmitters + byteOffset))->mOwner;
         s32 ownerRef;
         if (IsCharacterHandleValid(ownerWord) != 0) {
             ownerRef = *ownerWord;

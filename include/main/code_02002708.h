@@ -30,4 +30,4 @@ class Control;
 
 void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character);
 
-extern ScriptMgr *data_020f475c;
+extern ScriptMgr *gScriptMgr;

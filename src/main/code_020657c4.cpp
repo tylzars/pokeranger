@@ -12,40 +12,92 @@
 #include "main/code_020148d4.h"
 
 #pragma thumb on
+// Codes for the x of a shake step: the pattern ends, or starts over
+#define SHAKE_STEP_RESTART 0x9999
+#define SHAKE_STEP_END 0x8000
 
-static const Unk020657c4B data_020de250[19] = {
-    {0, 0}, {0, -1}, {0, 2}, {0, 1},  {0, 0}, {0, 1}, {0, 0}, {0, 1}, {0, -1},           {0, -2},
-    {0, 1}, {0, 0},  {0, 0}, {0, -1}, {0, 2}, {0, 1}, {0, 0}, {0, 0}, {-0x8000, -0x8000}};
-static const Unk020657c4B data_020de29c[34] = {{0, 0},  {-1, -1},
-                                               {0, 3},  {0, 2},
-                                               {0, 0},  {3, 0},
-                                               {0, 0},  {1, 1},
-                                               {0, -3}, {0, -2},
-                                               {0, 1},  {-3, 0},
-                                               {0, 0},  {-1, -1},
-                                               {0, 3},  {0, 2},
-                                               {-1, 0}, {3, 0},
-                                               {0, 0},  {1, 1},
-                                               {0, -3}, {0, 2},
-                                               {-1, 0}, {3, 0},
-                                               {0, 0},  {1, 1},
-                                               {0, -3}, {0, -2},
-                                               {0, -1}, {-3, 0},
-                                               {0, 0},  {0, 0},
-                                               {0, 0},  {-0x8000, -0x8000}};
-static const Unk020657c4B data_020de324[37] = {
-    {0, -2}, {0, -2},  {-4, 2},  {-3, 0},  {1, 0},  {2, 6},   {-6, 3},           {0, 2}, {-2, 0},  {-3, 1},
-    {-1, 1}, {-6, -4}, {-1, -1}, {-2, -1}, {-4, 2}, {-3, -1}, {-1, 0},           {0, 6}, {-5, -1}, {1, 2},
-    {2, 0},  {-2, 1},  {-1, 1},  {0, -6},  {0, 4},  {3, 1},   {-2, -2},          {2, 0}, {-2, 0},  {-4, 2},
-    {0, -4}, {0, -1},  {-2, -2}, {0, 0},   {0, 0},  {0, 0},   {-0x8000, -0x8000}};
-static const Unk020657c4B data_020de3b8[40] = {
-    {0, 0},  {0, -4},  {-5, 4}, {4, -4},  {0, 0},  {3, 7},   {-1, 1},  {0, 4}, {-3, 2}, {-6, 6},
-    {-2, 1}, {-7, -5}, {0, 2},  {-4, -2}, {-5, 4}, {6, -2},  {-1, 1},  {0, 7}, {-2, 0}, {1, 3},
-    {5, 0},  {-7, -2}, {-2, 1}, {0, -5},  {-4, 2}, {-3, -1}, {-3, -1}, {1, 6}, {-1, 1}, {6, -4},
-    {4, 0},  {3, -2},  {-4, 0}, {-2, -2}, {0, 1},  {2, -1},  {0, 0},   {0, 0}, {0, 0},  {-0x8000, -0x8000}};
-static const Unk020657c4B *data_020e822c[10] = {
-    0, data_020de250, data_020de29c, data_020de324, data_020de3b8,
-    0, data_020de250, data_020de29c, data_020de324, data_020de3b8,
+static const ShakeStep gShakePattern1Steps[19] = {{0, 0},
+                                                  {0, -1},
+                                                  {0, 2},
+                                                  {0, 1},
+                                                  {0, 0},
+                                                  {0, 1},
+                                                  {0, 0},
+                                                  {0, 1},
+                                                  {0, -1},
+                                                  {0, -2},
+                                                  {0, 1},
+                                                  {0, 0},
+                                                  {0, 0},
+                                                  {0, -1},
+                                                  {0, 2},
+                                                  {0, 1},
+                                                  {0, 0},
+                                                  {0, 0},
+                                                  {-SHAKE_STEP_END, -SHAKE_STEP_END}};
+static const ShakeStep gShakePattern2Steps[34] = {{0, 0},  {-1, -1},
+                                                  {0, 3},  {0, 2},
+                                                  {0, 0},  {3, 0},
+                                                  {0, 0},  {1, 1},
+                                                  {0, -3}, {0, -2},
+                                                  {0, 1},  {-3, 0},
+                                                  {0, 0},  {-1, -1},
+                                                  {0, 3},  {0, 2},
+                                                  {-1, 0}, {3, 0},
+                                                  {0, 0},  {1, 1},
+                                                  {0, -3}, {0, 2},
+                                                  {-1, 0}, {3, 0},
+                                                  {0, 0},  {1, 1},
+                                                  {0, -3}, {0, -2},
+                                                  {0, -1}, {-3, 0},
+                                                  {0, 0},  {0, 0},
+                                                  {0, 0},  {-SHAKE_STEP_END, -SHAKE_STEP_END}};
+static const ShakeStep gShakePattern3Steps[37] = {{0, -2},
+                                                  {0, -2},
+                                                  {-4, 2},
+                                                  {-3, 0},
+                                                  {1, 0},
+                                                  {2, 6},
+                                                  {-6, 3},
+                                                  {0, 2},
+                                                  {-2, 0},
+                                                  {-3, 1},
+                                                  {-1, 1},
+                                                  {-6, -4},
+                                                  {-1, -1},
+                                                  {-2, -1},
+                                                  {-4, 2},
+                                                  {-3, -1},
+                                                  {-1, 0},
+                                                  {0, 6},
+                                                  {-5, -1},
+                                                  {1, 2},
+                                                  {2, 0},
+                                                  {-2, 1},
+                                                  {-1, 1},
+                                                  {0, -6},
+                                                  {0, 4},
+                                                  {3, 1},
+                                                  {-2, -2},
+                                                  {2, 0},
+                                                  {-2, 0},
+                                                  {-4, 2},
+                                                  {0, -4},
+                                                  {0, -1},
+                                                  {-2, -2},
+                                                  {0, 0},
+                                                  {0, 0},
+                                                  {0, 0},
+                                                  {-SHAKE_STEP_END, -SHAKE_STEP_END}};
+static const ShakeStep gShakePattern4Steps[40] = {
+    {0, 0},  {0, -4},  {-5, 4},  {4, -4},  {0, 0},  {3, 7},   {-1, 1}, {0, 4},
+    {-3, 2}, {-6, 6},  {-2, 1},  {-7, -5}, {0, 2},  {-4, -2}, {-5, 4}, {6, -2},
+    {-1, 1}, {0, 7},   {-2, 0},  {1, 3},   {5, 0},  {-7, -2}, {-2, 1}, {0, -5},
+    {-4, 2}, {-3, -1}, {-3, -1}, {1, 6},   {-1, 1}, {6, -4},  {4, 0},  {3, -2},
+    {-4, 0}, {-2, -2}, {0, 1},   {2, -1},  {0, 0},  {0, 0},   {0, 0},  {-SHAKE_STEP_END, -SHAKE_STEP_END}};
+static const ShakeStep *gShakePatternTable[10] = {
+    0, gShakePattern1Steps, gShakePattern2Steps, gShakePattern3Steps, gShakePattern4Steps,
+    0, gShakePattern1Steps, gShakePattern2Steps, gShakePattern3Steps, gShakePattern4Steps,
 };
 
 Unk020519ccE::Unk020519ccE() {
@@ -55,157 +107,157 @@ Unk020519ccE::Unk020519ccE() {
     mUnk_0040.z = 0;
     mUnk_0040.y = mUnk_0040.z;
     mUnk_0040.x = mUnk_0040.y;
-    func_02065ac4(this);
+    ResetScreenShake(this);
 }
 
-void func_02065ac4(Unk020519ccE *a) {
-    a->mRandomShakeEnabled = 0;
-    a->mRandomShakeTimer = 0;
-    a->mRandomExtent = 0;
-    a->mExtentPerFrame = 0;
-    a->mRandomOffset.z = 0;
-    a->mRandomOffset.y = a->mRandomOffset.z;
-    a->mRandomOffset.x = a->mRandomOffset.y;
-    a->mPrevRandomOffset.x = a->mRandomOffset.x;
-    a->mPrevRandomOffset.y = a->mRandomOffset.y;
-    a->mPrevRandomOffset.z = a->mRandomOffset.z;
-    a->mPatternId = 0;
-    a->mPatternOffsetX = 0;
-    a->mPatternOffsetZ = 0;
-    a->mPatternIndex = 0;
-    a->mUnk_0034.z = 0;
-    a->mUnk_0034.y = a->mUnk_0034.z;
-    a->mUnk_0034.x = a->mUnk_0034.y;
-    a->mUnk_0040.z = 0;
-    a->mUnk_0040.y = a->mUnk_0040.z;
-    a->mUnk_0040.x = a->mUnk_0040.y;
-    a->mUnk_004c = 0;
-    a->mUnk_0050 = 0;
-    a->mUnk_0054 = 0;
+void ResetScreenShake(Unk020519ccE *shake) {
+    shake->mRandomShakeEnabled = 0;
+    shake->mRandomShakeTimer = 0;
+    shake->mRandomExtent = 0;
+    shake->mExtentPerFrame = 0;
+    shake->mRandomOffset.z = 0;
+    shake->mRandomOffset.y = shake->mRandomOffset.z;
+    shake->mRandomOffset.x = shake->mRandomOffset.y;
+    shake->mPrevRandomOffset.x = shake->mRandomOffset.x;
+    shake->mPrevRandomOffset.y = shake->mRandomOffset.y;
+    shake->mPrevRandomOffset.z = shake->mRandomOffset.z;
+    shake->mPatternId = 0;
+    shake->mPatternOffsetX = 0;
+    shake->mPatternOffsetZ = 0;
+    shake->mPatternIndex = 0;
+    shake->mUnk_0034.z = 0;
+    shake->mUnk_0034.y = shake->mUnk_0034.z;
+    shake->mUnk_0034.x = shake->mUnk_0034.y;
+    shake->mUnk_0040.z = 0;
+    shake->mUnk_0040.y = shake->mUnk_0040.z;
+    shake->mUnk_0040.x = shake->mUnk_0040.y;
+    shake->mUnk_004c = 0;
+    shake->mUnk_0050 = 0;
+    shake->mUnk_0054 = 0;
 }
 
-void func_020657c4(Unk020519ccE *a) {
-    Vec3 v;
-    Vec3 w;
-    Vec3 x;
-    UnkStruct_02053f40 *q;
-    a->mPrevRandomOffset.x = a->mRandomOffset.x;
-    a->mPrevRandomOffset.y = a->mRandomOffset.y;
-    a->mPrevRandomOffset.z = a->mRandomOffset.z;
-    if (a->mRandomShakeEnabled != 0) {
-        if (a->mRandomShakeTimer != 0) {
-            a->mRandomShakeTimer = a->mRandomShakeTimer - 1;
-            if (a->mRandomShakeTimer == 0) {
-                a->mRandomShakeEnabled = 0;
+void UpdateScreenShake(Unk020519ccE *shake) {
+    Vec3 patternOffset;
+    Vec3 noPatternOffset;
+    Vec3 pull;
+    UnkStruct_02053f40 *view;
+    shake->mPrevRandomOffset.x = shake->mRandomOffset.x;
+    shake->mPrevRandomOffset.y = shake->mRandomOffset.y;
+    shake->mPrevRandomOffset.z = shake->mRandomOffset.z;
+    if (shake->mRandomShakeEnabled != 0) {
+        if (shake->mRandomShakeTimer != 0) {
+            shake->mRandomShakeTimer = shake->mRandomShakeTimer - 1;
+            if (shake->mRandomShakeTimer == 0) {
+                shake->mRandomShakeEnabled = 0;
             }
         }
         {
-            s32 r;
-            if (a->mRandomOffset.x > 0) {
-                s32 h = a->mRandomExtent / 2;
-                s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
-                r = MUL_FIXED12_ROUNDED(-f, h);
+            s32 jitter;
+            if (shake->mRandomOffset.x > 0) {
+                s32 halfExtent = shake->mRandomExtent / 2;
+                s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+                jitter = MUL_FIXED12_ROUNDED(-roll, halfExtent);
             } else {
-                s32 h = a->mRandomExtent / 2;
-                s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
-                r = MUL_FIXED12_ROUNDED(f, h);
+                s32 halfExtent = shake->mRandomExtent / 2;
+                s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+                jitter = MUL_FIXED12_ROUNDED(roll, halfExtent);
             }
-            a->mRandomOffset.x = r;
+            shake->mRandomOffset.x = jitter;
         }
         {
-            s32 t = a->mRandomExtent;
-            s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
-            a->mRandomOffset.y = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
+            s32 extent = shake->mRandomExtent;
+            s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+            shake->mRandomOffset.y = MUL_FIXED12_ROUNDED(roll, extent) - shake->mRandomExtent / 2;
         }
         {
-            s32 t = a->mRandomExtent;
-            s32 f = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
-            a->mRandomOffset.z = MUL_FIXED12_ROUNDED(f, t) - a->mRandomExtent / 2;
+            s32 extent = shake->mRandomExtent;
+            s32 roll = RandomBelow(&gMapMgr->mUnk_04, 0x1000);
+            shake->mRandomOffset.z = MUL_FIXED12_ROUNDED(roll, extent) - shake->mRandomExtent / 2;
         }
-        a->mRandomExtent = a->mRandomExtent + a->mExtentPerFrame;
-        if (a->mRandomExtent < 0) {
-            a->mRandomExtent = 0;
+        shake->mRandomExtent = shake->mRandomExtent + shake->mExtentPerFrame;
+        if (shake->mRandomExtent < 0) {
+            shake->mRandomExtent = 0;
         }
     } else {
-        a->mRandomOffset.z = 0;
-        a->mRandomOffset.y = a->mRandomOffset.z;
-        a->mRandomOffset.x = a->mRandomOffset.y;
-        a->mRandomExtent = 0;
+        shake->mRandomOffset.z = 0;
+        shake->mRandomOffset.y = shake->mRandomOffset.z;
+        shake->mRandomOffset.x = shake->mRandomOffset.y;
+        shake->mRandomExtent = 0;
     }
-    Vec3 *p = &a->mRandomOffset;
-    q = gMapMgr->mUnk_6f18;
-    if (q != 0) {
-        q->mUnk_7c = p->x;
-        q->mUnk_80 = p->y;
-        q->mUnk_84 = p->z;
+    Vec3 *offset = &shake->mRandomOffset;
+    view = gMapMgr->mUnk_6f18;
+    if (view != 0) {
+        view->mUnk_7c = offset->x;
+        view->mUnk_80 = offset->y;
+        view->mUnk_84 = offset->z;
     }
-    if (a->mPatternId != 0) {
-        const Unk020657c4B *t = data_020e822c[a->mPatternId];
-        u16 e = t[a->mPatternIndex].mUnk_00;
-        if (e == 0x8000 && a->mLoopPattern != 0) {
-            e = 0x9999;
+    if (shake->mPatternId != 0) {
+        const ShakeStep *steps = gShakePatternTable[shake->mPatternId];
+        u16 step = steps[shake->mPatternIndex].mX;
+        if (step == SHAKE_STEP_END && shake->mLoopPattern != 0) {
+            step = SHAKE_STEP_RESTART;
         }
-        switch (e) {
-            case 0x8000:
-                a->mPatternId = 0;
-                a->mPatternOffsetX = 0;
-                a->mPatternOffsetZ = 0;
-                a->mPatternIndex = 0;
+        switch (step) {
+            case SHAKE_STEP_END:
+                shake->mPatternId = 0;
+                shake->mPatternOffsetX = 0;
+                shake->mPatternOffsetZ = 0;
+                shake->mPatternIndex = 0;
                 break;
-            case 0x9999:
-                a->mPatternIndex = 0;
+            case SHAKE_STEP_RESTART:
+                shake->mPatternIndex = 0;
             default:
-                a->mPatternOffsetX = t[a->mPatternIndex].mUnk_00;
-                a->mPatternOffsetZ = t[a->mPatternIndex].mUnk_02;
-                a->mPatternIndex = a->mPatternIndex + 1;
+                shake->mPatternOffsetX = steps[shake->mPatternIndex].mX;
+                shake->mPatternOffsetZ = steps[shake->mPatternIndex].mZ;
+                shake->mPatternIndex = shake->mPatternIndex + 1;
                 break;
         }
-        SetVec(&v, a->mPatternOffsetX << 9, 0, a->mPatternOffsetZ << 9);
-        AddToVec(&v, &a->mUnk_0034);
-        q = gMapMgr->mUnk_6f18;
-        if (q != 0) {
-            q->mUnk_7c = v.x;
-            q->mUnk_80 = v.y;
-            q->mUnk_84 = v.z;
+        SetVec(&patternOffset, shake->mPatternOffsetX << 9, 0, shake->mPatternOffsetZ << 9);
+        AddToVec(&patternOffset, &shake->mUnk_0034);
+        view = gMapMgr->mUnk_6f18;
+        if (view != 0) {
+            view->mUnk_7c = patternOffset.x;
+            view->mUnk_80 = patternOffset.y;
+            view->mUnk_84 = patternOffset.z;
         }
         if (data_020f4724 != 0) {
-            func_0206323c(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), &v);
+            func_0206323c(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4), &patternOffset);
         }
     } else {
-        SetVec(&w, 0, 0, 0);
-        AddToVec(&w, &a->mUnk_0034);
-        q = gMapMgr->mUnk_6f18;
-        if (q != 0) {
-            q->mUnk_7c = w.x;
-            q->mUnk_80 = w.y;
-            q->mUnk_84 = w.z;
+        SetVec(&noPatternOffset, 0, 0, 0);
+        AddToVec(&noPatternOffset, &shake->mUnk_0034);
+        view = gMapMgr->mUnk_6f18;
+        if (view != 0) {
+            view->mUnk_7c = noPatternOffset.x;
+            view->mUnk_80 = noPatternOffset.y;
+            view->mUnk_84 = noPatternOffset.z;
         }
         if (data_020f4724 != 0) {
             func_02063218(OFFSET_PTR(Unk02063384, data_020f4724, 0xb4));
         }
     }
-    if (a->mUnk_0054 != 0) {
-        s32 r;
-        s32 m;
-        s32 n;
-        if (a->mUnk_0050 < 0x1ff) {
-            a->mUnk_0050 = a->mUnk_0050 + 1;
+    if (shake->mUnk_0054 != 0) {
+        s32 keepScale;
+        s32 offsetLength;
+        s32 pushLength;
+        if (shake->mUnk_0050 < 0x1ff) {
+            shake->mUnk_0050 = shake->mUnk_0050 + 1;
         }
-        r = (0x200 - a->mUnk_0050) * 8;
-        ScaleVec(&a->mUnk_0034, r);
-        ScaleVec(&a->mUnk_0040, r);
-        m = VEC_Mag(&a->mUnk_0034);
-        n = VEC_Mag(&a->mUnk_0040);
-        if (m <= 0x1000 && n <= 0x1000) {
-            a->mUnk_0040.z = 0;
-            a->mUnk_0040.x = a->mUnk_0040.z;
-            a->mUnk_0034.z = 0;
-            a->mUnk_0034.x = a->mUnk_0034.z;
+        keepScale = (0x200 - shake->mUnk_0050) * 8;
+        ScaleVec(&shake->mUnk_0034, keepScale);
+        ScaleVec(&shake->mUnk_0040, keepScale);
+        offsetLength = VEC_Mag(&shake->mUnk_0034);
+        pushLength = VEC_Mag(&shake->mUnk_0040);
+        if (offsetLength <= 0x1000 && pushLength <= 0x1000) {
+            shake->mUnk_0040.z = 0;
+            shake->mUnk_0040.x = shake->mUnk_0040.z;
+            shake->mUnk_0034.z = 0;
+            shake->mUnk_0034.x = shake->mUnk_0034.z;
         } else {
-            AddToVec(&a->mUnk_0034, &a->mUnk_0040);
-            SetVec(&x, -a->mUnk_0034.x, 0, -a->mUnk_0034.z);
-            ResizeVec(&x, 0x1000);
-            AddToVec(&a->mUnk_0040, &x);
+            AddToVec(&shake->mUnk_0034, &shake->mUnk_0040);
+            SetVec(&pull, -shake->mUnk_0034.x, 0, -shake->mUnk_0034.z);
+            ResizeVec(&pull, 0x1000);
+            AddToVec(&shake->mUnk_0040, &pull);
         }
     }
 }

@@ -520,14 +520,14 @@ s32 ScriptThread::func_020a4a7c(s32) {
 }
 
 s32 ScriptThread::func_020a4a60(s32) {
-    func_0209b748(this, mUnk_34[mStackTop--]);
+    JumpThreadToScript(this, mUnk_34[mStackTop--]);
     return 3;
 }
 
 s32 ScriptThread::func_020a4a10(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *r = IsCharacterHandleValid(&mOwner) != 0 ? mOwner.mCharacter : 0;
-    mUnk_34[++mStackTop] = func_0209b2f0(mScriptMgr, x, mPartyIndex, r);
+    mUnk_34[++mStackTop] = StartPartyScriptThread(mScriptMgr, x, mPartyIndex, r);
     return 3;
 }
 
@@ -767,7 +767,7 @@ s32 ScriptThread::func_020a44e0(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
-        Vec3 v = GetMapPointPosition(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
         SetWalkControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }
@@ -778,7 +778,7 @@ s32 ScriptThread::func_020a4470(s32) {
     s32 x = mUnk_34[mStackTop--];
     Unk02003260A *o = func_02003758(gCharacterMgr, mUnk_34[mStackTop--]);
     if (o != 0) {
-        Vec3 v = GetMapPointPosition(data_020f475c, x);
+        Vec3 v = GetMapPointPosition(gScriptMgr, x);
         SetRunControl(gCharacterMgr, o, &v);
         o->mUnk_418 = o->mUnk_418 | 2;
     }

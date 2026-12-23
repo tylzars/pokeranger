@@ -59,18 +59,18 @@ s32 ScriptThread::ScriptPushMapPoint(s32) {
     s32 cellY = mUnk_34[mStackTop--];
     s32 cellX = mUnk_34[mStackTop--];
     mUnk_34[++mStackTop] =
-        func_0209b00c(data_020f475c, cellX, cellY,
-                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
+        PushMapPoint(gScriptMgr, cellX, cellY,
+                     GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
     return 3;
 }
 
 s32 ScriptThread::ScriptPushOffsetMapPoint(s32) {
     s32 offsetY = mUnk_34[mStackTop--];
     s32 offsetX = mUnk_34[mStackTop--];
-    Vec3 base = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
-    mUnk_34[++mStackTop] =
-        func_0209af74(data_020f475c, base, offsetX, offsetY,
-                      GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04, mUnk_34[74]);
+    Vec3 base = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
+    mUnk_34[++mStackTop] = PushMapPointAtPosition(
+        gScriptMgr, base, offsetX, offsetY, GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_04,
+        mUnk_34[74]);
     return 3;
 }
 
@@ -81,8 +81,8 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
     if (character != NULL) {
         Vec3 position = *character->vfunc_130();
         if (character->mUnk_2f8 != NULL) {
-            mUnk_34[++mStackTop] =
-                func_0209af74(data_020f475c, position, offsetX, offsetY, character->mUnk_2f8->mUnk_04, mUnk_34[74]);
+            mUnk_34[++mStackTop] = PushMapPointAtPosition(gScriptMgr, position, offsetX, offsetY,
+                                                          character->mUnk_2f8->mUnk_04, mUnk_34[74]);
         } else {
             mUnk_34[++mStackTop] = 0;
         }
@@ -93,14 +93,14 @@ s32 ScriptThread::ScriptPushCharacterOffsetPoint(s32) {
 }
 
 s32 ScriptThread::ScriptGetMapPointX(s32) {
-    Vec3 point = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
+    Vec3 point = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
     Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
     mUnk_34[++mStackTop] = (point.x - origin.x) >> 9;
     return 3;
 }
 
 s32 ScriptThread::ScriptGetMapPointY(s32) {
-    Vec3 point = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
+    Vec3 point = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
     Vec3 origin = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0)->mUnk_2f8->mUnk_19ec;
     mUnk_34[++mStackTop] = (point.y - origin.y) >> 9;
     return 3;
@@ -218,7 +218,7 @@ s32 ScriptThread::ScriptSpawnPokemonWithId(s32) {
     s64 characterId = mUnk_34[mStackTop--];
     s32 pointId = mUnk_34[mStackTop--];
     s32 species = mUnk_34[mStackTop--];
-    Vec3 position = GetMapPointPosition(data_020f475c, pointId);
+    Vec3 position = GetMapPointPosition(gScriptMgr, pointId);
     s32 index = func_0200305c(gCharacterMgr, species, &position);
     Unk02003260A *character = func_02003758(gCharacterMgr, index);
     if (character != NULL) {
@@ -280,7 +280,7 @@ s32 ScriptThread::ScriptGetCoordinate(s32) {
         }
         case SCRIPT_POSITION_MAP_POINT: {
             Vec3 point;
-            point = GetMapPointPosition(data_020f475c, targetId);
+            point = GetMapPointPosition(gScriptMgr, targetId);
             x = point.x;
             y = point.y;
             z = point.z;

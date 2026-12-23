@@ -48,23 +48,28 @@
 #include "main/code_02001afc.h"
 #include "main/code_0201ce4c.h"
 #include "main/code_02001184.h"
+// The moves of a Distselect icon: back to its side, fading in there, fading out, or to the middle
+#define DISTSELECT_MOVE_BACK 1
+#define DISTSELECT_MOVE_FADE_IN 2
+#define DISTSELECT_MOVE_FADE_OUT 3
+#define DISTSELECT_MOVE_TO_CENTER 4
 
 inline BgMgrBase::~BgMgrBase() {}
 
 inline BgMgr::~BgMgr() {
-    gBgMgr = 0;
+    gBgMgr = NULL;
 }
 
 #pragma thumb on
 
-static const Vec4 data_ov007_020fb4d8 = {0xc00, -0xc00, -0x1000, 0x1000};
-static Vec3 data_ov007_020fb58c[] = {{-0x500, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
-static Vec3 data_ov007_020fb5a4[] = {{0x480, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
-static Vec3 *data_ov007_020fb500[] = {data_ov007_020fb58c, data_ov007_020fb5a4};
+static const Vec4 gDistselectOrthoBounds = {0xc00, -0xc00, -0x1000, 0x1000};
+static Vec3 gHeroIconPositions[] = {{-0x500, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
+static Vec3 gHeroineIconPositions[] = {{0x480, -0x3e0, 0x400}, {0, -0x3e0, 0x400}};
+static Vec3 *gDistselectIconPositions[] = {gHeroIconPositions, gHeroineIconPositions};
 
 inline EffectFadeBase::EffectFadeBase() {
-    mUnk_2b6 = 0;
-    mUnk_2b8 = 0;
+    mFadeTimer = 0;
+    mFadeFrameCount = 0;
 }
 
 inline EffectFadeBase::~EffectFadeBase() {}
@@ -75,171 +80,172 @@ inline void EffectFadeBase::func_v6() {
     func_020669e0(this);
 }
 
-static inline void func_ov007_020fb470_inline(EffectFadeBase *a) {
-    if (a->mUnk_2b6 != 0) {
-        a->mUnk_2b6--;
-        s32 v = a->mUnk_2b6 * 30 / a->mUnk_2b8;
-        if (a->mUnk_2ba != 0) {
-            v = 30 - v;
+static inline void UpdateFadeAlpha(EffectFadeBase *effect) {
+    if (effect->mFadeTimer != 0) {
+        effect->mFadeTimer--;
+        s32 alpha = effect->mFadeTimer * 30 / effect->mFadeFrameCount;
+        if (effect->mFadeIn != 0) {
+            alpha = 30 - alpha;
         }
-        func_020669d0(a, v);
+        func_020669d0(effect, alpha);
     }
 }
 
 inline void EffectFadeBase::func_v4() {
-    func_ov007_020fb470_inline(this);
+    UpdateFadeAlpha(this);
 }
 
-DistselectPlayer::DistselectPlayer(s32 b) {
-    ConstructColorFadeEx(&mUnk_2c0, 0, 0);
-    mUnk_2d4.z = 0;
-    mUnk_2d4.y = mUnk_2d4.z;
-    mUnk_2d4.x = mUnk_2d4.y;
-    mUnk_2e0 = 0;
-    mUnk_2e4 = b;
-    mUnk_2e8 = 0x1000;
-    mUnk_2ec = 0;
-    mUnk_2ed = 0;
+DistselectPlayer::DistselectPlayer(s32 isHeroine) {
+    ConstructColorFadeEx(&mColorFade, 0, 0);
+    mTargetPos.z = 0;
+    mTargetPos.y = mTargetPos.z;
+    mTargetPos.x = mTargetPos.y;
+    mMoveTimer = 0;
+    mIsHeroine = isHeroine;
+    mShrinkPerFrame = 0x1000;
+    mShrinking = FALSE;
+    mShrinkTimer = 0;
     func_020669d8(this, 0x15);
     func_020669d0(this, 0x1e);
-    if (b == 0) {
+    if (isHeroine == FALSE) {
         func_02066aa8(this, "mainmenu/icon_hero.dat");
     } else {
         func_02066aa8(this, "mainmenu/icon_heroine.dat");
     }
-    mUnk_2bc = func_02066a98(this, "standObjDesc");
-    SetBillboardDataAndRestart(this, mUnk_2bc);
+    mStandDesc = func_02066a98(this, "standObjDesc");
+    SetBillboardDataAndRestart(this, mStandDesc);
     mUnk_84 &= ~1;
-    SetBillboardPosition(this, data_ov007_020fb500[mUnk_2e4]);
+    SetBillboardPosition(this, gDistselectIconPositions[mIsHeroine]);
     mUnk_84 |= 4;
 }
 
 void DistselectPlayer::func_v4() {
-    func_020fb1e4();
-    func_020fb038();
-    func_020fafcc();
-    func_ov007_020fb470_inline(this);
+    UpdateMove();
+    UpdateShrink();
+    UpdateColorFade();
+    UpdateFadeAlpha(this);
 }
 
 void DistselectPlayer::func_v6() {
-    s32 a = func_020669bc(this);
-    s8 b = func_020669c4(this);
-    if (a != 0) {
-        SetZSortPolygonAttr(this, 0, 0, 3, b, a, 0);
+    s32 alpha = func_020669bc(this);
+    s8 polygonId = func_020669c4(this);
+    if (alpha != 0) {
+        SetZSortPolygonAttr(this, 0, 0, 3, polygonId, alpha, 0);
         DrawOrAddZSort(this, vfunc_08()->z, 3);
     }
 }
 
-void DistselectPlayer::func_020fb1e4() {
+void DistselectPlayer::UpdateMove() {
     Vec3 v;
-    if (mUnk_2e0 != 0) {
-        Vec3 *p = vfunc_08();
-        v.x = p->x;
-        v.y = p->y;
-        v.z = p->z;
-        if (mUnk_2d4.x > v.x) {
-            v.x += (mUnk_2d4.x - v.x) / mUnk_2e0;
-        } else if (mUnk_2d4.x < v.x) {
-            v.x -= (v.x - mUnk_2d4.x) / mUnk_2e0;
+    if (mMoveTimer != 0) {
+        Vec3 *current = vfunc_08();
+        v.x = current->x;
+        v.y = current->y;
+        v.z = current->z;
+        if (mTargetPos.x > v.x) {
+            v.x += (mTargetPos.x - v.x) / mMoveTimer;
+        } else if (mTargetPos.x < v.x) {
+            v.x -= (v.x - mTargetPos.x) / mMoveTimer;
         }
-        if (mUnk_2d4.y > v.y) {
-            v.y += (mUnk_2d4.y - v.y) / mUnk_2e0;
-        } else if (mUnk_2d4.y < v.y) {
-            v.y -= (v.y - mUnk_2d4.y) / mUnk_2e0;
+        if (mTargetPos.y > v.y) {
+            v.y += (mTargetPos.y - v.y) / mMoveTimer;
+        } else if (mTargetPos.y < v.y) {
+            v.y -= (v.y - mTargetPos.y) / mMoveTimer;
         }
-        mUnk_2e0--;
+        mMoveTimer--;
         SetBillboardPosition(this, &v);
     }
 }
 
-void DistselectPlayer::func_020fb0c0(s32 b) {
-    Vec3 *t;
-    u16 c;
-    mUnk_2e0 = 30;
-    t = data_ov007_020fb500[mUnk_2e4];
-    Vec3 v = *vfunc_08();
+void DistselectPlayer::StartMove(s32 moveKind) {
+    Vec3 *positions;
+    u16 frames;
+    mMoveTimer = 30;
+    positions = gDistselectIconPositions[mIsHeroine];
+    Vec3 position = *vfunc_08();
     Vec3 w;
     Vec3 x;
     Vec3 y;
     Vec3 z;
-    switch (b) {
+    switch (moveKind) {
+        // Nothing passes 0; it moves as DISTSELECT_MOVE_FADE_IN does
         case 0:
-            c = mUnk_2e0;
-            mUnk_2b6 = c;
-            mUnk_2b8 = c;
-            mUnk_2ba = 1;
-        case 1:
-            w = t[0];
-            CopyVec(&mUnk_2d4, &w);
+            frames = mMoveTimer;
+            mFadeTimer = frames;
+            mFadeFrameCount = frames;
+            mFadeIn = TRUE;
+        case DISTSELECT_MOVE_BACK:
+            w = positions[0];
+            CopyVec(&mTargetPos, &w);
             break;
-        case 2:
-            x = t[0];
-            CopyVec(&mUnk_2d4, &x);
-            c = mUnk_2e0;
-            mUnk_2b6 = c;
-            mUnk_2b8 = c;
-            mUnk_2ba = 1;
+        case DISTSELECT_MOVE_FADE_IN:
+            x = positions[0];
+            CopyVec(&mTargetPos, &x);
+            frames = mMoveTimer;
+            mFadeTimer = frames;
+            mFadeFrameCount = frames;
+            mFadeIn = TRUE;
             break;
-        case 3:
-            y = t[0];
-            CopyVec(&mUnk_2d4, &y);
-            v.z = 0x800;
-            SetBillboardPosition(this, &v);
-            c = mUnk_2e0;
-            mUnk_2b6 = c;
-            mUnk_2b8 = c;
-            mUnk_2ba = 0;
+        case DISTSELECT_MOVE_FADE_OUT:
+            y = positions[0];
+            CopyVec(&mTargetPos, &y);
+            position.z = 0x800;
+            SetBillboardPosition(this, &position);
+            frames = mMoveTimer;
+            mFadeTimer = frames;
+            mFadeFrameCount = frames;
+            mFadeIn = FALSE;
             break;
-        case 4:
-            z = t[1];
-            CopyVec(&mUnk_2d4, &z);
-            v.z = 0x400;
-            SetBillboardPosition(this, &v);
+        case DISTSELECT_MOVE_TO_CENTER:
+            z = positions[1];
+            CopyVec(&mTargetPos, &z);
+            position.z = 0x400;
+            SetBillboardPosition(this, &position);
             break;
     }
 }
 
-void DistselectPlayer::func_020fb038() {
-    if (mUnk_2ec != 0) {
+void DistselectPlayer::UpdateShrink() {
+    if (mShrinking != 0) {
         Vec3 v = mUnk_70;
-        if (mUnk_2ed != 0) {
-            v.x -= mUnk_2e8;
-            v.y -= mUnk_2e8;
-            v.z -= mUnk_2e8;
+        if (mShrinkTimer != 0) {
+            v.x -= mShrinkPerFrame;
+            v.y -= mShrinkPerFrame;
+            v.z -= mShrinkPerFrame;
             mUnk_70.x = v.x;
             mUnk_70.y = v.y;
             mUnk_70.z = v.z;
-            mUnk_2ed--;
-            if (mUnk_2ed == 0) {
-                mUnk_2ec = 0;
+            mShrinkTimer--;
+            if (mShrinkTimer == 0) {
+                mShrinking = FALSE;
             }
-            if (mUnk_2ed == 90) {
-                StartColorFade(&mUnk_2c0, 0x7fff, 31, 30);
+            if (mShrinkTimer == 90) {
+                StartColorFade(&mColorFade, 0x7fff, 31, 30);
             }
         }
     }
 }
 
-void DistselectPlayer::func_020fb00c() {
-    mUnk_2ec = 1;
-    mUnk_2ed = 150;
-    mUnk_2e8 = 16;
+void DistselectPlayer::StartShrink() {
+    mShrinking = TRUE;
+    mShrinkTimer = 150;
+    mShrinkPerFrame = 16;
     mUnk_70.x = 0x1000;
     mUnk_70.y = 0x1000;
     mUnk_70.z = 0x1000;
 }
 
-void DistselectPlayer::func_020fafcc() {
-    if (AdvanceColorFade(&mUnk_2c0) != 0) {
-        u8 b = mUnk_2c0.mAlpha;
-        u16 a = mUnk_2c0.mColor;
-        mUnk_8c.mUnk_10 = a;
-        mUnk_8c.mUnk_0c = b;
+void DistselectPlayer::UpdateColorFade() {
+    if (AdvanceColorFade(&mColorFade) != 0) {
+        u8 alpha = mColorFade.mAlpha;
+        u16 color = mColorFade.mColor;
+        mUnk_8c.mUnk_10 = color;
+        mUnk_8c.mUnk_0c = alpha;
         mUnk_84 |= 0x100;
     }
 }
 
-void func_ov007_020fafb4() {
+void ModeDistselectVBlank() {
     ((u32 *) data_027c0000 + 0xc00)[0x3fe] |= 1;
 }
 
@@ -271,117 +277,117 @@ ModeDistselectInit::ModeDistselectInit() {
     ResetVramHeaps(gTextureVramMgr, 0x20000, 0x10000);
     SetRegionRanges(gRegionAllocator, 0, 0, 0x4000, 0x8000, 0x8000, 0xc000, 0xc000, 0x10000);
     ResetRanges(gRangeAllocator);
-    SetIntrHandler(1, func_ov007_020fafb4);
+    SetIntrHandler(1, ModeDistselectVBlank);
 }
 
-static inline s32 func_ov007_020fab94_inline(CompressibleFile *f) {
-    return (f->mStat & 0x10) != 0 ? 1 : 0;
+static inline s32 IsCharmakeBackFileOpen(CompressibleFile *file) {
+    return (file->mStat & 0x10) != 0 ? TRUE : FALSE;
 }
 
-static inline u32 func_ov007_020fab94_inline2(CompressibleFile *f, s32 n) {
-    return (((GetFileDataSize(f) >> 2) + 1) << 2) * n;
+static inline u32 GetCharmakeBackBufferSize(CompressibleFile *file, s32 count) {
+    return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
 ModeDistselect::ModeDistselect()
-    : mUnk_90d4(0), mUnk_93c4(1), mUnk_96b4(0, 2), mUnk_329c(0), mUnk_3aa0(0), mUnk_3aa4(0) {
-    Vec3 v;
-    Vec3 w;
-    DataFile u;
-    Vec3 x;
-    CompressibleFile f;
-    BgDesc *q;
-    mUnk_9724 = 0;
-    mUnk_9728 = 0;
-    InitSaveData(&mUnk_00ac);
-    mUnk_003c.mUnk_40 = 2;
-    mUnk_003c.mUnk_30 = data_ov007_020fb4d8.x;
-    mUnk_003c.mUnk_34 = data_ov007_020fb4d8.y;
-    mUnk_003c.mUnk_38 = data_ov007_020fb4d8.z;
-    mUnk_003c.mUnk_3c = data_ov007_020fb4d8.wComponent;
-    SetVec(&v, 0, 0, 0x1000);
-    SetCameraPosition(&mUnk_003c, &v);
-    SetVec(&w, 0, 0, 0);
-    x.x = w.x;
-    x.y = w.y;
-    x.z = w.z;
-    CopyVec(&mUnk_003c.mUnk_10, &x);
-    ClearDataFile(&u);
-    InitFile(&f);
-    OpenCompressibleFile(&f, "mainmenu/charmake_back.dat");
-    mUnk_3aa0 = AllocBlock(func_ov007_020fab94_inline2(&f, 1));
-    ReadFileData(&f, mUnk_3aa0, 0);
-    DC_FlushRange(mUnk_3aa0, GetFileDataSize(&f));
-    LoadDataFileData(&u, mUnk_3aa0, GetFileDataSize(&f));
-    q = (BgDesc *) FindDataFileEntry(&u, "charmake_backDesc");
-    SetBgScreenEntryCount(&mUnk_3aa4, 0x400);
-    SetBgScreenMap(&mUnk_3aa4, &mUnk_32a0);
-    InitBg(&mUnk_3aa4, 3, 0x4000, 0xa0, 0x400);
-    SetupBg(&mUnk_3aa4, q, 3, 0, 0);
-    if (func_ov007_020fab94_inline(&f) != 0) {
-        FS_CloseFile(&f);
+    : mHeroIcon(0), mHeroineIcon(1), mPromptButtons(0, 2), mMessageWindow(0), mCharmakeBackFile(0), mCharmakeBackBg(0) {
+    Vec3 cameraPosition;
+    Vec3 lookAt;
+    DataFile pack;
+    Vec3 lookAtCopy;
+    CompressibleFile file;
+    BgDesc *bgDesc;
+    mBrightness = 0;
+    mState = 0;
+    InitSaveData(&mSaveData);
+    mCamera.mUnk_40 = 2;
+    mCamera.mUnk_30 = gDistselectOrthoBounds.x;
+    mCamera.mUnk_34 = gDistselectOrthoBounds.y;
+    mCamera.mUnk_38 = gDistselectOrthoBounds.z;
+    mCamera.mUnk_3c = gDistselectOrthoBounds.wComponent;
+    SetVec(&cameraPosition, 0, 0, 0x1000);
+    SetCameraPosition(&mCamera, &cameraPosition);
+    SetVec(&lookAt, 0, 0, 0);
+    lookAtCopy.x = lookAt.x;
+    lookAtCopy.y = lookAt.y;
+    lookAtCopy.z = lookAt.z;
+    CopyVec(&mCamera.mUnk_10, &lookAtCopy);
+    ClearDataFile(&pack);
+    InitFile(&file);
+    OpenCompressibleFile(&file, "mainmenu/charmake_back.dat");
+    mCharmakeBackFile = AllocBlock(GetCharmakeBackBufferSize(&file, 1));
+    ReadFileData(&file, mCharmakeBackFile, 0);
+    DC_FlushRange(mCharmakeBackFile, GetFileDataSize(&file));
+    LoadDataFileData(&pack, mCharmakeBackFile, GetFileDataSize(&file));
+    bgDesc = (BgDesc *) FindDataFileEntry(&pack, "charmake_backDesc");
+    SetBgScreenEntryCount(&mCharmakeBackBg, 0x400);
+    SetBgScreenMap(&mCharmakeBackBg, &mScreenMap);
+    InitBg(&mCharmakeBackBg, 3, 0x4000, 0xa0, 0x400);
+    SetupBg(&mCharmakeBackBg, bgDesc, 3, 0, 0);
+    if (IsCharmakeBackFileOpen(&file) != 0) {
+        FS_CloseFile(&file);
     }
-    mUnk_90d4.mUnk_84 &= ~1;
-    mUnk_93c4.mUnk_84 &= ~1;
+    mHeroIcon.mUnk_84 &= ~1;
+    mHeroineIcon.mUnk_84 &= ~1;
 }
 
 ModeDistselect::~ModeDistselect() {
-    if (mUnk_3aa0 != 0) {
-        FreeBlock(mUnk_3aa0);
-        mUnk_3aa0 = 0;
+    if (mCharmakeBackFile != NULL) {
+        FreeBlock(mCharmakeBackFile);
+        mCharmakeBackFile = NULL;
     }
-    if (func_02098a3c(data_020f4754, mUnk_329c) != 0) {
-        delete mUnk_329c;
+    if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+        delete mMessageWindow;
     }
     RemoveUnusedDataFiles(GetDataFileCache());
-    SetIntrHandler(1, 0);
+    SetIntrHandler(1, NULL);
 }
 
-static inline s32 func_ov007_020fa4ac_inline(DistselectPlayer *p) {
-    return p->mUnk_2e0 != 0 ? 1 : 0;
+static inline s32 IsDistselectPlayerMoving(DistselectPlayer *player) {
+    return player->mMoveTimer != 0 ? TRUE : FALSE;
 }
 
 FactoryBase *ModeDistselect::func_v118() {
-    func_02098b48(&mUnk_3230);
-    switch (mUnk_9728) {
+    func_02098b48(&mWindowMgr);
+    switch (mState) {
         case 0:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1b00;
             FadeInMainScreen(this, 0x3c);
-            mUnk_9728 = 1;
+            mState = 1;
             break;
         case 1:
             if (IsSubScreenFadeDone(this) != 0) {
                 if (IsMainScreenFadeDone(this) != 0) {
-                    MessageWindow *p;
-                    mUnk_329c = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
-                    p = mUnk_329c;
-                    p->mUnk_f4 = 0;
-                    p->mUnk_f6 = 0;
-                    mUnk_9728 = 2;
+                    MessageWindow *window;
+                    mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
+                    window = mMessageWindow;
+                    window->mUnk_f4 = 0;
+                    window->mUnk_f6 = 0;
+                    mState = 2;
                 }
             }
             break;
         case 2:
-            if (func_ov007_020fa4ac_inline(&mUnk_90d4) == 0) {
-                if (func_ov007_020fa4ac_inline(&mUnk_93c4) == 0) {
+            if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
+                if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
                     if (IsMessageWindowBusy(6) == 0) {
                         if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
                             s32 x = gInputMgr->mUnk_1c.mTouchX;
                             s32 y = gInputMgr->mUnk_1c.mTouchY;
                             if (y >= 26 && y <= 126) {
                                 if (x >= 48 && x < 116) {
-                                    mUnk_9728 = 3;
-                                    mUnk_00ac.mPlayerKind = 0;
-                                    mUnk_329c = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
-                                    mUnk_90d4.func_020fb0c0(4);
-                                    mUnk_93c4.func_020fb0c0(3);
-                                    mUnk_009c.func_v2(0x22);
+                                    mState = 3;
+                                    mSaveData.mPlayerKind = 0;
+                                    mMessageWindow = ShowMessageWithArgs(6, 0xce0004, 0, 0, 0, 0);
+                                    mHeroIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
+                                    mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
+                                    mFgmHandle.func_v2(0x22);
                                 } else if (x >= 136 && x < 204) {
-                                    mUnk_9728 = 3;
-                                    mUnk_00ac.mPlayerKind = 1;
-                                    mUnk_329c = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
-                                    mUnk_90d4.func_020fb0c0(3);
-                                    mUnk_93c4.func_020fb0c0(4);
-                                    mUnk_009c.func_v2(0x22);
+                                    mState = 3;
+                                    mSaveData.mPlayerKind = 1;
+                                    mMessageWindow = ShowMessageWithArgs(6, 0xce0005, 0, 0, 0, 0);
+                                    mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_OUT);
+                                    mHeroineIcon.StartMove(DISTSELECT_MOVE_TO_CENTER);
+                                    mFgmHandle.func_v2(0x22);
                                 }
                             }
                         }
@@ -390,98 +396,98 @@ FactoryBase *ModeDistselect::func_v118() {
             }
             break;
         case 3:
-            if (func_ov007_020fa4ac_inline(&mUnk_90d4) == 0) {
-                if (func_ov007_020fa4ac_inline(&mUnk_93c4) == 0) {
-                    func_0208ee58(&mUnk_96b4, 0x1c, 0x80, 0x60, 30, 0);
-                    mUnk_9728 = 4;
+            if (IsDistselectPlayerMoving(&mHeroIcon) == 0) {
+                if (IsDistselectPlayerMoving(&mHeroineIcon) == 0) {
+                    func_0208ee58(&mPromptButtons, 0x1c, 0x80, 0x60, 30, 0);
+                    mState = 4;
                 }
             }
             break;
         case 4:
-            if (func_0208e8bc(&mUnk_96b4) != 0) {
-                s32 r = func_020fa3e8(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
-                switch (r) {
+            if (func_0208e8bc(&mPromptButtons) != 0) {
+                s32 choice = GetPromptButton(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                switch (choice) {
                     case 14:
-                        mUnk_009c.func_v2(0x22);
-                        mUnk_9728 = 6;
-                        func_0208e938(&mUnk_96b4, (s8) (u8) r, 6, 6, 2, 10, 5);
+                        mFgmHandle.func_v2(0x22);
+                        mState = 6;
+                        func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                     case 15:
-                        mUnk_009c.func_v2(0x20);
-                        mUnk_9728 = 5;
-                        func_0208e938(&mUnk_96b4, (s8) (u8) r, 6, 6, 2, 10, 5);
+                        mFgmHandle.func_v2(0x20);
+                        mState = 5;
+                        func_0208e938(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
                         break;
                 }
             }
             break;
         case 5:
-            if (func_0208e8e8(&mUnk_96b4) == 0) {
-                if (mUnk_00ac.mPlayerKind == 0) {
-                    mUnk_90d4.func_020fb0c0(1);
-                    mUnk_93c4.func_020fb0c0(2);
+            if (func_0208e8e8(&mPromptButtons) == 0) {
+                if (mSaveData.mPlayerKind == 0) {
+                    mHeroIcon.StartMove(DISTSELECT_MOVE_BACK);
+                    mHeroineIcon.StartMove(DISTSELECT_MOVE_FADE_IN);
                 } else {
-                    mUnk_90d4.func_020fb0c0(2);
-                    mUnk_93c4.func_020fb0c0(1);
+                    mHeroIcon.StartMove(DISTSELECT_MOVE_FADE_IN);
+                    mHeroineIcon.StartMove(DISTSELECT_MOVE_BACK);
                 }
-                mUnk_329c = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
-                mUnk_9728 = 2;
+                mMessageWindow = ShowMessageWithArgs(6, 0xce0001, 0, 0, 0, 0);
+                mState = 2;
             }
             break;
         case 6:
-            if (func_0208e8e8(&mUnk_96b4) == 0) {
+            if (func_0208e8e8(&mPromptButtons) == 0) {
                 CloseMessageWindow(6);
-                if (mUnk_00ac.mPlayerKind == 0) {
-                    mUnk_90d4.func_020fb00c();
+                if (mSaveData.mPlayerKind == 0) {
+                    mHeroIcon.StartShrink();
                 } else {
-                    mUnk_93c4.func_020fb00c();
+                    mHeroineIcon.StartShrink();
                 }
-                mUnk_9728 = 7;
+                mState = 7;
             }
             break;
         case 7:
-            if (func_02098a3c(data_020f4754, mUnk_329c) != 0) {
-                delete mUnk_329c;
+            if (func_02098a3c(data_020f4754, mMessageWindow) != 0) {
+                delete mMessageWindow;
             }
-            if (mUnk_9724 > -0x10000) {
-                mUnk_9724 -= 0x222;
-                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mUnk_9724 >> 12);
-            } else if (mUnk_90d4.mUnk_2ec == 0 && mUnk_93c4.mUnk_2ec == 0) {
+            if (mBrightness > -0x10000) {
+                mBrightness -= 0x222;
+                G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 30, mBrightness >> 12);
+            } else if (mHeroIcon.mShrinking == 0 && mHeroineIcon.mShrinking == 0) {
                 StartMainFadeToBlack(this, 0x3c);
                 func_v85(0x3c);
-                mUnk_9728 = 8;
+                mState = 8;
             }
             break;
         case 8:
             if (IsMainScreenFadeDone(this) != 0) {
-                ApplySaveData(gGameData, &mUnk_00ac);
+                ApplySaveData(gGameData, &mSaveData);
                 func_02018188(gGameData);
                 return data_020f18f8;
             }
             break;
     }
-    mUnk_90d4.func_v4();
-    mUnk_93c4.func_v4();
-    func_0208ea0c(&mUnk_96b4);
-    return 0;
+    mHeroIcon.func_v4();
+    mHeroineIcon.func_v4();
+    func_0208ea0c(&mPromptButtons);
+    return NULL;
 }
 
 void ModeDistselect::func_v119() {
-    if (mUnk_003c.func_v0() != 0) {
-        mUnk_90d4.func_v6();
-        mUnk_93c4.func_v6();
-        mUnk_003c.func_v1();
+    if (mCamera.func_v0() != 0) {
+        mHeroIcon.func_v6();
+        mHeroineIcon.func_v6();
+        mCamera.func_v1();
     }
 }
 
-s32 ModeDistselect::func_020fa3e8(s32 b, s32 c) {
-    if (func_0208e8bc(&mUnk_96b4) != 0) {
+s32 ModeDistselect::GetPromptButton(s32 x, s32 y) {
+    if (func_0208e8bc(&mPromptButtons) != 0) {
         if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
-            u8 r = func_0208ea70(&mUnk_96b4, b, c);
-            if (r != 0) {
-                return r;
+            u8 button = func_0208ea70(&mPromptButtons, x, y);
+            if (button != 0) {
+                return button;
             }
         }
-        if (gMenuKeysEnabled == 1 && mUnk_96b4.mUnk_6c == 0) {
+        if (gMenuKeysEnabled == 1 && mPromptButtons.mUnk_6c == 0) {
             if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }

@@ -88,7 +88,7 @@ s32 ScriptThread::func_020a2dfc(s32) {
 s32 ScriptThread::func_020a2d88(s32) {
     s32 x = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Vec3 v = GetMapPointPosition(data_020f475c, x);
+    Vec3 v = GetMapPointPosition(gScriptMgr, x);
     s32 r = func_0200305c(gCharacterMgr, y, &v);
     CharacterMgr *g = gCharacterMgr;
     func_02002e00(g, func_02003758(g, r));
@@ -150,7 +150,7 @@ s32 ScriptThread::func_020a2c00(s32) {
 s32 ScriptThread::func_020a2b8c(s32) {
     s32 x = mUnk_34[mStackTop--];
     s32 y = mUnk_34[mStackTop--];
-    Vec3 v = GetMapPointPosition(data_020f475c, x);
+    Vec3 v = GetMapPointPosition(gScriptMgr, x);
     s32 r = func_02002fa4(gCharacterMgr, y, &v);
     CharacterMgr *g = gCharacterMgr;
     func_02002e00(g, func_02003758(g, r));
@@ -269,7 +269,7 @@ s32 ScriptThread::func_020a2844(s32) {
 
 s32 ScriptThread::func_020a27e0(s32) {
     s32 x = mUnk_34[mStackTop--];
-    Vec3 t = GetMapPointPosition(data_020f475c, mUnk_34[mStackTop--]);
+    Vec3 t = GetMapPointPosition(gScriptMgr, mUnk_34[mStackTop--]);
     Vec3 v = t;
     data_020f18c8->vfunc_94(mPartyIndex)->func_02053adc(&v, x);
     return 3;
