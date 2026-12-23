@@ -2022,7 +2022,7 @@ public:
 class Unk0208f8c8E {
 public:
     Unk0208f8c8E() {
-        mUnk_00 = data_020f1864->mCurrentHeap;
+        mUnk_00 = gHeapMgr->mCurrentHeap;
         mUnk_04 = 1;
     }
     ~Unk0208f8c8E() {

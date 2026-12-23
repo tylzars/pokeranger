@@ -53,11 +53,11 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
     switch (GetCaptureAction()) {
         case 51:
             if (mState != 17) {
-                if (mUnk_63a > GetCaptureActionTime()) {
+                if (mCaptureFrames > GetCaptureActionTime()) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
-                    mUnk_63a = 0;
+                    mCaptureFrames = 0;
                     SetState(17);
                     return TRUE;
                 }
@@ -65,8 +65,8 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
             break;
         case 65:
             if (mState != 56) {
-                if (mUnk_63a > GetCaptureActionTime()) {
-                    mUnk_63a = 0;
+                if (mCaptureFrames > GetCaptureActionTime()) {
+                    mCaptureFrames = 0;
                     SetState(56);
                     return TRUE;
                 }
@@ -74,8 +74,8 @@ int Pokemon::TryTimedReaction(Vec3 *targetPos) {
             break;
         case 66:
             if (mState != 49) {
-                if (mUnk_63a > GetCaptureActionTime()) {
-                    mUnk_63a = 0;
+                if (mCaptureFrames > GetCaptureActionTime()) {
+                    mCaptureFrames = 0;
                     SetState(49);
                     return TRUE;
                 }
@@ -91,8 +91,8 @@ void Pokemon::StartOthersCaptureReaction() {
     Vec3 position;
     Vec3 *source;
 
-    if (mUnk_63a != 0) {
-        mUnk_63a = 0;
+    if (mCaptureFrames != 0) {
+        mCaptureFrames = 0;
         for (other = mList->mFirst; other != NULL; other = other->mNext) {
             if (other != this && (other->mCharacterFlags & 0x10) != 0) {
                 source = vfunc_08();
@@ -119,14 +119,14 @@ int Pokemon::TryUrgentTargetSightAction(Vec3 *targetPos) {
     switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
-                mUnk_666 = TRUE;
+                mSpawnsEffect7a = TRUE;
                 SetState(25);
                 return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
-                mUnk_666 = FALSE;
+                mSpawnsEffect7a = FALSE;
                 SetState(25);
                 return TRUE;
             }
@@ -211,7 +211,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                 mTarget.x = targetPos->x;
                 mTarget.y = targetPos->y;
                 mTarget.z = targetPos->z;
-                mUnk_669 = FALSE;
+                mChaseEndsInEffect = FALSE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;
@@ -223,7 +223,7 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
                     mTarget.x = targetPos->x;
                     mTarget.y = targetPos->y;
                     mTarget.z = targetPos->z;
-                    mUnk_669 = TRUE;
+                    mChaseEndsInEffect = TRUE;
                     mStateValue = GetSightActionTime();
                     SetState(22);
                     return TRUE;
@@ -264,13 +264,13 @@ int Pokemon::TryTargetSightAction(int distance, Vec3 *targetPos, int angle) {
             }
             break;
         case 42:
-            mUnk_666 = TRUE;
+            mSpawnsEffect7a = TRUE;
             mUnk_667 = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
             return TRUE;
         case 43:
-            mUnk_666 = FALSE;
+            mSpawnsEffect7a = FALSE;
             mUnk_667 = TRUE;
             mStateValue = GetSightActionTime();
             SetState(84);
@@ -412,14 +412,14 @@ int Pokemon::TryUrgentSightAction() {
     switch (GetSightAction()) {
         case 44:
             if (mState != 25) {
-                mUnk_666 = TRUE;
+                mSpawnsEffect7a = TRUE;
                 SetState(25);
                 return TRUE;
             }
             break;
         case 45:
             if (mState != 25) {
-                mUnk_666 = FALSE;
+                mSpawnsEffect7a = FALSE;
                 SetState(25);
                 return TRUE;
             }
@@ -480,7 +480,7 @@ int Pokemon::TryNearSightAction() {
     switch (GetSightAction()) {
         case 46:
             if (mState != 22) {
-                mUnk_669 = FALSE;
+                mChaseEndsInEffect = FALSE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;
@@ -488,7 +488,7 @@ int Pokemon::TryNearSightAction() {
             break;
         case 47:
             if (mState != 22) {
-                mUnk_669 = TRUE;
+                mChaseEndsInEffect = TRUE;
                 mStateValue = 0;
                 SetState(22);
                 return TRUE;

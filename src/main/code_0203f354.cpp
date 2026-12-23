@@ -88,13 +88,13 @@ int Pokemon::TryStartActionState() {
                 }
                 break;
             case 0x2a:
-                mUnk_666 = 1;
+                mSpawnsEffect7a = 1;
                 mUnk_667 = 0;
                 mStateValue = GetCaptureActionTime();
                 state = 0x54;
                 break;
             case 0x2b:
-                mUnk_666 = 0;
+                mSpawnsEffect7a = 0;
                 mUnk_667 = 0;
                 mStateValue = GetCaptureActionTime();
                 state = 0x54;

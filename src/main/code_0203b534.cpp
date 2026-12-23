@@ -271,7 +271,7 @@ int Pokemon::TryGroupReaction() {
                 }
             }
         }
-        if (mUnk_684 == 0 && notState52Count >= 1 && groupCount == inViewCount) {
+        if (mGroupTurnBlockTimer == 0 && notState52Count >= 1 && groupCount == inViewCount) {
             for (other = mList->mFirst; other != NULL; other = other->mNext) {
                 if (other != this && (other->mCharacterFlags & 0x10) != 0 && other->mKind == 2 &&
                     other->mHiddenInObject != 0) {

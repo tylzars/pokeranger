@@ -202,9 +202,9 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mFacesPlayer = 0;
     self->mFlying = 0;
     self->mUsesFlyingCollision = 0;
-    self->mUnk_625 = 0;
+    self->mHidesWhileMoving = 0;
     self->mCanHide = 0;
-    self->mUnk_627 = 0;
+    self->mHitWall = 0;
     self->mCapturable = 0;
     self->mFootstepsEnabled = 0;
     self->mGrown = 0;
@@ -220,7 +220,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mCaptureRingVisible = 0;
     self->mCaptureSucceeded = 0;
     self->mCaptureOrder = 0;
-    self->mUnk_63a = 0;
+    self->mCaptureFrames = 0;
     self->mUnk_63c = 0;
     self->mCaptureCount = 0;
     self->mCaptureCountNeeded = 0;
@@ -251,13 +251,13 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mUnk_660 = 0;
     self->mFollowSettled = 0;
     self->mUnk_662 = 0;
-    self->mUnk_663 = 0;
+    self->mFollowPointPicked = 0;
     self->mUnk_664 = 0;
     self->mUnk_665 = 0;
-    self->mUnk_666 = 0;
+    self->mSpawnsEffect7a = 0;
     self->mUnk_667 = 0;
     self->mLineHitIgnored = 0;
-    self->mUnk_669 = 0;
+    self->mChaseEndsInEffect = 0;
     self->mIgnoresHits = 0;
     self->mIgnoresHomeArea = 0;
     self->mUnk_66c = 0;
@@ -267,10 +267,10 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mRepeatsEffect = 0;
     self->mHoldRest = 0;
     self->mUnk_672 = 3;
-    self->mUnk_673 = 0;
+    self->mEffectStrength = 0;
     self->mSmoothTurnTimer = 0;
     self->mSightedLineEnd = 0;
-    self->mUnk_676 = 0;
+    self->mState69HitIgnoreTimer = 0;
     self->mHopHitIgnoreTimer = 0;
     self->mRestOverrideState = 0;
     self->mRepeatRemaining = 0;
@@ -279,7 +279,7 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mConditionTimer = 0;
     self->mUnk_680 = 0;
     self->mNoActionTimer = 0;
-    self->mUnk_684 = 0;
+    self->mGroupTurnBlockTimer = 0;
     self->mTimeLimitTimer = 0;
     self->mUnk_6a0 = 0;
     self->mHitVelocity.x = self->mHitVelocity.y = self->mHitVelocity.z = 0;
@@ -289,15 +289,15 @@ Pokemon::Pokemon(Unk02040018S *spawn, Map *map)
     self->mVelocityY = 0;
     self->mFallAccel = 0;
     self->mMoveStarting = 0;
-    self->mUnk_6d1 = 0;
-    self->mUnk_6d2 = 0;
-    self->mUnk_6d3 = 0;
-    self->mUnk_6d4 = 0;
+    self->mReachedTargetHeading = 0;
+    self->mNearTarget = 0;
+    self->mSteersToTarget = 0;
+    self->mNeedsHeightToArrive = 0;
     self->mRetargetTimer = 0;
-    self->mUnk_6d8 = 0;
+    self->mTurnInPlaceTimer = 0;
     self->mMoveEffectFrames = 0;
     self->mTargetHeading = 0;
-    self->mUnk_6e0 = 0;
+    self->mFacingHoldTimer = 0;
     self->mEffectHeading = 0;
     self->mSpeciesTimer = 0;
     self->mUnk_6f2 = 0;
@@ -527,7 +527,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
     pokemon->mUnk_10 = 0;
     pokemon->mUnk_24_w = size;
     pokemon->mMoveKind = pokemon->mRecord->mUnk_01;
-    pokemon->mFlying = pokemon->mUnk_625 = pokemon->mCanHide = 0;
+    pokemon->mFlying = pokemon->mHidesWhileMoving = pokemon->mCanHide = 0;
     pokemon->mHidden = 0;
     switch (pokemon->mMoveKind) {
         case 2:
@@ -547,7 +547,7 @@ void SetPokemonSpecies(Pokemon *pokemon, s32 species) {
             break;
         case 9:
             if (pokemon->mKind != 1) {
-                pokemon->mUnk_625 = 1;
+                pokemon->mHidesWhileMoving = 1;
             }
             break;
         case 27:

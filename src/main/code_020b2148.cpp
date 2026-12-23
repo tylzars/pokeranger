@@ -36,88 +36,88 @@ u32 WalkTwoEndHeap(TwoEndHeap *heap) {
 
 u32 *AllocTwoEndBlock(TwoEndHeap *heap, u32 size, s32 fromLow, u32 alignment, u8 reuseFreed, u8 mark) {
     size = (size + 3) & ~3;
-    u32 *n;
-    u32 *m;
-    u32 *o;
-    u32 t;
-    u32 g;
+    u32 *end;
+    u32 *header;
+    u32 *payload;
+    u32 word;
+    u32 value;
     if (size > GetTwoEndFreeSize(heap, alignment)) {
         return NULL;
     }
     if (fromLow != 0) {
         if (reuseFreed != 0) {
-            n = heap->mLowEnd;
-            m = (u32 *) ((u32) n & ~BLOCK_TAG_MASK);
-            if (m != NULL) {
+            end = heap->mLowEnd;
+            header = (u32 *) ((u32) end & ~BLOCK_TAG_MASK);
+            if (header != NULL) {
                 do {
-                    t = *m;
-                    if ((t & BLOCK_FREE) != 0) {
-                        if (size == (u32) n - (u32) m - 4) {
-                            *m = t & ~BLOCK_FREE;
-                            return m + 1;
+                    word = *header;
+                    if ((word & BLOCK_FREE) != 0) {
+                        if (size == (u32) end - (u32) header - 4) {
+                            *header = word & ~BLOCK_FREE;
+                            return header + 1;
                         }
                     }
-                    n = m;
-                    m = (u32 *) (t & ~BLOCK_TAG_MASK);
-                } while (m != NULL);
+                    end = header;
+                    header = (u32 *) (word & ~BLOCK_TAG_MASK);
+                } while (header != NULL);
             }
         }
-        n = heap->mLowEnd;
-        g = (u32) (n + 1) + alignment;
-        o = (u32 *) ((g - 1) & ~(alignment - 1));
-        g = mark != 0 ? BLOCK_MARKED : 0;
-        o[-1] = (*n & ~BLOCK_TAG_MASK) | g;
-        heap->mLowEnd = (u32 *) ((u32) o + size);
-        *heap->mLowEnd = (u32) (o - 1);
-        return o;
+        end = heap->mLowEnd;
+        value = (u32) (end + 1) + alignment;
+        payload = (u32 *) ((value - 1) & ~(alignment - 1));
+        value = mark != 0 ? BLOCK_MARKED : 0;
+        payload[-1] = (*end & ~BLOCK_TAG_MASK) | value;
+        heap->mLowEnd = (u32 *) ((u32) payload + size);
+        *heap->mLowEnd = (u32) (payload - 1);
+        return payload;
     }
     if (reuseFreed != 0) {
-        m = heap->mHighEnd;
-        t = *m;
-        if (t != 0) {
+        header = heap->mHighEnd;
+        word = *header;
+        if (word != 0) {
             do {
-                if ((t & BLOCK_FREE) != 0) {
-                    if (size == (t & ~BLOCK_TAG_MASK) - (u32) m - 4) {
-                        *m = *m & ~BLOCK_FREE;
-                        return m + 1;
+                if ((word & BLOCK_FREE) != 0) {
+                    if (size == (word & ~BLOCK_TAG_MASK) - (u32) header - 4) {
+                        *header = *header & ~BLOCK_FREE;
+                        return header + 1;
                     }
                 }
-                m = (u32 *) (t & ~BLOCK_TAG_MASK);
-                t = *m;
-            } while (t != 0);
+                header = (u32 *) (word & ~BLOCK_TAG_MASK);
+                word = *header;
+            } while (word != 0);
         }
     }
-    n = heap->mHighEnd;
-    g = (u32) n - size;
-    o = (u32 *) (g & ~(alignment - 1));
-    heap->mHighEnd = o - 1;
-    g = mark != 0 ? BLOCK_MARKED : 0;
-    *heap->mHighEnd = ((u32) n & ~BLOCK_TAG_MASK) | g;
-    return o;
+    end = heap->mHighEnd;
+    value = (u32) end - size;
+    payload = (u32 *) (value & ~(alignment - 1));
+    heap->mHighEnd = payload - 1;
+    value = mark != 0 ? BLOCK_MARKED : 0;
+    *heap->mHighEnd = ((u32) end & ~BLOCK_TAG_MASK) | value;
+    return payload;
 }
 
 void FreeTwoEndBlock(TwoEndHeap *heap, u32 *block) {
-    u32 *n = block - 1;
-    u32 *m;
-    u32 t;
-    if (n == (u32 *) *heap->mLowEnd) {
-        m = (u32 *) (*n & ~BLOCK_TAG_MASK);
-        while ((*m & BLOCK_FREE) != 0) {
-            n = m;
-            m = (u32 *) (*(u32 *) n & ~BLOCK_TAG_MASK);
+    u32 *header = block - 1;
+    u32 *next;
+    u32 word;
+    if (header == (u32 *) *heap->mLowEnd) {
+        next = (u32 *) (*header & ~BLOCK_TAG_MASK);
+        while ((*next & BLOCK_FREE) != 0) {
+            header = next;
+            next = (u32 *) (*(u32 *) header & ~BLOCK_TAG_MASK);
         }
-        heap->mLowEnd = n;
+        heap->mLowEnd = header;
         *heap->mLowEnd &= ~BLOCK_TAG_MASK;
-    } else if (n == heap->mHighEnd) {
-        m = (u32 *) (*n & ~BLOCK_TAG_MASK);
-        t = *m;
-        while ((t & BLOCK_FREE) != 0) {
-            m = (u32 *) (t & ~BLOCK_TAG_MASK);
-            t = *m;
+    } else if (header == heap->mHighEnd) {
+        next = (u32 *) (*header & ~BLOCK_TAG_MASK);
+        word = *next;
+        while ((word & BLOCK_FREE) != 0) {
+            next = (u32 *) (word & ~BLOCK_TAG_MASK);
+            word = *next;
         }
-        heap->mHighEnd = m;
+        heap->mHighEnd = next;
         *heap->mHighEnd &= ~BLOCK_TAG_MASK;
     } else {
-        *n |= BLOCK_FREE;
+        *header |= BLOCK_FREE;
     }
 }

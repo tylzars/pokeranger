@@ -8,9 +8,9 @@
 u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 v;
-    s32 e;
-    s32 k;
+    s32 heading;
+    s32 value;
+    s32 sine;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         SetAnimation(1);
@@ -18,30 +18,30 @@ u16 Pokemon::AdvanceWeaveMove(Vec3 *move, int speed) {
         mRetargetTimer = 60;
         mUnk_6e4[0] = nextState;
     }
-    v = mHeading;
+    heading = mHeading;
     if (distance < speed * 20) {
-        AddHeadingStep(move, speed, v);
+        AddHeadingStep(move, speed, heading);
         if (distance < speed * 2) {
             nextState = GetRestState();
         }
     } else {
-        e = 0;
+        value = 0;
         if (mRetargetTimer >= 15 && mRetargetTimer < 45) {
-            e = 1;
+            value = 1;
         }
-        mUnk_6e4[0] += e ? 107 : -107;
-        e = mUnk_6e4[0];
-        if (e >= 0) {
-            k = gSinCosTable[(((e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+        mUnk_6e4[0] += value ? 107 : -107;
+        value = mUnk_6e4[0];
+        if (value >= 0) {
+            sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
         } else {
-            k = -gSinCosTable[(((-e << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
         }
-        AddHeadingStep(move, speed, WrapRadians(v + k));
+        AddHeadingStep(move, speed, WrapRadians(heading + sine));
         if (distance < speed * 16) {
             nextState = GetRestState();
         }
     }
-    if (nextState == 0 && mUnk_627 != 0) {
+    if (nextState == 0 && mHitWall != 0) {
         nextState = GetRestState();
     }
     return nextState;

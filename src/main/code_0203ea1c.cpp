@@ -252,7 +252,7 @@ void Pokemon::ApplyHit(u32 flags, Unk020655e0 *source) {
         }
 
         case 0x20: {
-            if (mUnk_676 != 0) {
+            if (mState69HitIgnoreTimer != 0) {
                 break;
             }
             if (mFlying != 0) {

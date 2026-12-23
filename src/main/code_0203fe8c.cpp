@@ -9,7 +9,7 @@ void Pokemon::ResetActionFields() {
     mFootstepsEnabled = 0;
     mVelocityY = 0;
     mFallAccel = mBaseFallAccel;
-    mUnk_666 = 0;
+    mSpawnsEffect7a = 0;
     mLineHitIgnored = 0;
     mIgnoresHits = 0;
     mSightedLineEnd = 0;

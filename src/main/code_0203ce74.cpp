@@ -161,11 +161,11 @@ int UpdateTimersAndFollow(Pokemon *object) {
             }
         }
         if (object->mCaptureCount != 0) {
-            if (object->mUnk_63a < 0x270f) {
-                object->mUnk_63a++;
+            if (object->mCaptureFrames < 0x270f) {
+                object->mCaptureFrames++;
             }
         } else {
-            object->mUnk_63a = 0;
+            object->mCaptureFrames = 0;
         }
         UpdateToonBlinkAndResetScale(object);
         if (object->mCaptureStarted == 0) {
@@ -175,8 +175,8 @@ int UpdateTimersAndFollow(Pokemon *object) {
                 object->StartSpinState();
             }
         }
-        if (object->mUnk_676 != 0) {
-            object->mUnk_676--;
+        if (object->mState69HitIgnoreTimer != 0) {
+            object->mState69HitIgnoreTimer--;
         }
         if (object->mHopHitIgnoreTimer != 0) {
             object->mHopHitIgnoreTimer--;
@@ -207,7 +207,7 @@ void UpdateFollowPoint(Pokemon *object) {
     if (count < 3 || func_02044920() < 45 ||
         ((object->mUnk_00->mUnk_1a68 != NULL) ? ((object->mUnk_00->mUnk_1a68->mUnk_15 != 0) ? (1) : (0)) : (0)) != 0) {
         object->mUnk_662 = 1;
-        object->mUnk_663 = 0;
+        object->mFollowPointPicked = 0;
         object->mUnk_664 = 0;
         object->GetMemberFollowPosition(player, member, point);
         return;
@@ -219,10 +219,10 @@ void UpdateFollowPoint(Pokemon *object) {
         return;
     }
     object->mUnk_662 = 0;
-    if (object->mUnk_663 != 0) {
+    if (object->mFollowPointPicked != 0) {
         return;
     }
-    object->mUnk_663 = 1;
+    object->mFollowPointPicked = 1;
     *point = *GetPlayerPosition();
     if (count == 3) {
         switch (member) {

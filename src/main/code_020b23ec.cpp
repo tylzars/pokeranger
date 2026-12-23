@@ -5,17 +5,17 @@
 
 s32 CountTwoEndBlocks(TwoEndHeap *heap) {
     s32 count = 0;
-    u32 *p = (u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
-    u32 x = *p;
-    while (x != 0) {
-        p = (u32 *) (x & ~BLOCK_TAG_MASK);
-        x = *p;
+    u32 *header = (u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
+    u32 link = *header;
+    while (link != 0) {
+        header = (u32 *) (link & ~BLOCK_TAG_MASK);
+        link = *header;
         count++;
     }
-    x = *heap->mHighEnd;
-    while ((x & BLOCK_TAG_MASK) != 0) {
-        p = (u32 *) (x & ~BLOCK_TAG_MASK);
-        x = *p;
+    link = *heap->mHighEnd;
+    while ((link & BLOCK_TAG_MASK) != 0) {
+        header = (u32 *) (link & ~BLOCK_TAG_MASK);
+        link = *header;
         count++;
     }
     return count;
@@ -32,45 +32,45 @@ s32 GetTwoEndFreeSize(TwoEndHeap *heap, s32 alignment) {
 }
 
 s32 HasFreedBlock(TwoEndHeap *heap) {
-    u32 x = *(u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
-    while (x != 0) {
-        if (x & BLOCK_FREE) {
+    u32 link = *(u32 *) (*heap->mLowEnd & ~BLOCK_TAG_MASK);
+    while (link != 0) {
+        if (link & BLOCK_FREE) {
             return TRUE;
         }
-        x = *(u32 *) (x & ~BLOCK_TAG_MASK);
+        link = *(u32 *) (link & ~BLOCK_TAG_MASK);
     }
-    x = *heap->mHighEnd;
-    while (x != 0) {
-        if (x & BLOCK_FREE) {
+    link = *heap->mHighEnd;
+    while (link != 0) {
+        if (link & BLOCK_FREE) {
             return TRUE;
         }
-        x = *(u32 *) (x & ~BLOCK_TAG_MASK);
+        link = *(u32 *) (link & ~BLOCK_TAG_MASK);
     }
     return FALSE;
 }
 
 s32 HasBlockOfSpan(TwoEndHeap *heap, u32 span) {
-    u32 *q;
-    u32 *p = heap->mLowEnd;
-    u32 x;
-    q = (u32 *) (*p & ~BLOCK_TAG_MASK);
-    while (q != NULL && (x = *q) != 0) {
-        if (span == (u32) p - (u32) q) {
+    u32 *next;
+    u32 *header = heap->mLowEnd;
+    u32 link;
+    next = (u32 *) (*header & ~BLOCK_TAG_MASK);
+    while (next != NULL && (link = *next) != 0) {
+        if (span == (u32) header - (u32) next) {
             return TRUE;
         }
-        p = q;
-        q = (u32 *) (x & ~BLOCK_TAG_MASK);
+        header = next;
+        next = (u32 *) (link & ~BLOCK_TAG_MASK);
     }
-    u32 x2;
-    u32 *p2 = heap->mHighEnd;
-    u32 *q2;
-    q2 = (u32 *) (*p2 & ~BLOCK_TAG_MASK);
-    while (q2 != NULL && (x2 = *q2) != 0) {
-        if (span == (u32) q2 - (u32) p2) {
+    u32 highLink;
+    u32 *highHeader = heap->mHighEnd;
+    u32 *highNext;
+    highNext = (u32 *) (*highHeader & ~BLOCK_TAG_MASK);
+    while (highNext != NULL && (highLink = *highNext) != 0) {
+        if (span == (u32) highNext - (u32) highHeader) {
             return TRUE;
         }
-        p2 = q2;
-        q2 = (u32 *) (x2 & ~BLOCK_TAG_MASK);
+        highHeader = highNext;
+        highNext = (u32 *) (highLink & ~BLOCK_TAG_MASK);
     }
     return FALSE;
 }
@@ -87,27 +87,27 @@ s32 IsEndBlock(TwoEndHeap *heap, u32 block) {
 }
 
 s32 IsInUsedBlock(TwoEndHeap *heap, u32 address) {
-    u32 *p = heap->mLowEnd;
-    u32 *q = (u32 *) (*p & ~BLOCK_TAG_MASK);
-    while (q != NULL) {
-        if ((u32) q <= address && address < (u32) p) {
-            if ((*q & BLOCK_FREE) == 0) {
+    u32 *header = heap->mLowEnd;
+    u32 *next = (u32 *) (*header & ~BLOCK_TAG_MASK);
+    while (next != NULL) {
+        if ((u32) next <= address && address < (u32) header) {
+            if ((*next & BLOCK_FREE) == 0) {
                 return TRUE;
             }
         }
-        p = q;
-        q = (u32 *) (*q & ~BLOCK_TAG_MASK);
+        header = next;
+        next = (u32 *) (*next & ~BLOCK_TAG_MASK);
     }
-    u32 *r = heap->mHighEnd;
-    u32 *s = (u32 *) (*r & ~BLOCK_TAG_MASK);
-    while (s != NULL) {
-        if ((u32) r <= address && address < (u32) s) {
-            if (((u32) r & 1) == 0) {
+    u32 *highHeader = heap->mHighEnd;
+    u32 *highNext = (u32 *) (*highHeader & ~BLOCK_TAG_MASK);
+    while (highNext != NULL) {
+        if ((u32) highHeader <= address && address < (u32) highNext) {
+            if (((u32) highHeader & 1) == 0) {
                 return TRUE;
             }
         }
-        r = s;
-        s = (u32 *) (*s & ~BLOCK_TAG_MASK);
+        highHeader = highNext;
+        highNext = (u32 *) (*highNext & ~BLOCK_TAG_MASK);
     }
     return FALSE;
 }

@@ -90,7 +90,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
             }
         }
     }
-    mUnk_673 = mRecord->mUnk_28->mUnk_07;
+    mEffectStrength = mRecord->mUnk_28->mUnk_07;
     if (offset != NULL) {
         SpawnKindFlagOffsetEffect(&offsetHandle, this, value, &position, &velocity, offset, 0xffff);
         handle->mUnk_00 = offsetHandle.mUnk_00;
@@ -100,7 +100,7 @@ void Pokemon::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3 *offset, V
         handle->mUnk_00 = plainHandle.mUnk_00;
         handle->mUnk_04 = plainHandle.mUnk_04;
     }
-    mUnk_673 = 0;
+    mEffectStrength = 0;
     if (func_020022cc() == 209) {
         raisedPos.x = position.x;
         raisedPos.y = position.y;

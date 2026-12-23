@@ -21,9 +21,9 @@
 
 // State handler for moving: turns to the target, moves, then picks the next state.
 void Pokemon::AdvanceMoveState(Vec3 *move) {
-    int blocked;
+    BOOL blocked;
     int nextState;
-    int d;
+    int value;
     s32 sine;
     s32 probeX;
     s32 cosine;
@@ -60,8 +60,8 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 mStep = 20;
             }
             if (mMoveKind == 9) {
-                if (mUnk_625 != 0) {
-                    if (mUnk_4d4 != 0) {
+                if (mHidesWhileMoving != 0) {
+                    if (mAnimData6 != 0) {
                         if (GetAnimation() == 0) {
                             SetAnimation(6);
                             mStep = 1;
@@ -72,14 +72,14 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     PlayWazaSound(gWazaSound, 0x205c);
                 }
             } else if (mFlying != 0) {
-                if (mUnk_4f8 != 0 && GetAnimation() != 13) {
+                if (mAnimData15 != 0 && GetAnimation() != 13) {
                     SetAnimation(15);
                     mStep = 1;
                 } else {
                     SetAnimation(13);
                 }
             } else {
-                if (mUnk_4d4 != 0 && GetAnimation() != 1) {
+                if (mAnimData6 != 0 && GetAnimation() != 1) {
                     SetAnimation(6);
                     mStep = 1;
                 } else {
@@ -89,7 +89,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
             ResetMoveState();
             break;
         case 1:
-            if (mUnk_625 == 0) {
+            if (mHidesWhileMoving == 0) {
                 TurnTowardTarget();
             }
             if (IsAnimEnding(&mAnim, mUnk_30)) {
@@ -100,8 +100,8 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 } else if (GetAnimation() != 5) {
                     SetAnimation(1);
                 }
-                if (mUnk_625 != 0) {
-                    mHidden = 1;
+                if (mHidesWhileMoving != 0) {
+                    mHidden = TRUE;
                     if (ShouldTurnFirst()) {
                         mHeading = GetTargetHeading();
                         FaceHeading();
@@ -118,11 +118,11 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
         case 2:
             mTurnHeading = GetTargetHeading();
             TurnTowardHeading(mTurnHeading);
-            d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
-            if (d < 0) {
-                d = -d;
+            value = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
+            if (value < 0) {
+                value = -value;
             }
-            if (d < 0x648) {
+            if (value < 0x648) {
                 mStep = 10;
             }
             break;
@@ -136,7 +136,7 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                 heading = mHeading;
                 position = *vfunc_08();
                 spread = -6434;
-                blocked = 0;
+                blocked = FALSE;
                 k = 0;
                 for (; k < 5; k++) {
                     angle = WrapRadians(heading + spread);
@@ -153,17 +153,17 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                     cosine = gSinCosTable[((((angle << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1)];
                     SetVec(&probe, probeX, position.y, position.z + (-cosine << 1));
                     if (IsBlockedPosition(&probe)) {
-                        blocked = 1;
+                        blocked = TRUE;
                         break;
                     }
                 }
                 if (blocked != 0) {
                     mTurnHeading = GetTargetHeading();
-                    d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
-                    if (d < 0) {
-                        d = -d;
+                    value = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
+                    if (value < 0) {
+                        value = -value;
                     }
-                    if (d > 0) {
+                    if (value > 0) {
                         TurnTowardHeading(mTurnHeading);
                         break;
                     }
@@ -204,22 +204,22 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
                         }
                         break;
                     case 11:
-                        d = GetNoActionTime();
-                        if (mNoActionTimer < d) {
-                            mNoActionTimer = d;
+                        value = GetNoActionTime();
+                        if (mNoActionTimer < value) {
+                            mNoActionTimer = value;
                         }
                         break;
                     case 101:
                         nextState = 2;
                         break;
                 }
-                if (mUnk_663 != 0) {
-                    mUnk_664 = 1;
+                if (mFollowPointPicked != 0) {
+                    mUnk_664 = TRUE;
                 }
                 SetState(nextState);
             } else {
-                if (mUnk_663 != 0) {
-                    mUnk_664 = 1;
+                if (mFollowPointPicked != 0) {
+                    mUnk_664 = TRUE;
                 }
                 SetState(2);
             }
@@ -227,16 +227,16 @@ void Pokemon::AdvanceMoveState(Vec3 *move) {
         case 20:
             mTurnHeading = GetTargetHeading();
             TurnTowardHeading(mTurnHeading);
-            d = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
-            if (d < 0) {
-                d = -d;
+            value = ComputeTurnStep(mHeading, mTurnHeading, 0x3243);
+            if (value < 0) {
+                value = -value;
             }
-            if (d == 0) {
+            if (value == 0) {
                 SetState((u16) GetRestState());
             }
             break;
     }
-    if (mUnk_666 != 0) {
+    if (mSpawnsEffect7a != 0) {
         if ((mUpdateFrames & 0x1f) == 0) {
             func_020425e0();
         }

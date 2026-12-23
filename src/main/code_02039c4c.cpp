@@ -16,14 +16,14 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
             mUnk_6e4[1] = nextState;
             mUnk_6e4[0] = 0xc91;
         }
-        mMoveStarting = 0;
-        mUnk_6d3 = 0;
+        mMoveStarting = FALSE;
+        mSteersToTarget = FALSE;
         SetAnimation(1);
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 60;
     }
     if (mUnk_6e4[1] > 0x4000) {
-        if (mUnk_6d2) {
+        if (mNearTarget) {
             nextState = GetRestState();
         } else {
             mUnk_6e4[0] = -mUnk_6e4[0];
@@ -37,7 +37,7 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);
             if (distance < speed * 4) {
-                mUnk_6d2 = 1;
+                mNearTarget = TRUE;
                 nextState = GetRestState();
             }
         } else {
@@ -45,10 +45,10 @@ u16 Pokemon::AdvanceZigzagMove(Vec3 *move, int speed) {
             FaceHeading();
             AddHeadingStep(move, speed, mHeading);
             if (distance < speed * 8) {
-                mUnk_6d2 = 1;
+                mNearTarget = TRUE;
             }
         }
-        if (nextState == 0 && mUnk_627) {
+        if (nextState == 0 && mHitWall) {
             nextState = GetRestState();
         }
     }

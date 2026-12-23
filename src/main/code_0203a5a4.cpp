@@ -1,26 +1,26 @@
 #include "main/code_0203a5a4.h"
 
 void Pokemon::ResetMoveState() {
-    mMoveStarting = 1;
-    mUnk_6d2 = 0;
-    mUnk_6d1 = 0;
-    mUnk_6d3 = 1;
-    mUnk_6d4 = 0;
+    mMoveStarting = TRUE;
+    mNearTarget = FALSE;
+    mReachedTargetHeading = FALSE;
+    mSteersToTarget = TRUE;
+    mNeedsHeightToArrive = FALSE;
     mRetargetTimer = 1;
-    mUnk_6d8 = 0;
-    mUnk_6e0 = 0;
+    mTurnInPlaceTimer = 0;
+    mFacingHoldTimer = 0;
 }
 
-s32 Pokemon::DecrementRetargetTimer() {
-    s32 r = 0;
+BOOL Pokemon::DecrementRetargetTimer() {
+    BOOL due = FALSE;
     if (mMoveStarting != 0) {
-        r = 1;
+        due = TRUE;
     }
     if (mRetargetTimer > 0) {
         mRetargetTimer--;
         if (mRetargetTimer == 0) {
-            r = 1;
+            due = TRUE;
         }
     }
-    return r;
+    return due;
 }

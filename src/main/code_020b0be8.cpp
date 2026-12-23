@@ -194,7 +194,7 @@ inline HSN::Initialize::~Initialize() {
     data_020f186c = 0;
     ClearExceptionHandlerPointer(&mUnk_1c);
     data_020f1870 = 0;
-    data_020f1868 = 0;
+    gInitialize = 0;
 }
 
 inline HSN::InitializeStd::~InitializeStd() {}

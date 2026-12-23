@@ -12,24 +12,24 @@
 void RebaseScrollPathPoints(ScrollPathPoint *points, s32 oldX, s32 oldY, s32 newX, s32 newY) {
     s32 i;
 
-    if (points == 0) {
+    if (points == NULL) {
         return;
     }
-    for (i = 0; points[i].mUnk_00 != 0; i++) {
-        points[i].mUnk_04 = newX + points[i].mUnk_04 - oldX;
-        points[i].mUnk_08 = newY + points[i].mUnk_08 - oldY;
+    for (i = 0; points[i].mSpeed != 0; i++) {
+        points[i].mX = newX + points[i].mX - oldX;
+        points[i].mY = newY + points[i].mY - oldY;
     }
 }
 
 void RebaseScrollPathNode(ScrollPathNode *node, s32 oldX, s32 oldY, s32 newX, s32 newY) {
-    if (node == 0) {
+    if (node == NULL) {
         return;
     }
     RebaseScrollPathPoints(node->mPoints, oldX, oldY, newX, newY);
-    if (node->mSibling != 0) {
+    if (node->mSibling != NULL) {
         RebaseScrollPathNode(node->mSibling, oldX, oldY, newX, newY);
     }
-    if (node->mNext != 0) {
+    if (node->mNext != NULL) {
         RebaseScrollPathNode(node->mNext, oldX, oldY, newX, newY);
     }
 }
@@ -45,7 +45,7 @@ void RebaseScrollPaths(ScrollPathSet *paths, Map *map) {
     roots = paths->mRoots;
     Vec3 origin = map->mUnk_19ec;
     originY = origin.y;
-    for (i = 0; roots[i] != 0; i++) {
+    for (i = 0; roots[i] != NULL; i++) {
         RebaseScrollPathNode(roots[i], paths->mOriginX, paths->mOriginY, origin.x, originY);
     }
     paths->mMap = map;
@@ -57,9 +57,9 @@ void CopyScrollPathPoints(ScrollPathPointsHolder *points, s32 first, ScrollPathP
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        control[i].mUnk_00 = (points->mPoints + first)[i].mUnk_04;
-        control[i].mUnk_04 = (points->mPoints + first)[i].mUnk_08;
-        control[i].mUnk_08 = 0;
+        control[i].mSpeed = (points->mPoints + first)[i].mX;
+        control[i].mX = (points->mPoints + first)[i].mY;
+        control[i].mY = 0;
     }
 }
 
@@ -67,13 +67,13 @@ void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 frac
     ScrollPathPoint control[4];
     ScrollPathPoint *current = points->mPoints + index;
 
-    if (current[1].mUnk_00 == 0) {
+    if (current[1].mSpeed == 0) {
         CopyScrollPathPoints(points, index - 3, control);
         EvaluateBSplineBeforeLast(position, control, fraction);
-    } else if (current[2].mUnk_00 == 0) {
+    } else if (current[2].mSpeed == 0) {
         CopyScrollPathPoints(points, index - 2, control);
         EvaluateBSplineLast(position, control, fraction);
-    } else if (current[3].mUnk_00 == 0) {
+    } else if (current[3].mSpeed == 0) {
         CopyScrollPathPoints(points, index - 1, control);
         EvaluateBSpline(position, control, fraction);
     } else {
@@ -83,7 +83,7 @@ void EvaluateScrollPathCurve(ScrollPathPointsHolder *points, s32 index, s32 frac
 }
 
 ScrollPath *InitScrollPath(ScrollPath *path, Map *map) {
-    path->mPoints = 0;
+    path->mPoints = NULL;
     path->mMap = map;
     path->mRootIndex = 0;
     path->mUnk_14 = 0;
@@ -96,14 +96,14 @@ ScrollPath *InitScrollPath(ScrollPath *path, Map *map) {
     path->mFocusX = 0;
     path->mFocusZ = 0;
     path->mPathSet = GetScrollPathSet();
-    if (path->mPathSet != 0) {
+    if (path->mPathSet != NULL) {
         RebaseScrollPaths(path->mPathSet, path->mMap);
         path->mRootIndex = 0;
         path->mNode = path->mPathSet->mRoots[path->mRootIndex];
         path->mPoints = path->mNode->mPoints;
         path->mFlags = 0;
-        path->mPosition.x = path->mPoints->mUnk_04;
-        path->mPosition.y = path->mPoints->mUnk_08;
+        path->mPosition.x = path->mPoints->mX;
+        path->mPosition.y = path->mPoints->mY;
         path->mPosition.z = 0;
     }
     return path;
@@ -119,21 +119,21 @@ void AdvanceScrollPath(ScrollPath *path, s32 distance) {
     s32 growth = distance - path->mDistance;
     s32 position;
 
-    path->mSegmentLength = DivideFixed(0x40000, path->mPoints->mUnk_00);
+    path->mSegmentLength = DivideFixed(0x40000, path->mPoints->mSpeed);
     position = path->mSegmentDistance + growth;
     if (position > path->mSegmentLength) {
         if ((path->mFlags & 2) != 0) {
-            if ((path->mPoints + path->mPointIndex)[1].mUnk_00 == 0) {
+            if ((path->mPoints + path->mPointIndex)[1].mSpeed == 0) {
                 path->mSegmentDistance = path->mSegmentLength;
                 path->mFlags |= 1;
             } else {
                 AdvanceScrollPathPoint(path, growth);
             }
-        } else if ((path->mPoints + path->mPointIndex)[4].mUnk_00 != 0) {
+        } else if ((path->mPoints + path->mPointIndex)[4].mSpeed != 0) {
             AdvanceScrollPathPoint(path, growth);
         } else {
             next = FindNextScrollPathNode(path);
-            if (next != 0) {
+            if (next != NULL) {
                 path->mNode = next;
                 path->mPointIndex = 0;
                 path->mSegmentDistance = path->mSegmentDistance + growth - path->mSegmentLength;
@@ -167,24 +167,24 @@ ScrollPathNode *FindNextScrollPathNode(ScrollPath *path) {
     s32 distX;
     s32 best;
     s32 focusZ;
-    if (node != 0) {
+    if (node != NULL) {
         focusZ = path->mFocusZ;
-        distance = node->mPoints[4].mUnk_08 - focusZ;
+        distance = node->mPoints[4].mY - focusZ;
         if (distance < 0) {
             distance = -distance;
         }
-        distX = node->mPoints[4].mUnk_04 - path->mFocusX;
+        distX = node->mPoints[4].mX - path->mFocusX;
         if (distX < 0) {
-            distX = -(node->mPoints[4].mUnk_04 - path->mFocusX);
+            distX = -(node->mPoints[4].mX - path->mFocusX);
         }
         best = distX + distance;
-        while (node->mSibling != 0) {
+        while (node->mSibling != NULL) {
             ScrollPathNode *sibling = node->mSibling;
-            distZ = sibling->mPoints[4].mUnk_08 - focusZ;
+            distZ = sibling->mPoints[4].mY - focusZ;
             if (distZ < 0) {
                 distZ = -distZ;
             }
-            distance = sibling->mPoints[4].mUnk_04 - path->mFocusX;
+            distance = sibling->mPoints[4].mX - path->mFocusX;
             if (distance < 0) {
                 distance = -distance;
             }

@@ -2175,7 +2175,7 @@ void func_0208ce24(MenuCompeTimer *a) {
     DataFile f;
     CompressibleFile g;
     v[1] = OFFSET_PTR(HeapView, a, 4);
-    v[0] = ExchangeWord(&data_020f1864->mCurrentHeap, &v[1]);
+    v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_3c == 0) {
         ClearDataFile(&f);
         InitFile(&g);
@@ -2190,7 +2190,7 @@ void func_0208ce24(MenuCompeTimer *a) {
         }
     }
     v[2] = v[0];
-    ExchangeWord(&data_020f1864->mCurrentHeap, &v[2]);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
@@ -2198,7 +2198,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     s32 i;
     a->mUnk_60 = b;
     v[1] = OFFSET_PTR(HeapView, a, 4);
-    v[0] = ExchangeWord(&data_020f1864->mCurrentHeap, &v[1]);
+    v[0] = ExchangeWord(&gHeapMgr->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
         SetObjDesc(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
@@ -2211,7 +2211,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     func_0208cf98(a, data_020f18c8->vfunc_23(0));
     func_0208cd18(a);
     v[2] = v[0];
-    ExchangeWord(&data_020f1864->mCurrentHeap, &v[2]);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd44(MenuCompeTimer *a) {
@@ -15128,12 +15128,12 @@ MenuMgr::MenuMgr()
     func_0208ccec(&mUnk_2ac);
     mUnk_2ac.mUnk_1f = 1;
     e = (HeapView *) &mUnk_004;
-    f = ExchangeWord(&data_020f1864->mCurrentHeap, &e);
+    f = ExchangeWord(&gHeapMgr->mCurrentHeap, &e);
     if (mUnk_0a8 == 0) {
         mUnk_0a8 = new SubTextureObj();
     }
     g = f;
-    ExchangeWord(&data_020f1864->mCurrentHeap, &g);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &g);
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
@@ -15161,7 +15161,7 @@ void func_02071104(MenuMgr *a) {
     func_020629d0(&a->mUnk_0b4);
     a->mUnk_208.func_v2();
     b = OFFSET_PTR(HeapView, a, 4);
-    c = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
+    c = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
     if (a->mUnk_09c != 0) {
         s32 e = a->mUnk_09c->func_v2();
         if (e != a->mUnk_0a0) {
@@ -15179,7 +15179,7 @@ void func_02071104(MenuMgr *a) {
         }
     }
     d = c;
-    ExchangeWord(&data_020f1864->mCurrentHeap, &d);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &d);
 }
 
 void func_020710ec(MenuMgr *a) {

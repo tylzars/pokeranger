@@ -18,7 +18,7 @@
 #pragma thumb on
 
 Unk02000b88C *gMainLoop;
-HeapMgr *data_020f1864;
+HeapMgr *gHeapMgr;
 
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
 
@@ -31,8 +31,8 @@ inline HSN::ObjLinkM<HSN::HeapBase>::ObjLinkM() {
 inline HSN::HeapBase::HeapBase() {}
 
 inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
-    data_020f1864 = (HeapMgr *) this;
-    mUnk_00 = 0;
+    gHeapMgr = (HeapMgr *) this;
+    mCurrentHeap = 0;
 }
 
 inline UnkStruct_02000e10::UnkStruct_02000e10() {}
@@ -48,26 +48,26 @@ inline GameMainLoop::GameMainLoop() {
 }
 
 void main() {
-    HeapView *c;
-    HeapView *b;
-    HeapView *d2;
-    Unk02000b88B a;
-    a.mUnk_00 = 2;
-    a.mUnk_04 = 3;
-    a.mUnk_08 = -1;
-    a.mUnk_0c = 1;
-    static HSN::InitializeStd d(&a);
+    HeapView *previousHeap;
+    HeapView *newHeap;
+    HeapView *previousHeapCopy;
+    Unk02000b88B params;
+    params.mUnk_00 = 2;
+    params.mUnk_04 = 3;
+    params.mUnk_08 = -1;
+    params.mUnk_0c = 1;
+    static HSN::InitializeStd initialize(&params);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    u32 *e = func_020b0ef0(data_020f1870, 0);
-    static UnkStruct_02000e10 f;
-    static HSN::HeapExp g(e, GetAllocSize(0, e));
-    b = (HeapView *) &g;
-    c = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
-    static SaveFileMgr h;
-    static GameMainLoop *i = new GameMainLoop;
-    i->func_v2();
-    d2 = *(HeapView **) &c;
-    ExchangeWord(&data_020f1864->mCurrentHeap, &d2);
+    u32 *buffer = func_020b0ef0(data_020f1870, 0);
+    static UnkStruct_02000e10 heapMgr;
+    static HSN::HeapExp gameHeap(buffer, GetAllocSize(0, buffer));
+    newHeap = (HeapView *) &gameHeap;
+    previousHeap = ExchangeWord(&gHeapMgr->mCurrentHeap, &newHeap);
+    static SaveFileMgr saveFileMgr;
+    static GameMainLoop *mainLoop = new GameMainLoop;
+    mainLoop->func_v2();
+    previousHeapCopy = *(HeapView **) &previousHeap;
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &previousHeapCopy);
 }
 
 #pragma thumb off

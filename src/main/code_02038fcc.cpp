@@ -15,13 +15,13 @@
 u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
-    u32 g;
+    s32 frames;
+    u32 roll;
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
             mMoveStarting = nextState;
             if (GetAnimation() != 13) {
-                if (mUnk_4f8 != 0) {
+                if (mAnimData15 != 0) {
                     SetAnimation(15);
                 }
             }
@@ -37,35 +37,35 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
                 case 103:
                     break;
                 default:
-                    g = MapRandomBelow(100);
-                    if (g < GetHeightChangeChance() || mTargetHeight == 0) {
+                    roll = MapRandomBelow(100);
+                    if (roll < GetHeightChangeChance() || mTargetHeight == 0) {
                         mTargetHeight = mTargetHeight > 0 ? 0 : GetRandomHeight();
                     }
                     break;
             }
             mVelocityY = mTargetHeight - vfunc_08()->y;
-            e = distance / speed;
+            frames = distance / speed;
             if (mVelocityY > 0) {
-                e = e / 2;
+                frames = frames / 2;
             }
-            if (e < 1) {
-                e = 1;
+            if (frames < 1) {
+                frames = 1;
             }
-            mVelocityY = mVelocityY / e;
+            mVelocityY = mVelocityY / frames;
             if (ABS(mVelocityY) > speed) {
                 mVelocityY = mVelocityY > 0 ? speed : -speed;
             }
-        } else if (mUnk_6d1 == 0) {
-            mUnk_6d8 = 60;
+        } else if (mReachedTargetHeading == 0) {
+            mTurnInPlaceTimer = 60;
         }
         mRetargetTimer = 60;
     }
     if (mTargetHeight == 0) {
-        e = distance / speed;
-        if (e < 1) {
-            e = 1;
+        frames = distance / speed;
+        if (frames < 1) {
+            frames = 1;
         }
-        mVelocityY = (mTargetHeight - vfunc_08()->y) / e;
+        mVelocityY = (mTargetHeight - vfunc_08()->y) / frames;
         if (ABS(mVelocityY) > speed) {
             mVelocityY = mVelocityY > 0 ? speed : -speed;
         }
@@ -103,7 +103,7 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
             move->y++;
         }
     }
-    if (nextState == 0 && mUnk_627 != 0) {
+    if (nextState == 0 && mHitWall != 0) {
         nextState = GetRestState();
     }
     return nextState;
@@ -113,12 +113,12 @@ u16 Pokemon::AdvanceSlopeMove(Vec3 *move, int speed) {
 s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
+    s32 value;
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
-            mMoveStarting = 0;
+            mMoveStarting = FALSE;
             if (GetAnimation() != 13) {
-                if (mUnk_4f8 != 0) {
+                if (mAnimData15 != 0) {
                     SetAnimation(15);
                 } else {
                     SetAnimation(13);
@@ -126,13 +126,13 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
             }
             mTargetHeading = GetTargetHeading();
             mTargetHeight = GetRandomHeight();
-            e = distance / speed;
-            if (e < 1) {
-                e = 1;
+            value = distance / speed;
+            if (value < 1) {
+                value = 1;
             }
-            mVelocityY = ((mTargetHeight - vfunc_08()->y) / e) << 1;
-        } else if (mUnk_6d1 == 0) {
-            mUnk_6d8 = 60;
+            mVelocityY = ((mTargetHeight - vfunc_08()->y) / value) << 1;
+        } else if (mReachedTargetHeading == 0) {
+            mTurnInPlaceTimer = 60;
         }
         mRetargetTimer = 60;
     }
@@ -147,21 +147,21 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
         }
     }
     if (mTargetHeight == 0) {
-        e = distance / speed;
-        if (e < 1) {
-            e = 1;
+        value = distance / speed;
+        if (value < 1) {
+            value = 1;
         }
-        mVelocityY = -vfunc_08()->y / e;
+        mVelocityY = -vfunc_08()->y / value;
     }
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
     }
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);
-    e = move->y;
-    if (e > 0 && e + vfunc_08()->y > mTargetHeight) {
+    value = move->y;
+    if (value > 0 && value + vfunc_08()->y > mTargetHeight) {
         move->y = mTargetHeight - vfunc_08()->y;
-    } else if (e < 0 && move->y + vfunc_08()->y < mTargetHeight) {
+    } else if (value < 0 && move->y + vfunc_08()->y < mTargetHeight) {
         move->y = mTargetHeight - vfunc_08()->y;
     }
     if (distance < speed * 2) {
@@ -179,11 +179,11 @@ s32 Pokemon::AdvanceRiseAndFallMove(Vec3 *move, int speed) {
 s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
+    s32 frames;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         if (GetAnimation() != 13) {
-            if (mUnk_4f8 != 0) {
+            if (mAnimData15 != 0) {
                 SetAnimation(15);
             } else {
                 SetAnimation(13);
@@ -195,7 +195,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
             case 51:
             case 77:
             case 78:
-                mUnk_6d4 = 1;
+                mNeedsHeightToArrive = TRUE;
                 mTargetHeight = 0;
                 break;
             default:
@@ -208,11 +208,11 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
             SetAnimation(13);
         }
     }
-    e = distance / speed;
-    if (e < 1) {
-        e = 1;
+    frames = distance / speed;
+    if (frames < 1) {
+        frames = 1;
     }
-    mVelocityY = (mTargetHeight - vfunc_08()->y) / e;
+    mVelocityY = (mTargetHeight - vfunc_08()->y) / frames;
     if (ABS(mVelocityY) > speed) {
         mVelocityY = mVelocityY > 0 ? speed : -speed;
     }
@@ -232,7 +232,7 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
     if (distance < speed) {
         move->z = 0;
         move->x = move->z;
-        if (mUnk_6d4 != 0) {
+        if (mNeedsHeightToArrive != 0) {
             if (ABS(vfunc_08()->y - mTargetHeight) < speed) {
                 nextState = 5;
             }
@@ -251,62 +251,62 @@ s32 Pokemon::AdvanceHoverMove(Vec3 *move, int speed) {
 s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
     s32 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
-    s32 f;
-    s32 k;
-    s32 v;
+    s32 bobOffset;
+    s32 value;
+    s32 sine;
+    s32 heading;
     if (DecrementRetargetTimer()) {
         if (mMoveStarting != 0) {
-            mMoveStarting = 0;
+            mMoveStarting = FALSE;
             mBobAngle = 0;
             mUnk_6e4[0] = 0;
         }
         if (mState != 24 && GetAnimation() != 13) {
-            if (mUnk_4f8 != 0) {
+            if (mAnimData15 != 0) {
                 SetAnimation(15);
             } else {
                 SetAnimation(13);
             }
         }
         mTargetHeading = GetTargetHeading();
-        f = distance / speed;
+        value = distance / speed;
         if (mState == 22) {
             mTargetHeight = 0;
         } else {
             mTargetHeight = GetRandomHeight();
         }
-        mVelocityY = (mTargetHeight - vfunc_08()->y) / f;
+        mVelocityY = (mTargetHeight - vfunc_08()->y) / value;
     }
     if (GetAnimation() == 15) {
         if (IsAnimEnding(&mAnim, mUnk_30)) {
             SetAnimation(13);
         }
     }
-    e = NextBobOffset(speed);
+    bobOffset = NextBobOffset(speed);
     switch (mMoveKind) {
         case 23:
-            f = (mUnk_6e4[0] & 32) ? 0xc91 : -0xc91;
+            value = (mUnk_6e4[0] & 32) ? 0xc91 : -0xc91;
             mUnk_6e4[0]++;
-            move->y = mVelocityY + e;
-            v = mHeading;
-            if (f >= 0) {
-                k = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            move->y = mVelocityY + bobOffset;
+            heading = mHeading;
+            if (value >= 0) {
+                sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                k = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            AddHeadingStep(move, speed, v + k);
+            AddHeadingStep(move, speed, heading + sine);
             break;
         case 18:
-            f = gSinCosTable[(((mUnk_6e4[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
+            value = gSinCosTable[(((mUnk_6e4[0] << 10) & 0xffff) >> 4) << 1] * 0xc91 >> 12;
             mUnk_6e4[0]++;
-            move->y = mVelocityY + e;
-            v = mHeading;
-            if (f >= 0) {
-                k = gSinCosTable[(((f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+            move->y = mVelocityY + bobOffset;
+            heading = mHeading;
+            if (value >= 0) {
+                sine = gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                k = -gSinCosTable[(((-f << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                sine = -gSinCosTable[(((-value << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            AddHeadingStep(move, speed, v + k);
+            AddHeadingStep(move, speed, heading + sine);
             break;
         case 15:
         case 16:
@@ -316,7 +316,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
         case 21:
         case 37:
         default:
-            move->y = mVelocityY + e;
+            move->y = mVelocityY + bobOffset;
             AddHeadingStep(move, speed, mHeading);
             break;
     }
@@ -330,7 +330,7 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             move->y = 0;
         }
     }
-    if (distance < speed * 2 || mUnk_627 != 0) {
+    if (distance < speed * 2 || mHitWall != 0) {
         if (mKind == 3) {
             nextState = 99;
         } else if (GetMaxRestTime() > 0) {
@@ -339,11 +339,11 @@ s32 Pokemon::AdvanceBobMove(Vec3 *move, int speed) {
             nextState = 2;
         }
     } else if (distance < speed * 60) {
-        s32 g = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
-        if (g < 0) {
-            g = -g;
+        s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
+        if (turnStep < 0) {
+            turnStep = -turnStep;
         }
-        if (g >= 0xc91) {
+        if (turnStep >= 0xc91) {
             move->z = 0;
             move->x = move->z;
         }

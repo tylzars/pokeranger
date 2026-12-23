@@ -19,18 +19,18 @@
 u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
+    s32 frames;
     s32 f;
     mTargetHeading = GetTargetHeading();
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
             mMoveEffectFrames = 0;
-            mMoveStarting = 0;
+            mMoveStarting = FALSE;
             if (mState == 22) {
                 mTargetHeight = 0;
             } else {
-                u32 g = MapRandomBelow(100);
-                if (g < GetHeightChangeChance() || mTargetHeight == 0) {
+                u32 roll = MapRandomBelow(100);
+                if (roll < GetHeightChangeChance() || mTargetHeight == 0) {
                     if (mMoveKind == 24) {
                         mTargetHeight = GetRandomHeight();
                     } else {
@@ -41,14 +41,14 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
             if (mState == 11) {
                 SetState11Animation();
             } else if (GetAnimation() != 13) {
-                if (mUnk_4f8) {
+                if (mAnimData15) {
                     SetAnimation(15);
                 } else {
                     SetAnimation(13);
                 }
             }
-        } else if (mUnk_6d1 == 0) {
-            mUnk_6d8 = 60;
+        } else if (mReachedTargetHeading == 0) {
+            mTurnInPlaceTimer = 60;
         }
         mRetargetTimer = 60;
     }
@@ -61,14 +61,14 @@ u16 Pokemon::AdvanceGlideMove(Vec3 *move, s32 speed) {
         }
     }
     UpdateMoveEffect();
-    e = FX_DivS32(distance, speed);
-    if (e < 1) {
-        e = 1;
+    frames = FX_DivS32(distance, speed);
+    if (frames < 1) {
+        frames = 1;
     }
-    mVelocityY = FX_DivS32(mTargetHeight - vfunc_08()->y, e);
-    s32 h = mVelocityY;
-    if ((h < 0 ? -h : h) > speed) {
-        mVelocityY = h > 0 ? speed : -speed;
+    mVelocityY = FX_DivS32(mTargetHeight - vfunc_08()->y, frames);
+    s32 velocity = mVelocityY;
+    if ((velocity < 0 ? -velocity : velocity) > speed) {
+        mVelocityY = velocity > 0 ? speed : -speed;
     }
     move->y = mVelocityY;
     AddHeadingStep(move, speed, mHeading);

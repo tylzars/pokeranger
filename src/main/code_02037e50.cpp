@@ -64,7 +64,7 @@ void Pokemon::UpdateOvershootTargetAndClearCount() {
         }
     }
     if (mMoveKind == 36 && mKind == 2 && mState == 11) {
-        mUnk_63a = 0;
+        mCaptureFrames = 0;
     }
 }
 
@@ -88,7 +88,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                 return;
             }
             moveKind = mMoveKind;
-            if (moveKind == 9 && mUnk_625 == 0) {
+            if (moveKind == 9 && mHidesWhileMoving == 0) {
                 SetAnimation(0);
                 mStep = 2;
                 break;
@@ -121,9 +121,9 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
             if (mWalkStandDesc) {
                 if (GetAnimation() == 1) {
                     SetAnimation(7);
-                    if (mUnk_625) {
+                    if (mHidesWhileMoving) {
                         SpawnEffect9b();
-                        mHidden = 0;
+                        mHidden = FALSE;
                         PlayWazaSound(gWazaSound, 0x205c);
                     }
                     mStep = 1;
@@ -131,7 +131,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
                 }
             }
             SetAnimation(0);
-            if (mUnk_625) {
+            if (mHidesWhileMoving) {
                 SetCollisionEnabled(1);
             }
             mStep = 2;
@@ -139,7 +139,7 @@ void Pokemon::UpdateGroundRestState(Vec3 *move) {
         case 1:
             if (IsAnimEnding(&mAnim, mUnk_30)) {
                 SetAnimation(0);
-                if (mUnk_625) {
+                if (mHidesWhileMoving) {
                     SetCollisionEnabled(1);
                 }
                 mStep = 2;

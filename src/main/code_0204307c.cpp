@@ -711,7 +711,7 @@ void Pokemon::StartState22(Vec3 *position) {
     switch (mState) {
         case 3:
         case 4:
-            mUnk_669 = 1;
+            mChaseEndsInEffect = 1;
             mStateValue = 0;
             SetState(0x16);
             if (FindLineEndInSight(this, &point, &index, &index2) != 0) {

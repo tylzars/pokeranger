@@ -17,7 +17,7 @@ struct HeapSettingArg {
 class HeapSettingsScope {
 public:
     HeapSettingsScope(const HeapSettingArg &a = 0, const HeapSettingArg &b = HeapSettingArg()) {
-        HeapView *p = data_020f1864->mCurrentHeap;
+        HeapView *p = gHeapMgr->mCurrentHeap;
         mHeap = p;
         b.mValue = 4;
         mSavedAlignment = ExchangeFirstByte(&p->mAlignment, &b.mValue);

@@ -220,7 +220,7 @@ void Pokemon::UpdateChaseLineTailState(Vec3 *velocity) {
             ResetMoveState();
             mMoveStarting = 0;
             mRetargetTimer = 0;
-            mUnk_6d3 = 0;
+            mSteersToTarget = 0;
             mStep = 1;
         case 1: {
             Vec3 v;
@@ -265,7 +265,7 @@ void Pokemon::UpdateCirclePointState(Vec3 *velocity) {
             ResetMoveState();
             mMoveStarting = 0;
             mRetargetTimer = 0;
-            mUnk_6d3 = 0;
+            mSteersToTarget = 0;
             const Vec3 &v = PickWanderPoint(this);
             mTarget.x = v.x;
             mTarget.y = v.y;

@@ -35,9 +35,9 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
         move->y = mVelocityY;
         AddHeadingStep(move, speed, mHeading);
         if (distance < 0x1000) {
-            mUnk_6d2 = 1;
+            mNearTarget = TRUE;
         }
-        if (mKind == 1 && mUnk_6d2 != 0) {
+        if (mKind == 1 && mNearTarget != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -52,10 +52,10 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
             } else {
                 mRetargetTimer = 1;
             }
-            if (mUnk_6d2 != 0) {
+            if (mNearTarget != 0) {
                 nextState = GetRestState();
             }
-            if (nextState == 0 && mUnk_627 != 0) {
+            if (nextState == 0 && mHitWall != 0) {
                 nextState = GetRestState();
             }
         }
@@ -66,9 +66,9 @@ u16 Pokemon::AdvanceJumpMove(Vec3 *move, int speed) {
 u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 e;
+    s32 currentSpeed;
     if (DecrementRetargetTimer()) {
-        mMoveStarting = 0;
+        mMoveStarting = FALSE;
         mUnk_6e4[0] = GetRunSpeed();
         mUnk_6e4[1] = mUnk_6e4[0] / 30;
         mTargetHeading = GetTargetHeading();
@@ -77,21 +77,21 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
         }
     } else {
         if (distance < speed * 2) {
-            mUnk_6d2 = 1;
+            mNearTarget = TRUE;
         }
-        e = mUnk_6e4[0];
-        if (e < speed) {
-            e = speed;
-            if (mUnk_6d2 != 0) {
+        currentSpeed = mUnk_6e4[0];
+        if (currentSpeed < speed) {
+            currentSpeed = speed;
+            if (mNearTarget != 0) {
                 nextState = GetRestState();
             } else if (MapRandomBelow(10) == 0) {
                 mRetargetTimer = 1;
             }
         } else {
-            mUnk_6e4[0] = e - mUnk_6e4[1];
+            mUnk_6e4[0] = currentSpeed - mUnk_6e4[1];
         }
-        AddHeadingStep(move, e, mHeading);
-        if (mKind == 1 && mUnk_6d2 != 0) {
+        AddHeadingStep(move, currentSpeed, mHeading);
+        if (mKind == 1 && mNearTarget != 0) {
             if (distance > 0x1000) {
                 distance = 0x1000;
             }
@@ -99,7 +99,7 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
             move->z = move->z * distance >> 12;
         }
     }
-    if (nextState == 0 && mUnk_627 != 0) {
+    if (nextState == 0 && mHitWall != 0) {
         nextState = GetRestState();
     }
     return nextState;
@@ -109,12 +109,12 @@ u16 Pokemon::AdvanceSlowingMove(Vec3 *move, int speed) {
 u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     s32 distance = GetTargetDistance();
-    s32 v;
+    s32 heading;
     mVelocityY = 0x200;
     if (DecrementRetargetTimer()) {
         mMoveStarting = nextState;
         if (mState != 36 && GetAnimation() != 13) {
-            if (mUnk_4f8 != 0) {
+            if (mAnimData15 != 0) {
                 SetAnimation(15);
             } else {
                 SetAnimation(13);
@@ -122,8 +122,8 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
         }
         mRetargetTimer = MapRandomBelow(60) + 30;
         mTargetHeading = GetTargetHeading();
-        v = mHeading;
-        mHeading = WrapRadians(v + MapRandomSigned(2) * 0x1922);
+        heading = mHeading;
+        mHeading = WrapRadians(heading + MapRandomSigned(2) * 0x1922);
         if (mState == 22) {
             mTargetHeight = 0;
         } else {
@@ -153,7 +153,7 @@ u16 Pokemon::AdvanceSwerveMove(Vec3 *move, int speed) {
     } else {
         move->y = 0;
     }
-    if (nextState == 0 && mUnk_627 != 0) {
+    if (nextState == 0 && mHitWall != 0) {
         nextState = GetRestState();
     }
     return nextState;

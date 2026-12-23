@@ -6,9 +6,9 @@
 #pragma thumb off
 
 void operator delete(void *a) {
-    FreeInOwningHeap(data_020f1864, (u32) a);
+    FreeInOwningHeap(gHeapMgr, (u32) a);
 }
 
 void FreeBlock(void *block) {
-    FreeInOwningHeap(data_020f1864, (u32) block);
+    FreeInOwningHeap(gHeapMgr, (u32) block);
 }

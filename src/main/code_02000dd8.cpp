@@ -18,20 +18,20 @@ inline HSN::HeapExpBase::~HeapExpBase() {}
 
 inline HSN::HeapExp::~HeapExp() {}
 
-static void func_02000f54_inline(HSN::HeapExp *a) {
-    delete a;
+static void DeleteHeapExp(HSN::HeapExp *heap) {
+    delete heap;
 }
 
-static void func_02000f20_inline(HSN::HeapExpBase *a) {
-    delete a;
+static void DeleteHeapExpBase(HSN::HeapExpBase *heap) {
+    delete heap;
 }
 
-static void func_02000ef0_inline(HSN::HeapExpBase *a) {
-    a->~HeapExpBase();
+static void DestructHeapExpBase(HSN::HeapExpBase *heap) {
+    heap->~HeapExpBase();
 }
 
-static void func_02000ec4_inline(HSN::HeapBase *a) {
-    delete a;
+static void DeleteHeapBase(HSN::HeapBase *heap) {
+    delete heap;
 }
 
 s32 func_02000ec0() {
@@ -44,25 +44,25 @@ inline HSN::Initialize::~Initialize() {
     data_020f186c = 0;
     ClearExceptionHandlerPointer(&mUnk_1c);
     data_020f1870 = 0;
-    data_020f1868 = 0;
+    gInitialize = 0;
 }
 
 inline HSN::InitializeStd::~InitializeStd() {}
 
 inline UnkStruct_02000e10B::~UnkStruct_02000e10B() {
-    data_020f1864 = 0;
+    gHeapMgr = 0;
 }
 
-static void func_02000e64_inline(HSN::InitializeStd *a) {
-    a->~InitializeStd();
+static void DestructInitializeStd(HSN::InitializeStd *initialize) {
+    initialize->~InitializeStd();
 }
 
 UnkStruct_02000e10::~UnkStruct_02000e10() {}
 
 #pragma thumb on
 
-static void func_02000dd8_inline(HSN::HeapExp *a) {
-    a->~HeapExp();
+static void DestructHeapExp(HSN::HeapExp *heap) {
+    heap->~HeapExp();
 }
 
 #pragma thumb off

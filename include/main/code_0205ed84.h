@@ -6,9 +6,9 @@
 #define SCROLL_PATH_LAST_NODE 2
 
 struct ScrollPathPoint {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mSpeed;
+    /* 04 */ s32 mX;
+    /* 08 */ s32 mY;
 };
 
 struct ScrollPathNode {

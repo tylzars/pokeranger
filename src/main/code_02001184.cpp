@@ -46,8 +46,8 @@ void RunGameMainLoop() {
             }
             func_02001494(system);
             enum Unk020011fcA { Unk020011fcA_0 };
-            Unk020011fcA g = (Unk020011fcA) system->mUnk_146e8;
-            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (g << 1);
+            Unk020011fcA swapHighBit = (Unk020011fcA) system->mUnk_146e8;
+            reg_G3_SWAP_BUFFERS = system->mUnk_146e4 | (swapHighBit << 1);
             if (data_020f500c != NULL) {
                 UpdateSound();
             }
@@ -90,20 +90,20 @@ void RunGameMainLoop() {
     }
 }
 
-static void func_020011e8_inline(UnkStruct_02001184 *a) {
-    a->~UnkStruct_02001184();
+static void DestructMainLoop(UnkStruct_02001184 *mainLoop) {
+    mainLoop->~UnkStruct_02001184();
 }
 
-static void func_020011c0_inline(GameMainLoop *a) {
-    delete a;
+static void DeleteGameMainLoop(GameMainLoop *mainLoop) {
+    delete mainLoop;
 }
 
-static void func_020011a4_inline(GameMainLoop *a) {
-    a->~GameMainLoop();
+static void DestructGameMainLoop(GameMainLoop *mainLoop) {
+    mainLoop->~GameMainLoop();
 }
 
-static void func_02001184_inline(UnkStruct_02001184 *a) {
-    delete a;
+static void DeleteMainLoop(UnkStruct_02001184 *mainLoop) {
+    delete mainLoop;
 }
 
 #pragma thumb off

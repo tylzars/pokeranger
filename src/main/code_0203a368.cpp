@@ -19,7 +19,7 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
         if (mMoveStarting) {
             mMoveEffectFrames = 0;
         }
-        mMoveStarting = 0;
+        mMoveStarting = FALSE;
         switch (mState) {
             case 11:
                 SetState11Animation();
@@ -60,16 +60,16 @@ u16 Pokemon::AdvanceWalkMove(Vec3 *move, s32 speed) {
     if (distance < speed * 2) {
         nextState = GetRestState();
     } else if (distance < speed * 60) {
-        s32 e = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
-        if (e < 0) {
-            e = -e;
+        s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
+        if (turnStep < 0) {
+            turnStep = -turnStep;
         }
-        if (e >= 0xc91) {
+        if (turnStep >= 0xc91) {
             move->z = 0;
             move->x = move->z;
         }
     }
-    if (nextState == 0 && mUnk_627) {
+    if (nextState == 0 && mHitWall) {
         nextState = GetRestState();
     }
     return nextState;

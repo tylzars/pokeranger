@@ -38,7 +38,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                 case 207:
                 case 208:
                 case 209:
-                    mIgnoresHits = 1;
+                    mIgnoresHits = TRUE;
             }
             if (mRepeatsEffect == 0 || mRepeatRemaining == mRecord->mUnk_28->mRepeatCount) {
                 func_020426a4();
@@ -48,7 +48,7 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
             if (mRecord->mUnk_28->mEffectCountRange != 0) {
                 mUnk_61e = mUnk_61e + (s16) MapRandomBelow(mRecord->mUnk_28->mEffectCountRange + 1);
             }
-            if (GetAnimation() == 1 && mMoveKind == 9 && mUnk_625 != 0) {
+            if (GetAnimation() == 1 && mMoveKind == 9 && mHidesWhileMoving != 0) {
                 secondValue = 1;
             } else {
                 secondValue = 0;
@@ -170,10 +170,10 @@ void Pokemon::UpdateRecordEffectState(Vec3 *move) {
                         mNoActionTimer = value;
                     }
                     value = GetNoActionTime();
-                    if (mUnk_684 < value) {
-                        mUnk_684 = value;
+                    if (mGroupTurnBlockTimer < value) {
+                        mGroupTurnBlockTimer = value;
                     }
-                    mIgnoresHits = 0;
+                    mIgnoresHits = FALSE;
                     if (mRepeatsEffect != 0 && mRepeatRemaining != 0) {
                         mRepeatRemaining = mRepeatRemaining - 1;
                         if (mRepeatRemaining != 0) {

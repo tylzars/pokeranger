@@ -23,21 +23,21 @@
 
 s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
     s32 nextState;
-    s32 f = 0;
+    BOOL movesWhileTurning = FALSE;
     s32 distance = GetTargetDistance();
     if (mState == 11) {
         speed = GetRunSpeed();
     }
-    s32 e = GetTurnSpeed();
+    s32 turnSpeed = GetTurnSpeed();
     if (func_020043d8() == 0 && mMoveKind == 36) {
-        e = e << 2;
+        turnSpeed = turnSpeed << 2;
         speed = speed << 2;
     }
-    s32 g = mMoveKind;
-    if (mKind == 1 && g == 12) {
-        g = 0;
+    s32 moveKind = mMoveKind;
+    if (mKind == 1 && moveKind == 12) {
+        moveKind = 0;
     }
-    switch (g) {
+    switch (moveKind) {
         case 6:
         case 7:
         case 8:
@@ -60,19 +60,19 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
             break;
         case 21:
         case 24:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceGlideMove(move, speed);
             break;
         case 22:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceSlopeMove(move, speed);
             break;
         case 16:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceRiseAndFallMove(move, speed);
             break;
         case 20:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceHoverMove(move, speed);
             break;
         case 15:
@@ -81,57 +81,57 @@ s32 Pokemon::AdvanceMove(Vec3 *move, s32 speed) {
         case 19:
         case 23:
         case 37:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceBobMove(move, speed);
             break;
         case 2:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceSteadyHeightMove(move, speed);
             break;
         case 4:
             nextState = AdvancePlainMove(move, speed);
             break;
         default:
-            f = 1;
+            movesWhileTurning = TRUE;
             nextState = AdvanceWalkMove(move, speed);
             break;
     }
-    if (mUnk_6d3 != 0 && mUnk_6d2 == 0) {
+    if (mSteersToTarget != 0 && mNearTarget == 0) {
         mTargetHeading = GetTargetHeading();
-        s32 h = ComputeTurnStep(mHeading, mTargetHeading, e);
-        h = WrapRadians(h + mHeading);
-        mHeading = h;
-        if (mUnk_6e0 == 0) {
+        s32 angle = ComputeTurnStep(mHeading, mTargetHeading, turnSpeed);
+        angle = WrapRadians(angle + mHeading);
+        mHeading = angle;
+        if (mFacingHoldTimer == 0) {
             FaceHeading();
-            mUnk_6e0 = 3;
+            mFacingHoldTimer = 3;
         }
-        s32 i = GetFacing();
-        if (i != GetPokemonHeadingQuadrant(h)) {
-            if (mUnk_6e0 != 0) {
-                mUnk_6e0 = mUnk_6e0 - 1;
+        s32 facing = GetFacing();
+        if (facing != GetPokemonHeadingQuadrant(angle)) {
+            if (mFacingHoldTimer != 0) {
+                mFacingHoldTimer = mFacingHoldTimer - 1;
             }
         } else {
-            mUnk_6e0 = 3;
+            mFacingHoldTimer = 3;
         }
         if (mTargetHeading == mHeading) {
-            mUnk_6d1 = 1;
+            mReachedTargetHeading = TRUE;
         } else {
-            mUnk_6d1 = 0;
-            if (f == 0 || mUnk_6d8 != 0) {
+            mReachedTargetHeading = FALSE;
+            if (movesWhileTurning == 0 || mTurnInPlaceTimer != 0) {
                 move->z = 0;
                 move->x = move->z;
             }
         }
     }
-    if (mUnk_6d8 != 0) {
-        mUnk_6d8 = mUnk_6d8 - 1;
+    if (mTurnInPlaceTimer != 0) {
+        mTurnInPlaceTimer = mTurnInPlaceTimer - 1;
     }
     if (nextState != 0 && mState == 83 && distance < 0x1000) {
-        u16 t = mTargetHeight > 0 ? 86 : 85;
-        nextState = t;
+        u16 restState = mTargetHeight > 0 ? 86 : 85;
+        nextState = restState;
     } else if (nextState != 0 && mKind == 2 && func_020022cc() == 203 && mNoActionTimer == 0 &&
                mSpeciesTimerExpired != 0 && mFlying != 0) {
-        mFlying = 0;
+        mFlying = FALSE;
         nextState = 88;
     }
     if (mState == 11) {

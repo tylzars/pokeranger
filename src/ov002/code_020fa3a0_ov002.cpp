@@ -7692,7 +7692,7 @@ void Unk020fb90c::func_ov002_020ff9c8() {
         b.mUnk_20 = 0x012e004a;
     }
     k.mUnk_00 = 0;
-    g = (u8 *) data_020f1864->mCurrentHeap;
+    g = (u8 *) gHeapMgr->mCurrentHeap;
     k.mUnk_04 = g;
     k.mUnk_01 = 4;
     k.mUnk_08 = ExchangeFirstByte(g + 32, &k.mUnk_01);
@@ -10449,7 +10449,7 @@ void Unk020fb90c::func_ov002_020fb350() {
         }
         a.mUnk_20 = gTrialData->mUnk_0c[r6].mUnk_0c;
         s.mUnk_00 = 0;
-        HeapView *t = data_020f1864->mCurrentHeap;
+        HeapView *t = gHeapMgr->mCurrentHeap;
         s.mUnk_04 = t;
         s.mUnk_01 = 4;
         s.mUnk_08 = ExchangeFirstByte(&t->mAlignment, &s.mUnk_01);

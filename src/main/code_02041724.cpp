@@ -8,7 +8,7 @@ void Pokemon::SetAnimation(int animation) {
     int oldAnimation = mAnimation;
     int facing;
     if (animation != oldAnimation) {
-        if (mUnk_4cc != 0) {
+        if (mAnimData4 != 0) {
             facing = mFacing;
             if (oldAnimation == 3) {
                 if (facing == 0) {

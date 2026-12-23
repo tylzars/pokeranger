@@ -643,10 +643,10 @@ FactoryBase *ModeNameselect::func_v118() {
     s32 d;
     func_02098b48(&mUnk_ec);
     b = (HeapView *) &mUnk_158;
-    a = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
+    a = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
     d = mUnk_190->func_v2();
     c = a;
-    ExchangeWord(&data_020f1864->mCurrentHeap, &c);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &c);
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
             func_02018058(gGameData);

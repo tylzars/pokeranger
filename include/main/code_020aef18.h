@@ -80,11 +80,11 @@ class Unk020aef18E {
 public:
     Unk020aef18E(void *a) {
         HeapView *l = (HeapView *) a;
-        mUnk_00 = ExchangeWord(&data_020f1864->mCurrentHeap, &l);
+        mUnk_00 = ExchangeWord(&gHeapMgr->mCurrentHeap, &l);
     }
     ~Unk020aef18E() {
         HeapView *k = mUnk_00;
-        ExchangeWord(&data_020f1864->mCurrentHeap, &k);
+        ExchangeWord(&gHeapMgr->mCurrentHeap, &k);
     }
 
     /* 00 */ HeapView *mUnk_00;

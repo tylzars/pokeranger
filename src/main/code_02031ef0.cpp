@@ -45,9 +45,9 @@
 
 #pragma thumb on
 
-void Pokemon::func_02033290(Vec3 *b) {
-    s32 c;
-    ApplyFall(b);
+void Pokemon::UpdateState64(Vec3 *move) {
+    s32 facing;
+    ApplyFall(move);
     switch (mStep) {
         case 0:
             mFallAccel = mBaseFallAccel;
@@ -60,15 +60,15 @@ void Pokemon::func_02033290(Vec3 *b) {
             break;
         case 1:
             if (mStateTimer == 0) {
-                s32 d = GetFacing();
+                s32 oldFacing = GetFacing();
                 mStateTimer = 30;
-                if (d == 0) {
-                    c = 3;
+                if (oldFacing == 0) {
+                    facing = 3;
                 } else {
-                    c = 0;
+                    facing = 0;
                 }
-                SetFacing(c);
-                mHeading = GetFacingHeading(c);
+                SetFacing(facing);
+                mHeading = GetFacingHeading(facing);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -85,38 +85,38 @@ void Pokemon::func_02033290(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02033288(Vec3 *b) {
+void Pokemon::UpdateState65(Vec3 *move) {
     ClearCaptureBlockedFlag();
 }
 
-void Pokemon::func_02033244(Vec3 *b) {
+void Pokemon::UpdateState66(Vec3 *move) {
     if (mStep == 0) {
         ClearCaptureBlockedFlag();
         SetAnimation(0);
-        ApplyFall(b);
+        ApplyFall(move);
         if ((mPokemonFlags & 2) == 0) {
             SetState(2);
         }
     }
 }
 
-void Pokemon::func_0203306c(Vec3 *b) {
-    Vec3 f;
+void Pokemon::UpdateFloatState(Vec3 *move) {
+    Vec3 effectPos;
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
             SetAnimation(0);
             mStateTimer = 20;
             mUnk_718 = 0;
-            EffectHandleResult t = SpawnSizedEffectPart(0);
-            mStateEffect = t;
+            EffectHandleResult startHandle = SpawnSizedEffectPart(0);
+            mStateEffect = startHandle;
             SetEffectUniformScale(&mStateEffect, mUnk_714);
             mStep = 1;
             break;
         case 1:
             if (mStateTimer == 0) {
-                EffectHandleResult t = SpawnSizedEffectPart(1);
-                mStateEffect = t;
+                EffectHandleResult partHandle = SpawnSizedEffectPart(1);
+                mStateEffect = partHandle;
                 SetEffectUniformScale(&mStateEffect, mUnk_714);
                 mStateTimer = mStateValue;
                 mStep = 2;
@@ -125,27 +125,27 @@ void Pokemon::func_0203306c(Vec3 *b) {
         case 2:
             if (mStateTimer != 0) {
                 if (ShouldSkipHop() == 0) {
-                    b->y += gSinCosTable[((mUnk_718 & 0xffff) >> 4) * 2] / 32;
+                    move->y += gSinCosTable[((mUnk_718 & 0xffff) >> 4) * 2] / 32;
                     mUnk_718 += 0x222;
-                    if (b->y < 0) {
-                        if (b->y + vfunc_08()->y < 0) {
-                            b->y = 0;
+                    if (move->y < 0) {
+                        if (move->y + vfunc_08()->y < 0) {
+                            move->y = 0;
                         }
                     }
-                    if (b->y > 0) {
-                        if (b->y + vfunc_08()->y > 0x1000) {
-                            b->y = 0;
+                    if (move->y > 0) {
+                        if (move->y + vfunc_08()->y > 0x1000) {
+                            move->y = 0;
                         }
                     }
                 }
-                SetVec(&f, 0, mBodyOffsetY, 1);
+                SetVec(&effectPos, 0, mBodyOffsetY, 1);
                 if (IsEffectAlive(&mStateEffect) != 0) {
-                    PlaceFollowEffect(&mStateEffect, &f);
+                    PlaceFollowEffect(&mStateEffect, &effectPos);
                 }
             } else {
                 StopEffects();
-                EffectHandleResult t = SpawnSizedEffectPart(2);
-                mStateEffect = t;
+                EffectHandleResult endHandle = SpawnSizedEffectPart(2);
+                mStateEffect = endHandle;
                 SetEffectUniformScale(&mStateEffect, mUnk_714);
                 mStateTimer = 20;
                 mStep = 3;
@@ -158,7 +158,7 @@ void Pokemon::func_0203306c(Vec3 *b) {
             }
             break;
         case 4:
-            ApplyFall(b);
+            ApplyFall(move);
             if (vfunc_08()->y <= 0) {
                 SetState(2);
             }
@@ -166,19 +166,19 @@ void Pokemon::func_0203306c(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02032e50(Vec3 *b) {
-    u32 c = mFacing;
-    Vec3 d;
-    Vec3 e;
-    Vec3 g;
-    d.x = mHitVelocity.x;
-    d.y = mHitVelocity.y;
-    d.z = mHitVelocity.z;
-    g = d;
-    e = *ScaleVec(&g, 0xf31);
-    CopyVec(&d, &e);
-    CopyVec(&mHitVelocity, &d);
-    AddToVec(b, &d);
+void Pokemon::UpdateKnockbackState(Vec3 *move) {
+    u32 facing = mFacing;
+    Vec3 velocity;
+    Vec3 scaled;
+    Vec3 copy;
+    velocity.x = mHitVelocity.x;
+    velocity.y = mHitVelocity.y;
+    velocity.z = mHitVelocity.z;
+    copy = velocity;
+    scaled = *ScaleVec(&copy, 0xf31);
+    CopyVec(&velocity, &scaled);
+    CopyVec(&mHitVelocity, &velocity);
+    AddToVec(move, &velocity);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -194,15 +194,15 @@ void Pokemon::func_02032e50(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            b->y = b->y + mVelocityY;
+            move->y = move->y + mVelocityY;
             if (mStateTimer == 0) {
                 mFallAccel = ComputeFallAccel(this, 0x800);
                 mStep = 2;
             }
             if ((mUpdateFrames & 3) == 0) {
-                c++;
-                if (c >= 4) {
-                    c = 0;
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
             }
             break;
@@ -213,15 +213,15 @@ void Pokemon::func_02032e50(Vec3 *b) {
             }
         case 3:
             if (vfunc_08()->y > 0) {
-                ApplyFall(b);
+                ApplyFall(move);
             } else {
                 mStateTimer = 30;
                 mStep = 100;
             }
             if ((mUpdateFrames & 0xf) == 0) {
-                c++;
-                if (c >= 4) {
-                    c = 0;
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
             }
             break;
@@ -231,9 +231,9 @@ void Pokemon::func_02032e50(Vec3 *b) {
                 mStep = 100;
             }
             if ((mUpdateFrames & 3) == 0) {
-                c++;
-                if (c >= 4) {
-                    c = 0;
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
             }
             break;
@@ -243,15 +243,15 @@ void Pokemon::func_02032e50(Vec3 *b) {
             }
             break;
     }
-    SetFacing(c);
-    mHeading = GetFacingHeading(c);
+    SetFacing(facing);
+    mHeading = GetFacingHeading(facing);
     mToonShaded = (mUpdateFrames & 3) == 0 ? 1 : 0;
 }
 
-void Pokemon::func_02032d78(Vec3 *b) {
-    Vec3 *c;
-    Map *d;
-    ApplyFall(b);
+void Pokemon::UpdateState69(Vec3 *move) {
+    Vec3 *worldPos;
+    Map *map;
+    ApplyFall(move);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -265,14 +265,14 @@ void Pokemon::func_02032d78(Vec3 *b) {
                 if (HasFreeWazaPlayer(gWazaSound) != 0) {
                     PlayWazaSound(gWazaSound, 0x2049);
                 }
-                c = vfunc_4();
-                d = data_020f44bc->mUnk_6f2c;
-                if (d != 0 && d->mUnk_19e8 != 0) {
-                    func_02027124(d->mUnk_19e8, c);
+                worldPos = vfunc_4();
+                map = data_020f44bc->mUnk_6f2c;
+                if (map != NULL && map->mUnk_19e8 != NULL) {
+                    func_02027124(map->mUnk_19e8, worldPos);
                 }
                 mAnim.mFlags &= ~ANIM_FLAG_PAUSED;
                 SetSizedEffect14e(0);
-                mUnk_676 = 60;
+                mState69HitIgnoreTimer = 60;
                 SetAnimation(0);
                 SetState(2);
             }
@@ -280,11 +280,11 @@ void Pokemon::func_02032d78(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02032c20(Vec3 *b) {
-    u32 c;
-    s32 d;
-    ApplyFall(b);
-    c = mFacing;
+void Pokemon::UpdatePushSpinState(Vec3 *move) {
+    u32 facing;
+    s32 value;
+    ApplyFall(move);
+    facing = mFacing;
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -292,28 +292,28 @@ void Pokemon::func_02032c20(Vec3 *b) {
             mStateTimer = 3;
             mStep = 1;
         case 1:
-            AddToVec(b, &mHitVelocity);
+            AddToVec(move, &mHitVelocity);
             if (mStateTimer == 0) {
                 mTurnHeading = MapRandomSigned(0x3244);
                 mStateTimer = 120;
                 mStep = 2;
             }
             if ((mStateTimer & 1) == 0) {
-                c++;
-                if (c >= 4) {
-                    c = 0;
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
             }
-            SetFacing(c);
+            SetFacing(facing);
             return;
         case 2:
             if ((mStateTimer & 3) == 0) {
-                c++;
-                if (c >= 4) {
-                    c = 0;
+                facing++;
+                if (facing >= 4) {
+                    facing = 0;
                 }
             }
-            SetFacing(c);
+            SetFacing(facing);
             if (mStateTimer == 0) {
                 SetState(2);
                 return;
@@ -321,22 +321,22 @@ void Pokemon::func_02032c20(Vec3 *b) {
             mTurnHeading += 0x1ac;
             mTurnHeading = WrapRadians(mTurnHeading);
             if (mTurnHeading >= 0) {
-                d = gSinCosTable[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = gSinCosTable[(((mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
             } else {
-                d = -gSinCosTable[(((-mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = -gSinCosTable[(((-mTurnHeading << 16) / 0x6488 & 0xffff) >> 4) * 2];
             }
-            b->x += d >> 5;
-            d = mTurnHeading;
-            if (d < 0) {
-                d = -d;
+            move->x += value >> 5;
+            value = mTurnHeading;
+            if (value < 0) {
+                value = -value;
             }
-            b->z += gSinCosTable[(((d << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] >> 5;
+            move->z += gSinCosTable[(((value << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] >> 5;
             return;
     }
 }
 
-void Pokemon::func_02032b6c(Vec3 *b) {
-    ApplyFall(b);
+void Pokemon::UpdateState71(Vec3 *move) {
+    ApplyFall(move);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -353,16 +353,16 @@ void Pokemon::func_02032b6c(Vec3 *b) {
             break;
     }
     if (func_020022cc() != 82 && (s32) mStateTimer >= 8 && (mUpdateFrames & 7) == 0) {
-        b->y += 0x800;
+        move->y += 0x800;
     }
     if ((mUpdateFrames & 0x1f) == 0) {
         SpawnCondition2Effect();
     }
 }
 
-void Pokemon::func_02032ac4(Vec3 *b) {
-    u32 c;
-    ApplyFall(b);
+void Pokemon::UpdateState72(Vec3 *move) {
+    u32 facing;
+    ApplyFall(move);
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -375,8 +375,8 @@ void Pokemon::func_02032ac4(Vec3 *b) {
                 mStateTimer = 60;
                 mStep = 2;
             } else {
-                b->x = mHitVelocity.x;
-                b->z = mHitVelocity.z;
+                move->x = mHitVelocity.x;
+                move->z = mHitVelocity.z;
             }
             break;
         case 2:
@@ -385,31 +385,31 @@ void Pokemon::func_02032ac4(Vec3 *b) {
             }
             break;
     }
-    c = mFacing;
+    facing = mFacing;
     if ((mUpdateFrames & 1) == 0) {
-        c++;
-        if (c >= 4) {
-            c = 0;
+        facing++;
+        if (facing >= 4) {
+            facing = 0;
         }
     }
-    SetFacing(c);
+    SetFacing(facing);
 }
 
-void Pokemon::func_02032a30(Vec3 *b) {
-    s32 c;
-    ApplyFall(b);
-    c = mFacing;
+void Pokemon::UpdateState73(Vec3 *move) {
+    s32 facing;
+    ApplyFall(move);
+    facing = mFacing;
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
             SpawnEffect79();
-            if (c == 1) {
-                c = 0;
+            if (facing == 1) {
+                facing = 0;
             }
-            if (c == 2) {
-                c = 3;
+            if (facing == 2) {
+                facing = 3;
             }
-            SetFacing(c);
+            SetFacing(facing);
             SetAnimation(0);
             mStateTimer = 60;
             mStep = 1;
@@ -421,14 +421,14 @@ void Pokemon::func_02032a30(Vec3 *b) {
             break;
     }
     if ((mUpdateFrames & 0xf) == 0) {
-        SetFacing(c == 0 ? 3 : 0);
+        SetFacing(facing == 0 ? 3 : 0);
     }
 }
 
-void Pokemon::func_02032854(Vec3 *b) {
-    Vec3 f;
-    Vec3 e;
-    s32 g;
+void Pokemon::UpdateState74(Vec3 *move) {
+    Vec3 focus;
+    Vec3 focusOut;
+    s32 value;
     switch (mStep) {
         case 0:
             ClearCaptureBlockedFlag();
@@ -441,15 +441,15 @@ void Pokemon::func_02032854(Vec3 *b) {
         case 1:
         case 10:
             if (mStateTimer == 0) {
-                s32 h = GetFacing();
+                s32 oldFacing = GetFacing();
                 mStateTimer = 30;
-                if (h == 0) {
-                    g = 3;
+                if (oldFacing == 0) {
+                    value = 3;
                 } else {
-                    g = 0;
+                    value = 0;
                 }
-                SetFacing(g);
-                mHeading = GetFacingHeading(g);
+                SetFacing(value);
+                mHeading = GetFacingHeading(value);
             }
             if ((mUpdateFrames & 0x1f) == 0) {
                 func_020425e0();
@@ -468,49 +468,50 @@ void Pokemon::func_02032854(Vec3 *b) {
                     }
                 }
             }
-            g = func_020022cc();
-            if (g != 28 && g != 29) {
+            value = func_020022cc();
+            if (value != 28 && value != 29) {
                 if (vfunc_08()->y < 0x2800) {
-                    b->y = b->y + 0x800;
+                    move->y = move->y + 0x800;
                 }
             }
-            Unk02040018F c = GetMapScreenPosition(&mUnk_00, vfunc_08());
-            if (c.mUnk_00 < 32 || c.mUnk_00 > 224 || c.mUnk_04 < 52 || c.mUnk_04 > 160) {
-                e = GetFocusPosition(this);
-                f = e;
-                AddHeadingStep(b, 1000, GetPointHeading(&f));
+            Unk02040018F screenPos = GetMapScreenPosition(&mUnk_00, vfunc_08());
+            if (screenPos.mUnk_00 < 32 || screenPos.mUnk_00 > 224 || screenPos.mUnk_04 < 52 ||
+                screenPos.mUnk_04 > 160) {
+                focusOut = GetFocusPosition(this);
+                focus = focusOut;
+                AddHeadingStep(move, 1000, GetPointHeading(&focus));
             }
             break;
         case 20:
             mVelocityY += mBaseFallAccel;
-            b->y = mVelocityY;
-            if (b->y + vfunc_08()->y < 0) {
-                b->y = -vfunc_08()->y;
+            move->y = mVelocityY;
+            if (move->y + vfunc_08()->y < 0) {
+                move->y = -vfunc_08()->y;
                 SetState(2);
             }
             break;
     }
 }
 
-void Pokemon::func_02032480(Vec3 *b) {
-    s32 c;
-    s32 d;
-    Vec3 e;
-    Vec3 g;
-    Vec3 i;
-    s32 f = 0;
-    Vec3 *h;
-    Vec3 *q;
-    s32 j;
-    s32 k;
+void Pokemon::UpdateChaseState(Vec3 *move) {
+    s32 heading;
+    s32 distance;
+    Vec3 targetPos;
+    Vec3 selfPos;
+    Vec3 goalPos;
+    BOOL outsideHomeArea = FALSE;
+    Vec3 *playerPos;
+    Vec3 *goal;
+    s32 value;
+    s32 moveResult;
     if ((s32) mStep > 0 && (s32) mStep < 10) {
         if (mKind == 0) {
             TurnTowardPlayer();
         } else {
-            if (mUnk_669 == 0 && FindLineEndInSight(this, &e, &c, &d) != 0) {
-                mTarget.x = e.x;
-                mTarget.y = e.y;
-                mTarget.z = e.z;
+            if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                mTarget.x = targetPos.x;
+                mTarget.y = targetPos.y;
+                mTarget.z = targetPos.z;
             }
             TurnTowardTarget();
         }
@@ -523,7 +524,7 @@ void Pokemon::func_02032480(Vec3 *b) {
             ResetMoveState();
             switch (mMoveKind) {
                 case 15:
-                    if (mUnk_669 != 0) {
+                    if (mChaseEndsInEffect != 0) {
                         SetMoveAnimation();
                         mStep = 10;
                     } else {
@@ -535,7 +536,7 @@ void Pokemon::func_02032480(Vec3 *b) {
                 case 3:
                 case 5:
                 case 38:
-                    if (mUnk_669 != 0) {
+                    if (mChaseEndsInEffect != 0) {
                         SetAnimation(5);
                         mStep = 10;
                     } else if (mAnimData10 != 0) {
@@ -547,10 +548,10 @@ void Pokemon::func_02032480(Vec3 *b) {
                     }
                     break;
                 default:
-                    if (mUnk_669 != 0) {
+                    if (mChaseEndsInEffect != 0) {
                         SetMoveAnimation();
                         mStep = 10;
-                    } else if (mUnk_4d0 != 0) {
+                    } else if (mAnimData5 != 0) {
                         SetAnimation(5);
                         mStep = 3;
                     } else {
@@ -579,55 +580,55 @@ void Pokemon::func_02032480(Vec3 *b) {
             }
             break;
         case 10:
-            j = mStateValue;
-            if (j != 0) {
-                mStateTimer = j;
+            value = mStateValue;
+            if (value != 0) {
+                mStateTimer = value;
             } else {
                 mStateTimer = 180;
             }
             mStep = 11;
         case 11:
             if (mKind == 0) {
-                h = GetPlayerPosition();
-                mTarget.x = h->x;
-                mTarget.y = h->y;
-                mTarget.z = h->z;
-                d = GetPlayerDistance();
+                playerPos = GetPlayerPosition();
+                mTarget.x = playerPos->x;
+                mTarget.y = playerPos->y;
+                mTarget.z = playerPos->z;
+                distance = GetPlayerDistance();
                 if (mIgnoresHomeArea == 0) {
-                    g = *vfunc_08();
-                    if (IsInHomeArea(&g) == 0) {
-                        f = 1;
+                    selfPos = *vfunc_08();
+                    if (IsInHomeArea(&selfPos) == 0) {
+                        outsideHomeArea = TRUE;
                     }
-                    q = &mTarget;
-                    i = *q;
-                    if (IsInHomeArea(&i) == 0) {
-                        f = 1;
+                    goal = &mTarget;
+                    goalPos = *goal;
+                    if (IsInHomeArea(&goalPos) == 0) {
+                        outsideHomeArea = TRUE;
                     }
                 }
-            } else if (mUnk_669 == 0 && FindLineEndInSight(this, &e, &c, &d) != 0) {
-                mTarget.x = e.x;
-                mTarget.y = e.y;
-                mTarget.z = e.z;
+            } else if (mChaseEndsInEffect == 0 && FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                mTarget.x = targetPos.x;
+                mTarget.y = targetPos.y;
+                mTarget.z = targetPos.z;
             } else {
-                d = GetTargetDistance();
+                distance = GetTargetDistance();
             }
-            k = AdvanceMove(b, GetRunSpeed());
+            moveResult = AdvanceMove(move, GetRunSpeed());
             mUnk_61e++;
-            if (mUnk_669 != 0) {
-                j = (mUnk_61e >> 5) << 9;
-                j = j + (vfunc_6() + 0x2000);
-                if (d < j) {
+            if (mChaseEndsInEffect != 0) {
+                value = (mUnk_61e >> 5) << 9;
+                value = value + (vfunc_6() + 0x2000);
+                if (distance < value) {
                     SetState(8);
                     break;
                 }
             }
-            if (mStateTimer == 0 || k != 0 || f != 0) {
-                if (k != 0) {
+            if (mStateTimer == 0 || moveResult != 0 || outsideHomeArea != 0) {
+                if (moveResult != 0) {
                     if ((s32) mNoActionTimer < 120) {
                         mNoActionTimer = 120;
                     }
                 }
-                if (mUnk_669 != 0) {
+                if (mChaseEndsInEffect != 0) {
                     SetState(8);
                 } else if (mAnimData11 != 0) {
                     SetAnimation(11);
@@ -652,14 +653,14 @@ void Pokemon::func_02032480(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02032380(Vec3 *b) {
-    s32 c;
-    s32 d;
-    Vec3 e;
-    s32 g;
-    s32 f = 0;
-    Vec3 *h;
-    s32 i;
+void Pokemon::UpdateRunToTargetState(Vec3 *move) {
+    s32 heading;
+    s32 distance;
+    Vec3 targetPos;
+    s32 reach;
+    BOOL reached = FALSE;
+    Vec3 *playerPos;
+    s32 moveResult;
     switch (mStep) {
         case 0:
             ResetMoveState();
@@ -668,28 +669,28 @@ void Pokemon::func_02032380(Vec3 *b) {
             mStep = 10;
             break;
         case 10:
-            g = (mRecord->mBodyRadius << 10) + 0x2000;
+            reach = (mRecord->mBodyRadius << 10) + 0x2000;
             if (mKind == 0) {
-                h = GetPlayerPosition();
-                mTarget.x = h->x;
-                mTarget.y = h->y;
-                mTarget.z = h->z;
-                d = GetPlayerDistance();
-                if (d < g) {
-                    f = 1;
+                playerPos = GetPlayerPosition();
+                mTarget.x = playerPos->x;
+                mTarget.y = playerPos->y;
+                mTarget.z = playerPos->z;
+                distance = GetPlayerDistance();
+                if (distance < reach) {
+                    reached = TRUE;
                 }
-            } else if (FindLineEndInSight(this, &e, &c, &d) != 0) {
-                mTarget.x = e.x;
-                mTarget.y = e.y;
-                mTarget.z = e.z;
-                if (d < g) {
-                    f = 1;
+            } else if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                mTarget.x = targetPos.x;
+                mTarget.y = targetPos.y;
+                mTarget.z = targetPos.z;
+                if (distance < reach) {
+                    reached = TRUE;
                 }
             } else {
                 SetState(2);
             }
-            i = AdvanceMove(b, GetRunSpeed());
-            if (mStateTimer == 0 || i != 0 || f != 0) {
+            moveResult = AdvanceMove(move, GetRunSpeed());
+            if (mStateTimer == 0 || moveResult != 0 || reached != 0) {
                 if ((s32) mNoActionTimer < 600) {
                     mNoActionTimer = 600;
                 }
@@ -699,61 +700,61 @@ void Pokemon::func_02032380(Vec3 *b) {
     }
 }
 
-void Pokemon::func_02031ef0(Vec3 *b) {
-    s32 c;
-    s32 d;
-    Vec3 e;
-    Vec3 f;
-    Vec3 g;
-    Vec3 h;
-    Vec3 i;
-    s32 j;
-    s32 k;
-    s32 m;
-    Vec3 *q;
-    e.z = 0;
-    e.y = 0;
-    e.x = 0;
-    f.z = 0;
-    f.y = 0;
-    f.x = 0;
+void Pokemon::UpdateRunPastState(Vec3 *move) {
+    s32 heading;
+    s32 distance;
+    Vec3 targetPos;
+    Vec3 goal;
+    Vec3 direction;
+    Vec3 playerPos;
+    Vec3 goalCopy;
+    s32 value;
+    s32 deltaZ;
+    s32 temp;
+    Vec3 *goalPtr;
+    targetPos.z = 0;
+    targetPos.y = 0;
+    targetPos.x = 0;
+    goal.z = 0;
+    goal.y = 0;
+    goal.x = 0;
     switch (mStep) {
         case 0:
             func_020426a4();
             if (mKind == 0) {
-                j = vfunc_08()->x - GetPlayerPosition()->x;
-                k = vfunc_08()->z - GetPlayerPosition()->z;
-                c = WrapRadians(FX_Atan2(j, k));
-                h = *GetPlayerPosition();
-                CopyVec(&f, &h);
-                if (c >= 0) {
-                    m = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                value = vfunc_08()->x - GetPlayerPosition()->x;
+                deltaZ = vfunc_08()->z - GetPlayerPosition()->z;
+                heading = WrapRadians(FX_Atan2(value, deltaZ));
+                playerPos = *GetPlayerPosition();
+                CopyVec(&goal, &playerPos);
+                if (heading >= 0) {
+                    temp = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    m = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    temp = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
-                f.x = f.x - m * 4;
-                m = c;
-                if (m < 0) {
-                    m = -m;
+                goal.x = goal.x - temp * 4;
+                temp = heading;
+                if (temp < 0) {
+                    temp = -temp;
                 }
-                f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
-                mTarget.x = f.x;
-                mTarget.y = f.y;
-                mTarget.z = f.z;
-                SetVec(&g, -j, 0, -k);
-                NormalizeVec(&g);
-                j = (u32) GetIdleActionValue() / 10 << 12;
-                if (j < 0x1000) {
-                    j = 0x1000;
+                goal.z = goal.z - gSinCosTable[(((temp << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                mTarget.x = goal.x;
+                mTarget.y = goal.y;
+                mTarget.z = goal.z;
+                SetVec(&direction, -value, 0, -deltaZ);
+                NormalizeVec(&direction);
+                value = (u32) GetIdleActionValue() / 10 << 12;
+                if (value < 0x1000) {
+                    value = 0x1000;
                 }
-                mUnk_6a4.x = g.x;
-                mUnk_6a4.y = g.y;
-                mUnk_6a4.z = g.z;
-                mUnk_6a0 = j;
+                mUnk_6a4.x = direction.x;
+                mUnk_6a4.y = direction.y;
+                mUnk_6a4.z = direction.z;
+                mUnk_6a0 = value;
                 mHeading = GetTargetHeading();
                 FaceHeading();
             }
-            mFootstepsEnabled = 1;
+            mFootstepsEnabled = TRUE;
             if (mWalkStandDesc != 0 && GetAnimation() == 1) {
                 SetAnimation(7);
                 mStep = 1;
@@ -771,8 +772,8 @@ void Pokemon::func_02031ef0(Vec3 *b) {
             break;
         case 1:
             if (mKind != 0) {
-                if (FindLineEndInSight(this, &e, &c, &d) != 0) {
-                    TurnTowardHeading(c);
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) != 0) {
+                    TurnTowardHeading(heading);
                 } else {
                     TurnTowardTarget();
                 }
@@ -799,43 +800,43 @@ void Pokemon::func_02031ef0(Vec3 *b) {
         case 10:
             PlayWazaSound(gWazaSound, 0x205a);
             if (mKind != 0) {
-                if (FindLineEndInSight(this, &e, &c, &d) == 0) {
-                    q = &mTarget;
-                    i = *q;
-                    CopyVec(&e, &i);
-                    j = vfunc_08()->x - e.x;
-                    k = vfunc_08()->z - e.z;
-                    c = WrapRadians(FX_Atan2(j, k));
+                if (FindLineEndInSight(this, &targetPos, &heading, &distance) == 0) {
+                    goalPtr = &mTarget;
+                    goalCopy = *goalPtr;
+                    CopyVec(&targetPos, &goalCopy);
+                    value = vfunc_08()->x - targetPos.x;
+                    deltaZ = vfunc_08()->z - targetPos.z;
+                    heading = WrapRadians(FX_Atan2(value, deltaZ));
                 }
-                CopyVec(&f, &e);
-                if (c >= 0) {
-                    m = gSinCosTable[(((c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                CopyVec(&goal, &targetPos);
+                if (heading >= 0) {
+                    temp = gSinCosTable[(((heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 } else {
-                    m = -gSinCosTable[(((-c << 16) / 0x6488 & 0xffff) >> 4) * 2];
+                    temp = -gSinCosTable[(((-heading << 16) / 0x6488 & 0xffff) >> 4) * 2];
                 }
-                f.x = f.x - m * 4;
-                m = c;
-                if (m < 0) {
-                    m = -m;
+                goal.x = goal.x - temp * 4;
+                temp = heading;
+                if (temp < 0) {
+                    temp = -temp;
                 }
-                f.z = f.z - gSinCosTable[(((m << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
-                mTarget.x = f.x;
-                mTarget.y = f.y;
-                mTarget.z = f.z;
+                goal.z = goal.z - gSinCosTable[(((temp << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1] * 4;
+                mTarget.x = goal.x;
+                mTarget.y = goal.y;
+                mTarget.z = goal.z;
             }
             ResetMoveState();
             mUnk_06 = 2;
             mStep = 11;
             break;
         case 11:
-            j = GetRunSpeed();
-            d = GetTargetDistance();
-            if (d < 0x4000) {
-                j = GetRunSpeed();
-                j -= GetWalkSpeed();
-                j *= d;
-                j = j / 0x4000;
-                j += GetWalkSpeed();
+            value = GetRunSpeed();
+            distance = GetTargetDistance();
+            if (distance < 0x4000) {
+                value = GetRunSpeed();
+                value -= GetWalkSpeed();
+                value *= distance;
+                value = value / 0x4000;
+                value += GetWalkSpeed();
                 if (GetAnimation() == 5 && mAnimData11 != 0) {
                     if (mKind == 0) {
                         mUnk_06 = 1;
@@ -845,7 +846,7 @@ void Pokemon::func_02031ef0(Vec3 *b) {
                     SetAnimation(11);
                 }
             }
-            if (AdvanceMove(b, j) != 0) {
+            if (AdvanceMove(move, value) != 0) {
                 if (mMoveKind == 3) {
                     mStep = 12;
                 } else {

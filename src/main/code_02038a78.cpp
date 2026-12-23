@@ -9,9 +9,9 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
     u16 nextState = 0;
     int distance = GetTargetDistance();
     if (DecrementRetargetTimer()) {
-        mMoveStarting = 0;
+        mMoveStarting = FALSE;
         if (mState == 25) {
-            mUnk_6d3 = 0;
+            mSteersToTarget = FALSE;
         } else {
             SetAnimation(1);
         }
@@ -22,16 +22,16 @@ u16 Pokemon::AdvancePlainMove(Vec3 *move, int speed) {
     if (distance < speed * 2) {
         nextState = GetRestState();
     } else {
-        int e = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
-        if (e < 0) {
-            e = -e;
+        int turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
+        if (turnStep < 0) {
+            turnStep = -turnStep;
         }
-        if (e >= 0xc91) {
+        if (turnStep >= 0xc91) {
             move->z = 0;
             move->x = move->z;
         }
     }
-    if (nextState == 0 && mUnk_627 != 0) {
+    if (nextState == 0 && mHitWall != 0) {
         nextState = GetRestState();
     }
     return nextState;

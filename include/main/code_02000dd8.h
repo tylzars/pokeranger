@@ -14,17 +14,17 @@ public:
     HeapExpBase(u32 *a, s32 b);
     virtual ~HeapExpBase();
 
-    /* 20 */ u8 mUnk_20;
-    /* 21 */ u8 mUnk_21;
-    /* 22 */ u8 mUnk_22;
-    /* 23 */ u8 mUnk_23;
+    /* 20 */ u8 mAlignment;
+    /* 21 */ u8 mReuseFreed;
+    /* 22 */ u8 mAllocFromLow;
+    /* 23 */ u8 mMarkBlocks;
 };
 
-inline HeapExpBase::HeapExpBase(u32 *a, s32 b) : HeapBase(a, b) {
-    mUnk_20 = 4;
-    mUnk_21 = 0;
-    mUnk_22 = 1;
-    mUnk_23 = 0;
+inline HeapExpBase::HeapExpBase(u32 *buffer, s32 size) : HeapBase(buffer, size) {
+    mAlignment = 4;
+    mReuseFreed = 0;
+    mAllocFromLow = 1;
+    mMarkBlocks = 0;
 }
 
 } // namespace HSN
@@ -34,7 +34,7 @@ public:
     UnkStruct_02000e10();
     ~UnkStruct_02000e10();
 
-    /* 04 */ HSN::HeapBase mUnk_04;
+    /* 04 */ HSN::HeapBase mRootHeap;
 };
 
 namespace HSN {
@@ -50,20 +50,20 @@ public:
     virtual u32 *func_v13(s32 a);
     virtual void func_v14(u32 *a);
     virtual void func_v15();
-    virtual s32 func_v16();
-    virtual s32 func_v17(u32 a);
-    virtual s32 func_v18(u32 a);
-    virtual s32 func_v19(u32 a);
+    virtual s32 HasFreedSpace();
+    virtual s32 HasBlockWithSpan(u32 a);
+    virtual s32 IsHeapEndBlock(u32 a);
+    virtual s32 IsAddressInUse(u32 a);
 
-    /* 24 */ TwoEndHeap mUnk_24;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
+    /* 24 */ TwoEndHeap mTwoEndHeap;
+    /* 2c */ s32 mStart;
+    /* 30 */ s32 mSize;
 };
 
-inline HeapExp::HeapExp(u32 *a, s32 b) : HeapExpBase(a, b) {
-    InitTwoEndHeap(&mUnk_24, a, b);
-    mUnk_2c = (s32) a;
-    mUnk_30 = b;
+inline HeapExp::HeapExp(u32 *buffer, s32 size) : HeapExpBase(buffer, size) {
+    InitTwoEndHeap(&mTwoEndHeap, buffer, size);
+    mStart = (s32) buffer;
+    mSize = size;
 }
 
 } // namespace HSN

@@ -98,7 +98,7 @@ void *FindOrAddWipeFileBuffer(MapWeatherSet *set, const char *name, u32 size) {
         set->mFileCount++;
     }
     swap.mSecondByte = 0;
-    heap = data_020f1864->mCurrentHeap;
+    heap = gHeapMgr->mCurrentHeap;
     swap.mHeap = heap;
     swap.mFirstByte = 4;
     swap.mOldFirstByte = ExchangeFirstByte(&heap->mAlignment, &swap.mFirstByte);

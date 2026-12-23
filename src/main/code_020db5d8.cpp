@@ -3,9 +3,9 @@
 static inline ScrollPathPoint __sinit_020db5d8_inline(s32 x, s32 y) {
     ScrollPathPoint point;
 
-    point.mUnk_04 = x;
-    point.mUnk_08 = y;
-    point.mUnk_00 = 0x800;
+    point.mX = x;
+    point.mY = y;
+    point.mSpeed = 0x800;
     return point;
 }
 

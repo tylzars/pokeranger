@@ -16,14 +16,14 @@ extern "C" s32 GetAllocSize(s32 a, u32 *b);
 
 void main();
 
-extern HeapMgr *data_020f1864;
+extern HeapMgr *gHeapMgr;
 
 class UnkStruct_02000e10B {
 public:
     UnkStruct_02000e10B();
     ~UnkStruct_02000e10B();
 
-    /* 00 */ s32 mUnk_00;
+    /* 00 */ s32 mCurrentHeap;
 };
 
 class Unk02000b88C;

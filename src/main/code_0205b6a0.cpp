@@ -1645,8 +1645,8 @@ void MapSpecialScroll::StartPath(s32 rootIndex) {
     path->mNode = path->mPathSet->mRoots[path->mRootIndex];
     path->mPoints = path->mNode->mPoints;
     path->mFlags = 0;
-    path->mPosition.x = path->mPoints->mUnk_04;
-    path->mPosition.y = path->mPoints->mUnk_08;
+    path->mPosition.x = path->mPoints->mX;
+    path->mPosition.y = path->mPoints->mY;
     path->mPosition.z = 0;
 }
 

@@ -370,7 +370,7 @@ static signed char data_020e7d3c[15] = {1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4
 void func_02062ea0(Unk02063384 *a) {
     Unk02062ea0A c;
     HeapView *b = (HeapView *) a;
-    c.v = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
+    c.v = ExchangeWord(&gHeapMgr->mCurrentHeap, &b);
     HeapView *d;
     u32 i;
     if (a->mUnk_0b0[0] == 0) {
@@ -449,7 +449,7 @@ void func_02062ea0(Unk02063384 *a) {
         SetObjParked(a->mUnk_070, 1);
     }
     d = c.v;
-    ExchangeWord(&data_020f1864->mCurrentHeap, &d);
+    ExchangeWord(&gHeapMgr->mCurrentHeap, &d);
 }
 
 void func_02062d9c(Unk02063384 *a) {

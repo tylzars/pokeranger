@@ -9,7 +9,7 @@
 #pragma thumb off
 
 Unk020b0e6cB *data_020f1870;
-HSN::Initialize *data_020f1868;
+HSN::Initialize *gInitialize;
 s32 *data_020f186c;
 
 inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
@@ -19,54 +19,54 @@ inline HSN::ObjLinkM<HSN::HeapBase>::~ObjLinkM() {
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::~Mgr() {}
 
 void HSN::HeapExp::func_v15() {
-    WalkTwoEndHeap(&mUnk_24);
+    WalkTwoEndHeap(&mTwoEndHeap);
 }
 
-void HSN::HeapExp::func_v14(u32 *a) {
-    FreeTwoEndBlock(&mUnk_24, a);
+void HSN::HeapExp::func_v14(u32 *block) {
+    FreeTwoEndBlock(&mTwoEndHeap, block);
 }
 
-u32 *HSN::HeapExp::func_v13(s32 a) {
-    return AllocTwoEndBlock(&mUnk_24, a, mUnk_22, mUnk_20, mUnk_21, mUnk_23);
+u32 *HSN::HeapExp::func_v13(s32 size) {
+    return AllocTwoEndBlock(&mTwoEndHeap, size, mAllocFromLow, mAlignment, mReuseFreed, mMarkBlocks);
 }
 
 s32 HSN::HeapExp::func_v12() {
-    return GetTwoEndFreeSize(&mUnk_24, mUnk_20);
+    return GetTwoEndFreeSize(&mTwoEndHeap, mAlignment);
 }
 
 s32 HSN::HeapExp::func_v11() {
-    return CountTwoEndBlocks(&mUnk_24);
+    return CountTwoEndBlocks(&mTwoEndHeap);
 }
 
 s32 HSN::HeapExp::func_v10() {
-    return mUnk_30;
+    return mSize;
 }
 
 s32 HSN::HeapExp::func_v9() {
-    return mUnk_2c;
+    return mStart;
 }
 
-s32 HSN::HeapExp::func_v19(u32 a) {
-    return IsInUsedBlock(&mUnk_24, a);
+s32 HSN::HeapExp::IsAddressInUse(u32 address) {
+    return IsInUsedBlock(&mTwoEndHeap, address);
 }
 
-s32 HSN::HeapExp::func_v18(u32 a) {
-    return IsEndBlock(&mUnk_24, a);
+s32 HSN::HeapExp::IsHeapEndBlock(u32 block) {
+    return IsEndBlock(&mTwoEndHeap, block);
 }
 
-s32 HSN::HeapExp::func_v17(u32 a) {
-    return HasBlockOfSpan(&mUnk_24, a);
+s32 HSN::HeapExp::HasBlockWithSpan(u32 span) {
+    return HasBlockOfSpan(&mTwoEndHeap, span);
 }
 
-s32 HSN::HeapExp::func_v16() {
-    return HasFreedBlock(&mUnk_24);
+s32 HSN::HeapExp::HasFreedSpace() {
+    return HasFreedBlock(&mTwoEndHeap);
 }
 
 void HSN::HeapBase::func_v15() {}
 
-void HSN::HeapBase::func_v14(u32 *a) {}
+void HSN::HeapBase::func_v14(u32 *block) {}
 
-u32 *HSN::HeapBase::func_v13(s32 a) {
+u32 *HSN::HeapBase::func_v13(s32 size) {
     return 0;
 }
 
@@ -86,19 +86,19 @@ s32 HSN::HeapBase::func_v9() {
     return 0;
 }
 
-static void func_0200106c_inline(HSN::ObjLinkM<HSN::HeapBase>::Mgr *a) {
-    delete a;
+static void DeleteHeapLinkMgr(HSN::ObjLinkM<HSN::HeapBase>::Mgr *mgr) {
+    delete mgr;
 }
 
-static void func_0200103c_inline(HSN::ObjLinkM<HSN::HeapBase> *a) {
-    delete a;
+static void DeleteHeapLink(HSN::ObjLinkM<HSN::HeapBase> *link) {
+    delete link;
 }
 
 HSN::Initialize::~Initialize() {
     data_020f186c = 0;
     ClearExceptionHandlerPointer(&mUnk_1c);
     data_020f1870 = 0;
-    data_020f1868 = 0;
+    gInitialize = 0;
 }
 
 void HSN::Initialize::func_02000fe0() {}

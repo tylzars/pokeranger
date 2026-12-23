@@ -155,16 +155,16 @@ void UpdateAfterState(Pokemon *pokemon) {
             if ((s32) pokemon->mNoActionTimer < 60) {
                 pokemon->mNoActionTimer = 60;
             }
-            if ((s32) pokemon->mUnk_684 < 60) {
-                pokemon->mUnk_684 = 60;
+            if ((s32) pokemon->mGroupTurnBlockTimer < 60) {
+                pokemon->mGroupTurnBlockTimer = 60;
             }
             break;
         default:
             if ((s32) ((const Pokemon *) pokemon)->mNoActionTimer > 0) {
                 pokemon->mNoActionTimer--;
             }
-            if ((s32) ((const Pokemon *) pokemon)->mUnk_684 > 0) {
-                pokemon->mUnk_684--;
+            if ((s32) ((const Pokemon *) pokemon)->mGroupTurnBlockTimer > 0) {
+                pokemon->mGroupTurnBlockTimer--;
             }
             break;
     }

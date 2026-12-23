@@ -6,7 +6,7 @@
 
 void Pokemon::SetFacing(int facing) {
     int oldFacing = mFacing;
-    if (mUnk_4cc != 0) {
+    if (mAnimData4 != 0) {
         if (mAnimation == 3) {
             switch (facing) {
                 case 0:

@@ -87,13 +87,13 @@ void Pokemon::UpdateCurrentState() {
                     UpdateHiddenWaitState(&velocity);
                     break;
                 case 22:
-                    func_02032480(&velocity);
+                    UpdateChaseState(&velocity);
                     break;
                 case 23:
-                    func_02032380(&velocity);
+                    UpdateRunToTargetState(&velocity);
                     break;
                 case 24:
-                    func_02031ef0(&velocity);
+                    UpdateRunPastState(&velocity);
                     break;
                 case 25:
                     UpdateRetreatState(&velocity);
@@ -222,37 +222,37 @@ void Pokemon::UpdateCurrentState() {
                     UpdateState63(&velocity);
                     break;
                 case 64:
-                    func_02033290(&velocity);
+                    UpdateState64(&velocity);
                     break;
                 case 65:
-                    func_02033288(&velocity);
+                    UpdateState65(&velocity);
                     break;
                 case 66:
-                    func_02033244(&velocity);
+                    UpdateState66(&velocity);
                     break;
                 case 67:
-                    func_0203306c(&velocity);
+                    UpdateFloatState(&velocity);
                     break;
                 case 68:
-                    func_02032e50(&velocity);
+                    UpdateKnockbackState(&velocity);
                     break;
                 case 69:
-                    func_02032d78(&velocity);
+                    UpdateState69(&velocity);
                     break;
                 case 70:
-                    func_02032c20(&velocity);
+                    UpdatePushSpinState(&velocity);
                     break;
                 case 71:
-                    func_02032b6c(&velocity);
+                    UpdateState71(&velocity);
                     break;
                 case 72:
-                    func_02032ac4(&velocity);
+                    UpdateState72(&velocity);
                     break;
                 case 73:
-                    func_02032a30(&velocity);
+                    UpdateState73(&velocity);
                     break;
                 case 74:
-                    func_02032854(&velocity);
+                    UpdateState74(&velocity);
                     break;
                 case 75:
                     UpdateFollowerTargetState(&velocity);

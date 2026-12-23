@@ -22,7 +22,7 @@ void Pokemon::func_0200465c() {
     Vec3 *pos;
     if ((pokemon->mFlags & COLLISION_FLAG_ENABLED) == 0) {
         Character::func_0200465c();
-        pokemon->mUnk_627 = 0;
+        pokemon->mHitWall = 0;
         return;
     }
     if (pokemon->mFlying != 0 || pokemon->mUsesFlyingCollision != 0) {
@@ -39,7 +39,7 @@ void Pokemon::func_0200465c() {
     VEC_Add(&current, &pokemon->mUnk_3b4, &next);
     VEC_Add(&next, &pokemon->mUnk_370, &next);
     pokemon->mUnk_370.x = pokemon->mUnk_370.y = pokemon->mUnk_370.z = 0;
-    pokemon->mUnk_627 = MoveAndSlideAlongWalls(&(MapColl &) *pokemon, &current, &next, &next);
+    pokemon->mHitWall = MoveAndSlideAlongWalls(&(MapColl &) *pokemon, &current, &next, &next);
     pokemon->func_02002474(&next);
 }
 
@@ -168,7 +168,7 @@ void ResetFollowersOnPartyChange(PokemonList *list) {
         if (object->mCharacterFlags & 0x10) {
             if (object->mKind == 1) {
                 object->mUnk_664 = 0;
-                object->mUnk_663 = 0;
+                object->mFollowPointPicked = 0;
             }
         }
     }

@@ -17,7 +17,7 @@ struct Unk020b0e6cB {
 namespace HSN {
 class Initialize;
 }
-extern HSN::Initialize *data_020f1868;
+extern HSN::Initialize *gInitialize;
 extern s32 *data_020f186c;
 extern Unk020b0e6cB *data_020f1870;
 
@@ -26,7 +26,7 @@ namespace HSN {
 template <> class Singleton<Initialize> {
 public:
     Singleton() {
-        data_020f1868 = (Initialize *) this;
+        gInitialize = (Initialize *) this;
     }
 };
 

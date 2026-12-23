@@ -6,7 +6,7 @@
 #pragma thumb off
 
 void *operator new(unsigned long a) {
-    FontData *b = (FontData *) AllocFromCurrentHeap(data_020f1864, a);
+    FontData *b = (FontData *) AllocFromCurrentHeap(gHeapMgr, a);
     if (b == NULL) {
         *(s32 *) 0 = 0;
     }
@@ -14,7 +14,7 @@ void *operator new(unsigned long a) {
 }
 
 void *AllocBlock(u32 size) {
-    void *block = AllocFromCurrentHeap(data_020f1864, size);
+    void *block = AllocFromCurrentHeap(gHeapMgr, size);
     if (block == NULL) {
         *(s32 *) 0 = 0;
     }

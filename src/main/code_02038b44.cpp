@@ -21,7 +21,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     if (DecrementRetargetTimer()) {
         if (mMoveStarting) {
             mMoveEffectFrames = 0;
-            mMoveStarting = 0;
+            mMoveStarting = FALSE;
         }
         switch (mState) {
             case 22:
@@ -62,7 +62,7 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         } else {
             if (mTargetHeight > 0 || vfunc_08()->y > 0) {
                 if (GetAnimation() != 13) {
-                    if (mUnk_4f8) {
+                    if (mAnimData15) {
                         SetAnimation(15);
                     } else {
                         SetAnimation(13);
@@ -80,17 +80,17 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
                 }
             }
         }
-        s32 e;
+        s32 climbRate;
         if (mTargetHeight - vfunc_08()->y < 0) {
-            e = -(mTargetHeight - vfunc_08()->y);
+            climbRate = -(mTargetHeight - vfunc_08()->y);
         } else {
-            e = mTargetHeight - vfunc_08()->y;
+            climbRate = mTargetHeight - vfunc_08()->y;
         }
-        e = e / 60;
-        if (e < 68) {
-            e = 68;
+        climbRate = climbRate / 60;
+        if (climbRate < 68) {
+            climbRate = 68;
         }
-        mUnk_6e4[0] = e;
+        mUnk_6e4[0] = climbRate;
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
@@ -132,8 +132,8 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         }
     }
     if (mState != 101) {
-        s32 g = GetAnimation();
-        if (g == 3 || g == 13) {
+        s32 animation = GetAnimation();
+        if (animation == 3 || animation == 13) {
             speed = GetRunSpeed();
         }
     }
@@ -141,21 +141,21 @@ u16 Pokemon::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
     if (distance < speed * 2) {
         move->x = move->z = 0;
         if (mTargetHeight == vfunc_08()->y) {
-            s32 h = GetAnimation();
-            if (h != 14 && h != 15) {
+            s32 arriveAnimation = GetAnimation();
+            if (arriveAnimation != 14 && arriveAnimation != 15) {
                 nextState = GetRestState();
             }
         }
     } else if (distance < speed * 60) {
-        s32 i = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
-        if (i < 0) {
-            i = -i;
+        s32 turnStep = ComputeTurnStep(mHeading, mTargetHeading, 0x3243);
+        if (turnStep < 0) {
+            turnStep = -turnStep;
         }
-        if (i >= 0xc91) {
+        if (turnStep >= 0xc91) {
             move->x = move->z = 0;
         }
     }
-    if (nextState == 0 && mUnk_627) {
+    if (nextState == 0 && mHitWall) {
         nextState = GetRestState();
     }
     return nextState;
