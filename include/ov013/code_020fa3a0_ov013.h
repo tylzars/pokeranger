@@ -29,8 +29,8 @@ public:
 
 class CommuSetString::CommuCursorSub : public Obj {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     CommuCursorSub(u8 *a);
     virtual ~CommuCursorSub();
@@ -45,8 +45,8 @@ struct ObjDescEntry;
 
 class CommuSetString::CommuCursor : public Billboard {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     CommuCursor(ObjDescEntry *a);
     virtual ~CommuCursor();
@@ -68,8 +68,8 @@ public:
 // sprite showing the wireless link level
 class CommuAntennaObj : public Obj {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     CommuAntennaObj(u16 a) : Obj(a) {
         mKind = COMMU_ANTENNA_BEACON;
@@ -116,8 +116,8 @@ public:
     virtual ~CommuChar();
     void SetMirrored(s32 a);
     void SetDesc(s8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     void DrawWithMaterial();
     void Update();
@@ -158,8 +158,8 @@ class CommuScrollBarCtrl : public ScrollBarBase {
 public:
     class CommuArrowObj : public ScrollBarBase::ArrowObj {
     public:
-        static void operator delete(void *a) {
-            ::operator delete(a);
+        static void operator delete(void *block) {
+            ::operator delete(block);
         }
         CommuArrowObj(u16 a) : ArrowObj(a) {
             mShowTimer = 0;
@@ -290,8 +290,8 @@ public:
     void StartMove(s32 a);
     void SetDesc(ObjDescEntry *a);
     void Update();
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     void StartAngle(s32 a, s32 b);
     void StartScale(s32 a, s32 b, s32 c);
@@ -411,8 +411,8 @@ class CommuAntennaObj;
 // password
 class ModeCommu : public ModeCommuInit {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     ModeCommu();
     virtual ~ModeCommu();

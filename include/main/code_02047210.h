@@ -358,8 +358,8 @@ public:
     virtual s32 BindFgmList();
     virtual void UnbindFgmList();
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     Map(MapLoadParams *loadParams, SaveData *reloadState, s32 effectCount, s32 emitterCount, s32 fileCacheSize);
     Vec3 FindRecordPosBelow(Vec3 *b);
@@ -500,8 +500,8 @@ struct MapLineupEntry {
 #define WHITE_FLASH_STATE_FADE_IN 3
 class MapSnatch : public Map {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MapSnatch(MapCreateParams *params);
     virtual ~MapSnatch();

@@ -230,7 +230,7 @@ struct CaptureResults {
 #define POKEMON_STATE_OUT_OF_PLAY 115
 class Pokemon : public Character, public HSN::ObjLink<Pokemon> {
 public:
-    static void operator delete(void *a) {}
+    static void operator delete(void *block) {}
     Pokemon(PokemonSpawnParams *b, Map *c);
     virtual ~Pokemon();
     virtual void func_v2(CollCommon *a);

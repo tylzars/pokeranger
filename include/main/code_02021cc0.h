@@ -188,8 +188,8 @@ struct InitializedVec3 : Vec3 {
 #include "main/code_0202803c.h"
 
 struct CaptureLine {
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     CaptureLine();
     ~CaptureLine();

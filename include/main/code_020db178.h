@@ -7,8 +7,8 @@ namespace std {
 
 class type_info {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     type_info();
     virtual ~type_info();

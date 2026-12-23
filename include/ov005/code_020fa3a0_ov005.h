@@ -20,11 +20,11 @@
 class NameselectPlayer : public Billboard {
 public:
     NameselectPlayer(u8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     virtual ~NameselectPlayer();
 
@@ -38,22 +38,22 @@ class NameselectPlayerS : public Billboard {
 public:
     class SubEffect : public Billboard {
     public:
-        static void *operator new(unsigned long a) {
-            return ::operator new(a);
+        static void *operator new(unsigned long size) {
+            return ::operator new(size);
         }
-        static void operator delete(void *a) {
-            ::operator delete(a);
+        static void operator delete(void *block) {
+            ::operator delete(block);
         }
         SubEffect(ObjDescEntry *a);
         virtual ~SubEffect() {}
     };
 
     NameselectPlayerS(u8 a);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     virtual ~NameselectPlayerS();
 
@@ -77,11 +77,11 @@ class NameselectSetString {
 public:
     class NameselectCursor : public Billboard {
     public:
-        static void *operator new(unsigned long a) {
-            return ::operator new(a);
+        static void *operator new(unsigned long size) {
+            return ::operator new(size);
         }
-        static void operator delete(void *a) {
-            ::operator delete(a);
+        static void operator delete(void *block) {
+            ::operator delete(block);
         }
         NameselectCursor(ObjDescEntry *b);
         virtual ~NameselectCursor();
@@ -118,8 +118,8 @@ BOOL UpdateNameselectSetString(NameselectSetString *keys, u16 *text);
 
 class ModeNameselectInit : public Mode {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     ModeNameselectInit();
 };
@@ -157,8 +157,8 @@ public:
 
 class MenuNameselectBase : public MenuBase {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MenuNameselectBase(const MenuParams &a);
     virtual ~MenuNameselectBase();

@@ -10,8 +10,8 @@
 
 class EffectControl : public EffectBase {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     EffectControl(EffectMgr *a);
     virtual ~EffectControl();

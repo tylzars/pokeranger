@@ -41,8 +41,8 @@ class Initialize : public Singleton<Initialize> {
 public:
     Initialize();
     Initialize(InitializeParams *params);
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     virtual ~Initialize() {
         data_020f186c = 0;

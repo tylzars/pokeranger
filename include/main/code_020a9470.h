@@ -73,8 +73,8 @@ public:
     BOOL IsDemoPenHandleFinished();
     void StartDemoPenHandle(s32 demoId);
     void UpdateDemoPenHandle();
-    static void *operator new(unsigned long a, void *b) {
-        return b;
+    static void *operator new(unsigned long size, void *place) {
+        return place;
     }
 
     /* 00 */ DemoPenScript *mScript;

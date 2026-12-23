@@ -6,8 +6,8 @@ struct BlockHeap;
 
 struct HeapBlock {
     HeapBlock() {}
-    static void *operator new(unsigned long a, void *b) {
-        return b;
+    static void *operator new(unsigned long size, void *place) {
+        return place;
     }
     /* 0x00 */ u32 mStart;
     /* 0x04 */ u32 mSize;

@@ -83,7 +83,7 @@ class Character : public CharacterHandleKey,
                   public MapColl,
                   public TPTargetCharacter {
 public:
-    static void operator delete(void *a) {}
+    static void operator delete(void *block) {}
     Character(Map *map);
     virtual ~Character();
     virtual s32 GetCharacterKind();

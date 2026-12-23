@@ -41,11 +41,11 @@ struct SegmentChainData {
 struct SegmentChain {
     SegmentChain(Pokemon *b, s32 c);
     ~SegmentChain();
-    static void *operator new(unsigned long a) {
-        return AllocSegmentChain(a);
+    static void *operator new(unsigned long size) {
+        return AllocSegmentChain(size);
     }
-    static void operator delete(void *a) {
-        FreeSegmentChain((SegmentChain *) a);
+    static void operator delete(void *block) {
+        FreeSegmentChain((SegmentChain *) block);
     }
 
     /* 000 */ const SegmentChainData *mData;

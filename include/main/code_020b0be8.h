@@ -28,8 +28,8 @@ void ClearVideoMemory();
 void InitHardware();
 void *AllocGlobalHeapBlock(s32 size, s32 heapIndex, ...);
 
-inline void *operator new(unsigned long a, s32 b) {
-    return AllocGlobalHeapBlock(a, b);
+inline void *operator new(unsigned long size, s32 heapIndex) {
+    return AllocGlobalHeapBlock(size, heapIndex);
 }
 void FreeArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, void *block, ...);
 void *AllocArenaHeapBlock(ArenaHeap *arenaHeaps, s32 heapIndex, s32 size, ...);

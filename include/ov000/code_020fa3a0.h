@@ -107,8 +107,8 @@ void ModeTitleVBlank();
 
 class ModeTitleInit : public Mode {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     ModeTitleInit();
 };

@@ -131,8 +131,8 @@ template <class T> void ObjLinkM<T>::RemoveFromList() {
 
 template <class T> class ObjLink {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     ObjLink() : mPrevLink(0), mNextLink(0) {
         AddToList();

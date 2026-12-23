@@ -25,8 +25,8 @@ public:
 
 class ModeSaveComplete : public ModeSaveCompleteInit {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     ModeSaveComplete();
     virtual ~ModeSaveComplete();
@@ -51,11 +51,11 @@ struct SaveMessageWindowCarrier {
 };
 
 struct SaveMessage {
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     SaveMessage() {}
     SaveMessage(s32 a);
@@ -116,11 +116,11 @@ struct SaveMessagePointer {
 
 class State {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     virtual ~State() {}
     virtual BOOL Update();

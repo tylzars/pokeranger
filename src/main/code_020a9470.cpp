@@ -77,8 +77,8 @@ public:
         gDemoPenDebugFrames = gDemoPenScriptFrames;
         return TRUE;
     }
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 08 */ const char *mLabel;
@@ -94,8 +94,8 @@ public:
         }
         return FALSE;
     }
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 08 */ s32 mPenState;
@@ -105,8 +105,8 @@ class ComLinear : public Com {
 public:
     ComLinear(s32 a, s32 b, s32 c, s32 d) : Com(a), mPenState(b), mEndX(c), mEndY(d) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 08 */ s32 mPenState;
@@ -121,8 +121,8 @@ public:
     ComArc(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g)
         : Com(a), mPenState(b), mCenterX(c), mCenterY(d), mInnerRadius(e), mInnerSweep(f), mOuterSweep(g) {}
     virtual BOOL AdvancePen(u32 step, Vec3 *point);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 08 */ s32 mPenState;
@@ -171,8 +171,8 @@ public:
     }
     void StartDemoPenScript(s32 demoId);
     void UpdateDemoPenScript();
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 00 */ DemoPen mPen;

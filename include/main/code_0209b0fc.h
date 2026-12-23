@@ -30,8 +30,8 @@ struct ScriptRecord {
 struct ScriptMgr : public NodeList {
     ScriptMgr(s32 threadCount, s32 missionId);
     ~ScriptMgr();
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 0x0c */ NodeList mFreeThreads;
@@ -79,8 +79,8 @@ struct ScriptThread {
         mMessagePosition = 0xff;
     }
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     s32 ScriptProcessMessage(s32 b);

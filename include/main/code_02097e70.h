@@ -11,8 +11,8 @@ extern MessageTextMgr *gMessageTextMgr;
 class MessageBitmap;
 
 struct PixelByte {
-    static void *operator new[](unsigned long a) {
-        return AllocBlock(a);
+    static void *operator new[](unsigned long size) {
+        return AllocBlock(size);
     }
     /* 00 */ u8 mValue;
 };

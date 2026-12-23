@@ -9,8 +9,8 @@ void ModeLetterVBlank();
 // Mode that scrolls a letter over a textured quad, then goes on to the next mode
 class ModeLetter : public Mode {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     ModeLetter();
     virtual ~ModeLetter();

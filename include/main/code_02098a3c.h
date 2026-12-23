@@ -94,8 +94,8 @@ public:
     MessageWindowObject(s32 kind, s32 x, s32 y, u8 *desc);
     virtual ~MessageWindowObject();
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 4c */ MessageWindowObject *mNext;
@@ -116,8 +116,8 @@ public:
     MessageWindow(s32 bgNumber, s32 col, s32 row, s32 width, s32 height);
     MessageWindow(MessageWindowParams *params);
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     ~MessageWindow();
     virtual void Reset();

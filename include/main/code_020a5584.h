@@ -49,7 +49,7 @@ public:
 
 class ScriptControlRandomWalk : public ControlWalk {
 public:
-    static void *operator new(unsigned long a);
+    static void *operator new(unsigned long size);
     ScriptControlRandomWalk(Vec3 *targetPosition);
     virtual ~ScriptControlRandomWalk() {}
     virtual void func_v2(Character *a);

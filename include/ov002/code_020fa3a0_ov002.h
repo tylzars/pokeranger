@@ -138,8 +138,8 @@ struct EncountWipeParams {
 
 class EncountWipe : public EncountWipeParams {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     EncountWipe(EncountWipeParams *a);
     void Draw();
@@ -560,8 +560,8 @@ void ModeFieldVBlank();
 
 class ModeFieldInit : public Mode {
 public:
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     ModeFieldInit();
     virtual ~ModeFieldInit() {}

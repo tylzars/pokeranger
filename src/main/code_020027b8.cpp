@@ -22,7 +22,7 @@ inline MapFgmHandle::MapFgmHandle() {
     mVolume = 0x7f;
 }
 
-inline void *ScriptControlRandomWalk::operator new(unsigned long a) {
+inline void *ScriptControlRandomWalk::operator new(unsigned long size) {
     return FindFreeControl(gCharacterMgr);
 }
 

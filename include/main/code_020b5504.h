@@ -18,8 +18,8 @@ class TextureVramMgr {
 public:
     TextureVramMgr();
     ~TextureVramMgr();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
 
     /* 0000 */ VramRef *mTextureRefs;

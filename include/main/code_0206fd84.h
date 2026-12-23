@@ -127,8 +127,8 @@ public:
     TouchObj(u32 flags);
     TouchObj(TouchObj &source);
     TouchObj(u8 areaKind, s32 left, s32 top, s32 right, s32 bottom, u32 flags);
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     virtual ~TouchObj() {}
     virtual void DrawObj() {
@@ -293,8 +293,8 @@ public:
         SetObjPosition(this, mOffsetX + (x - pressOffsetX), mOffsetY + (y - pressOffsetY));
     }
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
 
     /* 4c */ TouchObj *mTouchObj;
@@ -550,8 +550,8 @@ public:
 #define MENU_TITLE_ICON_STATE_MOVE_IN 3
 #define MENU_TITLE_ICON_STATE_MOVE_OUT 4
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MenuTitleIcon() : mObj(0x20) {
         mState = MENU_TITLE_ICON_STATE_OUT;
@@ -904,8 +904,8 @@ public:
 #define MENU_ICON_STATE_RETURN_RELEASE 6
 #define MENU_ICON_STATE_RELEASE_WAIT 7
 
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MenuIcon() : mObj(0) {
         mCopyObj = NULL;

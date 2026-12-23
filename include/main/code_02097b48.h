@@ -12,11 +12,11 @@ class MessageWindow;
 #define SAVE_MESSAGE_STATE_DONE 3
 class SaveMessageTask {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *block) {
+        ::operator delete(block);
     }
     SaveMessageTask(s32 saveKind);
     ~SaveMessageTask();

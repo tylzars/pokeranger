@@ -92,8 +92,8 @@ void *operator new(unsigned long size);
 // A scrolling map background on BG2 or BG3, streamed around the scroll position, with animations and tint.
 class MapBg : public BgHandle {
 public:
-    static void *operator new(unsigned long a) {
-        return ::operator new(a);
+    static void *operator new(unsigned long size) {
+        return ::operator new(size);
     }
     MapBg(MapBgParams *b);
     virtual ~MapBg();
