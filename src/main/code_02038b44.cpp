@@ -94,7 +94,7 @@ u16 UnkStruct_020346f0::AdvanceSteadyHeightMove(Vec3 *move, s32 speed) {
         mTargetHeading = GetTargetHeading();
         mRetargetTimer = 300;
     }
-    if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+    if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
         mMoveEffectFrames = 0;
         if (mState == 11) {
             SetState11Animation();

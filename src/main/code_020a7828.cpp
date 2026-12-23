@@ -25,7 +25,7 @@ void SetupTrialMap(Trial *trial) {
     Unk02003260A *character;
     TrialCommand *next;
     Unk02001af4 *input;
-    UnkStruct_020f1878 *inputMgr;
+    InputMgr *inputMgr;
     s32 lineParam;
     s32 i;
     s32 pickCount;
@@ -82,19 +82,19 @@ void SetupTrialMap(Trial *trial) {
 
             case 21:
                 if (command->mVariant == 17) {
-                    data_020f1878->mUnk_1c.mUnk_00 = 1;
-                    data_020f1878->mUnk_54.mUnk_00 = 1;
+                    gInputMgr->mUnk_1c.mDisabled = 1;
+                    gInputMgr->mUnk_54.mDisabled = 1;
                 } else if (command->mVariant == 16) {
-                    inputMgr = data_020f1878;
+                    inputMgr = gInputMgr;
                     input = &inputMgr->mUnk_1c;
-                    input->mUnk_01 = (inputMgr->mUnk_1c.mUnk_00 = 0);
-                    inputMgr = data_020f1878;
+                    input->mKeysDisabled = (inputMgr->mUnk_1c.mDisabled = 0);
+                    inputMgr = gInputMgr;
                     otherInput = &inputMgr->mUnk_54;
                     input = otherInput;
-                    input->mUnk_01 = (otherInput->mUnk_00 = 0);
+                    input->mKeysDisabled = (otherInput->mDisabled = 0);
                 } else if (command->mVariant == 80) {
-                    data_020f1878->mUnk_1c.mUnk_01 = 1;
-                    data_020f1878->mUnk_54.mUnk_01 = 1;
+                    gInputMgr->mUnk_1c.mKeysDisabled = 1;
+                    gInputMgr->mUnk_54.mKeysDisabled = 1;
                 }
                 command++;
                 break;

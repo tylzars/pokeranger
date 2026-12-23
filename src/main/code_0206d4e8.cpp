@@ -181,8 +181,8 @@ void AddEffectAnimOffset(Unk020655e0B *effect, UnkStruct_020346f0 *owner, Vec3 *
     if (effect->mUnk_33b_7 == 0) {
         return;
     }
-    pos->x += (effect->mUnk_2a0.mUnk_0a >> 8) << 9;
-    pos->y += (effect->mUnk_2a0.mUnk_0c >> 8) << 9;
+    pos->x += (effect->mUnk_2a0.mOffsetX >> 8) << 9;
+    pos->y += (effect->mUnk_2a0.mOffsetY >> 8) << 9;
     if (owner != NULL) {
         pos->y -= (owner->mUnk_2b4 >> 8) << 9;
     }

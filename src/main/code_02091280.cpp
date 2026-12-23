@@ -299,7 +299,7 @@ s32 func_02091910(Yakumono *a) {
     if (p == 0) {
         return 1;
     }
-    return func_020020d4(&p->mUnk_2a0, p->mUnk_30);
+    return IsAnimEnding(&p->mUnk_2a0, p->mUnk_30);
 }
 
 void func_020918e4(Yakumono *a, s32 b) {
@@ -308,16 +308,16 @@ void func_020918e4(Yakumono *a, s32 b) {
         return;
     }
     if (b != 0) {
-        p->mUnk_2a0.mUnk_0f |= 1;
+        p->mUnk_2a0.mFlags |= 1;
     } else {
-        p->mUnk_2a0.mUnk_0f &= ~1;
+        p->mUnk_2a0.mFlags &= ~1;
     }
 }
 
 void func_02091574(Yakumono *a, s32 b) {
     a->mUnk_500 = b;
     a->mUnk_404 = 0;
-    a->mUnk_2a0.mUnk_0f &= ~1;
+    a->mUnk_2a0.mFlags &= ~1;
     if (b == 1) {
         func_02091a38(a, 0);
         if (a->mUnk_4f8 != 0) {

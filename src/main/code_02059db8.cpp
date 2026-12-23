@@ -149,7 +149,7 @@ void UpdateCharacterSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, Unk02040
             scriptId = slot->mCharacterSpawn->mScriptId;
         }
         if (scriptId > 0) {
-            func_02002770(data_020f1884, object, scriptId);
+            SetCharacterScript(data_020f1884, object, scriptId);
         }
         slot->mUnk_16 = object->mUnk_478;
         slot->mScriptId = scriptId;

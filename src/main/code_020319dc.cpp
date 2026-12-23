@@ -183,7 +183,7 @@ void UnkStruct_020346f0::UpdateRetreatState(Vec3 *move) {
             break;
         case 11:
             AdvanceMove(move, GetRunSpeed());
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 heading = WrapRadians(mHeading + 0x3244);
                 mHeading = heading;
                 SetState(2);

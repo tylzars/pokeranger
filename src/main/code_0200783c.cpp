@@ -41,7 +41,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
             frameIndex = &anim->mFrameIndex;
             for (; count < steps; count++) {
                 AdvanceBillboardAnim(anim->mBillboard);
-                if (func_020020d4(&anim->mBillboard->mUnk_2a0, anim->mBillboard->mUnk_30) != 0) {
+                if (IsAnimEnding(&anim->mBillboard->mUnk_2a0, anim->mBillboard->mUnk_30) != 0) {
                     anim->mFrameIndex = firstFrame;
                 } else {
                     *(s16 *) ((u8 *) frameIndex + frameOffset) = *(s16 *) ((u8 *) frameIndex + frameOffset) + 1;
@@ -57,7 +57,7 @@ void AdvanceBillboardAnimator(BillboardAnimator *anim) {
                 }
             } else {
                 PlayerOffset playerOffset = (PlayerOffset) 0x2a0;
-                for (; func_020020d4((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mUnk_30) == 0; count++) {
+                for (; IsAnimEnding((u8 *) anim->mBillboard + playerOffset, anim->mBillboard->mUnk_30) == 0; count++) {
                     AdvanceBillboardAnim(anim->mBillboard);
                 }
                 anim->mFrameIndex = anim->mFrameIndex + steps;

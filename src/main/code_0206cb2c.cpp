@@ -192,8 +192,8 @@ void ShiftEffectHitArea(Unk020655e0B *effect) {
         area = GetEffectHitArea(effect);
         if (area != NULL) {
             Vec3 pos = area->mUnk_00;
-            pos.x += effect->mUnk_2a0.mUnk_0c >> 8;
-            pos.z += effect->mUnk_2a0.mUnk_0c >> 8;
+            pos.x += effect->mUnk_2a0.mOffsetY >> 8;
+            pos.z += effect->mUnk_2a0.mOffsetY >> 8;
             area->mUnk_00.x = pos.x;
             area->mUnk_00.y = pos.y;
             area->mUnk_00.z = pos.z;
@@ -212,10 +212,10 @@ void AdvanceEffectAnimAndEnd(Unk020655e0B *effect) {
             effect->mUnk_358 = NULL;
         }
     }
-    s32 animEnding = func_020020d4(&effect->mUnk_2a0, (void *) effect->mUnk_30);
+    s32 animEnding = IsAnimEnding(&effect->mUnk_2a0, (void *) effect->mUnk_30);
     if (animEnding != 0) {
         if (effect->mUnk_338_4 == 1) {
-            effect->mUnk_2a0.mUnk_0f |= 1;
+            effect->mUnk_2a0.mFlags |= 1;
         }
     }
     if (AdvanceEffectEndCondition(effect, animEnding) != 0) {

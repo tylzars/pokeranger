@@ -27,14 +27,14 @@ void func_02096ab8(UnkStruct_02096674 *a) {
 }
 
 static inline s32 func_02096890_inline(Unk02001af4 *p) {
-    if ((func_02001af8(p) & func_02001b84(p)) != 0) {
+    if ((GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0) {
         return 1;
     }
     return 0;
 }
 
 static inline s32 func_02096890_inline_b(Unk02001af4 *p) {
-    if ((func_02001af4(p) & func_02001b84(p)) != 0) {
+    if ((GetPressedKeys(p) & GetTouchOrKeyMask(p)) != 0) {
         return 1;
     }
     return 0;
@@ -52,9 +52,9 @@ void func_02096890(UnkStruct_02096674 *a) {
         return;
     }
     if (a->mUnk_2423 != 8 && a->mUnk_2423 != 2) {
-        t = func_02096890_inline(&data_020f1878->mUnk_1c);
+        t = func_02096890_inline(&gInputMgr->mUnk_1c);
     } else {
-        t = func_02096890_inline(&data_020f1878->mUnk_38);
+        t = func_02096890_inline(&gInputMgr->mUnk_38);
     }
     if (t != 0) {
         if (a->mUnk_2424 < 10) {
@@ -68,9 +68,9 @@ void func_02096890(UnkStruct_02096674 *a) {
         return;
     }
     if (a->mUnk_2423 != 8 && a->mUnk_2423 != 2) {
-        r1 = func_02096890_inline_b(&data_020f1878->mUnk_1c);
+        r1 = func_02096890_inline_b(&gInputMgr->mUnk_1c);
     } else {
-        r1 = func_02096890_inline_b(&data_020f1878->mUnk_38);
+        r1 = func_02096890_inline_b(&gInputMgr->mUnk_38);
     }
     switch (a->mUnk_2408) {
         case 1:

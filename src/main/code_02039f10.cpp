@@ -131,7 +131,7 @@ u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
         }
     }
     if (GetAnimation() == 15) {
-        if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+        if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
             SetAnimation(13);
         }
     }

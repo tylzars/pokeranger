@@ -28,7 +28,7 @@
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 
@@ -267,7 +267,7 @@ void func_02028710(Unk02028004 *a, Unk02027124C *b, s32 c, s32 d) {
     u32 i;
     for (i = 0; i <= c; i++) {
         Billboard *e = &b->mUnk_01c[i];
-        if (func_020020d4(&e->mUnk_2a0, b->mUnk_01c[i].mUnk_30) == 0) {
+        if (IsAnimEnding(&e->mUnk_2a0, b->mUnk_01c[i].mUnk_30) == 0) {
             AdvanceBillboardAnim(e);
         }
         b->mUnk_01c[i].mUnk_80 = -0x8000;
@@ -285,36 +285,36 @@ void func_0202857c(Unk02028004 *a, Unk02027124C *b, Vec3 *c, s32 d, u8 e) {
         StartDivide(f, 1000);
         func_02028780(a, b, c, 3, e);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[3].mUnk_2a0, (u32) b->mUnk_01c[3].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[3].mUnk_2a0, (u32) b->mUnk_01c[3].mUnk_30, q);
         StartDivide(r, 100);
         func_02028710(a, b, 3, d);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
         StartDivide(r, 10);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
+        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else if (f > 99) {
         StartDivide(f, 100);
         func_02028780(a, b, c, 2, e);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[2].mUnk_2a0, (u32) b->mUnk_01c[2].mUnk_30, q);
         StartDivide(r, 10);
         func_02028710(a, b, 2, d);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
+        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else if (f > 9) {
         StartDivide(f, 10);
         func_02028780(a, b, c, 1, e);
         func_02028710(a, b, 1, d);
         GetDivideResults(&q, &r);
-        func_020021e8(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
-        func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
+        SetAnim(&b->mUnk_01c[1].mUnk_2a0, (u32) b->mUnk_01c[1].mUnk_30, q);
+        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, r);
     } else {
         func_02028780(a, b, c, 0, e);
         func_02028710(a, b, 0, d);
-        func_020021e8(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, b->mUnk_00c);
+        SetAnim(&b->mUnk_01c[0].mUnk_2a0, (u32) b->mUnk_01c[0].mUnk_30, b->mUnk_00c);
     }
 }
 
@@ -325,7 +325,7 @@ void func_020284d4(Unk02028004 *a, Unk02027124C *b) {
     s32 c = b->mUnk_014;
     e = b->mUnk_01c[0].mUnk_4c.z;
     Vec3 v;
-    if (func_020020d4(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
+    if (IsAnimEnding(&b->mUnk_adc.mUnk_2a0, b->mUnk_adc.mUnk_30) == 0) {
         AdvanceBillboardAnim(&b->mUnk_adc);
     }
     v.x = d;

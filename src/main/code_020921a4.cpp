@@ -88,8 +88,8 @@ void Yakumono::func_020045d4() {
     }
     func_02093818(this);
     if (func_02092a58_inline(mUnk_500) != 0) {
-        if (func_020020d4(&mUnk_2a0, Billboard::mUnk_30) != 0) {
-            mUnk_2a0.mUnk_0f |= 1;
+        if (IsAnimEnding(&mUnk_2a0, Billboard::mUnk_30) != 0) {
+            mUnk_2a0.mFlags |= 1;
         }
         if (func_02091910(this) == 0) {
             return;
@@ -109,7 +109,7 @@ void Yakumono::func_020045d4() {
         if ((u32) (mUnk_500 - 8) > 1) {
             return;
         }
-        mUnk_2a0.mUnk_0f |= 1;
+        mUnk_2a0.mFlags |= 1;
         func_020918e4(this, 1);
     }
 }

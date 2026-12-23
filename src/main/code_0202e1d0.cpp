@@ -54,7 +54,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_65d = 1;
                 func_02042e3c(0);
                 mStateTimer = 30;
@@ -89,7 +89,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             }
             break;
         case 12:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
                 func_02042e3c(1);
                 k = mNoActionTimer;
@@ -128,7 +128,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             break;
 
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(3);
                 mUnk_6a0 = mRecord->mUnk_28->mUnk_07;
                 mUnk_2be = 2;
@@ -175,7 +175,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             break;
 
         case 3:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 StopRecordEffect();
                 k = mNoActionTimer;
                 if (k < 240) {
@@ -200,7 +200,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 const Vec3 &v = func_02040720(this);
                 mTargetX = v.x;
                 mTargetY = v.y;
@@ -219,7 +219,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             }
             break;
         case 3:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 func_02042e3c(1);
                 k = mNoActionTimer;
                 if (k < 240) {
@@ -240,7 +240,7 @@ void UnkStruct_020346f0::func_0202f15c(Vec3 *b) {
             mStep = 1;
             return;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 if (IsCharacterHandleValid(&mOtherObject) != 0) {
                     func_0202cd68(this, (IsCharacterHandleValid(&mOtherObject) != 0 ? mOtherObject : 0)->vfunc_4());
                     SetAnimation(0);
@@ -320,7 +320,7 @@ void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
             mStep = 2;
             return;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(5);
                 mStep = 2;
                 return;
@@ -334,7 +334,7 @@ void UnkStruct_020346f0::func_0202eeec(Vec3 *b) {
             mStep = 3;
             return;
         case 3:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
                 k = mNoActionTimer;
                 if (k < 30) {
@@ -396,7 +396,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             }
             break;
         case 10:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 func_02042e7c();
                 SetAnimation(5);
                 func_020448fc(1);
@@ -406,7 +406,7 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
             break;
         case 100:
             mUnk_65e = 1;
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
                 k = mNoActionTimer;
                 if (k < 30) {
@@ -446,7 +446,7 @@ void UnkStruct_020346f0::func_0202ec10(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 q = &mUnk_2f8->mUnk_374;
                 if (q->mPulseKiriOn == 0) {
                     SetMapWeatherPulseKiri(q, 1, 60);
@@ -503,7 +503,7 @@ void UnkStruct_020346f0::func_0202eac8(Vec3 *b) {
                 mHeading = func_02044844(t);
                 mStateTimer = 20;
             }
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     k = mNoActionTimer;
@@ -544,7 +544,7 @@ void UnkStruct_020346f0::func_0202e9c4(Vec3 *b) {
                 mHeading = func_02044844(t);
                 mStateTimer = 20;
             }
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_61e--;
                 if (mUnk_61e <= 0) {
                     s32 k = GetNoActionTime();
@@ -680,7 +680,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
             }
             break;
         case 10:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_6f3 = 0;
                 t = func_02044ab4(3);
                 if (t == mUnk_6f2) {
@@ -738,7 +738,7 @@ void UnkStruct_020346f0::func_0202e5cc(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_704 = 75;
                 mUnk_706 = 1;
                 SetAnimation(0);
@@ -765,7 +765,7 @@ void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetVec(&v, x - c, 0, z);
                 p = func_02040140(this, 82, &v, WrapRadians(GetPointHeading(&v) + 12868));
                 if (p != 0) {
@@ -842,7 +842,7 @@ void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 if (vfunc_4() == 141) {
                     mUnk_6f0 = 420;
                 } else {
@@ -903,8 +903,8 @@ void Pokemon::vfunc_14() {
         if ((u32) ((UnkStruct_020346f0 *) this)->GetFacing() >= 2) {
             p = -p;
         }
-        x = p + (Billboard::mUnk_2a0.mUnk_0a >> 8) << 9;
-        y = q - (Billboard::mUnk_2a0.mUnk_0c >> 8) << 9;
+        x = p + (Billboard::mUnk_2a0.mOffsetX >> 8) << 9;
+        y = q - (Billboard::mUnk_2a0.mOffsetY >> 8) << 9;
         z <<= 9;
         t = mUnk_4b8->mSize;
         TPTarget::mUnk_10 = 0;

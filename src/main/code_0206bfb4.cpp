@@ -254,16 +254,16 @@ void func_0206c440(Unk020655e0B *a, s32 b) {
     if (a->mUnk_33c == 1) {
         if ((u32) (GetHeadingQuadrant(b) - 2) <= 1) {
             a->mUnk_2f6_0 = 1;
-            func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
+            SetAnim(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
             return;
         }
         a->mUnk_2f6_0 = 0;
-        func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
+        SetAnim(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
         return;
     }
     if (a->mUnk_33c == 2) {
         a->mUnk_2f6_0 = GetHeadingQuadrant(b);
-        func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
+        SetAnim(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
     }
 }
 
@@ -285,7 +285,7 @@ void func_0206c2fc(Unk020655e0B *a, s32 b, s32 c) {
                 break;
         }
         a->mUnk_2f6_0 = (u8) d;
-        func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
+        SetAnim(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
     } else if (a->mUnk_33c == 2) {
         switch (c) {
             case 0:
@@ -324,7 +324,7 @@ void func_0206c2fc(Unk020655e0B *a, s32 b, s32 c) {
                 break;
         }
         a->mUnk_2f6_0 = (u8) d;
-        func_020021e8(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
+        SetAnim(&a->mUnk_2a0, a->mUnk_30, a->mUnk_2f6_0);
     }
 }
 

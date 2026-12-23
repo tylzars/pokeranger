@@ -27,7 +27,7 @@ s32 func_020147b0() {
 }
 
 static inline Unk02001af4 *func_02014378_inline(PlayerPad *a) {
-    return &data_020f1878->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + a->mUnk_10 * 2 + 0x56e8);
+    return &gInputMgr->mUnk_8c[0] + *(u16 *) ((u8 *) gGameData + a->mUnk_10 * 2 + 0x56e8);
 }
 
 void PlayerPad::func_v2(Unk02003260A *a) {
@@ -49,31 +49,31 @@ void PlayerPad::func_v2(Unk02003260A *a) {
     Unk0201233cB *j;
     u16 l;
     SetVec(&v, 0, 0, 0);
-    b = func_02001af4(func_02014378_inline(this)) & 0x4000;
+    b = GetPressedKeys(func_02014378_inline(this)) & 0x4000;
     t = func_02014378_inline(this);
-    k = (func_02001af4(t) & func_02001b68(t)) != 0;
+    k = (GetPressedKeys(t) & GetUpKeyMask(t)) != 0;
     b |= (k) ? (0x40) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af4(t) & func_02001b50(t)) != 0;
+    k = (GetPressedKeys(t) & GetDownKeyMask(t)) != 0;
     b |= (k) ? (0x80) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af4(t) & func_02001b34(t)) != 0;
+    k = (GetPressedKeys(t) & GetLeftKeyMask(t)) != 0;
     b |= (k) ? (0x20) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af4(t) & func_02001b1c(t)) != 0;
+    k = (GetPressedKeys(t) & GetRightKeyMask(t)) != 0;
     b |= (k) ? (0x10) : (0);
-    c = func_02001af8(func_02014378_inline(this)) & 0x4000;
+    c = GetHeldKeys(func_02014378_inline(this)) & 0x4000;
     t = func_02014378_inline(this);
-    k = (func_02001af8(t) & func_02001b68(t)) != 0;
+    k = (GetHeldKeys(t) & GetUpKeyMask(t)) != 0;
     c |= (k) ? (0x40) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af8(t) & func_02001b50(t)) != 0;
+    k = (GetHeldKeys(t) & GetDownKeyMask(t)) != 0;
     c |= (k) ? (0x80) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af8(t) & func_02001b34(t)) != 0;
+    k = (GetHeldKeys(t) & GetLeftKeyMask(t)) != 0;
     c |= (k) ? (0x20) : (0);
     t = func_02014378_inline(this);
-    k = (func_02001af8(t) & func_02001b1c(t)) != 0;
+    k = (GetHeldKeys(t) & GetRightKeyMask(t)) != 0;
     c |= (k) ? (0x10) : (0);
     mUnk_18 = 0;
     if (c != 0 && (mUnk_1a != 0 || (c & 0xf0) == 0)) {
@@ -107,8 +107,8 @@ void PlayerPad::func_v2(Unk02003260A *a) {
             j->mUnk_04 = d;
             ((Unk0201233cB *) (&w))->mUnk_00 = e;
             ((Unk0201233cB *) (&w))->mUnk_04 = d;
-            l = data_020f1878->mUnk_1c.mUnk_04;
-            v.x = data_020f1878->mUnk_1c.mUnk_02 - e << 12;
+            l = gInputMgr->mUnk_1c.mTouchY;
+            v.x = gInputMgr->mUnk_1c.mTouchX - e << 12;
             v.y = -(l - d) << 12;
             mUnk_18 = 1;
         }

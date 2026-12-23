@@ -22,8 +22,8 @@ HSN::ControllerStd *data_020f1874;
 
 #pragma thumb on
 
-Unk020011fc::~Unk020011fc() {
-    Unk020f500c *b = mUnk_00;
+GameSystem::~GameSystem() {
+    Unk020f500c *b = mSound;
     if (b != 0) {
         ReleaseSound(b);
         ::operator delete(b);
@@ -31,7 +31,7 @@ Unk020011fc::~Unk020011fc() {
     FreeBlock(mUnk_146e0);
 }
 
-s32 func_020014c0(Unk020011fc *c) {
+s32 func_020014c0(GameSystem *c) {
     u16 a[6];
     u16 *b;
     data_020f1874->func_v0();
@@ -50,40 +50,40 @@ s32 func_020014c0(Unk020011fc *c) {
     a[3] = a[0];
     a[4] = a[1];
     a[5] = a[2];
-    UpdateDemoPen(data_020f1878);
-    UpdateInputStates(data_020f1878, 30, a, &a[3]);
+    UpdateDemoPen(gInputMgr);
+    UpdateInputStates(gInputMgr, 30, a, &a[3]);
     func_0201e8d0(data_020f18c8);
     return 0;
 }
 
 void Mode::func_v119() {}
 
-void func_02001494(Unk020011fc *a) {
-    if (a->mUnk_cc.mUnk_00064 != 0) {
-        a->mUnk_cc.mUnk_00064->func_v119();
+void func_02001494(GameSystem *a) {
+    if (a->mModeMgr.mUnk_00064 != 0) {
+        a->mModeMgr.mUnk_00064->func_v119();
     }
-    func_0201f8d4(&a->mUnk_cc);
+    func_0201f8d4(&a->mModeMgr);
 }
 
-s32 func_02001464(Unk020011fc *a) {
-    if (data_020f187c != 0) {
-        if (func_02001d0c(data_020f187c) == 6) {
+s32 func_02001464(GameSystem *a) {
+    if (gSaveFileMgr != 0) {
+        if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
             return 0;
         }
     }
-    if (a->mUnk_cc.mUnk_14604 == 0) {
+    if (a->mModeMgr.mUnk_14604 == 0) {
         return 0;
     }
     return 1;
 }
 
-s32 func_02001434(Unk020011fc *a) {
-    if (data_020f187c != 0) {
-        if (func_02001d0c(data_020f187c) == 6) {
+s32 func_02001434(GameSystem *a) {
+    if (gSaveFileMgr != 0) {
+        if (AdvanceSaveRequests(gSaveFileMgr) == 6) {
             return 0;
         }
     }
-    if (a->mUnk_cc.mUnk_14605 == 0) {
+    if (a->mModeMgr.mUnk_14605 == 0) {
         return 0;
     }
     return 1;

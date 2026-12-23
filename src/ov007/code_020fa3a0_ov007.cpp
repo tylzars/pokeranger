@@ -364,9 +364,9 @@ FactoryBase *ModeDistselect::func_v118() {
             if (func_ov007_020fa4ac_inline(&mUnk_90d4) == 0) {
                 if (func_ov007_020fa4ac_inline(&mUnk_93c4) == 0) {
                     if (IsMessageWindowBusy(6) == 0) {
-                        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                            s32 x = data_020f1878->mUnk_1c.mUnk_02;
-                            s32 y = data_020f1878->mUnk_1c.mUnk_04;
+                        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                            s32 x = gInputMgr->mUnk_1c.mTouchX;
+                            s32 y = gInputMgr->mUnk_1c.mTouchY;
                             if (y >= 26 && y <= 126) {
                                 if (x >= 48 && x < 116) {
                                     mUnk_9728 = 3;
@@ -399,7 +399,7 @@ FactoryBase *ModeDistselect::func_v118() {
             break;
         case 4:
             if (func_0208e8bc(&mUnk_96b4) != 0) {
-                s32 r = func_020fa3e8(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                s32 r = func_020fa3e8(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (r) {
                     case 14:
                         mUnk_009c.func_v2(0x22);
@@ -475,17 +475,17 @@ void ModeDistselect::func_v119() {
 
 s32 ModeDistselect::func_020fa3e8(s32 b, s32 c) {
     if (func_0208e8bc(&mUnk_96b4) != 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             u8 r = func_0208ea70(&mUnk_96b4, b, c);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && mUnk_96b4.mUnk_6c == 0) {
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                 return 15;
             }
         }

@@ -375,7 +375,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 mUnk_384 = mUnk_738.x;
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
@@ -389,7 +389,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 mUnk_384 = mUnk_738.x;
                 mUnk_388 = mUnk_738.y;
                 mUnk_38c = mUnk_738.z;
@@ -445,7 +445,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
         case 47:
             mUnk_600 = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 func_020127d0(7);
             }
             z = mUnk_65c + vfunc_130()->y;
@@ -555,7 +555,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) == 0 && mUnk_68c.mAnimId != 1) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) == 0 && mUnk_68c.mAnimId != 1) {
                 break;
             }
             func_02005530(this, 1);
@@ -718,7 +718,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 func_020082d4();
             }
             break;
@@ -726,7 +726,7 @@ void UnkStruct_02007bc4::func_0200a0d8() {
             mUnk_600 = 1;
             mUnk_65c = 0;
             func_0200dc84();
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 mUnk_2b7 = mUnk_2b7 | 1;
             }
             break;

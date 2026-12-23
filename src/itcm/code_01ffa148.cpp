@@ -218,7 +218,7 @@ extern "C" void func_01ffabfc(Obj *a) {
     s32 x;
     Unk020f1984B *o;
 
-    idx = a->mUnk_34.mUnk_00;
+    idx = a->mUnk_34.mCellIndex;
     cnt = (*((Unk020295fcI *) a->mUnk_1c)->mUnk_04)[idx].mUnk_04;
     switch (a->mUnk_28 & 2) {
         default:
@@ -307,7 +307,7 @@ extern "C" void func_01ffabfc(Obj *a) {
         w = func_02029c5c(e->mUnk_02, e->mUnk_03);
         s32 n = e->mUnk_0a + a->mUnk_08;
         s32 p = e->mUnk_08 + a->mUnk_04;
-        func_01ffabfc_inline(o, p + (a->mUnk_34.mUnk_0a >> 8), n + (a->mUnk_34.mUnk_0c >> 8), a->mUnk_2c, a->mUnk_2e,
+        func_01ffabfc_inline(o, p + (a->mUnk_34.mOffsetX >> 8), n + (a->mUnk_34.mOffsetY >> 8), a->mUnk_2c, a->mUnk_2e,
                              f1, s, w, u, t, f2);
         if ((a->mUnk_28 & 0x400) == 0) {
             k += x * y;
@@ -331,7 +331,7 @@ extern "C" void func_01ffa804(Obj *a) {
     u8 b1, b2, b3;
 
     q1 = a->mUnk_28;
-    k = a->mUnk_34.mUnk_00;
+    k = a->mUnk_34.mCellIndex;
     n1 = (*((Unk020295fcN *) a->mUnk_1c)->mUnk_04)[k].mUnk_04;
     switch (q1 & 2) {
         default:
@@ -401,9 +401,9 @@ extern "C" void func_01ffa804(Obj *a) {
             }
         }
         s32 n = a->mUnk_08 + ((e->mUnk_00 & 0xff) - y);
-        o->mUnk_00_0 = (e->mUnk_00 & 0xff00) | ((n + (a->mUnk_34.mUnk_0c >> 8)) & 0xff);
+        o->mUnk_00_0 = (e->mUnk_00 & 0xff00) | ((n + (a->mUnk_34.mOffsetY >> 8)) & 0xff);
         s32 p = a->mUnk_04 + ((e->mUnk_02 & 0x1ff) - x);
-        o->mUnk_00_2 = (e->mUnk_02 & 0xfe00) | ((p + (a->mUnk_34.mUnk_0a >> 8)) & 0x1ff);
+        o->mUnk_00_2 = (e->mUnk_02 & 0xfe00) | ((p + (a->mUnk_34.mOffsetX >> 8)) & 0x1ff);
         o->mUnk_04 = e->mUnk_04 & 0xf3ff;
         o->mUnk_04 += (w >> 5) | ((g + a->mUnk_2d) << 12);
         if ((a->mUnk_28 & 0x400) != 0) {

@@ -123,7 +123,7 @@ void func_02021830(CaptureLine *a) {
     func_02021e14(a);
     func_02021b80(a);
     if (a->mUnk_1000 >= 1) {
-        if (data_020f1878->mUnk_b0 == 0) {
+        if (gInputMgr->mUseDemoPen == 0) {
             func_02021b64(a, a->mUnk_0400, a->mUnk_1000, 0, 1);
         } else {
             func_02021b40(a, a->mUnk_0400, a->mUnk_1000, 0, 1);
@@ -144,7 +144,7 @@ void func_0202173c(CaptureLine *a) {
         if (n >= 1) {
             s32 x = *(s32 *) (r + 0x4c20) >> 16;
             reg_G3_COLOR = (u16) (x | (x << 5) | (x << 10));
-            if (data_020f1878->mUnk_b0 == 0) {
+            if (gInputMgr->mUseDemoPen == 0) {
                 func_02021b64(a, a->mUnk_1014[i], n, *(s16 *) (r + 0x4c24), y);
             } else {
                 func_02021b40(a, a->mUnk_1014[i], n, *(s16 *) (r + 0x4c24), z);

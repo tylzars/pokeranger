@@ -210,18 +210,18 @@ s32 ScriptThread::func_0209e674(s32 b) {
         case 25: {
             s32 x = mUnk_34[mStackTop--];
             if (b == 0) {
-                func_0200188c(data_020f1878, 1);
-                func_02001870(data_020f1878, x);
+                SetDemoPenEnabled(gInputMgr, 1);
+                StartDemoPen(gInputMgr, x);
                 return 1;
             }
-            if (func_02001850(data_020f1878) == 0) {
+            if (IsDemoPenFinished(gInputMgr) == 0) {
                 return 1;
             }
             mUnk_34[++mStackTop] = 0;
             break;
         }
         case 26:
-            func_0200188c(data_020f1878, 0);
+            SetDemoPenEnabled(gInputMgr, 0);
             mUnk_34[++mStackTop] = 0;
             break;
         case 27:

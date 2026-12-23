@@ -45,7 +45,7 @@ void UnkStruct_020346f0::func_0203526c(Vec3 *p) {
             }
             break;
         case 3:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 mUnk_65d = 1;
                 mUnk_8c = mUnk_8c | 1;
                 mUnk_520.mHidden = 1;
@@ -87,7 +87,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 if (mKind == 0 || mKind == 2) {
                     PlayWazaSound(gWazaSound, 0x2053);
                 }
@@ -104,7 +104,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
             }
             break;
         case 2:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 SetAnimation(0);
                 SetState(4);
             }
@@ -339,7 +339,7 @@ void UnkStruct_020346f0::func_02034a44(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -360,7 +360,7 @@ void UnkStruct_020346f0::func_020349d4(Vec3 *p) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 mUnk_61e = mUnk_61e - 1;
                 if (mUnk_61e <= 0) {
                     SetAnimation(0);
@@ -456,7 +456,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             break;
         }
         case 11:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 SetAnimation(0);
                 mStep = 20;
             }

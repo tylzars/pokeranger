@@ -3,5 +3,5 @@
 #pragma thumb off
 
 s32 func_0202a074(Obj *obj) {
-    return func_020020d4(&obj->mUnk_34, obj->mUnk_1c);
+    return IsAnimEnding(&obj->mUnk_34, obj->mUnk_1c);
 }

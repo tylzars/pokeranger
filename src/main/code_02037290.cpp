@@ -54,7 +54,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
             FaceHeading();
             break;
         case 2:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 mHeading = mTurnHeading;
                 FaceHeading();
                 SetState(8);

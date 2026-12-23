@@ -233,7 +233,7 @@ Trial::~Trial() {
     ResetTrial(this);
     data_020f18c8->vfunc_92(0, 0);
     if (mUseDemoPen != 0) {
-        func_0200188c(data_020f1878, 0);
+        SetDemoPenEnabled(gInputMgr, 0);
     }
 }
 

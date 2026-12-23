@@ -17,7 +17,7 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
     s32 value;
     s32 slot;
     UnkStruct_0204774c *map;
-    UnkStruct_020f1878 *input;
+    InputMgr *input;
     Unk02001af4 *keys;
     Unk02001af4 *onKeys;
     Unk02001af4 *offKeys;
@@ -167,41 +167,41 @@ TrialCommand *ExecTrialCommand(Trial *trial, TrialCommand *command) {
 
         case 21:
             if (command->mVariant == 17) {
-                data_020f1878->mUnk_1c.mUnk_00 = 1;
-                data_020f1878->mUnk_54.mUnk_00 = 1;
+                gInputMgr->mUnk_1c.mDisabled = 1;
+                gInputMgr->mUnk_54.mDisabled = 1;
             } else if (command->mVariant == 16) {
-                input = data_020f1878;
+                input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mUnk_01 = (input->mUnk_1c.mUnk_00 = 0);
-                input = data_020f1878;
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                input = gInputMgr;
                 keys = &input->mUnk_54;
                 enabledKeys = keys;
-                keys->mUnk_01 = (enabledKeys->mUnk_00 = 0);
+                keys->mKeysDisabled = (enabledKeys->mDisabled = 0);
             } else if (command->mVariant == 80) {
-                data_020f1878->mUnk_1c.mUnk_01 = 1;
-                data_020f1878->mUnk_54.mUnk_01 = 1;
+                gInputMgr->mUnk_1c.mKeysDisabled = 1;
+                gInputMgr->mUnk_54.mKeysDisabled = 1;
             } else if (command->mVariant == 60) {
                 trial->mUseDemoPen = 0;
-                func_0200188c(data_020f1878, 0);
-                input = data_020f1878;
+                SetDemoPenEnabled(gInputMgr, 0);
+                input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mUnk_01 = (input->mUnk_1c.mUnk_00 = 0);
-                input = data_020f1878;
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                input = gInputMgr;
                 keys = &input->mUnk_54;
                 offKeys = keys;
-                keys->mUnk_01 = (offKeys->mUnk_00 = 0);
+                keys->mKeysDisabled = (offKeys->mDisabled = 0);
             } else if (command->mVariant == 61) {
                 trial->mUseDemoPen = 1;
                 trial->mUsedDemoPen = 1;
-                func_0200188c(data_020f1878, 1);
-                func_02001870(data_020f1878, command->mArg1);
-                input = data_020f1878;
+                SetDemoPenEnabled(gInputMgr, 1);
+                StartDemoPen(gInputMgr, command->mArg1);
+                input = gInputMgr;
                 keys = &input->mUnk_1c;
-                keys->mUnk_01 = (input->mUnk_1c.mUnk_00 = 0);
-                input = data_020f1878;
+                keys->mKeysDisabled = (input->mUnk_1c.mDisabled = 0);
+                input = gInputMgr;
                 keys = &input->mUnk_54;
                 onKeys = keys;
-                keys->mUnk_01 = (onKeys->mUnk_00 = 0);
+                keys->mKeysDisabled = (onKeys->mDisabled = 0);
             }
             command++;
             break;

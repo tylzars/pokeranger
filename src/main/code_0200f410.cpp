@@ -516,7 +516,7 @@ Player::Player(Unk02003260D *b, Unk02003260C *c)
                         }
                     }
                     if (n != 0) {
-                        func_02002770(data_020f1884, a, n);
+                        SetCharacterScript(data_020f1884, a, n);
                     }
                 }
                 a->mUnk_63c = 0x58e;
@@ -866,7 +866,7 @@ void UnkStruct_02007bc4::func_0201276c(s32 b) {
 void UnkStruct_02007bc4::func_020126c0() {
     s32 b;
     if (mUnk_684 != 0) {
-        if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+        if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
             func_02012810(mUnk_67c);
             func_0201276c(mUnk_67c);
         }

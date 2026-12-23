@@ -1647,7 +1647,7 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
     s32 e;
     if (a->mUnk_19 != 0) {
         if (a->mUnk_18 != 0) {
-            if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
                 a->mUnk_18 = 0;
             }
             a->func_v2(0, c);
@@ -1708,7 +1708,7 @@ void func_0208dc20(ScrollBarBase *a, s32 b, s32 c) {
                 }
             }
         }
-        if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+        if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
             a->mUnk_17 = 0;
         }
     }
@@ -1807,7 +1807,7 @@ ScrollBarCtrl::~ScrollBarCtrl() {
 void ScrollBarCtrl::func_v2(s32 a, s32 b) {
     switch (a) {
         case 0:
-            if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+            if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
                 func_0208db1c(mUnk_24[0], 4);
             } else {
                 mUnk_15 = func_0208db44(this, b, 73, 150);
@@ -1889,13 +1889,13 @@ void ScrollBarCtrl::func_v3() {
 
 s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         if (func_0208fd3c(mUnk_24[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (func_0208fd3c(mUnk_24[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -1904,19 +1904,19 @@ s32 ScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
         return 1;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
         return 2;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
         return 3;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
         return 4;
     }
     return -1;
@@ -1931,15 +1931,15 @@ static inline s32 func_0208cca4_inline2(CompressibleFile *f) {
 }
 
 s32 ScrollBarCtrl::func_v5(u32 b, u32 c) {
-    if ((mUnk_1b == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         if (c >= 65 && c <= 158 && b >= mUnk_30 - 12 && b <= mUnk_30 + 12) {
             mUnk_1b = 1;
             return func_0208db44(this, c, 65, 158);
         }
         mUnk_1b = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -2047,13 +2047,13 @@ void DictionaryScrollBarCtrl::func_v3() {
 
 s32 DictionaryScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         if (func_0208fd3c(mUnk_24[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (func_0208fd3c(mUnk_24[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -2062,34 +2062,34 @@ s32 DictionaryScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
         return 1;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
         return 2;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
         return 3;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 DictionaryScrollBarCtrl::func_v5(u32 a, u32 b) {
-    if ((mUnk_1b == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         if (b >= 57 && b <= 160 && a >= mUnk_30 - 12 && a <= mUnk_30 + 12) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 57, 160);
         }
         mUnk_1b = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -2174,7 +2174,7 @@ void func_0208ce24(MenuCompeTimer *a) {
     DataFile f;
     CompressibleFile g;
     v[1] = OFFSET_PTR(HeapView, a, 4);
-    v[0] = func_0200140c(&data_020f1864->mCurrentHeap, &v[1]);
+    v[0] = ExchangeWord(&data_020f1864->mCurrentHeap, &v[1]);
     if (a->mUnk_3c == 0) {
         ClearDataFile(&f);
         InitFile(&g);
@@ -2189,7 +2189,7 @@ void func_0208ce24(MenuCompeTimer *a) {
         }
     }
     v[2] = v[0];
-    func_0200140c(&data_020f1864->mCurrentHeap, &v[2]);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd80(MenuCompeTimer *a, s32 b) {
@@ -2197,7 +2197,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     s32 i;
     a->mUnk_60 = b;
     v[1] = OFFSET_PTR(HeapView, a, 4);
-    v[0] = func_0200140c(&data_020f1864->mCurrentHeap, &v[1]);
+    v[0] = ExchangeWord(&data_020f1864->mCurrentHeap, &v[1]);
     if (a->mUnk_44[0] == 0) {
         a->mUnk_44[0] = new Obj(0);
         func_0202a088(a->mUnk_44[0], (s32) a->mUnk_40, 1, 1);
@@ -2210,7 +2210,7 @@ void func_0208cd80(MenuCompeTimer *a, s32 b) {
     func_0208cf98(a, data_020f18c8->vfunc_23(0));
     func_0208cd18(a);
     v[2] = v[0];
-    func_0200140c(&data_020f1864->mCurrentHeap, &v[2]);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &v[2]);
 }
 
 void func_0208cd44(MenuCompeTimer *a) {
@@ -2428,7 +2428,7 @@ s32 MenuMiniMapFirst::func_v2() {
     s32 r;
     func_0208ea0c(&mUnk_0870);
     if (mUnk_08e4 == 0) {
-        r = func_0208c744(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        r = func_0208c744(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         switch (r) {
             case 14:
                 mUnk_08e0 = 0;
@@ -2465,7 +2465,7 @@ s32 MenuMiniMapFirst::func_v9(s32 a, s32 b) {
 s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c) {
     if (func_0208e8bc(&a->mUnk_0870) != 0) {
         u8 r;
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             r = func_0208ea70(&a->mUnk_0870, b, c);
             if (r != 0) {
                 return r;
@@ -2473,10 +2473,10 @@ s32 func_0208c744(MenuMiniMapFirst *a, s32 b, s32 c) {
         }
         if (data_020e50e0 == 1) {
             if (a->mUnk_0870.mUnk_6c == 0) {
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     return 15;
                 }
             }
@@ -2632,7 +2632,7 @@ s32 MenuMiniMapBase::func_v2() {
         func_v26();
         switch (mUnk_59b0) {
             case 0:
-                r = func_0208b610(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                r = func_0208b610(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (r) {
                     case 14:
                         mUnk_599c = 0;
@@ -2661,7 +2661,7 @@ s32 MenuMiniMapBase::func_v2() {
                 break;
             case 2:
                 if (func_v18() != 0) {
-                    r = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                    r = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                     if (r != -1) {
                         if (r == 32) {
                             mUnk_599c = 1;
@@ -2923,14 +2923,14 @@ void func_0208b708(MenuMiniMapBase *a) {
 
 s32 MenuMiniMapBase::func_v9(s32 a, s32 b) {
     u8 r;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         r = func_0208ea70(&mUnk_592c, a, b);
         if (r != 0) {
             return r;
         }
     }
     if (data_020e50e0 == 1 && mUnk_592c.mUnk_6c == 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
             return 32;
         }
     }
@@ -2940,17 +2940,17 @@ s32 MenuMiniMapBase::func_v9(s32 a, s32 b) {
 s32 func_0208b610(MenuMiniMapBase *a, s32 b, s32 c) {
     if (func_0208e8bc(&a->mUnk_592c) != 0) {
         s32 r;
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             r = a->func_v9(b, c);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && a->mUnk_592c.mUnk_6c == 0) {
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                 return 15;
             }
         }
@@ -4046,11 +4046,10 @@ s32 MenuPlayer::func_v2() {
                 if (mUnk_0014.mUnk_22 != 0) {
                     mUnk_4dbd = 6;
                     mUnk_0014.mUnk_22 = 0;
-                } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                    mUnk_4dbd =
-                        func_0208ea70(&mUnk_4d4c, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
-                } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0 ||
-                           (func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                    mUnk_4dbd = func_0208ea70(&mUnk_4d4c, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0 ||
+                           (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
                     mUnk_4dbd = 6;
                 }
                 if (mUnk_4dbd != 0) {
@@ -4147,11 +4146,11 @@ s32 MenuPlayer::func_v2() {
                 }
                 break;
             case 8: {
-                s32 r5 = func_02088990(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                s32 r5 = func_02088990(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 if (r5 == 0) {
                     if (func_0208e8bc(&mUnk_4d4c) != 0) {
                         if (mUnk_4d4c.mUnk_6c == 0) {
-                            if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+                            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
                                 mUnk_0014.mUnk_22 = 1;
                                 r5 = 15;
                             }
@@ -4277,7 +4276,7 @@ void func_02088a1c(MenuPlayer *a) {
 u8 func_02088990(MenuPlayer *a, s32 b, s32 c) {
     u8 r;
     if (func_0208e8bc(&a->mUnk_4d4c) != 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             r = func_0208ea70(&a->mUnk_4d4c, b, c);
             if (r != 0) {
                 return r;
@@ -4285,10 +4284,10 @@ u8 func_02088990(MenuPlayer *a, s32 b, s32 c) {
         }
         if (data_020e50e0 == 1) {
             if (a->mUnk_4d4c.mUnk_6c == 0) {
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     return 15;
                 }
             }
@@ -4567,12 +4566,12 @@ s32 MenuNote::func_v2() {
             }
             break;
         case 2:
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                mUnk_40a1 = func_0208ea70(&mUnk_2510, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
-            } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                mUnk_40a1 = func_0208ea70(&mUnk_2510, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
                 mUnk_0014.mUnk_22 = 1;
                 mUnk_40a1 = 6;
-            } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                 mUnk_40a1 = 6;
             }
             if (mUnk_40a1 != 0) {
@@ -5053,7 +5052,7 @@ void MenuMissionQuestBase::func_02086b78(s32 a) {
 
 s32 MenuMissionQuestBase::func_02086aec(u16 a, u16 b) {
     if (func_0208e8bc(&mUnk_4798) != 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             s32 r = func_v9(a, b);
             if (r != 0) {
                 return r;
@@ -5061,10 +5060,10 @@ s32 MenuMissionQuestBase::func_02086aec(u16 a, u16 b) {
         }
         if (data_020e50e0 == 1) {
             if (mUnk_4798.mUnk_6c == 0) {
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     return 15;
                 }
             }
@@ -5166,12 +5165,12 @@ s32 MenuMission::func_v26() {
             break;
         case 2:
             r = -1;
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                r = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
-            } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                r = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
                 r = 6;
                 mUnk_0014.mUnk_22 = 1;
-            } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+            } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                 r = 6;
             }
             switch (r) {
@@ -5203,7 +5202,7 @@ s32 MenuMission::func_v26() {
             }
             break;
         case 5:
-            r = func_02086aec(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            r = func_02086aec(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
                     mUnk_54fc = 6;
@@ -5295,8 +5294,8 @@ s32 MenuRangerTest::func_v26() {
     s32 r;
     if (mUnk_54dc == 0) {
         if (func_0202025c(this) != 0) {
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                r = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                r = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (r) {
                     case 14:
                         mUnk_54d8 = 0;
@@ -5556,7 +5555,7 @@ s32 MenuCaptureCompe::func_v26() {
     s32 r;
     if (mUnk_54dc == 0) {
         if (func_0202025c(this) != 0) {
-            r = func_02086aec(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            r = func_02086aec(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
                     mUnk_54d8 = 0;
@@ -5601,7 +5600,7 @@ s32 MenuRankingBase::func_v2() {
     func_0208ea0c(&mUnk_4798);
     if (mUnk_4810 == 0) {
         if (::func_0202025c(this) != 0) {
-            r = func_020858b8(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            r = func_020858b8(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
                     mUnk_480c = 0;
@@ -5646,7 +5645,7 @@ void MenuRankingBase::func_v10(s32 a) {
 
 s32 MenuRankingBase::func_020858b8(u16 a, u16 b) {
     if (func_0208e8bc(&mUnk_4798) != 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             s32 r = func_v9(a, b);
             if (r != 0) {
                 return r;
@@ -5654,10 +5653,10 @@ s32 MenuRankingBase::func_020858b8(u16 a, u16 b) {
         }
         if (data_020e50e0 == 1) {
             if (mUnk_4798.mUnk_6c == 0) {
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     return 15;
                 }
             }
@@ -5798,12 +5797,12 @@ s32 MenuSetUpBase::func_02084ec4() {
                 a = gGameData->mUnk_0000;
                 b = gGameData->mUnk_0002;
                 c = 5;
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                    c = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
-                } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                    c = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
                     c = 4;
                     mUnk_0014.mUnk_22 = 1;
-                } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     c = 4;
                 }
                 switch (c) {
@@ -6075,7 +6074,7 @@ void func_020845ac(MenuSetUpBase *a, s32 b, s32 c) {
 
 s32 MenuSetUpBase::func_v9(s32 a, s32 b) {
     s32 i;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         for (i = 0; i < 5; i++) {
             if (func_0208fd3c(mUnk_7044[i], a, b) != 0) {
                 return i;
@@ -6631,7 +6630,7 @@ s32 MenuPokemon::func_v26() {
         case 1:
             i = -1;
             if (func_0208e8e8(&mUnk_5ff0)) {
-                i = func_02081b3c(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                i = func_02081b3c(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (i) {
                     case 14:
                         mUnk_5148 = 0;
@@ -6646,12 +6645,12 @@ s32 MenuPokemon::func_v26() {
                 }
             } else {
                 if (func_0208e8bc(&mUnk_50d8)) {
-                    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
-                        i = func_0208ea70(&mUnk_50d8, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
-                    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
+                    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                        i = func_0208ea70(&mUnk_50d8, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
+                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
                         i = 24;
                         mUnk_0014.mUnk_22 = 1;
-                    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                         i = 24;
                     }
                     if (i != -1 && i == 24) {
@@ -6665,8 +6664,8 @@ s32 MenuPokemon::func_v26() {
                     }
                 }
                 if (func_0208e8bc(&mUnk_6060)) {
-                    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
-                        i = func_0208ea70(&mUnk_6060, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+                        i = func_0208ea70(&mUnk_6060, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                         switch (i) {
                             case 13:
                                 mUnk_5148 = 6;
@@ -7207,17 +7206,17 @@ void func_02081bc8(MenuPokemon *a, s32 b) {
 s32 func_02081b3c(MenuPokemon *a, s32 b, s32 c) {
     s32 r;
     if (func_0208e8bc(&a->mUnk_5ff0)) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             r = func_0208ea70(&a->mUnk_5ff0, b, c);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && a->mUnk_5ff0.mUnk_6c == 0) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                 return 15;
             }
         }
@@ -7311,7 +7310,7 @@ s32 MenuPokemonTap::func_v26() {
                 if (func_0208e8e8(&mUnk_50d8) == 0) {
                     func_0208ee58(&mUnk_50d8, 15, mUnk_0014.mUnk_04, mUnk_0014.mUnk_06, 30, 0);
                 } else {
-                    r = func_020807f4(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                    r = func_020807f4(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                     switch (r) {
                         case 14:
                             mUnk_5148 = 0;
@@ -7719,17 +7718,17 @@ void MenuPokemonTap::func_v34() {
 s32 func_020807f4(MenuPokemonTap *a, s32 b, s32 c) {
     s32 r;
     if (func_0208e8bc(&a->mUnk_50d8)) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             r = func_0208ea70(&a->mUnk_50d8, b, c);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && a->mUnk_50d8.mUnk_6c == 0) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                 return 15;
             }
         }
@@ -8005,7 +8004,7 @@ MenuYakumono::~MenuYakumono() {
 s32 MenuYakumono::func_v26() {
     s32 r;
     if (func_0208e8e8(&mUnk_50d8)) {
-        r = func_0207efd0(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        r = func_0207efd0(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         switch (r) {
             case 14:
                 mUnk_5148 = 0;
@@ -8287,7 +8286,7 @@ void MenuYakumono::func_v31() {
 s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c) {
     if (func_0208e8bc(&a->mUnk_50d8) != 0) {
         u8 r;
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             r = func_0208ea70(&a->mUnk_50d8, b, c);
             if (r != 0) {
                 return r;
@@ -8295,10 +8294,10 @@ s32 func_0207efd0(MenuPokemonBase *a, u16 b, u16 c) {
         }
         if (data_020e50e0 == 1) {
             if (a->mUnk_50d8.mUnk_6c == 0) {
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                     return 14;
                 }
-                if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+                if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                     return 15;
                 }
             }
@@ -8541,14 +8540,14 @@ s32 MenuFile::func_v9(s32 a, s32 b) {
                 if (mUnk_0014.mUnk_22 != 0) {
                     return 0;
                 }
-                if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                     if (func_0208fd3c(&mUnk_7088[i]->mUnk_04, a, b) != 0) {
                         return i;
                     }
-                } else if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
+                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
                     mUnk_0014.mUnk_22 = 1;
                     return 0;
-                } else if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                     return 0;
                 }
             }
@@ -8600,7 +8599,7 @@ void MenuFile::ReleaseBg() {
 }
 
 void MenuFile::func_0207e20c() {
-    u16 a = func_02001af8(&data_020f1878->mUnk_1c) & 0x40f0;
+    u16 a = GetHeldKeys(&gInputMgr->mUnk_1c) & 0x40f0;
     if (mUnk_7fc4 != a) {
         mUnk_7fc6 = a;
         mUnk_7fc8 = 60;
@@ -8617,11 +8616,11 @@ void MenuFile::func_0207e20c() {
 }
 
 s32 MenuFile::func_0207e15c() {
-    u16 a = data_020f1878->mUnk_1c.mUnk_02;
-    u16 b = data_020f1878->mUnk_1c.mUnk_04;
+    u16 a = gInputMgr->mUnk_1c.mTouchX;
+    u16 b = gInputMgr->mUnk_1c.mTouchY;
     s32 i;
-    if ((mUnk_81b0 == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000)) ||
-        (mUnk_81b0 != 0 && (func_02001af8(&data_020f1878->mUnk_1c) & 0x4000))) {
+    if ((mUnk_81b0 == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000)) ||
+        (mUnk_81b0 != 0 && (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000))) {
         for (i = 0; i < 2; i++) {
             if (func_0208fd3c(mUnk_707c[i], a, b)) {
                 mUnk_81b0 = 1;
@@ -8630,32 +8629,32 @@ s32 MenuFile::func_0207e15c() {
         }
         mUnk_81b0 = 0;
     }
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) && func_0208fd3c(mUnk_707c[2], a, b)) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) && func_0208fd3c(mUnk_707c[2], a, b)) {
         return 2;
     }
     return -1;
 }
 
 s32 MenuFile::func_0207e0a4() {
-    if (func_02001af8(&data_020f1878->mUnk_1c) & 0x40) {
+    if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x40) {
         if (mUnk_81a4 != 0) {
             return 5;
         }
         if (mUnk_81a0 != 0) {
             return 3;
         }
-    } else if (func_02001af8(&data_020f1878->mUnk_1c) & 0x80) {
+    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x80) {
         if (mUnk_81a4 < 6) {
             return 5;
         }
         if (mUnk_81a0 + 7 < mUnk_81a2) {
             return 4;
         }
-    } else if (func_02001af8(&data_020f1878->mUnk_1c) & 0x20) {
+    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x20) {
         if (mUnk_81a0 != 0) {
             return 7;
         }
-    } else if (func_02001af8(&data_020f1878->mUnk_1c) & 0x10) {
+    } else if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x10) {
         if (mUnk_81a0 + 7 < mUnk_81a2) {
             return 6;
         }
@@ -8907,7 +8906,7 @@ void MenuFile::func_0207d7e8() {
 void MenuFile::func_0207d670() {
     s32 a;
     if (mUnk_81a6 == 0) {
-        mUnk_8198 = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        mUnk_8198 = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
     }
     if (mUnk_8198 == -1) {
         if (mUnk_81a8 != 2) {
@@ -8992,7 +8991,7 @@ void MenuFile::func_0207d270() {
     s32 n;
     if ((mUnk_8188 == 1 || mUnk_8188 == 11) && (mUnk_818c == 1 || mUnk_818c == 11)) {
         a = -1;
-        if (func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             if (mUnk_7fc6 & 0x4000) {
                 a = func_0207e15c();
             }
@@ -9051,7 +9050,7 @@ void MenuFile::func_0207d270() {
                 }
                 break;
             case 2:
-                n = (data_020f1878->mUnk_1c.mUnk_04 - 32) / 16;
+                n = (gInputMgr->mUnk_1c.mTouchY - 32) / 16;
                 mUnk_81a8 = 2;
                 if (mUnk_81a4 != n && mUnk_7fca[mUnk_81a0 + n] != 0) {
                     mUnk_81a4 = n;
@@ -12231,8 +12230,8 @@ s32 MenuCapture::func_v2() {
             t->mUnk_3dc4 = 1;
         case 1:
             func_02076adc(this);
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-                a = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+                a = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 t->mUnk_3dbc = a;
                 switch (t->mUnk_3dbc) {
                     case 19:
@@ -12257,14 +12256,14 @@ s32 MenuCapture::func_v2() {
                         break;
                 }
                 if (func_v18() != 0) {
-                    a = func_0208ea70(&t->mUnk_3d48, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                    a = func_0208ea70(&t->mUnk_3d48, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                     if (a == 34) {
                         t->mUnk_3db8 = 0;
                         mUnk_0004.func_v2(35);
                         func_0208e938(&t->mUnk_3d48, (s8) (u8) a, 6, 6, 2, 10, 5);
                     }
                 }
-                a = func_0208ea70(&t->mUnk_3d48, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+                a = func_0208ea70(&t->mUnk_3d48, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
                 switch (a) {
                     case 14:
                         t->mUnk_3db8 = 0;
@@ -12905,15 +12904,15 @@ s32 MenuContest::func_v2() {
     func_0207548c();
     func_020753f0();
     if (mUnk_14a0 == 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-            a = func_v9(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+            a = func_v9(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             if (a == 18 || a == 22) {
                 mUnk_14a0 = 1;
                 func_0208e938(&mUnk_1354, (s8) (u8) a, 4, 4, 2, 10, 5);
                 data_020f18c8->vfunc_81(0);
             }
         }
-        b = func_02075eac(this, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        b = func_02075eac(this, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         switch (b) {
             case 14:
                 mUnk_1434 = 0;
@@ -13020,17 +13019,17 @@ s32 MenuContest::func_v9(s32 a, s32 b) {
 
 s32 func_02075eac(MenuContest *a, s32 b, s32 c) {
     if (func_0208e8bc(&a->mUnk_13c4)) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             u8 r = func_0208ea70(&a->mUnk_13c4, b, c);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && a->mUnk_13c4.mUnk_6c == 0) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                 return 15;
             }
         }
@@ -13444,8 +13443,8 @@ s32 MenuClearChecker::func_v2() {
             if (func_02020278(this) == 0) {
                 break;
             }
-            a = data_020f1878->mUnk_1c.mUnk_02;
-            b = data_020f1878->mUnk_1c.mUnk_04;
+            a = gInputMgr->mUnk_1c.mTouchX;
+            b = gInputMgr->mUnk_1c.mTouchY;
             func_0208dc20(&mUnk_a2dc, a, b);
             if (mUnk_a315 == 1) {
                 for (i = 0; i < 4; i++) {
@@ -13570,15 +13569,15 @@ s32 MenuClearChecker::func_v5() {
 }
 
 int MenuClearChecker::func_02074ad4(int a, int b) {
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         if (func_0208fd3c(mUnk_a2c8, a, b)) {
             return 1;
         }
     } else {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
             return 1;
         }
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
             mUnk_0014.mUnk_22 = 1;
             return 1;
         }
@@ -14041,8 +14040,8 @@ void MenuDictionary::ReleaseBg() {
 }
 
 s32 MenuDictionary::func_v2() {
-    u16 b = data_020f1878->mUnk_1c.mUnk_02;
-    u16 c = data_020f1878->mUnk_1c.mUnk_04;
+    u16 b = gInputMgr->mUnk_1c.mTouchX;
+    u16 c = gInputMgr->mUnk_1c.mTouchY;
     if (mUnk_7648 == 0) {
         return func_020717f8(b, c);
     } else {
@@ -14744,7 +14743,7 @@ s32 func_0207218c(MenuDictionary *a, u16 b, u16 c) {
     s32 d = -1;
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             if (func_0208fd3c(a->mUnk_7570[(a->mUnk_764d + i) % 6], b, c)) {
                 d = i;
             }
@@ -14754,15 +14753,15 @@ s32 func_0207218c(MenuDictionary *a, u16 b, u16 c) {
 }
 
 s32 func_0207211c(MenuDictionary *a, u16 b, u16 c) {
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         if (func_0208fd3c(a->mUnk_75a0, b, c)) {
             return 1;
         }
     } else {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
             return 1;
         }
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 8) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) {
             a->mUnk_0014.mUnk_22 = 1;
             return 1;
         }
@@ -14773,17 +14772,17 @@ s32 func_0207211c(MenuDictionary *a, u16 b, u16 c) {
 s32 func_0207208c(MenuDictionary *a, u16 b, u16 c) {
     s32 d = -1;
     s32 i;
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         for (i = 0; i < 2; i++) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 if (func_0208fd3c(a->mUnk_75a4[i], b, c)) {
                     d = i;
                 }
             }
         }
-    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x10) {
+    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x10) {
         d = 0;
-    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x20) {
+    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x20) {
         d = 1;
     }
     return d;
@@ -15127,12 +15126,12 @@ MenuMgr::MenuMgr()
     func_0208ccec(&mUnk_2ac);
     mUnk_2ac.mUnk_1f = 1;
     e = (HeapView *) &mUnk_004;
-    f = func_0200140c(&data_020f1864->mCurrentHeap, &e);
+    f = ExchangeWord(&data_020f1864->mCurrentHeap, &e);
     if (mUnk_0a8 == 0) {
         mUnk_0a8 = new SubTextureObj();
     }
     g = f;
-    func_0200140c(&data_020f1864->mCurrentHeap, &g);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &g);
     reg_GXS_DB_DISPCNT |= 0x10000;
 }
 
@@ -15160,7 +15159,7 @@ void func_02071104(MenuMgr *a) {
     func_020629d0(&a->mUnk_0b4);
     a->mUnk_208.func_v2();
     b = OFFSET_PTR(HeapView, a, 4);
-    c = func_0200140c(&data_020f1864->mCurrentHeap, &b);
+    c = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
     if (a->mUnk_09c != 0) {
         s32 e = a->mUnk_09c->func_v2();
         if (e != a->mUnk_0a0) {
@@ -15178,7 +15177,7 @@ void func_02071104(MenuMgr *a) {
         }
     }
     d = c;
-    func_0200140c(&data_020f1864->mCurrentHeap, &d);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &d);
 }
 
 void func_020710ec(MenuMgr *a) {

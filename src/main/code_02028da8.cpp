@@ -64,13 +64,13 @@ void UnkStruct_0202914c::func_02029200(Unk02007048B *a) {
 
 void UnkStruct_0202914c::func_020291e0(s32 a) {
     if (mUnk_00 != 0) {
-        func_020021e8(&mUnk_00->mUnk_2a0, (u32) mUnk_00->mUnk_30, a);
+        SetAnim(&mUnk_00->mUnk_2a0, (u32) mUnk_00->mUnk_30, a);
     }
 }
 
 s32 UnkStruct_0202914c::func_020291c0() {
     if (mUnk_00 != 0) {
-        return func_020020d4(&mUnk_00->mUnk_2a0, mUnk_00->mUnk_30);
+        return IsAnimEnding(&mUnk_00->mUnk_2a0, mUnk_00->mUnk_30);
     }
     return 1;
 }

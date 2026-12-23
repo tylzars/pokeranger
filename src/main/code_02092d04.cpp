@@ -134,7 +134,7 @@ void Yakumono::func_020023b8() {
                 break;
             }
             if (mUnk_51c->mUnk_10 != 0) {
-                if (func_020020d4(&mUnk_2a0, Billboard::mUnk_30) == 0) {
+                if (IsAnimEnding(&mUnk_2a0, Billboard::mUnk_30) == 0) {
                     break;
                 }
             }

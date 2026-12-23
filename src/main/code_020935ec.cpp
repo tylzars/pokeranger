@@ -378,7 +378,7 @@ void func_02093818(Yakumono *a) {
             Billboard *p = a->mUnk_5c4[i];
             if (p != 0) {
                 AdvanceBillboardAnim(p);
-                if (func_020020d4(&p->mUnk_2a0, p->Billboard::mUnk_30) != 0) {
+                if (IsAnimEnding(&p->mUnk_2a0, p->Billboard::mUnk_30) != 0) {
                     Vec3 v = *a->vfunc_08();
                     v.x += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
                     v.z += func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
@@ -386,7 +386,7 @@ void func_02093818(Yakumono *a) {
                 }
             }
         }
-        if (func_020020d4(&a->mUnk_2a0, a->Billboard::mUnk_30) != 0) {
+        if (IsAnimEnding(&a->mUnk_2a0, a->Billboard::mUnk_30) != 0) {
             a->mUnk_5b8 = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
             a->mUnk_5bc = func_02093a2c_inline(&data_020f44bc->mUnk_04, 0x3fff) - 0x1fff;
         }

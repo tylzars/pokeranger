@@ -18,16 +18,16 @@ typedef struct Unk020f500c {
     /* a4 */ s32 mUnk_a4;
 } Unk020f500c;
 
-struct Unk020011fc {
-    Unk020011fc();
-    ~Unk020011fc();
+struct GameSystem {
+    GameSystem();
+    ~GameSystem();
 
-    /* 00000 */ Unk020f500c *mUnk_00;
+    /* 00000 */ Unk020f500c *mSound;
     /* 00004 */ HSN::Controller mUnk_04;
-    /* 0000c */ UnkStruct_020f1878 mUnk_0c;
-    /* 000cc */ ModeMgr mUnk_cc;
+    /* 0000c */ InputMgr mInputMgr;
+    /* 000cc */ ModeMgr mModeMgr;
     /* 146d8 */ void *mUnk_146d8;
-    /* 146dc */ void (*mUnk_146dc)();
+    /* 146dc */ void (*mResetCallback)();
     /* 146e0 */ void *mUnk_146e0;
     /* 146e4 */ u32 mUnk_146e4;
     /* 146e8 */ u32 mUnk_146e8;
@@ -35,7 +35,7 @@ struct Unk020011fc {
 
 extern "C" void StopDmaSendPxiThenWaitForReset(u32 a);
 extern "C" void VBlankIntrWait();
-void func_020011fc();
+void RunGameMainLoop();
 
 extern TextureVramMgr *gTextureVramMgr;
 extern Unk020f500c *data_020f500c;

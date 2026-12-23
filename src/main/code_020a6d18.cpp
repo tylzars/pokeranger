@@ -484,7 +484,7 @@ BOOL UpdateTrialConditions(Trial *trial) {
                 }
                 break;
             case 19:
-                met = func_02001850(data_020f1878);
+                met = IsDemoPenFinished(gInputMgr);
                 if ((negated ^ met) != 0) {
                     newlyMet = TRUE;
                     condition->mMet = TRUE;

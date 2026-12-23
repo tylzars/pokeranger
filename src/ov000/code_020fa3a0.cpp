@@ -340,7 +340,7 @@ MenuFileSelect::MenuFileSelect(const Unk020737c8D &a, s32 b)
         }
     }
     if (b != 0) {
-        mUnk_6fb0 = func_02001f94(data_020f187c, OFFSET_PTR(void, this, 0x3edc), 0x30d4, 2);
+        mUnk_6fb0 = ReadSaveFile(gSaveFileMgr, OFFSET_PTR(void, this, 0x3edc), 0x30d4, 2);
         switch (mUnk_6fb0) {
             case 0:
             case 6:
@@ -462,13 +462,13 @@ MenuFileSelect::~MenuFileSelect() {
 }
 
 s32 MenuFileSelect::func_v2() {
-    u32 r5 = func_02001af4(&data_020f1878->mUnk_1c);
-    u16 r7 = data_020f1878->mUnk_1c.mUnk_02;
-    u16 r8 = data_020f1878->mUnk_1c.mUnk_04;
+    u32 r5 = GetPressedKeys(&gInputMgr->mUnk_1c);
+    u16 r7 = gInputMgr->mUnk_1c.mTouchX;
+    u16 r8 = gInputMgr->mUnk_1c.mTouchY;
     func_0208ea0c(&mUnk_1860);
     switch (mUnk_700c) {
         case 1:
-            mUnk_6fb0 = func_02001d0c(data_020f187c);
+            mUnk_6fb0 = AdvanceSaveRequests(gSaveFileMgr);
             switch (mUnk_6fb0) {
                 case 0: {
                     u16 *p;
@@ -544,7 +544,7 @@ s32 MenuFileSelect::func_v2() {
                 }
             }
             func_020201f0(this, 30);
-            func_02001d70(data_020f187c);
+            EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
             mUnk_700c = 7;
             data_ov000_02101ec0->func_ov000_020fc26c(127, 0);
@@ -803,7 +803,7 @@ s32 MenuFileSelect::func_v2() {
                 break;
             }
             ApplySaveData(gGameData, OFFSET_PTR(SaveData, this, 0x3edc));
-            func_02001d70(data_020f187c);
+            EraseHazelSaveFile(gSaveFileMgr);
             mUnk_700b = 1;
             mUnk_700c = 10;
             break;
@@ -859,7 +859,7 @@ s32 MenuFileSelect::func_v2() {
             }
             mUnk_700c = 7;
             func_020201f0(this, 30);
-            func_02001d70(data_020f187c);
+            EraseHazelSaveFile(gSaveFileMgr);
             mUnk_6fb0 = 7;
             data_ov000_02101ec0->func_ov000_020fc26c(127, 0);
             data_ov000_02101ec0->mUnk_12c.func_ov000_020fca84();
@@ -968,17 +968,17 @@ void MenuFileSelect::func_v4() {
 
 s32 MenuFileSelect::func_v9(s32 a, s32 b) {
     if (func_0208e8bc(&mUnk_1860)) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             s32 r = func_0208ea70(&mUnk_1860, a, b);
             if (r != 0) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && mUnk_1860.mUnk_6c == 0) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 return 14;
             }
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                 return 15;
             }
         }

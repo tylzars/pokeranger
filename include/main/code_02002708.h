@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "main/code_02003260.h"
 
 struct Unk02003260A;
 struct Unk020067acC;
@@ -27,6 +28,6 @@ struct ScriptMgr;
 
 class Control;
 
-void func_02002708(void *a, Unk02003260A *b);
+void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character);
 
 extern ScriptMgr *data_020f475c;

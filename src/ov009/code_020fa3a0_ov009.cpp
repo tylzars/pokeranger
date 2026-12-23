@@ -87,9 +87,9 @@ s32 UnkStruct_020fae84::func_ov009_020fae84() {
     u32 c;
     u8 r;
     func_0208ea0c(&mUnk_04);
-    c = func_02001af4(&data_020f1878->mUnk_1c);
+    c = GetPressedKeys(&gInputMgr->mUnk_1c);
     if (func_0208e8bc(&mUnk_04) != 0 && (c & 0x4003) != 0) {
-        r = func_0208ea70(&mUnk_04, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        r = func_0208ea70(&mUnk_04, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         if ((r == 14 && (c & 0x4000) != 0) || (c & 1) != 0) {
             mUnk_00 = 1;
             mUnk_74.func_v2(36);
@@ -132,10 +132,10 @@ s32 SaveDialog::func_v2() {
 s32 Saving::func_v2() {
     if (mUnk_08 == 30) {
         DC_FlushRange(mUnk_10, 0x260c);
-        if (func_02001dd8(data_020f187c, mUnk_10, 0x260c, 0, 0) == 0) {
+        if (WriteSaveFile(gSaveFileMgr, mUnk_10, 0x260c, 0, 0) == 0) {
             s32 r;
             DC_FlushRange(&mUnk_10->mUnk_260c, 0x30d4);
-            r = func_02001dd8(data_020f187c, &mUnk_10->mUnk_260c, 0x30d4, 1, 0);
+            r = WriteSaveFile(gSaveFileMgr, &mUnk_10->mUnk_260c, 0x30d4, 1, 0);
             if (r != 0 && r != 6) {
                 mUnk_04 = 1;
             }
@@ -145,7 +145,7 @@ s32 Saving::func_v2() {
     } else if (mUnk_08 > 30) {
         if (mUnk_04 == 0) {
             if (mUnk_05 == 0) {
-                u32 r = func_02001d0c(data_020f187c);
+                u32 r = AdvanceSaveRequests(gSaveFileMgr);
                 if (r != 6) {
                     if (r != 0) {
                         mUnk_04 = 1;

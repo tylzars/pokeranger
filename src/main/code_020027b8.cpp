@@ -7,6 +7,7 @@
 #include "main/code_0200298c.h"
 #include "main/code_020a410c.h"
 #include "main/code_020a5584.h"
+#include "main/code_02002770.h"
 
 #pragma thumb on
 
@@ -35,14 +36,14 @@ inline ControlWalk::ControlWalk(Unk020067acB *a, s32 b) : ControlMove(a, b) {}
 Control *func_020027b8(void *a, s32 b) {
     ScriptControlRandomWalk *q;
     Unk0200298c c;
-    if (b == 0x8000) {
+    if (b == CHARACTER_SCRIPT_WAIT) {
         return new (data_020f1884) ScriptControlWait;
-    } else if (b == 0x8001) {
+    } else if (b == CHARACTER_SCRIPT_RANDOM_DIR) {
         return new (data_020f1884) ScriptControlRandomDir;
-    } else if (b == 0x8002) {
+    } else if (b == CHARACTER_SCRIPT_LOOK_PLAYER) {
         return new (data_020f1884) ScriptControlLookPlayer;
-    } else if (b == 0x8003) {
-        q = new ScriptControlRandomWalk((func_0200298c(&c), (Unk020067acB *) &c));
+    } else if (b == CHARACTER_SCRIPT_RANDOM_WALK) {
+        q = new ScriptControlRandomWalk((ClearVec3Words(&c), (Unk020067acB *) &c));
         return q;
     }
     return 0;

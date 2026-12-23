@@ -237,11 +237,11 @@ ModeLetter::~ModeLetter() {
 
 FactoryBase *ModeLetter::func_v118() {
     u32 oldFrames = mLetterFrames++;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4001) != 0) {
         mPressFrame = mLetterFrames;
     }
     if (mLetterFrames >= LETTER_SCROLL_FRAME && mLetterFrames < LETTER_FADE_OUT_FRAME && mPressFrame != 0) {
-        if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4001) != 0) {
+        if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4001) != 0) {
             mLetterFrames += 4;
         }
     }

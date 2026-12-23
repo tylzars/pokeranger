@@ -122,7 +122,7 @@ s32 func_02090f2c(Yakumono *a) {
 
 void func_02090eb8(Yakumono *a, Character *b) {
     if (a->mUnk_69c == 47 || a->mUnk_69c == 48) {
-        func_020021e8(&a->mUnk_5c0->mUnk_2a0, (u32) a->mUnk_5c0->mUnk_30, 1);
+        SetAnim(&a->mUnk_5c0->mUnk_2a0, (u32) a->mUnk_5c0->mUnk_30, 1);
         func_02091574(a, 27);
         func_0200411c(b, 0);
     } else if (a->mUnk_69c == 96 || a->mUnk_69c == 203) {

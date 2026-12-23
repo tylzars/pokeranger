@@ -748,9 +748,9 @@ struct Unk02099404A {
     /* 00 */ u32 mUnk_00[3];
 };
 
-static inline s32 func_02099404_inline(UnkStruct_020f1878 *p) {
+static inline s32 func_02099404_inline(InputMgr *p) {
     Unk02001af4 *q = &p->mUnk_38;
-    return func_02001af4(q) & func_02001b84(q);
+    return GetPressedKeys(q) & GetTouchOrKeyMask(q);
 }
 
 void MessageWindow::func_02099404() {
@@ -764,7 +764,7 @@ void MessageWindow::func_02099404() {
     s32 h;
     Unk02001af4 *p;
     if (mUnk_8e == (u16) (3 - gGameData->mUnk_0000) &&
-        (p = &data_020f1878->mUnk_38, (func_02001af8(p) & func_02001b84(p)) != 0)) {
+        (p = &gInputMgr->mUnk_38, (GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0)) {
         if (mUnk_5b != 0 && mUnk_5a < 250) {
             mUnk_5a++;
             if (mUnk_5a == 1) {
@@ -781,7 +781,7 @@ void MessageWindow::func_02099404() {
         c = *mUnk_88;
         switch (c) {
             case 0:
-                t = func_02099404_inline(data_020f1878) ? 1 : 0;
+                t = func_02099404_inline(gInputMgr) ? 1 : 0;
                 if (e != 0) {
                     t = 0;
                 }
@@ -817,7 +817,7 @@ void MessageWindow::func_02099404() {
                 b += mUnk_51 * 8 + 8;
                 h += mUnk_52 * 8 + 9;
                 func_02099ea4(1, b, h, 1);
-                t = func_02099404_inline(data_020f1878) ? 1 : 0;
+                t = func_02099404_inline(gInputMgr) ? 1 : 0;
                 if (t != 0) {
                     func_02099e88(mUnk_e8);
                     mUnk_e8 = 0;

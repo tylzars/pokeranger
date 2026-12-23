@@ -11,7 +11,7 @@ BillboardPool *data_020f1888;
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 

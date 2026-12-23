@@ -137,7 +137,7 @@ void UnkStruct_020346f0::UpdateGroundRestState(Vec3 *move) {
             mStep = 2;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38)) {
                 SetAnimation(0);
                 if (mUnk_625) {
                     func_02042e3c(1);

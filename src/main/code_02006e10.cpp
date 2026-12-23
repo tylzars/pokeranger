@@ -9,7 +9,7 @@
 inline Billboard::Billboard(Unk02007048B *data) {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
     SetBillboardDataAndRestart(this, data);
 }

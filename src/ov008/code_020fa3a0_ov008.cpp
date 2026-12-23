@@ -118,8 +118,8 @@ static inline void func_ov008_020fb0c0_inline5(void **a, Unk020fb0c0A b) {
 }
 
 static inline void func_ov008_020fb0c0_inline6(Unk02001af4 *a) {
-    a->mUnk_00 = 0;
-    a->mUnk_01 = a->mUnk_00;
+    a->mDisabled = 0;
+    a->mKeysDisabled = a->mDisabled;
 }
 
 static inline void func_ov008_020fb0c0_inline7(TextPrinter *a, u32 b) {
@@ -399,8 +399,8 @@ ModeStaffroll::ModeStaffroll() {
     func_020202dc(this, 60);
     func_02020294(this, 60);
     SetIntrHandler(1, func_ov008_020fa3a0);
-    func_02001ab8(&data_020f1878->mUnk_1c);
-    func_ov008_020fb0c0_inline6(&data_020f1878->mUnk_1c);
+    UpdateInputStateEmpty(&gInputMgr->mUnk_1c);
+    func_ov008_020fb0c0_inline6(&gInputMgr->mUnk_1c);
 }
 
 ModeStaffroll::~ModeStaffroll() {
@@ -450,7 +450,7 @@ FactoryBase *ModeStaffroll::func_v118() {
         func_v84(0x441049, 0);
     }
     if (mUnk_40 >= 240 && mUnk_40 < 0x1860) {
-        r4 = &data_020f1878->mUnk_1c;
+        r4 = &gInputMgr->mUnk_1c;
         q = MUL_FIXED12_ROUNDED(mUnk_3c + 0x180, DivideFixed((mUnk_40 - 240) << 12, 0x01770000));
         for (c = 100; c > 0; c--) {
             if (func_020a5a10(data_020f4fb0, c) != 0) {
@@ -458,14 +458,14 @@ FactoryBase *ModeStaffroll::func_v118() {
             }
         }
         v = (c << 12) / 100;
-        r8 = func_02001af4(r4) != 0;
-        r9 = func_02001af8(r4) != 0;
+        r8 = GetPressedKeys(r4) != 0;
+        r9 = GetHeldKeys(r4) != 0;
         if (mUnk_40 > 0x17e8) {
             r8 = 0;
             v = 0;
         }
-        w = r4->mUnk_04 + (q - 192);
-        h = r4->mUnk_02;
+        w = r4->mTouchY + (q - 192);
+        h = r4->mTouchX;
         for (i = 0; i < mUnk_38; i++) {
             func_ov008_020fc1e4(&mUnk_34[i], h, w, r8, r9, 128, q - 96, v);
         }

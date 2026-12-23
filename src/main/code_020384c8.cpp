@@ -92,7 +92,7 @@ void UnkStruct_020346f0::AdvanceMoveState(Vec3 *move) {
             if (mUnk_625 == 0) {
                 TurnTowardTarget();
             }
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 if (GetAnimation() == 15) {
                     SetAnimation(13);
                 } else if (GetAnimation() == 10) {

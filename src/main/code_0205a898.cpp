@@ -192,7 +192,7 @@ MapSpawnSlot *func_0205b3ec(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, 
         }
         f = func_0201ad40(gMissionData, o);
         if (f > 0) {
-            func_02002770(data_020f1884, o, f);
+            SetCharacterScript(data_020f1884, o, f);
         }
         a->mUnk_16 = c->mUnk_04;
         a->mScriptId = f;
@@ -216,7 +216,7 @@ MapSpawnSlot *func_0205b38c(MapSpawnSlot *a, MapSpawnMgr *b, PlayerSpawn *c, Map
     o = func_0205a898(a, (Unk02040018E *) d, e);
     if (o != 0) {
         if (c->mScriptId != 0) {
-            func_02002770(data_020f1884, o, c->mScriptId);
+            SetCharacterScript(data_020f1884, o, c->mScriptId);
         }
         a->mUnk_16 = 0;
         a->mScriptId = c->mScriptId;
@@ -309,7 +309,7 @@ MapSpawnSlot *func_0205b184(MapSpawnSlot *a, MapSpawnMgr *b, CharacterSpawn *c, 
             f = c->mScriptId;
         }
         if (f > 0) {
-            func_02002770(data_020f1884, o, f);
+            SetCharacterScript(data_020f1884, o, f);
         }
         a->mUnk_16 = c->mUnk_08;
         a->mScriptId = f;
@@ -377,7 +377,7 @@ Unk02003260A *func_0205afc8(MapSpawnSlot *a, MapSpawnMgr *b, MapObjectSpawn *c, 
             if (o != 0) {
                 n = func_0201ad40(gMissionData, o);
                 if (n > 0) {
-                    func_02002770(data_020f1884, o, n);
+                    SetCharacterScript(data_020f1884, o, n);
                 }
                 a->mUnk_16 = 0;
                 a->mScriptId = n;
@@ -649,7 +649,7 @@ Unk02003260A *func_0205a898(MapSpawnSlot *a, Unk02040018E *b, s32 c) {
                 }
             }
             if (f > 0) {
-                func_02002770(data_020f1884, o, f);
+                SetCharacterScript(data_020f1884, o, f);
             }
             if ((g & 4) != 0) {
                 o->mUnk_2fc.mDisabled = 1;

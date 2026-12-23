@@ -124,7 +124,7 @@ void func_020af0d0(Unk020aef18B *a) {
     Unk020aef18D *p;
     Com **v1;
     Com **e;
-    UnkStruct_020f1878 *q;
+    InputMgr *q;
     s32 c;
     s32 d;
     s32 f;
@@ -148,12 +148,12 @@ void func_020af0d0(Unk020aef18B *a) {
     a->mUnk_54++;
     c = a->mUnk_5c.z == DEMO_PEN_DOWN ? 0x4000 : 0;
     f = a->mUnk_5c.y;
-    q = data_020f1878;
-    q->mUnk_b2[0] = a->mUnk_5c.x;
-    q->mUnk_b2[1] = f;
-    q->mUnk_b2[2] = c;
-    func_02029f10(&a->mUnk_00, data_020f1878->mUnk_54.mUnk_02, data_020f1878->mUnk_54.mUnk_04);
-    d = (func_02001af8(&data_020f1878->mUnk_54) & 0x4000) != 0 ? 1 : 0;
+    q = gInputMgr;
+    q->mDemoPenInput[0] = a->mUnk_5c.x;
+    q->mDemoPenInput[1] = f;
+    q->mDemoPenInput[2] = c;
+    func_02029f10(&a->mUnk_00, gInputMgr->mUnk_54.mTouchX, gInputMgr->mUnk_54.mTouchY);
+    d = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) != 0 ? 1 : 0;
     func_0202a148(&a->mUnk_00, d);
     func_02029f5c(&a->mUnk_00, a->mUnk_5c.z == DEMO_PEN_HIDDEN ? 1 : 0);
 }

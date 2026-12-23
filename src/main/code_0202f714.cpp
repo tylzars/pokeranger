@@ -122,7 +122,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
             }
             break;
         case 2:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 10:
                         SetAnimation(5);
@@ -239,7 +239,7 @@ void UnkStruct_020346f0::func_0202fe98(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SpawnEffectPairBelow();
                 mUnk_65d = 1;
                 func_02042e3c(0);
@@ -357,7 +357,7 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 if (GetAnimation() == 11) {
                     SetAnimation(1);
                 }
@@ -405,7 +405,7 @@ void UnkStruct_020346f0::func_0202f8ec(Vec3 *b) {
             }
             break;
         case 2:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mStep = 10;
             }
             break;

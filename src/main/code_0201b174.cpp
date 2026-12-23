@@ -91,13 +91,13 @@ s32 LoadMissionFile(MissionData *missionData) {
         if (loaded == 0) {
             char *c1 = func_020d579c(missionData->mUnk_164, 0x2f);
             func_020d59ac(name, c1 != 0 ? c1 + 1 : missionData->mUnk_164);
-            r6 = GetSaveFileSize(data_020f187c, name);
+            r6 = GetSaveFileSize(gSaveFileMgr, name);
             if (r6 == 0) {
                 missionData->mMissionFile = (u8 *) AllocBlock(0x20);
             } else {
                 missionData->mMissionFile = (u8 *) AllocBlock(r6);
             }
-            switch (ReadSaveFileByName(data_020f187c, missionData->mMissionFile, r6, name)) {
+            switch (ReadSaveFileByName(gSaveFileMgr, missionData->mMissionFile, r6, name)) {
                 case 0:
                     if (r6 > 0) {
                         DC_FlushRange(missionData->mMissionFile, r6);

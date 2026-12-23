@@ -913,7 +913,7 @@ FactoryBase *ModeField::func_v118() {
             mUnk_b9ac = ::operator new(0x260c);
             func_0201579c(gGameData, (GameData *) mUnk_b9ac);
             DC_FlushRange(mUnk_b9ac, 0x260c);
-            if (func_02001dd8(data_020f187c, mUnk_b9ac, 0x260c, 0, 0) == 0) {
+            if (WriteSaveFile(gSaveFileMgr, mUnk_b9ac, 0x260c, 0, 0) == 0) {
                 mUnk_b9a7 = 160;
             } else {
                 ::operator delete(mUnk_b9ac);
@@ -921,7 +921,7 @@ FactoryBase *ModeField::func_v118() {
                 mUnk_b9a7 = 250;
             }
         } else if (s == 160) {
-            s32 t = func_02001d0c(data_020f187c);
+            s32 t = AdvanceSaveRequests(gSaveFileMgr);
             if (t != 6) {
                 if (t == 0) {
                     mUnk_b9a7 = 161;
@@ -933,7 +933,7 @@ FactoryBase *ModeField::func_v118() {
             }
         } else if (s == 161) {
             mUnk_b9b0 = new SaveData;
-            if (func_02001f94(data_020f187c, mUnk_b9b0, sizeof(SaveData), 1) == 0) {
+            if (ReadSaveFile(gSaveFileMgr, mUnk_b9b0, sizeof(SaveData), 1) == 0) {
                 ApplySaveData(gGameData, mUnk_b9b0);
                 mUnk_b9a7 = 162;
             } else {
@@ -1286,7 +1286,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
                         if (f != 0) {
                             Vec3 v4 = func_ov002_02109f14_inlineE(f, c);
                             if (func_0201bc7c(gMissionState, b, (Unk02040018E *) f, &v4) != 0) {
-                                func_02001ab8(&data_020f1878->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+                                UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
                                 t = 1;
                             }
                         }
@@ -1380,7 +1380,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
                 }
                 t = 1;
             }
-            func_02001ab8(&data_020f1878->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
         }
         if (IsCharacterHandleValid(&p->mUnk_43c) != 0) {
             y = p->mUnk_43c.mUnk_00;
@@ -1427,7 +1427,7 @@ s32 ModeField::func_ov002_02109f14(s32 b, Unk020346f0D *c, Unk02108820B *d) {
     }
     if (r != 0) {
         p->mUnk_0e = 1;
-        func_02001ab8(&data_020f1878->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
+        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[*(&gGameData->mUnk_56e8 + b)]);
     }
     return r | (t != 0 ? 2 : 0);
 }
@@ -1988,7 +1988,7 @@ found:
         }
     }
     if (r & 1) {
-        func_02001ab8(&data_020f1878->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
+        UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
     }
     return r;
 }
@@ -2024,7 +2024,7 @@ found:
             r = func_ov002_02109314(i, c);
         }
         if (IsCharacterHandleValid(&o->mUnk_43c) != 0) {
-            func_02001ab8(&data_020f1878->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
+            UpdateInputStateEmpty(&gInputMgr->mUnk_8c[(gGameData->mUnk_56e6 + 1)[i]]);
         }
     }
     return r;
@@ -2508,7 +2508,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, 
 
 void ModeField::func_ov002_02108238() {
     mUnk_b9a6 = 0;
-    func_02002e4c(data_020f1884);
+    RemoveAllActionControls(data_020f1884);
 }
 
 s32 ModeField::func_v49(s32 a) {
@@ -2537,7 +2537,7 @@ s32 ModeField::func_v49(s32 a) {
         if ((mUnk_b9a6 & 4) != 0) {
             mUnk_b9a6 &= ~4;
             if (mUnk_b9a6 == 0) {
-                func_02002e4c(data_020f1884);
+                RemoveAllActionControls(data_020f1884);
             }
             if (mUnk_bfa4[0] != 0) {
                 Unk02003260Y *p = mUnk_bfa4[0]->mUnk_1c->mUnk_1ae0;
@@ -2568,7 +2568,7 @@ s32 ModeField::func_ov002_021080ac(s32 b, s32 c) {
         if ((mUnk_b9a6 & 8) != 0) {
             mUnk_b9a6 &= ~8;
             if (mUnk_b9a6 == 0) {
-                func_02002e4c(data_020f1884);
+                RemoveAllActionControls(data_020f1884);
             }
         }
     }
@@ -2588,7 +2588,7 @@ s32 ModeField::func_ov002_02108048(s32 b) {
         if ((mUnk_b9a6 & 1) != 0) {
             mUnk_b9a6 &= ~1;
             if (mUnk_b9a6 == 0) {
-                func_02002e4c(data_020f1884);
+                RemoveAllActionControls(data_020f1884);
             }
         }
     }
@@ -2608,7 +2608,7 @@ s32 ModeField::func_ov002_02107fe4(s32 b) {
         if ((mUnk_b9a6 & 2) != 0) {
             mUnk_b9a6 &= ~2;
             if (mUnk_b9a6 == 0) {
-                func_02002e4c(data_020f1884);
+                RemoveAllActionControls(data_020f1884);
             }
         }
     }
@@ -2638,7 +2638,7 @@ s32 ModeField::func_ov002_02107f2c(s32 b) {
         if ((mUnk_b9a6 & 0x10) != 0) {
             mUnk_b9a6 &= ~0x10;
             if (mUnk_b9a6 == 0) {
-                func_02002e4c(data_020f1884);
+                RemoveAllActionControls(data_020f1884);
             }
             s = &mUnk_bfa4[0];
             if (*s != 0) {
@@ -3778,8 +3778,8 @@ PlayerRecord *func_ov002_02106210(GameData *a, s32 b) {
     return &a->mPlayerRecords[a->mUnk_56e6[b]];
 }
 
-UnkStruct_020f1878 *func_ov002_02106204() {
-    return data_020f1878;
+InputMgr *func_ov002_02106204() {
+    return gInputMgr;
 }
 
 u16 func_ov002_021061f4(GameData *a, s32 b) {
@@ -3984,7 +3984,7 @@ inline Party *func_ov002_021001a4_inline(GameData *p, s32 i) {
 }
 
 inline void func_ov002_021001a4_inline2(Unk02001af4 *a, s32 b) {
-    a->mUnk_01 = b;
+    a->mKeysDisabled = b;
 }
 
 inline s32 func_ov002_021001a4_inline3(const PlayerRecord *p) {
@@ -4048,7 +4048,7 @@ inline void func_ov002_021001a4_inline14(Unk02040018E *a, s32 b) {
 }
 
 inline void func_ov002_021001a4_inline15(Unk02001af4 *a) {
-    a->mUnk_01 = a->mUnk_00 = 0;
+    a->mKeysDisabled = a->mDisabled = 0;
 }
 
 inline void func_ov002_021001a4_inline16(PlayStats *a, UnkStruct_0204774c *c) {
@@ -4056,7 +4056,7 @@ inline void func_ov002_021001a4_inline16(PlayStats *a, UnkStruct_0204774c *c) {
 }
 
 inline s32 func_ov002_021001a4_inline17(Unk02001af4 *h) {
-    return func_02001af8(h) & func_02001afc(h);
+    return GetHeldKeys(h) & func_02001afc(h);
 }
 
 inline void func_ov002_021001a4_inline18(Unk0206a318B *a) {
@@ -5029,7 +5029,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             break;
         case 30: {
             s32 h;
-            UnkStruct_020f1878 *p;
+            InputMgr *p;
             if (func_02020278(a->mUnk_00) == 0) {
                 break;
             }
@@ -6220,7 +6220,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 if (a->mUnk_08 == 970) {
                     k = GetStat(gPlayStats, 0x11000013);
                     a->mUnk_5e8B = (GameData *) ::operator new(0x56e0);
-                    l = func_02001f94(data_020f187c, a->mUnk_5e8B, 0x260c, 0);
+                    l = ReadSaveFile(gSaveFileMgr, a->mUnk_5e8B, 0x260c, 0);
                     if (l == 0) {
                         DC_FlushRange(a->mUnk_5e8B, 0x260c);
                         a->mUnk_5e8B->mDeliveryFlags = gGameData->mDeliveryFlags;
@@ -6238,7 +6238,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         break;
                     }
                     if (a->mUnk_5e8B != 0) {
-                        l = func_02001f94(data_020f187c, &a->mUnk_5e8B->mUnk_260c, 0x30d4, 1);
+                        l = ReadSaveFile(gSaveFileMgr, &a->mUnk_5e8B->mUnk_260c, 0x30d4, 1);
                         if (l == 0) {
                             DC_FlushRange(&a->mUnk_5e8B->mUnk_260c, 0x30d4);
                             ApplySaveData(gGameData, &a->mUnk_5e8B->mUnk_260c);
@@ -6479,7 +6479,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 b = 1;
                 break;
             }
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0 && CanOpenQuitPrompt(a->mUnk_428) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0 && CanOpenQuitPrompt(a->mUnk_428) != 0) {
                 a->mUnk_428->mQuitState = 1;
             }
             g = UpdateTrial(a->mUnk_428);
@@ -6601,7 +6601,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             func_020707c8(a->mUnk_00->mUnk_bfa8);
             func_02070788(a->mUnk_00->mUnk_bfa8);
             a->mUnk_00->func_ov002_02106eb0();
-            func_0200188c(data_020f1878, 0);
+            SetDemoPenEnabled(gInputMgr, 0);
             a->mUnk_3f0 = 0;
             func_02045b18(*a->mUnk_00, ((&gGameData->mUnk_56e8)[a->mUnk_0c]), 1);
             func_0201ff94(data_020f18c8, 127);
@@ -6978,13 +6978,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 d = 2;
             }
             DC_FlushRange(a->mUnk_650, 0x260c);
-            if (func_02001dd8(data_020f187c, a->mUnk_650, 0x260c, 0, 0) != 0) {
+            if (WriteSaveFile(gSaveFileMgr, a->mUnk_650, 0x260c, 0, 0) != 0) {
                 a->mUnk_08 = 0;
                 a->mUnk_04 = 85;
                 break;
             }
             DC_FlushRange(a->mUnk_654, sizeof(SaveData));
-            f = func_02001dd8(data_020f187c, a->mUnk_654, sizeof(SaveData), d, 0);
+            f = WriteSaveFile(gSaveFileMgr, a->mUnk_654, sizeof(SaveData), d, 0);
             if (f != 0 && f != 6) {
                 a->mUnk_08 = 0;
                 a->mUnk_04 = 85;
@@ -6996,7 +6996,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         }
         case 84: {
             if (a->mUnk_08 == 0) {
-                f = func_02001d0c(data_020f187c);
+                f = AdvanceSaveRequests(gSaveFileMgr);
                 if (f == 6) {
                     break;
                 }
@@ -7229,7 +7229,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 SetVariable(gMissionState, 0x1000d7, 0);
                 ResetPendingCount(gGameData);
                 func_0201579c(gGameData, a->mUnk_650);
-                if (func_02001f94(data_020f187c, a->mUnk_654, sizeof(SaveData), 1) != 0) {
+                if (ReadSaveFile(gSaveFileMgr, a->mUnk_654, sizeof(SaveData), 1) != 0) {
                     ::operator delete(a->mUnk_650);
                     a->mUnk_650 = 0;
                     delete a->mUnk_654;
@@ -7242,13 +7242,13 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 CopyProgressToSaveData(gGameData, a->mUnk_654);
                 ApplySaveData(gGameData, a->mUnk_654);
                 DC_FlushRange(a->mUnk_650, 0x260c);
-                if (func_02001dd8(data_020f187c, a->mUnk_650, 0x260c, 0, 0) != 0) {
+                if (WriteSaveFile(gSaveFileMgr, a->mUnk_650, 0x260c, 0, 0) != 0) {
                     a->mUnk_08 = 0;
                     a->mUnk_04 = 85;
                     break;
                 }
                 DC_FlushRange(a->mUnk_654, sizeof(SaveData));
-                f = func_02001dd8(data_020f187c, a->mUnk_654, sizeof(SaveData), 1, 0);
+                f = WriteSaveFile(gSaveFileMgr, a->mUnk_654, sizeof(SaveData), 1, 0);
                 if (f != 0 && f != 6) {
                     a->mUnk_08 = 0;
                     a->mUnk_04 = 85;
@@ -7256,7 +7256,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 }
                 a->mUnk_08 = 3;
             } else if (j == 3) {
-                f = func_02001d0c(data_020f187c);
+                f = AdvanceSaveRequests(gSaveFileMgr);
                 if (f != 6) {
                     ::operator delete(a->mUnk_650);
                     a->mUnk_650 = 0;
@@ -10585,19 +10585,19 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     r4 = FindDataFileEntry(&h, "enc_bgObjDesc");
     mUnk_28 = CreateBillboard(data_020f1888, (Unk02007048B *) r4);
     mUnk_28->mUnk_84 |= 1;
-    mUnk_28->mUnk_2a0.mUnk_0f |= 1;
+    mUnk_28->mUnk_2a0.mFlags |= 1;
     mUnk_28->mUnk_4c.x = 0x1000;
     mUnk_28->mUnk_4c.y = -0x1000;
     mUnk_28->mUnk_4c.z = 0;
     mUnk_2c = CreateBillboard(data_020f1888, (Unk02007048B *) r4);
     mUnk_2c->mUnk_84 |= 1;
-    mUnk_2c->mUnk_2a0.mUnk_0f |= 1;
+    mUnk_2c->mUnk_2a0.mFlags |= 1;
     mUnk_2c->mUnk_4c.x = 0x1000;
     mUnk_2c->mUnk_4c.y = -0x1000;
     mUnk_2c->mUnk_4c.z = 0;
     mUnk_24 = CreateBillboard(data_020f1888, (Unk02007048B *) r6);
     mUnk_24->mUnk_84 |= 1;
-    mUnk_24->mUnk_2a0.mUnk_0f |= 1;
+    mUnk_24->mUnk_2a0.mFlags |= 1;
     mUnk_24->mUnk_4c.x = 0x2600;
     mUnk_24->mUnk_4c.y = -0x1400;
     mUnk_24->mUnk_4c.z = 0;
@@ -10615,7 +10615,7 @@ UnkStruct_020fae10::UnkStruct_020fae10(Unk020fae10B *a)
     LoadDataFileData(&k, r4, n);
     mUnk_30 = CreateBillboard(data_020f1888, (Unk02007048B *) FindDataFileEntry(&k, data_ov002_0210c550));
     mUnk_30->mUnk_84 |= 1;
-    mUnk_30->mUnk_2a0.mUnk_0f |= 1;
+    mUnk_30->mUnk_2a0.mFlags |= 1;
     mUnk_30->mUnk_4c.x = 0x1800;
     mUnk_30->mUnk_4c.y = -0x1000;
     mUnk_30->mUnk_4c.z = 0;
@@ -10730,17 +10730,17 @@ void UnkStruct_020fae10::func_ov002_020faa4c() {
     }
     if (func_ov002_020fad88() == 0) {
         if (mUnk_9c >= 30 && mUnk_9c <= 155) {
-            Unk02001af4 *p = &data_020f1878->mUnk_38;
-            s32 r = func_02001af4(p);
-            if (r & func_02001b84(p)) {
+            Unk02001af4 *p = &gInputMgr->mUnk_38;
+            s32 r = GetPressedKeys(p);
+            if (r & GetTouchOrKeyMask(p)) {
                 mUnk_a0 = 1;
             }
         }
         if (mUnk_9c == 155) {
             if (mUnk_a0 != 0) {
-                mUnk_24->mUnk_2a0.mUnk_0f &= ~1;
+                mUnk_24->mUnk_2a0.mFlags &= ~1;
                 mUnk_30->mUnk_84 &= ~1;
-                mUnk_30->mUnk_2a0.mUnk_0f &= ~1;
+                mUnk_30->mUnk_2a0.mFlags &= ~1;
                 mUnk_9c = mUnk_9c + 1;
             }
         } else {
@@ -10756,14 +10756,14 @@ void UnkStruct_020fae10::func_ov002_020fa95c() {
     }
     if (mUnk_24 != NULL) {
         AdvanceBillboardAnim(mUnk_24);
-        if (func_020020d4(&mUnk_24->mUnk_2a0, mUnk_24->mUnk_30)) {
-            mUnk_24->mUnk_2a0.mUnk_0f |= 1;
+        if (IsAnimEnding(&mUnk_24->mUnk_2a0, mUnk_24->mUnk_30)) {
+            mUnk_24->mUnk_2a0.mFlags |= 1;
         }
     }
     if (mUnk_30 != NULL) {
         AdvanceBillboardAnim(mUnk_30);
-        if (func_020020d4(&mUnk_30->mUnk_2a0, mUnk_30->mUnk_30)) {
-            mUnk_30->mUnk_2a0.mUnk_0f |= 1;
+        if (IsAnimEnding(&mUnk_30->mUnk_2a0, mUnk_30->mUnk_30)) {
+            mUnk_30->mUnk_2a0.mFlags |= 1;
         }
     }
     if (mUnk_28 != NULL) {

@@ -1,4 +1,5 @@
 #include "main/code_020020d4.h"
+#include "main/code_020021e8.h"
 
 #pragma thumb off
 
@@ -6,24 +7,24 @@ void AnimPlayer::Rewind() {
     mFrameTimer = 0;
     mCommandPos = -1;
     mLoopStartPos = 0;
-    mUnk_0a = 0;
-    mUnk_0c = 0;
+    mOffsetX = 0;
+    mOffsetY = 0;
     mLoopRemaining = 0;
 }
 
 void AnimPlayer::ResetPlayback() {
-    mUnk_00 = 0;
+    mCellIndex = 0;
     Rewind();
 }
 
 void AnimPlayer::ResetToDefaults() {
     mStepsPerCall = 1;
-    mUnk_0f = 0;
+    mFlags = 0;
     ResetPlayback();
 }
 
 // TRUE when the last frame of the current animation runs out on this update.
-int func_020020d4(void *player, void *data) {
+BOOL IsAnimEnding(void *player, void *data) {
     AnimPlayer *anim;
     u16 *command;
     u16 *nextEntry;
@@ -51,7 +52,7 @@ int func_020020d4(void *player, void *data) {
                     }
                 }
                 header = *command;
-                if (header == 0x101) {
+                if (header == ANIM_CMD_FRAME) {
                     return FALSE;
                 }
                 command += (header >> 8) + 1;

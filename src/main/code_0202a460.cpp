@@ -47,7 +47,7 @@ Obj::Obj(u32 a) {
     Obj **q;
 
     mUnk_2d = 0;
-    func_02002274(&mUnk_34);
+    InitAnimPlayer(&mUnk_34);
     ResetObj(this);
     mUnk_28 = a;
     p = GetParkedObjHead(this);
@@ -66,7 +66,7 @@ Obj::Obj(Obj &a) {
     Obj **q;
 
     mUnk_2d = 0;
-    func_02002274(&mUnk_34);
+    InitAnimPlayer(&mUnk_34);
     mUnk_04 = a.mUnk_04;
     mUnk_08 = a.mUnk_08;
     mVelocityX = a.mVelocityX;

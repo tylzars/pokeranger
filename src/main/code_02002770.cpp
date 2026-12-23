@@ -5,13 +5,14 @@
 
 #pragma thumb on
 
-void func_02002770(CharacterMgr *a, Unk02003260A *b, s32 c) {
-    func_02002708(a, b);
-    if (c < 0x8000) {
-        if (data_020f475c != 0) {
-            b->mUnk_474 = StartScriptThread(data_020f475c, c, b, 0);
+// Ids from 0x8000 pick a built-in control, lower ids start a script.
+void SetCharacterScript(CharacterMgr *manager, Unk02003260A *character, s32 scriptId) {
+    RemoveCharacterScript(manager, character);
+    if (scriptId < CHARACTER_SCRIPT_FIRST_BUILTIN) {
+        if (data_020f475c != NULL) {
+            character->mUnk_474 = StartScriptThread(data_020f475c, scriptId, character, 0);
         }
     } else {
-        b->mUnk_468 = func_020027b8(a, c);
+        character->mUnk_468 = func_020027b8(manager, scriptId);
     }
 }

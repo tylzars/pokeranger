@@ -94,7 +94,7 @@ inline HSN::HeapExp::~HeapExp() {}
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 
@@ -298,13 +298,13 @@ void UnkStruct_02063c04::func_02063c70(s32 a, s32 b) {
         mUnk_5c0.z = t.z;
         mUnk_5c0.y += 0x100;
         SetBillboardPosition(&mUnk_00c, &mUnk_5c0);
-        func_020021e8(&mUnk_00c.mUnk_2a0, (u32) mUnk_00c.mUnk_30, data_020dde0c[a].mUnk_10);
+        SetAnim(&mUnk_00c.mUnk_2a0, (u32) mUnk_00c.mUnk_30, data_020dde0c[a].mUnk_10);
         AdvanceBillboardAnim(&mUnk_00c);
         s32 r = data_020dde0c[a].mUnk_11;
         if (r != -1) {
             SetBillboardDataAndRestart(&mUnk_2bc, v);
             SetBillboardPosition(&mUnk_2bc, &mUnk_5c0);
-            func_020021e8(&mUnk_2bc.mUnk_2a0, (u32) mUnk_2bc.mUnk_30, b + r);
+            SetAnim(&mUnk_2bc.mUnk_2a0, (u32) mUnk_2bc.mUnk_30, b + r);
             AdvanceBillboardAnim(&mUnk_2bc);
             mUnk_5d0 = 1;
         } else {

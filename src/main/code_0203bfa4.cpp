@@ -132,7 +132,7 @@ int func_0203cc28(UnkStruct_020346f0 *a) {
             }
             func_020448fc(1);
         }
-        if (func_020020d4(&a->mUnk_2a8, a->mUnk_38) != 0) {
+        if (IsAnimEnding(&a->mUnk_2a8, a->mUnk_38) != 0) {
             a->mUnk_6f6 = 0;
         }
     } else {
@@ -240,8 +240,8 @@ void func_0203c668(UnkStruct_020346f0 *a, Vec3 *b) {
             c = 0;
         }
     } else {
-        h = (func_02001af8(&data_020f1878->mUnk_1c) >> 4) & 15;
-        d = func_02001af4(&data_020f1878->mUnk_1c);
+        h = (GetHeldKeys(&gInputMgr->mUnk_1c) >> 4) & 15;
+        d = GetPressedKeys(&gInputMgr->mUnk_1c);
         c = 0x955;
     }
     d &= 2;

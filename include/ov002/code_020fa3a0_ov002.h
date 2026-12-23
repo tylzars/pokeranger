@@ -760,7 +760,7 @@ struct Unk020f18b4;
 struct MenuMgr;
 struct StreamSound;
 struct Unk020f4fbc;
-struct UnkStruct_020f1878;
+struct InputMgr;
 class UnkStruct_020f18c8;
 
 StreamSound *func_ov002_02105fa8();
@@ -777,7 +777,7 @@ void func_ov002_021061d0(Unk02003260A *a, u8 b);
 Party *func_ov002_021061dc(Party *a, s32 b);
 Party *func_ov002_021061e8(GameData *a);
 u16 func_ov002_021061f4(GameData *a, s32 b);
-UnkStruct_020f1878 *func_ov002_02106204();
+InputMgr *func_ov002_02106204();
 PlayerRecord *func_ov002_02106210(GameData *a, s32 b);
 GameData *func_ov002_02106230();
 void func_ov002_021065e0(Unk020fb90c *a, Unk020519ccB *b);

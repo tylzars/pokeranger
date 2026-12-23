@@ -19,13 +19,13 @@
 #define SOFT_RESET_KEYS 0x30c
 
 inline UnkStruct_02001184::~UnkStruct_02001184() {
-    data_020f1860 = 0;
+    gMainLoop = 0;
 }
 
 inline GameMainLoop::~GameMainLoop() {}
 
 // Each pass builds the game system, runs its frames, then deletes it; also handles soft reset and the closed lid.
-void func_020011fc() {
+void RunGameMainLoop() {
     u32 resetArmed = FALSE;
     u32 lcdOff = FALSE;
     u32 zeroArmed = 0;
@@ -33,9 +33,9 @@ void func_020011fc() {
     u32 zeroLcdOff = 0;
     u32 zeroPower = 0;
     u32 zeroSleepArg = 0;
-    Unk020011fc *system;
+    GameSystem *system;
     while (1) {
-        system = ::new ((void *) ::operator new(0x146ec)) Unk020011fc();
+        system = ::new ((void *) ::operator new(0x146ec)) GameSystem();
         while (1) {
             G3X_Reset();
             if (gTextureVramMgr != NULL) {
@@ -55,8 +55,8 @@ void func_020011fc() {
                 if (((u16) (((reg_PAD_KEYINPUT | ((OSSystemWork *) 0x027ffc00)->mButtonXY) ^ 0x2fff) & 0x2fff) &
                      SOFT_RESET_KEYS) == SOFT_RESET_KEYS &&
                     func_02001464(system) != 0) {
-                    if (system->mUnk_146dc != NULL) {
-                        system->mUnk_146dc();
+                    if (system->mResetCallback != NULL) {
+                        system->mResetCallback();
                     }
                     StopDmaSendPxiThenWaitForReset(resetParameter);
                 } else {
@@ -84,7 +84,7 @@ void func_020011fc() {
             NopAfterVBlankWait();
         }
         if (system != NULL) {
-            system->~Unk020011fc();
+            system->~GameSystem();
             ::operator delete(system);
         }
     }

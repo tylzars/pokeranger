@@ -9,26 +9,26 @@ inline Control::~Control() {
     mUnk_04 = 0;
 }
 
-void func_02002708(void *a, Unk02003260A *b) {
-    s32 c = 1;
-    ListNode *d = (ListNode *) b->mUnk_474;
-    if (d == 0) {
-        if (b->mUnk_468 == 0) {
-            c = 0;
+void RemoveCharacterScript(CharacterMgr *manager, Unk02003260A *character) {
+    BOOL active = TRUE;
+    ListNode *thread = (ListNode *) character->mUnk_474;
+    if (thread == NULL) {
+        if (character->mUnk_468 == NULL) {
+            active = FALSE;
         }
     }
-    if (c != 0) {
-        if (d != 0) {
-            if (data_020f475c != 0) {
-                StopScriptThread(data_020f475c, d);
+    if (active != 0) {
+        if (thread != NULL) {
+            if (data_020f475c != NULL) {
+                StopScriptThread(data_020f475c, thread);
             }
-            b->mUnk_474 = 0;
+            character->mUnk_474 = NULL;
         }
-        if (b->mUnk_468 != 0) {
-            if (b->mUnk_468 != 0) {
-                b->mUnk_468->~Control();
+        if (character->mUnk_468 != NULL) {
+            if (character->mUnk_468 != NULL) {
+                character->mUnk_468->~Control();
             }
-            b->mUnk_468 = 0;
+            character->mUnk_468 = NULL;
         }
     }
 }

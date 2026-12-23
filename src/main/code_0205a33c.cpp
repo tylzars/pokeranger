@@ -129,7 +129,7 @@ void UpdateObjectSpawnSlot(MapSpawnSlot *slot, MapSpawnMgr *manager, MapObjectSp
         }
         value = func_0201ad40(gMissionData, object);
         if (value > 0) {
-            func_02002770(data_020f1884, object, value);
+            SetCharacterScript(data_020f1884, object, value);
         }
         slot->mUnk_16 = object->mUnk_478;
         slot->mScriptId = value;

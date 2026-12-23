@@ -295,8 +295,8 @@ ModeDictionary::~ModeDictionary() {
 }
 
 FactoryBase *ModeDictionary::func_v118() {
-    u16 touchX = data_020f1878->mUnk_1c.mUnk_02;
-    u16 touchY = data_020f1878->mUnk_1c.mUnk_04;
+    u16 touchX = gInputMgr->mUnk_1c.mTouchX;
+    u16 touchY = gInputMgr->mUnk_1c.mTouchY;
     switch (mState) {
         case DICTIONARY_STATE_LIST:
             return UpdateList(touchX, touchY);
@@ -798,7 +798,7 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
     s32 row;
     row = -1;
     for (i = 0; i < 5; i++) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             if (func_0208fd3c(mRowButtons[(mScroll + i) % DICTIONARY_ROW_COUNT], touchX, touchY) != 0) {
                 row = i;
             }
@@ -808,11 +808,11 @@ s32 ModeDictionary::GetTappedRow(s32 touchX, s32 touchY) {
 }
 
 BOOL ModeDictionary::IsBackPressed(s32 touchX, s32 touchY) {
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         if (func_0208fd3c(mBackButton, touchX, touchY) != 0) {
             return TRUE;
         }
-    } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0 || (func_02001af4(&data_020f1878->mUnk_1c) & 8) != 0) {
+    } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0 || (GetPressedKeys(&gInputMgr->mUnk_1c) & 8) != 0) {
         return TRUE;
     }
     return FALSE;

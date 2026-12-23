@@ -151,7 +151,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
     func_02098b48(&mWindowMgr);
     switch (mState) {
         case CHECK_STATE_READ_DATA0:
-            mSaveResult = func_02001f94(data_020f187c, mSaveData0, 0x260c, 0);
+            mSaveResult = ReadSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0);
             switch (mSaveResult) {
                 case 0:
                 case 6:
@@ -173,7 +173,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case CHECK_STATE_WAIT_DATA0:
-            mSaveResult = func_02001d0c(data_020f187c);
+            mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
                 case 0:
                     SetCommonData(gGameData, (GameData *) mSaveData0);
@@ -223,7 +223,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 s32 r;
                 InitCommonData((GameData *) mSaveData0);
                 SetCommonData(gGameData, (GameData *) mSaveData0);
-                r = func_02001dd8(data_020f187c, mSaveData0, 0x260c, 0, 0);
+                r = WriteSaveFile(gSaveFileMgr, mSaveData0, 0x260c, 0, 0);
                 switch (r) {
                     case 3:
                     case 4:
@@ -237,11 +237,11 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case CHECK_STATE_WAIT_WRITE0: {
-            s32 r = func_02001d0c(data_020f187c);
+            s32 r = AdvanceSaveRequests(gSaveFileMgr);
             if (r == 0) {
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
+                r = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
                 mState = CHECK_STATE_WAIT_WRITE1;
             }
             switch (r) {
@@ -255,7 +255,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
         }
         case CHECK_STATE_READ_DATA1:
             gGameData->mUnk_7440 = 0;
-            mSaveResult = func_02001f94(data_020f187c, &mSaveData1, 0x30d4, 1);
+            mSaveResult = ReadSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1);
             switch (mSaveResult) {
                 case 0:
                 case 6:
@@ -275,7 +275,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             }
             break;
         case CHECK_STATE_WAIT_DATA1:
-            mSaveResult = func_02001d0c(data_020f187c);
+            mSaveResult = AdvanceSaveRequests(gSaveFileMgr);
             switch (mSaveResult) {
                 case 0:
                     ApplySaveData(gGameData, &mSaveData1);
@@ -326,7 +326,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
                 s32 r;
                 InitSaveData(&mSaveData1);
                 ApplySaveData(gGameData, &mSaveData1);
-                r = func_02001dd8(data_020f187c, &mSaveData1, 0x30d4, 1, 0);
+                r = WriteSaveFile(gSaveFileMgr, &mSaveData1, 0x30d4, 1, 0);
                 switch (r) {
                     case 3:
                     case 4:
@@ -342,7 +342,7 @@ FactoryBase *ModeCheckSystem::func_v118() {
             break;
         case CHECK_STATE_WAIT_WRITE1:
             if (IsMessageWindowBusy(6) == 0) {
-                switch (func_02001d0c(data_020f187c)) {
+                switch (AdvanceSaveRequests(gSaveFileMgr)) {
                     case 0:
                         StartMainScreenFadeToWhite(this, 30);
                         mState = CHECK_STATE_LEAVE;

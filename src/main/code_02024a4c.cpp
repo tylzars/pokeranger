@@ -45,11 +45,11 @@ static inline void func_020253a4_inline(Unk0206a318C *e, Unk0206a318B *p) {
 void func_02025a54(CaptureLine *a) {
     s32 x;
     s32 y;
-    a->mUnk_4c81 = (func_02001af4(&data_020f1878->mUnk_54) & 0x4000) ? 1 : 0;
-    a->mUnk_4c82 = (func_02001af0(&data_020f1878->mUnk_54) & 0x4000) ? 1 : 0;
-    a->mUnk_4c80 = (func_02001af8(&data_020f1878->mUnk_54) & 0x4000) ? 1 : 0;
-    y = (s16) data_020f1878->mUnk_54.mUnk_04;
-    x = (s16) data_020f1878->mUnk_54.mUnk_02;
+    a->mUnk_4c81 = (GetPressedKeys(&gInputMgr->mUnk_54) & 0x4000) ? 1 : 0;
+    a->mUnk_4c82 = (GetReleasedKeys(&gInputMgr->mUnk_54) & 0x4000) ? 1 : 0;
+    a->mUnk_4c80 = (GetHeldKeys(&gInputMgr->mUnk_54) & 0x4000) ? 1 : 0;
+    y = (s16) gInputMgr->mUnk_54.mTouchY;
+    x = (s16) gInputMgr->mUnk_54.mTouchX;
     if (data_020f18c8->vfunc_91(x, y) != 0) {
         if (a->mUnk_4c81 != 0) {
             a->mUnk_4c80 = 0;

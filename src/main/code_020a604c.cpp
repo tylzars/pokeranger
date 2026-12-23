@@ -261,8 +261,8 @@ void StartTrialSuccess(Trial *trial) {
         trial->mEndTimer = 30;
     }
     trial->mMap->func_v79();
-    data_020f1878->mUnk_1c.mUnk_01 = 1;
-    data_020f1878->mUnk_54.mUnk_01 = 1;
+    gInputMgr->mUnk_1c.mKeysDisabled = 1;
+    gInputMgr->mUnk_54.mKeysDisabled = 1;
 }
 
 void StartTrialFailure(Trial *trial) {
@@ -314,17 +314,17 @@ u8 UpdateQuitPrompt(Trial *trial) {
             }
             trial->mMap->func_v79();
             result = 1;
-            data_020f1878->mUnk_54.mUnk_01 = 1;
+            gInputMgr->mUnk_54.mKeysDisabled = 1;
             trial->mQuitStateFrames = 0;
             trial->mQuitState = 2;
             break;
         case 2:
             if (IsTrialQuitAllowed(trial) == 0) {
-                UnkStruct_020f1878 *input = data_020f1878;
+                InputMgr *input = gInputMgr;
                 Unk02001af4 *state = &input->mUnk_54;
                 result = 0;
-                state->mUnk_00 = result;
-                state->mUnk_01 = state->mUnk_00;
+                state->mDisabled = result;
+                state->mKeysDisabled = state->mDisabled;
                 trial->mQuitState = result;
                 break;
             }
@@ -343,17 +343,17 @@ u8 UpdateQuitPrompt(Trial *trial) {
         case 3:
             if (IsTrialQuitAllowed(trial) == 0) {
                 Unk02001af4 *state;
-                UnkStruct_020f1878 *input;
+                InputMgr *input;
                 CloseMessageWindow(3);
                 if (data_020f4724->mUnk_09c != NULL) {
                     data_020f4724->mUnk_09c->func_v11(15);
                 }
                 func_0201ff94(data_020f18c8, 127);
-                input = data_020f1878;
+                input = gInputMgr;
                 state = &input->mUnk_54;
                 result = 0;
-                state->mUnk_00 = result;
-                state->mUnk_01 = state->mUnk_00;
+                state->mDisabled = result;
+                state->mKeysDisabled = state->mDisabled;
                 trial->mQuitState = result;
                 break;
             } else {
@@ -382,10 +382,10 @@ u8 UpdateQuitPrompt(Trial *trial) {
             result = 2;
             break;
         case 11: {
-            UnkStruct_020f1878 *input = data_020f1878;
+            InputMgr *input = gInputMgr;
             Unk02001af4 *state = &input->mUnk_54;
-            state->mUnk_00 = result;
-            state->mUnk_01 = state->mUnk_00;
+            state->mDisabled = result;
+            state->mKeysDisabled = state->mDisabled;
             trial->mEndRequested = TRUE;
             result = 2;
             break;
@@ -393,12 +393,12 @@ u8 UpdateQuitPrompt(Trial *trial) {
         case 20:
             if (trial->mQuitStateFrames++ > 60) {
                 Unk02001af4 *state;
-                UnkStruct_020f1878 *input;
+                InputMgr *input;
                 func_0201ff94(data_020f18c8, 127);
-                input = data_020f1878;
+                input = gInputMgr;
                 state = &input->mUnk_54;
-                state->mUnk_00 = 0;
-                state->mUnk_01 = state->mUnk_00;
+                state->mDisabled = 0;
+                state->mKeysDisabled = state->mDisabled;
                 trial->mQuitState = 0;
             }
             result = 2;
@@ -463,8 +463,8 @@ s32 UpdateTrial(Trial *trial) {
     RemoveInactiveCharacters(trial);
     UpdateHpRecovery(trial);
     if (trial->mUseDemoPen != 0) {
-        UnkStruct_020f1878 *input = data_020f1878;
-        input->mUnk_b1 = (held != 0 || busy != 0) ? 1 : 0;
+        InputMgr *input = gInputMgr;
+        input->mDemoPenPaused = (held != 0 || busy != 0) ? 1 : 0;
     }
     func_02066a68(&trial->mArrow);
     func_020a8e64(trial);

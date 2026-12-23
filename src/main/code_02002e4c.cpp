@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-void func_02002e4c(CharacterMgr *manager) {
+void RemoveAllActionControls(CharacterMgr *manager) {
     Unk02003260A *character = manager->mUnk_1c;
     while (character != NULL) {
         func_02002e6c(manager, character);

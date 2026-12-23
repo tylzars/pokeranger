@@ -26,4 +26,4 @@ public:
     /* 00 */ s32 mUnk_00;
 };
 
-extern s32 data_020f1860;
+extern s32 gMainLoop;

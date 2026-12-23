@@ -537,7 +537,7 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
             }
             break;
         case 20:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mStep = 100;
             }
             break;
@@ -724,7 +724,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
             }
             break;
         case 20:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mStep = 100;
             }
             break;

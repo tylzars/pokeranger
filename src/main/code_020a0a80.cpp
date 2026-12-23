@@ -91,12 +91,12 @@ s32 ScriptThread::func_020a1cbc(s32) {
 
 s32 ScriptThread::func_020a1c84(s32) {
     s32 a = mUnk_34[mStackTop--];
-    func_02002770(data_020f1884, func_02003758(data_020f1884, mUnk_34[mStackTop--]), a);
+    SetCharacterScript(data_020f1884, func_02003758(data_020f1884, mUnk_34[mStackTop--]), a);
     return 3;
 }
 
 s32 ScriptThread::func_020a1c54(s32) {
-    func_02002708(data_020f1884, func_02003758(data_020f1884, mUnk_34[mStackTop--]));
+    RemoveCharacterScript(data_020f1884, func_02003758(data_020f1884, mUnk_34[mStackTop--]));
     return 3;
 }
 

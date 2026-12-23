@@ -71,8 +71,8 @@ MsgWindow::~MsgWindow() {
 
 void func_020978d4(MsgWindow *a) {
     if (a->mUnk_a50 != -1) {
-        Unk02001af4 *p = &data_020f1878->mUnk_1c;
-        if ((func_02001af8(p) & func_02001b84(p)) != 0) {
+        Unk02001af4 *p = &gInputMgr->mUnk_1c;
+        if ((GetHeldKeys(p) & GetTouchOrKeyMask(p)) != 0) {
             if (a->mUnk_a60 < 10) {
                 a->mUnk_a60 = a->mUnk_a60 + 1;
             } else {
@@ -512,8 +512,8 @@ void func_02096e40(UnkStruct_02096d18 *a) {
         return;
     }
     if (a->mUnk_528 != 0) {
-        Unk02001af4 *q = &data_020f1878->mUnk_1c;
-        if ((func_02001af8(q) & func_02001b84(q)) != 0) {
+        Unk02001af4 *q = &gInputMgr->mUnk_1c;
+        if ((GetHeldKeys(q) & GetTouchOrKeyMask(q)) != 0) {
             func_020977d0(&a->mUnk_52c);
             a->mUnk_528 = 0;
         }
@@ -562,8 +562,8 @@ void func_02096dbc(UnkStruct_02096d18 *a, MsgWindow *b) {
 }
 
 void func_02096d84(UnkStruct_02096d18 *a, MsgWindow *b) {
-    Unk02001af4 *p = &data_020f1878->mUnk_1c;
-    if ((func_02001af4(p) & func_02001b84(p)) != 0) {
+    Unk02001af4 *p = &gInputMgr->mUnk_1c;
+    if ((GetPressedKeys(p) & GetTouchOrKeyMask(p)) != 0) {
         func_02097718(b);
         func_02096d18(a);
     }

@@ -12,7 +12,7 @@ void func_0202971c(Obj *obj) {
             AdvanceAnim(&obj->mUnk_34, (Unk02007048B *) obj->mUnk_1c, &obj->mVelocityX, &obj->mAccelerationX, 0);
         }
         if ((obj->mUnk_28 & 0x40) != 0) {
-            u8 cell = obj->mUnk_34.mUnk_00;
+            u8 cell = obj->mUnk_34.mCellIndex;
             if ((obj->mUnk_28 & 0x80) != 0 || obj->mUploadedCellIndex != cell) {
                 func_01ffaf24(obj, cell);
                 obj->mUploadedCellIndex = cell;

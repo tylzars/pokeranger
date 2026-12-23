@@ -567,13 +567,13 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             }
             break;
         case 2:
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(5);
                 mStep = 10;
             }
             break;
         case 3:
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 SetMoveAnimation();
                 mStep = 10;
             }
@@ -638,7 +638,7 @@ void UnkStruct_020346f0::func_02032480(Vec3 *b) {
             }
             break;
         case 100:
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 SetState((u16) GetUnreactingRestState());
             }
             break;
@@ -777,7 +777,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
                     TurnTowardTarget();
                 }
             }
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 7:
                         if (mUnk_4e4 != 0) {
@@ -854,7 +854,7 @@ void UnkStruct_020346f0::func_02031ef0(Vec3 *b) {
             }
             break;
         case 12:
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 mStep = 20;
             }
             break;

@@ -65,7 +65,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
             }
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 SetAnimation(5);
                 mStep = 2;
             }
@@ -85,7 +85,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
             }
             break;
         case 4:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 mStep = 10;
             }
             break;
@@ -240,7 +240,7 @@ void UnkStruct_020346f0::UpdateState34(Vec3 *step) {
             break;
         }
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 if ((s32) mNoActionTimer < 240) {
                     mNoActionTimer = 240;
                 }
@@ -314,7 +314,7 @@ void UnkStruct_020346f0::UpdateState37(Vec3 *step) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 if ((s32) mNoActionTimer < 60) {
                     mNoActionTimer = 60;
                 }
@@ -339,7 +339,7 @@ void UnkStruct_020346f0::UpdateState39(Vec3 *step) {
             break;
         }
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 SetState(2);
             }
             break;
@@ -358,7 +358,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
             }
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 SetAnimation(3);
                 mStep = 2;
             }
@@ -409,7 +409,7 @@ void UnkStruct_020346f0::UpdatePolygonEffectState(Vec3 *step) {
             break;
         }
         case 4:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 int r = GetNoActionTime();
                 if (mNoActionTimer < r) {
                     mNoActionTimer = r;
@@ -431,7 +431,7 @@ void UnkStruct_020346f0::UpdateState40(Vec3 *step) {
             mStep = 1;
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 Unk0203071cA z = Unk0203071cA_0;
                 if (z) {
                     if (mUnk_672 != 0) {
@@ -460,7 +460,7 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
             }
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38)) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
                 u16 v = mRecord->mUnk_14;
                 if (v != 0) {
                     func_020400c8(this, v, vfunc_76());
@@ -474,7 +474,7 @@ void UnkStruct_020346f0::UpdateState41(Vec3 *step) {
 }
 
 void UnkStruct_020346f0::UpdateState42(Vec3 *step) {
-    if (func_020020d4(mUnk_2a8, mUnk_38)) {
+    if (IsAnimEnding(mUnk_2a8, mUnk_38)) {
         if ((s32) mNoActionTimer < 240) {
             mNoActionTimer = 240;
         }

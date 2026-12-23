@@ -74,7 +74,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
             mStep = 10;
             break;
         case 1:
-            if (func_020020d4(mUnk_2a8, mUnk_38) == 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) == 0) {
                 break;
             }
             switch (GetAnimation()) {
@@ -125,7 +125,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                 mStep = 11;
             }
         case 11:
-            if (func_020020d4(mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(mUnk_2a8, mUnk_38) != 0) {
                 switch (GetAnimation()) {
                     case 3:
                         mUnk_61e = mUnk_61e - 1;

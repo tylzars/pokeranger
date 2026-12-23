@@ -23,9 +23,9 @@ AnimCommand *RepeatAnimLoop(AnimPlayer *player, Unk02007048B *data) {
         player->mCommandPos = player->mCommandPos + 1;
         command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
         if (command == NULL) {
-            player->mUnk_0c = 0;
-            player->mUnk_0a = player->mUnk_0c;
-            player->mCommandPos = player->mUnk_0a;
+            player->mOffsetY = 0;
+            player->mOffsetX = player->mOffsetY;
+            player->mCommandPos = player->mOffsetX;
             command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
         }
     } else {
@@ -41,47 +41,47 @@ void ExecAnimCommands(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32
 
     command = data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos];
     if (command == NULL) {
-        player->mUnk_0f = player->mUnk_0f | 1;
+        player->mFlags = player->mFlags | 1;
         return;
     }
     running = TRUE;
     while (running != 0) {
         switch (command->mCode) {
-            case 0x101:
+            case ANIM_CMD_FRAME:
                 player->mFrameTimer = command->mValue;
                 running = FALSE;
                 break;
-            case 0x102:
-                player->mUnk_00 = command->mValue;
+            case ANIM_CMD_CELL:
+                player->mCellIndex = command->mValue;
                 command++;
                 break;
-            case 0x103:
+            case ANIM_CMD_VELOCITY_X:
                 velocity[0] = command->mValue;
                 command++;
                 break;
-            case 0x104:
+            case ANIM_CMD_VELOCITY_Y:
                 velocity[1] = command->mValue;
                 command++;
                 break;
-            case 0x105:
+            case ANIM_CMD_ACCEL_X:
                 accel[0] = command->mValue;
                 command++;
                 break;
-            case 0x106:
+            case ANIM_CMD_ACCEL_Y:
                 accel[1] = command->mValue;
                 command++;
                 break;
-            case 0x110:
+            case ANIM_CMD_LOOP_START:
                 command = StartAnimLoop(player, data, command);
                 break;
-            case 0x20:
+            case ANIM_CMD_LOOP_END:
                 command = RepeatAnimLoop(player, data);
                 break;
-            case 0x50:
-                player->mUnk_0f = player->mUnk_0f | 1;
+            case ANIM_CMD_STOP:
+                player->mFlags = player->mFlags | 1;
                 return;
             default:
-                player->mUnk_0f = player->mUnk_0f | 1;
+                player->mFlags = player->mFlags | 1;
                 return;
         }
     }
@@ -91,7 +91,7 @@ void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *acc
     s32 i;
     s16 *commandPos;
 
-    if (player->mUnk_0f & 1) {
+    if (player->mFlags & 1) {
         return;
     }
     if (data->mUnk_00->mCount != 0) {
@@ -107,15 +107,15 @@ void AdvanceAnim(AnimPlayer *player, Unk02007048B *data, u32 *velocity, u32 *acc
             if (data->mUnk_00->mLists[player->mAnimIndex][player->mCommandPos] == NULL) {
                 if (stopAtEnd == 0) {
                     player->mCommandPos = 0;
-                    player->mUnk_0c = 0;
-                    player->mUnk_0a = player->mUnk_0c;
+                    player->mOffsetY = 0;
+                    player->mOffsetX = player->mOffsetY;
                 }
             }
             ExecAnimCommands(player, data, velocity, accel);
         }
         velocity[0] = velocity[0] + accel[0];
         velocity[1] = velocity[1] + accel[1];
-        player->mUnk_0a = player->mUnk_0a + velocity[0];
-        player->mUnk_0c = player->mUnk_0c + velocity[1];
+        player->mOffsetX = player->mOffsetX + velocity[0];
+        player->mOffsetY = player->mOffsetY + velocity[1];
     }
 }

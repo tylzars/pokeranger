@@ -484,7 +484,7 @@ void AdvanceBillboardAnim(Billboard *billboard) {
     billboard->mUnk_84 = billboard->mUnk_84 | 0x100;
     if (billboard->mUnk_84 & 0x10) {
         AdvanceAnim(&billboard->mUnk_2a0, billboard->mUnk_30, &billboard->mUnk_58, &billboard->mUnk_64, FALSE);
-        cell = billboard->mUnk_2a0.mUnk_00;
+        cell = billboard->mUnk_2a0.mCellIndex;
         if ((billboard->mUnk_84 & 0x40) != 0 || billboard->mUnk_86 != cell) {
             QueueBillboardCellLoad(billboard, cell);
             billboard->mUnk_86 = cell;

@@ -15,7 +15,7 @@
 #define SAVE_REQUEST_NONE 4
 #define SAVE_REQUEST_NAMED 3
 
-Unk020f187c *data_020f187c;
+SaveFileMgr *gSaveFileMgr;
 
 static char gWrenTsdName[] = "wren.tsd";
 static char gHazelTsdName[] = "hazel.tsd";
@@ -34,19 +34,19 @@ const char *GetSaveFileName(u32 fileNumber) {
     }
 }
 
-Unk020f187c::Unk020f187c() {
+SaveFileMgr::SaveFileMgr() {
     mOpenState = SAVE_OPEN_CLOSED;
     InitSaveStore(&mStore);
-    data_020f187c = this;
+    gSaveFileMgr = this;
     ClearSaveRequests();
 }
 
-Unk020f187c::~Unk020f187c() {
-    data_020f187c = NULL;
+SaveFileMgr::~SaveFileMgr() {
+    gSaveFileMgr = NULL;
     ReleaseSaveStore(&mStore);
 }
 
-s32 ReadSaveFileByName(Unk020f187c *manager, void *buffer, u32 size, const char *name) {
+s32 ReadSaveFileByName(SaveFileMgr *manager, void *buffer, u32 size, const char *name) {
     SaveFileRef file;
     s32 status = manager->OpenSaveStore();
     if (status == 5) {
@@ -74,7 +74,7 @@ s32 ReadSaveFileByName(Unk020f187c *manager, void *buffer, u32 size, const char 
     return status;
 }
 
-s32 EraseSaveFile(Unk020f187c *manager, const char *name) {
+s32 EraseSaveFile(SaveFileMgr *manager, const char *name) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, name);
     if (IsSaveFileFound(&file) != 0) {
@@ -86,7 +86,7 @@ s32 EraseSaveFile(Unk020f187c *manager, const char *name) {
     return 1;
 }
 
-s32 GetSaveFileSize(Unk020f187c *manager, const char *name) {
+s32 GetSaveFileSize(SaveFileMgr *manager, const char *name) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, name);
     if (IsSaveFileFound(&file) != 0) {
@@ -95,11 +95,11 @@ s32 GetSaveFileSize(Unk020f187c *manager, const char *name) {
     return 0;
 }
 
-s32 func_02001f94(Unk020f187c *manager, void *buffer, u32 size, u32 fileNumber) {
+s32 ReadSaveFile(SaveFileMgr *manager, void *buffer, u32 size, u32 fileNumber) {
     return ReadSaveFileByName(manager, buffer, size, GetSaveFileName(fileNumber));
 }
 
-s32 Unk020f187c::OpenSaveForWrite() {
+s32 SaveFileMgr::OpenSaveForWrite() {
     s32 status = OpenSaveStore();
     if (status == 5) {
         mOpenState = SAVE_OPEN_NEEDS_FORMAT;
@@ -107,7 +107,7 @@ s32 Unk020f187c::OpenSaveForWrite() {
     return status;
 }
 
-s32 func_02001f54(Unk020f187c *manager, void *buffer, u32 fileNumber) {
+s32 WriteSaveFileTail(SaveFileMgr *manager, void *buffer, u32 fileNumber) {
     SaveFileRef file;
     InitSaveFileRefByName(&file, GetSaveFileName(fileNumber));
     if (WriteSaveFileRefTail(&file, buffer) != 0) {
@@ -116,7 +116,7 @@ s32 func_02001f54(Unk020f187c *manager, void *buffer, u32 fileNumber) {
     return 3;
 }
 
-s32 Unk020f187c::WriteExistingSaveFile(void *data, u32 size, const char *name, u8 holdTail) {
+s32 SaveFileMgr::WriteExistingSaveFile(void *data, u32 size, const char *name, u8 holdTail) {
     SaveFileRef file;
     s32 status = OpenSaveForWrite();
     if (status == 0 || status == 1 || status == 5) {
@@ -147,7 +147,7 @@ s32 Unk020f187c::WriteExistingSaveFile(void *data, u32 size, const char *name, u
     return status;
 }
 
-s32 Unk020f187c::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind) {
+s32 SaveFileMgr::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kind) {
     s32 busy = GetSaveStoreStatus(&mStore);
     if (busy == 1) {
         if (AddSaveRequest(data, size, name, kind) != 0) {
@@ -160,7 +160,7 @@ s32 Unk020f187c::QueueSaveIfBusy(void *data, u32 size, const char *name, s32 kin
     return 3;
 }
 
-s32 func_02001dd8(Unk020f187c *manager, void *data, u32 size, s32 fileNumber, u8 holdTail) {
+s32 WriteSaveFile(SaveFileMgr *manager, void *data, u32 size, s32 fileNumber, u8 holdTail) {
     u32 created;
     SaveFileRef file;
     s32 status = manager->QueueSaveIfBusy(data, size, NULL, fileNumber);
@@ -189,7 +189,7 @@ s32 func_02001dd8(Unk020f187c *manager, void *data, u32 size, s32 fileNumber, u8
     return 3;
 }
 
-s32 func_02001d80(Unk020f187c *manager, void *data, u32 size, const char *name) {
+s32 WriteSaveFileByName(SaveFileMgr *manager, void *data, u32 size, const char *name) {
     s32 status = manager->QueueSaveIfBusy(data, size, name, SAVE_REQUEST_NAMED);
     if (status != 0) {
         return status;
@@ -206,22 +206,22 @@ s32 func_02001d80(Unk020f187c *manager, void *data, u32 size, const char *name) 
     return 3;
 }
 
-s32 func_02001d70(Unk020f187c *manager) {
+s32 EraseHazelSaveFile(SaveFileMgr *manager) {
     return EraseSaveFile(manager, gHazelTsdName);
 }
 
 // Starts the next queued write once the card is idle; 6 while writes remain.
-u32 func_02001d0c(Unk020f187c *manager) {
+u32 AdvanceSaveRequests(SaveFileMgr *manager) {
     switch (GetSaveStoreStatus(&manager->mStore)) {
         case 0: {
             SaveRequest *request = manager->FindSaveRequest();
             if (request != NULL) {
                 switch (request->mKind) {
                     case SAVE_REQUEST_NAMED:
-                        func_02001d80(manager, request->mData, request->mSize, request->mName);
+                        WriteSaveFileByName(manager, request->mData, request->mSize, request->mName);
                         break;
                     default:
-                        func_02001dd8(manager, request->mData, request->mSize, *(u32 *) request, FALSE);
+                        WriteSaveFile(manager, request->mData, request->mSize, *(u32 *) request, FALSE);
                         break;
                 }
                 request->mKind = SAVE_REQUEST_NONE;
@@ -237,7 +237,7 @@ u32 func_02001d0c(Unk020f187c *manager) {
     }
 }
 
-s32 Unk020f187c::FormatSaveStoreIfNeeded() {
+s32 SaveFileMgr::FormatSaveStoreIfNeeded() {
     if (mOpenState == SAVE_OPEN_NEEDS_FORMAT) {
         switch (FormatSaveStore(&mStore)) {
             case 0:
@@ -259,7 +259,7 @@ s32 Unk020f187c::FormatSaveStoreIfNeeded() {
     return 0;
 }
 
-s32 Unk020f187c::OpenSaveStore() {
+s32 SaveFileMgr::OpenSaveStore() {
     u32 state;
     if (mOpenState == SAVE_OPEN_CLOSED) {
         SaveStoreParams params = {"PKR-059", "a00", 0x1202, 10};
@@ -292,7 +292,7 @@ s32 Unk020f187c::OpenSaveStore() {
     }
 }
 
-void Unk020f187c::ClearSaveRequests() {
+void SaveFileMgr::ClearSaveRequests() {
     s32 i;
     for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
         mRequests[i].mKind = SAVE_REQUEST_NONE;
@@ -300,7 +300,7 @@ void Unk020f187c::ClearSaveRequests() {
     }
 }
 
-BOOL Unk020f187c::AddSaveRequest(void *data, u32 size, const char *name, s32 kind) {
+BOOL SaveFileMgr::AddSaveRequest(void *data, u32 size, const char *name, s32 kind) {
     s32 i;
     for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
         SaveRequest *request = &mRequests[i];
@@ -317,7 +317,7 @@ BOOL Unk020f187c::AddSaveRequest(void *data, u32 size, const char *name, s32 kin
     return FALSE;
 }
 
-SaveRequest *Unk020f187c::FindSaveRequest() {
+SaveRequest *SaveFileMgr::FindSaveRequest() {
     s32 i;
     for (i = 0; i < SAVE_REQUEST_COUNT; i++) {
         SaveRequest *request = &mRequests[i];
@@ -328,42 +328,42 @@ SaveRequest *Unk020f187c::FindSaveRequest() {
     return NULL;
 }
 
-u32 func_02001ba4(Unk02001af4 *a) {
+u32 GetTouchSubstituteKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02001b84(Unk02001af4 *a) {
+s32 GetTouchOrKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 0x4001;
     }
     return 0x4000;
 }
 
-s32 func_02001b68(Unk02001af4 *a) {
+s32 GetUpKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 0x40;
     }
     return 0x400;
 }
 
-s32 func_02001b50(Unk02001af4 *a) {
+s32 GetDownKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 0x80;
     }
     return 2;
 }
 
-s32 func_02001b34(Unk02001af4 *a) {
+s32 GetLeftKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 0x20;
     }
     return 0x800;
 }
 
-s32 func_02001b1c(Unk02001af4 *a) {
+s32 GetRightKeyMask(Unk02001af4 *a) {
     if (gGameData->mUnk_0001 == 1) {
         return 0x10;
     }

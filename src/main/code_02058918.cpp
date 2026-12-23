@@ -385,7 +385,7 @@ void func_020592fc(Unk020519ccB *a, u32 b, Unk02003260A *c) {
     c->mUnk_418 = (c->mUnk_418 & 0xe2161fe0) | a->mUnk_1e60[b].mUnk_1c;
     c->mUnk_46c = a->mUnk_1e60[b].mUnk_24;
     if (a->mUnk_1e60[b].mUnk_28 != 0) {
-        func_02002770(data_020f1884, c, a->mUnk_1e60[b].mUnk_28);
+        SetCharacterScript(data_020f1884, c, a->mUnk_1e60[b].mUnk_28);
         c->mUnk_468->func_v9(&a->mUnk_1e60[b].mUnk_2c);
     }
     c->mUnk_470 = a->mUnk_1e60[b].mUnk_20;

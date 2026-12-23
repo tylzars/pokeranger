@@ -1874,24 +1874,24 @@ struct Unk02001af4 {
     Unk02001af4();
     ~Unk02001af4();
 
-    /* 0x0 */ u8 mUnk_00;
-    /* 0x1 */ u8 mUnk_01;
-    /* 0x2 */ u16 mUnk_02;
-    /* 0x4 */ u16 mUnk_04;
-    /* 0x6 */ u16 mUnk_06;
-    /* 0x8 */ u16 mUnk_08;
-    /* 0xa */ u16 mUnk_0a;
-    /* 0xc */ u16 mUnk_0c;
+    /* 0x0 */ u8 mDisabled;
+    /* 0x1 */ u8 mKeysDisabled;
+    /* 0x2 */ u16 mTouchX;
+    /* 0x4 */ u16 mTouchY;
+    /* 0x6 */ u16 mHeldKeys;
+    /* 0x8 */ u16 mPressedKeys;
+    /* 0xa */ u16 mReleasedKeys;
+    /* 0xc */ u16 mRepeatKeys;
     /* 0xe */ u8 pad_0e[0x2];
-    /* 0x10 */ s32 mUnk_10;
-    /* 0x14 */ Unk020346f0D mUnk_14;
+    /* 0x10 */ s32 mRepeatTimer;
+    /* 0x14 */ Unk020346f0D mTouchPos;
 };
 
 struct Unk020aef18C;
 
-struct UnkStruct_020f1878 {
-    UnkStruct_020f1878();
-    ~UnkStruct_020f1878();
+struct InputMgr {
+    InputMgr();
+    ~InputMgr();
 
     /* 00 */ Unk02001af4 mUnk_00;
     /* 1c */ Unk02001af4 mUnk_1c;
@@ -1899,13 +1899,13 @@ struct UnkStruct_020f1878 {
     /* 54 */ Unk02001af4 mUnk_54;
     /* 70 */ Unk02001af4 mUnk_70[1];
     /* 8c */ Unk02001af4 mUnk_8c[1];
-    /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
-    /* b0 */ u8 mUnk_b0;
-    /* b1 */ u8 mUnk_b1;
-    /* b2 */ u16 mUnk_b2[3];
-    /* b8 */ Unk020aef18C *mUnk_b8;
-    /* bc */ Unk020aef18C *mUnk_bc;
+    /* a8 */ s32 mRepeatDelayFrameCount;
+    /* ac */ s32 mRepeatIntervalFrameCount;
+    /* b0 */ u8 mUseDemoPen;
+    /* b1 */ u8 mDemoPenPaused;
+    /* b2 */ u16 mDemoPenInput[3];
+    /* b8 */ Unk020aef18C *mDemoPenPlayer;
+    /* bc */ Unk020aef18C *mDemoPenBlock;
 };
 
 class MenuClearChecker : public MenuPlayerSub, public BgHandle {
@@ -1948,7 +1948,7 @@ public:
     /* a315 */ u8 mUnk_a315;
 };
 
-extern UnkStruct_020f1878 *data_020f1878;
+extern InputMgr *gInputMgr;
 
 int func_02020278(void *a);
 int func_0202025c(void *a);

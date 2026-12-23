@@ -17,7 +17,7 @@
 
 #pragma thumb on
 
-s32 data_020f1860;
+s32 gMainLoop;
 HeapMgr *data_020f1864;
 
 inline HSN::ObjLinkM<HSN::HeapBase>::Mgr::Mgr() : mUnk_04(0), mUnk_08(0), mUnk_0c(0) {}
@@ -38,7 +38,7 @@ inline UnkStruct_02000e10B::UnkStruct_02000e10B() {
 inline UnkStruct_02000e10::UnkStruct_02000e10() {}
 
 inline Unk02000b88C::Unk02000b88C() {
-    data_020f1860 = (s32) this;
+    gMainLoop = (s32) this;
 }
 
 inline UnkStruct_02001184::UnkStruct_02001184() {}
@@ -62,12 +62,12 @@ void main() {
     static UnkStruct_02000e10 f;
     static HSN::HeapExp g(e, GetAllocSize(0, e));
     b = (HeapView *) &g;
-    c = func_0200140c(&data_020f1864->mCurrentHeap, &b);
-    static Unk020f187c h;
+    c = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
+    static SaveFileMgr h;
     static GameMainLoop *i = new GameMainLoop;
     i->func_v2();
     d2 = *(HeapView **) &c;
-    func_0200140c(&data_020f1864->mCurrentHeap, &d2);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &d2);
 }
 
 #pragma thumb off

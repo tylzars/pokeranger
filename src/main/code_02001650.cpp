@@ -13,33 +13,33 @@
 #include "code_020c7d94.h"
 #include "cpu_copy_fill_2.h"
 
-UnkStruct_020f1878 *data_020f1878;
+InputMgr *gInputMgr;
 
 #pragma thumb on
 
-u32 func_02001af0(Unk02001af4 *state) {
-    return state->mUnk_0a;
+u32 GetReleasedKeys(Unk02001af4 *state) {
+    return state->mReleasedKeys;
 }
 
-u16 func_02001aec(Unk02001af4 *state) {
-    return state->mUnk_0c;
+u16 GetRepeatKeys(Unk02001af4 *state) {
+    return state->mRepeatKeys;
 }
 
 Unk02001af4::Unk02001af4() {
-    mUnk_00 = 0;
-    mUnk_01 = 0;
-    mUnk_02 = 0;
-    mUnk_04 = 0;
-    mUnk_06 = 0;
-    mUnk_08 = 0;
-    mUnk_0a = 0;
-    mUnk_0c = 0;
-    mUnk_10 = 0;
+    mDisabled = 0;
+    mKeysDisabled = 0;
+    mTouchX = 0;
+    mTouchY = 0;
+    mHeldKeys = 0;
+    mPressedKeys = 0;
+    mReleasedKeys = 0;
+    mRepeatKeys = 0;
+    mRepeatTimer = 0;
 }
 
 Unk02001af4::~Unk02001af4() {}
 
-void func_02001ab8(Unk02001af4 *state) {
+void UpdateInputStateEmpty(Unk02001af4 *state) {
     u16 empty[3];
     empty[0] = 0;
     empty[1] = 0;
@@ -48,118 +48,118 @@ void func_02001ab8(Unk02001af4 *state) {
 }
 
 void UpdateInputState(Unk02001af4 *state, u16 *input) {
-    if (state->mUnk_00 == 0) {
-        state->mUnk_02 = input[0];
-        state->mUnk_04 = input[1];
-        state->mUnk_14.mUnk_00 = state->mUnk_02;
-        state->mUnk_14.mUnk_04 = state->mUnk_04;
+    if (state->mDisabled == 0) {
+        state->mTouchX = input[0];
+        state->mTouchY = input[1];
+        state->mTouchPos.mUnk_00 = state->mTouchX;
+        state->mTouchPos.mUnk_04 = state->mTouchY;
         u16 keys = input[2];
-        if (state->mUnk_01 != 0) {
+        if (state->mKeysDisabled != 0) {
             keys = 0;
         }
-        u16 changed = keys ^ state->mUnk_06;
-        state->mUnk_08 = keys & changed;
-        state->mUnk_0a = state->mUnk_06 & changed;
-        if (state->mUnk_06 != keys) {
-            state->mUnk_0c = keys;
-            state->mUnk_10 = data_020f1878->mUnk_a8;
+        u16 changed = keys ^ state->mHeldKeys;
+        state->mPressedKeys = keys & changed;
+        state->mReleasedKeys = state->mHeldKeys & changed;
+        if (state->mHeldKeys != keys) {
+            state->mRepeatKeys = keys;
+            state->mRepeatTimer = gInputMgr->mRepeatDelayFrameCount;
         } else {
-            state->mUnk_10--;
-            if (state->mUnk_10 == 0) {
-                state->mUnk_0c = keys;
-                state->mUnk_10 = data_020f1878->mUnk_ac;
+            state->mRepeatTimer--;
+            if (state->mRepeatTimer == 0) {
+                state->mRepeatKeys = keys;
+                state->mRepeatTimer = gInputMgr->mRepeatIntervalFrameCount;
             } else {
-                state->mUnk_0c = 0;
+                state->mRepeatKeys = 0;
             }
         }
-        state->mUnk_06 = keys;
+        state->mHeldKeys = keys;
     } else {
-        state->mUnk_02 = state->mUnk_04 = 0;
-        state->mUnk_14.mUnk_00 = state->mUnk_14.mUnk_04 = 0;
-        state->mUnk_0a = state->mUnk_0c = 0;
-        state->mUnk_08 = state->mUnk_0a;
-        state->mUnk_06 = state->mUnk_08;
+        state->mTouchX = state->mTouchY = 0;
+        state->mTouchPos.mUnk_00 = state->mTouchPos.mUnk_04 = 0;
+        state->mReleasedKeys = state->mRepeatKeys = 0;
+        state->mPressedKeys = state->mReleasedKeys;
+        state->mHeldKeys = state->mPressedKeys;
     }
 }
 
-int func_02001a04(Unk02001af4 *state) {
-    u32 hit = func_02001af4(state) & GetBit3KeyMask(state);
+BOOL IsBit3KeyPressed(Unk02001af4 *state) {
+    u32 hit = GetPressedKeys(state) & GetBit3KeyMask(state);
     if (hit != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-UnkStruct_020f1878::UnkStruct_020f1878() {
-    mUnk_a8 = 60;
-    mUnk_ac = 6;
-    mUnk_b0 = FALSE;
-    mUnk_b1 = FALSE;
-    mUnk_b8 = NULL;
-    mUnk_bc = NULL;
-    data_020f1878 = this;
-    mUnk_b2[0] = 0;
-    mUnk_b2[1] = 0;
-    mUnk_b2[2] = 0;
-    mUnk_bc = (Unk020aef18C *) AllocBlock(4);
+InputMgr::InputMgr() {
+    mRepeatDelayFrameCount = 60;
+    mRepeatIntervalFrameCount = 6;
+    mUseDemoPen = FALSE;
+    mDemoPenPaused = FALSE;
+    mDemoPenPlayer = NULL;
+    mDemoPenBlock = NULL;
+    gInputMgr = this;
+    mDemoPenInput[0] = 0;
+    mDemoPenInput[1] = 0;
+    mDemoPenInput[2] = 0;
+    mDemoPenBlock = (Unk020aef18C *) AllocBlock(4);
 }
 
-UnkStruct_020f1878::~UnkStruct_020f1878() {
-    data_020f1878 = NULL;
-    if (mUnk_b0 != 0) {
-        func_0200188c(this, FALSE);
+InputMgr::~InputMgr() {
+    gInputMgr = NULL;
+    if (mUseDemoPen != 0) {
+        SetDemoPenEnabled(this, FALSE);
     }
-    if (mUnk_bc != NULL) {
-        FreeBlock(mUnk_bc);
+    if (mDemoPenBlock != NULL) {
+        FreeBlock(mDemoPenBlock);
     }
 }
 
-void func_0200188c(UnkStruct_020f1878 *input, s32 enabled) {
+void SetDemoPenEnabled(InputMgr *input, s32 enabled) {
     u16 empty[3];
-    input->mUnk_b0 = enabled;
+    input->mUseDemoPen = enabled;
     __clear(empty, 6);
-    input->mUnk_b2[0] = empty[0];
-    input->mUnk_b2[1] = empty[1];
-    input->mUnk_b2[2] = empty[2];
+    input->mDemoPenInput[0] = empty[0];
+    input->mDemoPenInput[1] = empty[1];
+    input->mDemoPenInput[2] = empty[2];
     if (enabled != 0) {
-        if (input->mUnk_b8 == NULL) {
-            Unk020aef18C *player = input->mUnk_bc;
+        if (input->mDemoPenPlayer == NULL) {
+            Unk020aef18C *player = input->mDemoPenBlock;
             if (player != NULL) {
                 player = func_020aed98(player);
             }
-            input->mUnk_b8 = player;
+            input->mDemoPenPlayer = player;
         }
     } else {
-        if (input->mUnk_b8 != NULL) {
-            func_020aed28(input->mUnk_b8);
-            input->mUnk_b8 = NULL;
+        if (input->mDemoPenPlayer != NULL) {
+            func_020aed28(input->mDemoPenPlayer);
+            input->mDemoPenPlayer = NULL;
         }
     }
 }
 
-void func_02001870(UnkStruct_020f1878 *input, s32 pathSet) {
-    if (input->mUnk_b0 != 0) {
-        func_020aecb4(input->mUnk_b8, pathSet);
+void StartDemoPen(InputMgr *input, s32 pathSet) {
+    if (input->mUseDemoPen != 0) {
+        func_020aecb4(input->mDemoPenPlayer, pathSet);
     }
 }
 
-s32 func_02001850(UnkStruct_020f1878 *input) {
-    if (input->mUnk_b0 != 0) {
-        return func_020aec90(input->mUnk_b8);
+BOOL IsDemoPenFinished(InputMgr *input) {
+    if (input->mUseDemoPen != 0) {
+        return func_020aec90(input->mDemoPenPlayer);
     }
     return TRUE;
 }
 
-void UpdateDemoPen(UnkStruct_020f1878 *input) {
-    if (input->mUnk_b0 != 0) {
-        if (input->mUnk_b1 == 0) {
-            func_020aecc0(input->mUnk_b8);
+void UpdateDemoPen(InputMgr *input) {
+    if (input->mUseDemoPen != 0) {
+        if (input->mDemoPenPaused == 0) {
+            func_020aecc0(input->mDemoPenPlayer);
         }
     }
 }
 
 // Each mask bit picks input states to update; some take the demo pen input while it is on.
-void UpdateInputStates(UnkStruct_020f1878 *input, u32 updateMask, u16 *firstInput, u16 *secondInput) {
+void UpdateInputStates(InputMgr *input, u32 updateMask, u16 *firstInput, u16 *secondInput) {
     if (updateMask & 1) {
         u16 filtered[3];
         __clear(filtered, 6);
@@ -174,16 +174,16 @@ void UpdateInputStates(UnkStruct_020f1878 *input, u32 updateMask, u16 *firstInpu
     if (updateMask & 0x10) {
         UpdateInputState(&input->mUnk_38, firstInput);
     }
-    if (input->mUnk_b0 != 0) {
+    if (input->mUseDemoPen != 0) {
         if (updateMask & 4) {
-            UpdateInputState(&input->mUnk_70[0], input->mUnk_b2);
-            UpdateInputState(&input->mUnk_8c[0], input->mUnk_b2);
+            UpdateInputState(&input->mUnk_70[0], input->mDemoPenInput);
+            UpdateInputState(&input->mUnk_8c[0], input->mDemoPenInput);
         }
         if (updateMask & 2) {
-            UpdateInputState(&input->mUnk_1c, input->mUnk_b2);
+            UpdateInputState(&input->mUnk_1c, input->mDemoPenInput);
         }
         if (updateMask & 8) {
-            UpdateInputState(&input->mUnk_54, input->mUnk_b2);
+            UpdateInputState(&input->mUnk_54, input->mDemoPenInput);
         }
     } else {
         if (updateMask & 4) {
@@ -209,7 +209,7 @@ u32 GetLastFourMacBytes(u8 *mac) {
 }
 
 // Splits the low eight decimal digits into two four-digit groups.
-void func_020016e0(u32 value, u32 *low, u32 *high) {
+void SplitIntoFourDigitGroups(u32 value, u32 *low, u32 *high) {
     *low = value % 10000;
     *high = value / 10000 % 10000;
 }

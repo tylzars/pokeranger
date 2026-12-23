@@ -1600,10 +1600,10 @@ MapSnatch::MapSnatch(Unk0204efa8A *a)
 
 MapSnatch::~MapSnatch() {
     reg_G2_BG3CNT &= ~0x40;
-    Unk02001af4 *t = &data_020f1878->mUnk_54;
-    t->mUnk_01 = t->mUnk_00 = 0;
-    Unk02001af4 *u = &data_020f1878->mUnk_1c;
-    u->mUnk_01 = u->mUnk_00 = 0;
+    Unk02001af4 *t = &gInputMgr->mUnk_54;
+    t->mKeysDisabled = t->mDisabled = 0;
+    Unk02001af4 *u = &gInputMgr->mUnk_1c;
+    u->mKeysDisabled = u->mDisabled = 0;
     CaptureLine *p = mUnk_19e8;
     if (p != 0) {
         if (p != 0) {
@@ -2227,7 +2227,7 @@ void func_0204d7cc(MapSnatch *a) {
 void func_0204d780(MapSnatch *a) {
     a->mUnk_1ba2 = 0;
     a->vfunc_79();
-    data_020f1878->mUnk_54.mUnk_01 = 1;
+    gInputMgr->mUnk_54.mKeysDisabled = 1;
     StartShakePattern(&a->mUnk_1948, 7);
 }
 
@@ -2252,11 +2252,11 @@ void func_0204d6e0(MapSnatch *a) {
 
 void func_0204d690(MapSnatch *a) {
     a->mUnk_1ba2 = 0;
-    UnkStruct_020f1878 *g = data_020f1878;
+    InputMgr *g = gInputMgr;
     Unk02001af4 *q;
-    g->mUnk_54.mUnk_00 = 0;
+    g->mUnk_54.mDisabled = 0;
     q = &g->mUnk_54;
-    q->mUnk_01 = q->mUnk_00;
+    q->mKeysDisabled = q->mDisabled;
     func_02065ac4(&a->mUnk_1948);
     a->mUnk_1b78 = 0;
 }
@@ -2264,7 +2264,7 @@ void func_0204d690(MapSnatch *a) {
 void func_0204d618(MapSnatch *a) {
     a->mUnk_1ba2 = 0;
     a->vfunc_79();
-    data_020f1878->mUnk_54.mUnk_01 = 1;
+    gInputMgr->mUnk_54.mKeysDisabled = 1;
     func_0204a894(a, 0);
     func_0204ff28(a, 0, 30);
     data_020f18c8->vfunc_92(a->mUnk_1b80, 0);
@@ -2982,7 +2982,7 @@ s32 MapSnatch::vfunc_2() {
         case 8:
             if (mUnk_1ba2 == 0) {
                 vfunc_79();
-                data_020f1878->mUnk_54.mUnk_01 = 1;
+                gInputMgr->mUnk_54.mKeysDisabled = 1;
                 func_0204a894(this, 1);
                 vfunc_26(0);
                 vfunc_52(1);
@@ -3034,7 +3034,7 @@ s32 MapSnatch::vfunc_2() {
         case 9:
             mUnk_1b01 = 0;
             vfunc_79();
-            data_020f1878->mUnk_54.mUnk_01 = 1;
+            gInputMgr->mUnk_54.mKeysDisabled = 1;
             func_0204a894(this, 1);
             if (mUnk_1ba2 == 0) {
                 mUnk_1a1c = 2;
@@ -3108,7 +3108,7 @@ s32 MapSnatch::vfunc_2() {
                 mUnk_1aec = 29;
             } else {
                 func_0204a894(this, 0);
-                u8 *x = &data_020f1878->mUnk_54.mUnk_00;
+                u8 *x = &gInputMgr->mUnk_54.mDisabled;
                 *x = 0;
                 x[1] = *x;
                 mUnk_1a1c = 1;
@@ -3810,7 +3810,7 @@ void MapSnatch::vfunc_33() {
 void MapSnatch::vfunc_35() {
     mUnk_1afe = 1;
     vfunc_79();
-    data_020f1878->mUnk_54.mUnk_01 = 1;
+    gInputMgr->mUnk_54.mKeysDisabled = 1;
     if (data_020f18c8->vfunc_65(mUnk_1af0) == 0) {
         func_0204a894(this, 1);
     }
@@ -4323,7 +4323,7 @@ MapMgr::MapMgr() : mUnk_56b8(0x5c) {
 Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 

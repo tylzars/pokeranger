@@ -308,7 +308,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
             }
             break;
         case 2:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(3);
                 mStep = 3;
             }
@@ -323,7 +323,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
             mStep = 10;
             break;
         case 10:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 if (mAttack1StandDesc != 0) {
                     SetAnimation(9);
                     mStep = 11;
@@ -334,7 +334,7 @@ void UnkStruct_020346f0::func_020310fc(Vec3 *b) {
             }
             break;
         case 11:
-            if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
+            if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 SetAnimation(0);
                 mStep = 1;
             }

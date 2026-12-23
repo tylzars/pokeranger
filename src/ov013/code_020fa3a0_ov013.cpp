@@ -107,7 +107,7 @@ static Unk020519ccH *data_ov013_021083e4;
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 
@@ -433,7 +433,7 @@ void CommuCharCtrl::CommuChar::func_ov013_02106b00(s32 a) {
 
 s32 CommuCharCtrl::CommuChar::func_ov013_02106a84(s32 a, s32 b) {
     if (mUnk_2ea == 1) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             Vec3 v = *vfunc_08();
             v.x = (v.x >> 5) + 128;
             v.y = 96 - (v.y >> 5);
@@ -480,13 +480,13 @@ void UnkStruct_02106a30::func_ov013_02106878(s32 a, s32 b) {
             case 1:
                 if (mUnk_04[i]->mUnk_2e9 == 0) {
                     if ((s8) mUnk_04[i]->mUnk_2e8 != 3 ||
-                        func_020020d4(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
+                        IsAnimEnding(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
                         func_ov013_02106340(2, i);
                     }
                 }
                 break;
             case 3:
-                if (func_020020d4(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
+                if (IsAnimEnding(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
                     func_ov013_02106340(mUnk_0e[i], i);
                 }
                 break;
@@ -498,7 +498,7 @@ void UnkStruct_02106a30::func_ov013_02106878(s32 a, s32 b) {
                 p = mUnk_04[i];
                 if (p->mUnk_2e9 == 0) {
                     if ((s8) p->mUnk_2e8 == 3) {
-                        if (func_020020d4(&p->mUnk_2a0, p->mUnk_30) == 0) {
+                        if (IsAnimEnding(&p->mUnk_2a0, p->mUnk_30) == 0) {
                             break;
                         }
                     }
@@ -506,7 +506,7 @@ void UnkStruct_02106a30::func_ov013_02106878(s32 a, s32 b) {
                 }
                 break;
             case 5:
-                if (func_020020d4(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
+                if (IsAnimEnding(&mUnk_04[i]->mUnk_2a0, mUnk_04[i]->mUnk_30) != 0) {
                     func_ov013_02106340(6, i);
                 }
                 break;
@@ -898,9 +898,9 @@ UnkStruct_02105e88::UnkStruct_02105e88() : mUnk_00(1), mUnk_2c8(0) {
     v.y = 0xc00;
     v.z = 0x400;
     SetBillboardPosition(&mUnk_00, &v);
-    mUnk_00.mUnk_2a0.mUnk_0f |= 1;
+    mUnk_00.mUnk_2a0.mFlags |= 1;
     SetBillboardPosition(&mUnk_2c8, &v);
-    mUnk_2c8.mUnk_2a0.mUnk_0f |= 1;
+    mUnk_2c8.mUnk_2a0.mFlags |= 1;
 }
 
 void UnkStruct_02105e88::func_ov013_02105e70() {
@@ -931,21 +931,21 @@ void UnkStruct_02105e88::func_ov013_02105e08(s32 a) {
 }
 
 void UnkStruct_02105e88::func_ov013_02105de4(s32 a) {
-    mUnk_2c8.mUnk_2a0.mUnk_0f &= ~1;
+    mUnk_2c8.mUnk_2a0.mFlags &= ~1;
     mUnk_2c8.func_ov013_02105f08(a);
 }
 
 void CommuMachineCtrl::CommuMachine::func_ov013_02105d88(s32 a, s32 b) {
-    mUnk_2a0.mUnk_0f &= ~1;
+    mUnk_2a0.mFlags &= ~1;
     if (a == 1) {
-        func_020021e8(&mUnk_2a0, (u32) mUnk_30, 0);
+        SetAnim(&mUnk_2a0, (u32) mUnk_30, 0);
         func_ov013_02105f08(a);
         return;
     }
     if (a != mUnk_2c4) {
         func_ov013_02105f08(a);
     }
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, b);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, b);
 }
 
 CommuEggCtrl::CommuEgg::CommuEgg(u8 a) : mUnk_2b0(0), mUnk_2b4(0), mUnk_2b8(0) {
@@ -1023,7 +1023,7 @@ void CommuEggCtrl::CommuEgg::func_ov013_02105adc() {
 void CommuEggCtrl::CommuEgg::func_ov013_02105aac(Unk02007048B *a) {
     ResetBillboardAnim(this);
     SetBillboardDataAndRestart(this, a);
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_304);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_304);
 }
 
 void CommuEggCtrl::CommuEgg::func_ov013_02105a88(s32 a) {
@@ -1198,7 +1198,7 @@ void UnkStruct_02105784::func_ov013_02105680() {
                 break;
             case 7: {
                 CommuEggCtrl::CommuEgg *q = mUnk_0c[i];
-                if (func_020020d4(&q->mUnk_2a0, q->mUnk_30) != 0) {
+                if (IsAnimEnding(&q->mUnk_2a0, q->mUnk_30) != 0) {
                     func_ov013_02105500(a, i);
                 }
                 break;
@@ -1430,13 +1430,13 @@ void CommuScrollBarCtrl::func_v3() {
 
 s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
     s32 i;
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
         if (func_0208fd3c(mUnk_20[0], a, b) != 0) {
             return 0;
         }
     }
-    if ((mUnk_1a == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1a != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1a == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1a != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         for (i = 1; i < 3; i++) {
             if (func_0208fd3c(mUnk_20[i], a, b) != 0) {
                 mUnk_1a = 1;
@@ -1445,34 +1445,34 @@ s32 CommuScrollBarCtrl::func_v4(s32 a, s32 b) {
         }
         mUnk_1a = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1a = 0;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x40) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x40) != 0) {
         return 1;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x80) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x80) != 0) {
         return 2;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x20) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x20) != 0) {
         return 3;
     }
-    if ((func_02001aec(&data_020f1878->mUnk_1c) & 0x10) != 0) {
+    if ((GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x10) != 0) {
         return 4;
     }
     return -1;
 }
 
 s32 CommuScrollBarCtrl::func_v5(u32 a, u32 b) {
-    if ((mUnk_1b == 0 && (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) ||
-        (mUnk_1b != 0 && (func_02001aec(&data_020f1878->mUnk_1c) & 0x4000) != 0)) {
+    if ((mUnk_1b == 0 && (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) ||
+        (mUnk_1b != 0 && (GetRepeatKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0)) {
         if (func_0208fd3c(mUnk_20[3], a, b) != 0) {
             mUnk_1b = 1;
             return func_0208db44(this, b, 42, 115);
         }
         mUnk_1b = 0;
     }
-    if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x4000) == 0) {
+    if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x4000) == 0) {
         mUnk_1b = 0;
     }
     return -1;
@@ -1547,7 +1547,7 @@ static inline Unk020519ccH *func_ov013_02104588_inline(void *p) {
 }
 
 s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
-    UnkStruct_020f1878 *s;
+    InputMgr *s;
     s32 x;
     s32 y;
     s32 i;
@@ -1572,10 +1572,10 @@ s32 UnkStruct_021048b0::func_ov013_02104b70(u16 *a, s32 b, s32 c) {
     if (mUnk_2a == 0) {
         return 0;
     }
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-        s = data_020f1878;
-        x = (u32) (s->mUnk_1c.mUnk_02 - 12) / 13;
-        y = (u32) (s->mUnk_1c.mUnk_04 - 47) / 15;
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        s = gInputMgr;
+        x = (u32) (s->mUnk_1c.mTouchX - 12) / 13;
+        y = (u32) (s->mUnk_1c.mTouchY - 47) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
@@ -1647,7 +1647,7 @@ CommuSetString::CommuCursor::CommuCursor(Unk02007048B *a) {
     mUnk_2b6 = 0;
     mUnk_2b8 = 15;
     SetBillboardDataAndRestart(this, a);
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, 0);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, 0);
     mUnk_84 |= 1;
 }
 
@@ -1686,7 +1686,7 @@ void CommuSetString::CommuCursor::func_ov013_02104918(u8 a, s32 b, s32 c, s32 d,
     mUnk_2b4 = d;
     mUnk_2b6 = a;
     mUnk_2b7 = e;
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_2b6);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b6);
     if (mUnk_2b7 == 0) {
         mUnk_84 |= 1;
     } else {
@@ -2106,8 +2106,8 @@ FactoryBase *ModeCommu::func_v118() {
     u16 b;
     func_0206c054(data_ov013_021083e4);
     func_0206c018(data_ov013_021083e4);
-    c = data_020f1878->mUnk_1c.mUnk_04;
-    b = data_020f1878->mUnk_1c.mUnk_02;
+    c = gInputMgr->mUnk_1c.mTouchY;
+    b = gInputMgr->mUnk_1c.mTouchX;
     mUnk_b678.func_ov013_02106878(b, c);
     mUnk_b688.func_ov013_02105e70();
     func_0208ea0c(&mUnk_b540);
@@ -3195,7 +3195,7 @@ void ModeCommu::func_ov013_020ffaec() {
 s32 ModeCommu::func_ov013_020ffa98(s32 b, s32 c) {
     s32 r = -1;
     s32 i;
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         for (i = 0; i < 3; i++) {
             if (mUnk_b5d8[i] != 0 && func_0208fd3c(mUnk_b5d8[i], b, c)) {
                 r = i;
@@ -3209,7 +3209,7 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
     s32 r = -1;
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
             if (func_0208fd3c(mUnk_b5e4[(mUnk_bd7c + i) % 5], b, c)) {
                 r = i;
             }
@@ -3219,12 +3219,12 @@ s32 ModeCommu::func_ov013_020ffa38(s32 b, s32 c) {
 }
 
 s32 ModeCommu::func_ov013_020ff9e4(s32 a, s32 b) {
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
         if (func_0208fd3c(mUnk_b600, a, b)) {
             return 1;
         }
     }
-    if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+    if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
         return 1;
     }
     return 0;
@@ -3353,7 +3353,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             if (mUnk_bda2 == 0) {
                 if (func_02015280(gGameData)) {
                     if (func_02015244(gGameData) == 0) {
-                        if ((func_02001af8(&data_020f1878->mUnk_1c) & 0x520) == 0x520) {
+                        if ((GetHeldKeys(&gInputMgr->mUnk_1c) & 0x520) == 0x520) {
                             func_020152f4(gGameData, 1);
                             mUnk_bda2 = 1;
                             mUnk_009c.func_v2(0x86);
@@ -3462,7 +3462,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             }
             break;
         case 5:
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 mUnk_bd6e = 12;
             }
             break;
@@ -3478,7 +3478,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
         case 13: {
             s32 s;
             if (mUnk_bda0 != 0) {
-                s = func_02001d0c(data_020f187c);
+                s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
                     mUnk_bda0 = 0;
                 }
@@ -3486,7 +3486,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             if (mUnk_bda0 == 0) {
                 mUnk_bd98 = (GameData *) ::operator new(0x260c);
                 func_0201579c(gGameData, mUnk_bd98);
-                s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
+                s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
                 mUnk_bd6e = 14;
             }
             switch (s) {
@@ -3499,7 +3499,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             break;
         }
         case 14:
-            switch (func_02001d0c(data_020f187c)) {
+            switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
                     mUnk_627c->mUnk_4d |= 7;
                     if (func_02098a3c(data_020f4754, mUnk_627c)) {
@@ -3523,7 +3523,7 @@ FactoryBase *ModeCommu::func_ov013_020ff10c(s32 b, s32 c) {
             mUnk_bd6e = 16;
             break;
         case 16:
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 mUnk_008c.func_v2(0x20);
                 reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffffe0ff) | 0x1d00;
                 for (i = 0; i < 2; i++) {
@@ -3856,7 +3856,7 @@ FactoryBase *ModeCommu::func_ov013_020fe45c(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 if (func_0208fd3c(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.func_v2(29);
@@ -4093,7 +4093,7 @@ FactoryBase *ModeCommu::func_ov013_020fdcec(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 if (func_0208fd3c(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_008c.func_v2(29);
@@ -4277,7 +4277,7 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
         case 13: {
             s32 s;
             if (mUnk_bda0 != 0) {
-                s = func_02001d0c(data_020f187c);
+                s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
                     mUnk_bda0 = 0;
                 }
@@ -4287,16 +4287,16 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
                 SetSignedArchive(&t, mUnk_bc48, mUnk_bc4c);
                 if (mUnk_bd9c != CountArchiveEntries(&t)) {
                     GameData *g = gGameData;
-                    Unk020f187c *h;
+                    SaveFileMgr *h;
                     RegisterDeliveryMission(g, (Unk020155c8 *) GetArchiveEntryData(&t, mUnk_bd9c));
-                    h = data_020f187c;
-                    s = func_02001d80(h, GetArchiveEntryData(&t, mUnk_bd9c), GetArchiveEntrySize(&t, mUnk_bd9c),
-                                      GetArchiveEntryName(&t, mUnk_bd9c));
+                    h = gSaveFileMgr;
+                    s = WriteSaveFileByName(h, GetArchiveEntryData(&t, mUnk_bd9c), GetArchiveEntrySize(&t, mUnk_bd9c),
+                                            GetArchiveEntryName(&t, mUnk_bd9c));
                     mUnk_bd9c += 1;
                 } else {
                     mUnk_bd98 = (GameData *) ::operator new(0x260c);
                     func_0201579c(gGameData, mUnk_bd98);
-                    s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
+                    s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
                     mUnk_bd6e = 14;
                 }
             }
@@ -4310,7 +4310,7 @@ FactoryBase *ModeCommu::func_ov013_020fd7b0(s32 b, s32 c) {
             break;
         }
         case 14:
-            switch (func_02001d0c(data_020f187c)) {
+            switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
                     mUnk_627c->mUnk_4d |= 7;
                     if (func_02098a3c(data_020f4754, mUnk_627c)) {
@@ -4378,7 +4378,7 @@ FactoryBase *ModeCommu::func_ov013_020fd61c(s32 b, s32 c) {
         case 10:
             if (mUnk_bd60 != 0) {
                 mUnk_bd60 -= 1;
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 mUnk_bd6e = 11;
             }
             break;
@@ -4411,7 +4411,7 @@ FactoryBase *ModeCommu::func_ov013_020fd4c4(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_008c.func_v2(0x20);
                 mUnk_bd6e = 10;
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 mUnk_008c.func_v2(0x20);
                 mUnk_bd6e = 10;
             }
@@ -4527,7 +4527,7 @@ FactoryBase *ModeCommu::func_ov013_020fd164(s32 b, s32 c) {
                 mUnk_bd69 = 1;
                 mUnk_bd6e = 11;
                 mUnk_008c.func_v2(0x20);
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 mUnk_bc18.func_ov013_021055fc(8);
                 mUnk_bd68 = 1;
                 mUnk_bd69 = 1;
@@ -4590,7 +4590,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     mUnk_bd69 = 1;
                     mUnk_bd6e = 10;
                     mUnk_008c.func_v2(0x20);
-                } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                     if (func_0208fd3c(mUnk_b5fc, b, c)) {
                         func_0208df44(mUnk_b5fc, 0, 2, 1, 0, 0);
                         mUnk_bd69 = 1;
@@ -4689,7 +4689,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                         if (HasReadyPeer()) {
                             if (mUnk_bd60 != 0) {
                                 mUnk_bd60 -= 1;
-                            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                                 s32 r;
                                 mUnk_008c.func_v2(29);
                                 r = CountReadyPeers();
@@ -4719,7 +4719,7 @@ FactoryBase *ModeCommu::func_ov013_020fcb10(s32 b, s32 c) {
                     case 7:
                         if (mUnk_bd60 != 0) {
                             mUnk_bd60 -= 1;
-                        } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                        } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                             mUnk_bd68 = 1;
                             mUnk_bd69 = 1;
                             mUnk_bd6e = 10;
@@ -4946,7 +4946,7 @@ FactoryBase *ModeCommu::func_ov013_020fc504(s32 b, s32 c) {
                         mUnk_bd69 = f;
                     }
                     mUnk_bd6e = 11;
-                } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                     mUnk_008c.func_v2(0x20);
                     mUnk_bd68 = f;
                     if (mUnk_bd66 != 0x100) {
@@ -5025,7 +5025,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                 func_0208df44(mUnk_b600, 0, 2, 1, 0, 0);
                 mUnk_bd6e = 10;
                 mUnk_008c.func_v2(0x20);
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 if (func_0208fd3c(mUnk_b5f8, b, c)) {
                     func_0208df44(mUnk_b5f8, 0, 2, 1, 0, 0);
                     mUnk_bd6e = 5;
@@ -5092,7 +5092,7 @@ FactoryBase *ModeCommu::func_ov013_020fbebc(s32 b, s32 c) {
                         mUnk_bd69 = 1;
                     }
                     mUnk_bd6e = 21;
-                } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                     mUnk_008c.func_v2(0x20);
                     mUnk_bd68 = 1;
                     if (mUnk_bd66 != 0x100) {
@@ -5254,7 +5254,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
         case 12:
             mUnk_bd98 = (GameData *) ::operator new(0x260c);
             func_0201579c(gGameData, mUnk_bd98);
-            i = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 1);
+            i = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 1);
             switch (i) {
                 case 3:
                 case 4:
@@ -5270,7 +5270,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
             }
             break;
         case 14:
-            switch (func_02001d0c(data_020f187c)) {
+            switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
                     StartTransferSend(mUnk_bc5c, 4, 2);
                     mUnk_bd6e = 15;
@@ -5291,7 +5291,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                 if (mUnk_bc64 != 0) {
                     RequestWirelessEnd();
                 }
-                i = func_02001f54(data_020f187c, mUnk_bd98, 0);
+                i = WriteSaveFileTail(gSaveFileMgr, mUnk_bd98, 0);
                 switch (i) {
                     case 3:
                     case 4:
@@ -5315,7 +5315,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         RequestWirelessEnd();
                     }
                     q = (GameData *) ::operator new(0x56e0);
-                    if (func_02001f94(data_020f187c, q, 0x260c, 0) == 0) {
+                    if (ReadSaveFile(gSaveFileMgr, q, 0x260c, 0) == 0) {
                         SetCommonData(gGameData, q);
                     }
                     ::operator delete(q);
@@ -5352,7 +5352,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         mUnk_bd68 = 1;
                         mUnk_bd69 = 1;
                         mUnk_bd6e = 11;
-                    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                         mUnk_008c.func_v2(0x20);
                         mUnk_bd68 = 1;
                         mUnk_bd69 = 1;
@@ -5379,7 +5379,7 @@ FactoryBase *ModeCommu::func_ov013_020fb840(s32 b, s32 c) {
                         func_020201f0(this, 60);
                         func_v85(60);
                         mUnk_bd6e = 21;
-                    } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+                    } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                         mUnk_008c.func_v2(0x20);
                         func_02020214(this, 60);
                         func_020201f0(this, 60);
@@ -5480,7 +5480,7 @@ FactoryBase *ModeCommu::func_ov013_020fb490(s32 b, s32 c) {
                 mUnk_bd69 = 1;
                 mUnk_bd6e = 11;
                 mUnk_008c.func_v2(0x20);
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
                 y = 0;
                 MIi_CpuClear16(y, mUnk_bc38, 26);
                 mUnk_bc34->func_ov013_02104df8();
@@ -5607,7 +5607,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             break;
         case 13:
             if (mUnk_bda0 != 0) {
-                s = func_02001d0c(data_020f187c);
+                s = AdvanceSaveRequests(gSaveFileMgr);
                 if (s == 0) {
                     mUnk_bda0 = 0;
                 }
@@ -5615,7 +5615,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             if (mUnk_bda0 == 0) {
                 mUnk_bd98 = (GameData *) ::operator new(0x260c);
                 func_0201579c(gGameData, mUnk_bd98);
-                s = func_02001dd8(data_020f187c, mUnk_bd98, 0x260c, 0, 0);
+                s = WriteSaveFile(gSaveFileMgr, mUnk_bd98, 0x260c, 0, 0);
                 mUnk_bd6e = 14;
             }
             switch (s) {
@@ -5627,7 +5627,7 @@ FactoryBase *ModeCommu::func_ov013_020faff0(s32 b, s32 c) {
             }
             break;
         case 14:
-            switch (func_02001d0c(data_020f187c)) {
+            switch (AdvanceSaveRequests(gSaveFileMgr)) {
                 case 0:
                     mUnk_627c->mUnk_4d |= 7;
                     if (func_02098a3c(data_020f4754, mUnk_627c)) {
@@ -5724,16 +5724,16 @@ s32 ModeCommu::func_ov013_020fac8c() {
     s32 r;
     if (func_0208e8bc(&mUnk_b540) && (mUnk_bd80 == -1)) {
         r = -1;
-        if (func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) {
-            r = func_0208ea70(&mUnk_b540, data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+        if (GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) {
+            r = func_0208ea70(&mUnk_b540, gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
         } else if (data_020e50e0 == 1 && mUnk_b540.mUnk_6c == 0) {
-            if (func_02001af4(&data_020f1878->mUnk_1c) & 1) {
+            if (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) {
                 if (func_0208eac8(&mUnk_b540, 14) != -1) {
                     r = 14;
                 } else {
                     r = 35;
                 }
-            } else if (func_02001af4(&data_020f1878->mUnk_1c) & 2) {
+            } else if (GetPressedKeys(&gInputMgr->mUnk_1c) & 2) {
                 if (func_0208eac8(&mUnk_b540, 15) != -1) {
                     r = 15;
                 } else {
@@ -6040,7 +6040,7 @@ void ModeCommu::func_ov013_020fa440() {
     PlayerRecord *g = &gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]];
     u16 *p = &g->mName;
     __clear(b, 20);
-    func_020016e0(gGameData->mUnk_0010, &c, &d);
+    SplitIntoFourDigitGroups(gGameData->mUnk_0010, &c, &d);
     for (i = 3; i >= 0; i--) {
         b[i] = c % 10 + 48;
         c = c / 10;

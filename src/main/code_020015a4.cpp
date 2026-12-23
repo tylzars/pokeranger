@@ -11,16 +11,16 @@
 
 #pragma thumb on
 
-Unk020011fc::Unk020011fc() : mUnk_04(), mUnk_0c(), mUnk_cc() {
-    mUnk_146dc = 0;
+GameSystem::GameSystem() : mUnk_04(), mInputMgr(), mModeMgr() {
+    mResetCallback = 0;
     u32 b = (u32) AllocBlock(0x6df60);
     b = b + (0x40 - (b & 0x3f));
     Unk020f500c *c = (Unk020f500c *) ::operator new(0xa8);
     if (c != 0) {
         c = InitSound(c, (void *) b, 0x6df40);
     }
-    mUnk_00 = c;
-    LoadSoundArchive(mUnk_00, (s32) "tycho.sad");
+    mSound = c;
+    LoadSoundArchive(mSound, (s32) "tycho.sad");
     StreamSound *d = (StreamSound *) ::operator new(0x18);
     if (d != 0) {
         d = InitStreamSound(d);

@@ -95,7 +95,7 @@ static inline u32 func_020fcac8_inline2(CompressibleFile *f, s32 n) {
 inline Billboard::Billboard() {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
 }
 
@@ -107,7 +107,7 @@ inline Billboard::~Billboard() {
 inline Billboard::Billboard(Unk02007048B *b) {
     ConstructTextureVram(&mUnk_3c);
     InitPaletteBlend(&mUnk_8c);
-    func_02002274(&mUnk_2a0);
+    InitAnimPlayer(&mUnk_2a0);
     InitBillboard(this);
     SetBillboardDataAndRestart(this, b);
 }
@@ -195,7 +195,7 @@ void func_ov005_020fd190(NameselectPlayerS *a) {
     }
     if (a->mUnk_2b4 != 0) {
         AdvanceBillboardAnim(a->mUnk_2b4);
-        if (func_020020d4(&a->mUnk_2b4->mUnk_2a0, a->mUnk_2b4->mUnk_30) != 0) {
+        if (IsAnimEnding(&a->mUnk_2b4->mUnk_2a0, a->mUnk_2b4->mUnk_30) != 0) {
             delete a->mUnk_2b4;
             a->mUnk_2b4 = 0;
         }
@@ -301,7 +301,7 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
     u16 *p;
     u16 *q;
     u16 *r;
-    UnkStruct_020f1878 *s;
+    InputMgr *s;
     a->mUnk_10->func_ov005_020fc9a4();
     a->mUnk_14->func_ov005_020fc9a4();
     a->mUnk_18->func_ov005_020fc9a4();
@@ -317,10 +317,10 @@ s32 func_ov005_020fcac8(NameselectSetString *a, u16 *b) {
     if (a->mUnk_23 == 0) {
         return 0;
     }
-    if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
-        s = data_020f1878;
-        x = (u32) (s->mUnk_1c.mUnk_02 - 12) / 13;
-        y = (u32) (s->mUnk_1c.mUnk_04 - 99) / 15;
+    if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
+        s = gInputMgr;
+        x = (u32) (s->mUnk_1c.mTouchX - 12) / 13;
+        y = (u32) (s->mUnk_1c.mTouchY - 99) / 15;
         if (x >= 0 && x < 18 && y >= 0 && y < 5) {
             if (x >= 14 && x <= 17) {
                 if (y == 4) {
@@ -442,7 +442,7 @@ NameselectSetString::NameselectCursor::NameselectCursor(Unk02007048B *b) {
     mUnk_2b0 = 0;
     mUnk_2b2 = 15;
     SetBillboardDataAndRestart(this, b);
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
     mUnk_84 |= 1;
 }
 
@@ -468,7 +468,7 @@ void NameselectSetString::NameselectCursor::func_ov005_020fc8f0(s8 a, s32 b, s32
     Vec3 v;
     mUnk_2b0 = a;
     mUnk_2b1 = e;
-    func_020021e8(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
+    SetAnim(&mUnk_2a0, (u32) mUnk_30, mUnk_2b0);
     if (mUnk_2b1 == 0) {
         mUnk_84 |= 1;
     } else {
@@ -643,10 +643,10 @@ FactoryBase *ModeNameselect::func_v118() {
     s32 d;
     func_02098b48(&mUnk_ec);
     b = (HeapView *) &mUnk_158;
-    a = func_0200140c(&data_020f1864->mCurrentHeap, &b);
+    a = ExchangeWord(&data_020f1864->mCurrentHeap, &b);
     d = mUnk_190->func_v2();
     c = a;
-    func_0200140c(&data_020f1864->mCurrentHeap, &c);
+    ExchangeWord(&data_020f1864->mCurrentHeap, &c);
     if (d != mUnk_190->func_v6()) {
         if (d == 26) {
             func_02018058(gGameData);
@@ -865,8 +865,8 @@ s32 MenuNameselectFirst::func_v26() {
     if (mUnk_1644 == 0) {
         if (mUnk_1640 != 0) {
             mUnk_1640--;
-        } else if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0 ||
-                   (func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+        } else if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0 ||
+                   (GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
             mUnk_0004.func_v2(33);
             func_v4();
         }
@@ -937,7 +937,7 @@ MenuNameselectInput::MenuNameselectInput(const Unk020737c8D &a)
     mUnk_1128 = new NameselectPlayerS(gGameData->mPlayerRecords[gGameData->mUnk_56e6[0]].mPlayerKind);
     mUnk_1128->mUnk_84 &= ~1;
     SetBillboardPosition(mUnk_1128, &y);
-    mUnk_1128->mUnk_2a0.mUnk_0f &= ~1;
+    mUnk_1128->mUnk_2a0.mFlags &= ~1;
     func_ov005_020fd08c(mUnk_1128, 0);
     func_020202dc(this, 10);
 }
@@ -981,7 +981,7 @@ s32 MenuNameselectInput::func_v2() {
                 }
                 break;
             case 1:
-                if (func_020020d4(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
+                if (IsAnimEnding(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
                     func_ov005_020fd08c(mUnk_1128, 0);
                 }
                 break;
@@ -1036,8 +1036,8 @@ s32 MenuNameselectInput::func_v2() {
             }
             break;
         case 2:
-            if (func_020020d4(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
-                mUnk_1128->mUnk_2a0.mUnk_0f |= 1;
+            if (IsAnimEnding(&mUnk_1128->mUnk_2a0, mUnk_1128->mUnk_30) != 0) {
+                mUnk_1128->mUnk_2a0.mFlags |= 1;
                 func_v4();
             }
             break;
@@ -1183,7 +1183,7 @@ s32 MenuNameselectConfirm::func_v2() {
             }
             break;
         case 2: {
-            s32 r = func_ov005_020fa66c(data_020f1878->mUnk_1c.mUnk_02, data_020f1878->mUnk_1c.mUnk_04);
+            s32 r = func_ov005_020fa66c(gInputMgr->mUnk_1c.mTouchX, gInputMgr->mUnk_1c.mTouchY);
             switch (r) {
                 case 14:
                     mUnk_0004.func_v2(33);
@@ -1277,17 +1277,17 @@ void MenuNameselectConfirm::func_ov005_020fa6fc() {
 
 s32 MenuNameselectConfirm::func_ov005_020fa66c(s32 a, s32 b) {
     if (func_0208e8bc(&mUnk_10a0) != 0) {
-        if ((func_02001af4(&data_020f1878->mUnk_1c) & 0x4000) != 0) {
+        if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 0x4000) != 0) {
             s32 r = func_0208ea70(&mUnk_10a0, a, b);
             if (r != -1) {
                 return r;
             }
         }
         if (data_020e50e0 == 1 && mUnk_10a0.mUnk_6c == 0) {
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 1) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 1) != 0) {
                 return 14;
             }
-            if ((func_02001af4(&data_020f1878->mUnk_1c) & 2) != 0) {
+            if ((GetPressedKeys(&gInputMgr->mUnk_1c) & 2) != 0) {
                 return 15;
             }
         }

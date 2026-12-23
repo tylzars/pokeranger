@@ -391,10 +391,10 @@ void TPTargetMgr::func_02045bc0(s32 a) {
     i = 1;
 found:
     if (i < 1) {
-        r8 = func_02001af4(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r7 = func_02001af0(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        r6 = func_02001af8(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
-        Unk020346f0D v = data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]].mUnk_14;
+        r8 = GetPressedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        r7 = GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        r6 = GetHeldKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000;
+        Unk020346f0D v = gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]].mTouchPos;
         Unk020346f0D w;
         u32 f = func_02046518(this, a) == 0;
         s32 v1 = a * 0x8c;
@@ -418,13 +418,13 @@ found:
             r6 = r8;
         }
         if (mUnk_08[a].mUnk_00 != 0) {
-            Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-            u32 t = func_02001af8(o);
-            if (t & func_02001ba4(o)) {
+            Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+            u32 t = GetHeldKeys(o);
+            if (t & GetTouchSubstituteKeyMask(o)) {
                 r6 |= 0x4000;
             } else {
-                Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-                if (func_02001af0(o) & func_02001ba4(o)) {
+                Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+                if (GetReleasedKeys(o) & GetTouchSubstituteKeyMask(o)) {
                     mUnk_08[a].mUnk_00 = 0;
                     r7 |= 0x4000;
                 }
@@ -435,16 +435,16 @@ found:
         } else if (func_02045a9c(*this, a, 4)) {
             if ((r8 | r7 | r6) & 0x4000) {
                 func_020460e4(this, a, &v, r8, r6, r7, 0, 0);
-            } else if (func_02001a04(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]])) {
+            } else if (IsBit3KeyPressed(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]])) {
                 if (func_020193c8(gGameData->mPlayerRecords + gGameData->mUnk_56e6[i], 12)) {
                     if (func_020465b4(this, i)) {
                         func_020460e4(this, a, &v, r8 | 0x4000, r6, r7, 1, 0);
                     }
                 }
             } else {
-                Unk02001af4 *o = &data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
-                u32 t = func_02001af4(o);
-                if ((t & func_02001ba4(o)) && f == 0) {
+                Unk02001af4 *o = &gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]];
+                u32 t = GetPressedKeys(o);
+                if ((t & GetTouchSubstituteKeyMask(o)) && f == 0) {
                     u32 k;
                     for (k = 0; k < 5; k++) {
                         if (func_02046638(i, &w, data_020dd96c[k])) {
@@ -461,7 +461,7 @@ found:
             }
         } else {
             func_020460e4(this, a, &v, 0, 0,
-                          func_02001af0(&data_020f1878->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000, 0, 0);
+                          GetReleasedKeys(&gInputMgr->mUnk_70[(gGameData->mUnk_56e6 + 1)[i]]) & 0x4000, 0, 0);
         }
     }
     vfunc_10(a);
