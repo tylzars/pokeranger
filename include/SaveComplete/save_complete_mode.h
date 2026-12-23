@@ -9,7 +9,7 @@
 #include "Character/character_mgr.h"
 #include "Message/message_text_mgr.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 struct GameData;
 // Frames of the save states.

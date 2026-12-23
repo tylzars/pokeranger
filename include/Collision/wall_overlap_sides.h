@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 // sides of a tested position that wall cells overlap
 #define WALL_SIDE_POS_Z 1
 #define WALL_SIDE_POS_X_POS_Z 2

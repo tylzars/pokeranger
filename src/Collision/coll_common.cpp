@@ -1,13 +1,10 @@
 #include "Collision/coll_common.h"
-#include "Graphics/line_scroll_and_shape_overlap.h"
-#include "Math/normalize_length_and_rotate.h"
+#include "Graphics/shape_hit_tests.h"
+#include "Math/vector_math.h"
 #include "Map/map.h"
 #include "Character/character.h"
-#include "Math/vector_arithmetic.h"
-#include "Math/vector_length_xz.h"
 #include "types.h"
 #include "Math/arc_cosine.h"
-#include "Math/vector_normalize_planes.h"
 #include "Player/player.h"
 
 #pragma thumb off

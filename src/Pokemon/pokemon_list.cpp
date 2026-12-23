@@ -1,7 +1,7 @@
 #include "Pokemon/pokemon_list.h"
 #include "Pokemon/segment_chain.h"
 #include "Player/player.h"
-#include "Sprite/capture_and_obj_draw.h"
+#include "Sprite/loop_effect_spawn.h"
 #include "Pokemon/pokemon_contact.h"
 #include "Pokemon/pokemon.h"
 

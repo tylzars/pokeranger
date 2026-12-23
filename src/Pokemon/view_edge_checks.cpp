@@ -1,5 +1,4 @@
-#include "Map/map_screen_position.h"
-#include "Map/map_origin_get.h"
+#include "Map/map_access_queries.h"
 #include "Math/wrap_radians.h"
 #include "Pokemon/pokemon.h"
 

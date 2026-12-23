@@ -1,7 +1,7 @@
 #include "Map/map_arrows.h"
 #include "Map/map_special.h"
 #include "Map/spawn_slot.h"
-#include "Player/player_states_and_movement.h"
+#include "Player/player_motions.h"
 #include "Save/game_data.h"
 #include "Memory/new_and_delete.h"
 #include "Graphics/vram_upload.h"
@@ -12,11 +12,9 @@
 #include "Player/player_data.h"
 #include "types.h"
 #include "Character/character_mgr.h"
-#include "Save/save_file_mgr_and_key_masks.h"
-#include "Map/dragon_fire_71_and_arrows.h"
+#include "Save/save_file_mgr.h"
+#include "Map/dragon_fire_entries.h"
 #include "Player/player.h"
-
-#pragma thumb on
 
 static const u8 gMapArrowTexels[256] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -322,4 +320,12 @@ void DrawMapArrows(MapArrows *arrows) {
         reg_G3_END_VTXS = k;
         reg_G3_MTX_POP = 1;
     }
+}
+
+void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden) {
+    mapArrows->mHidden = hidden;
+}
+
+BOOL IsMapArrowsHidden(MapArrows *mapArrows) {
+    return mapArrows->mHidden;
 }

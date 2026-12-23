@@ -4,19 +4,19 @@
     .bss        start:0x0210a820 end:0x0210aac0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/Wireless/beacon_download_low36.cpp:
+src/Wireless/beacon_download.cpp:
     complete
     .text       start:0x02108400 end:0x02108c8c
     .data       start:0x0210a680 end:0x0210a7e0
     .bss        start:0x0210a820 end:0x0210a828
 
 // provisional: file name and boundaries
-src/Wireless/wireless_link_and_beacon.cpp:
+src/Wireless/wireless_link.cpp:
     complete
     .text       start:0x02108c8c end:0x0210a1c0
 
 // provisional: file name and boundaries
-src/Wireless/packet_build_and_check.cpp:
+src/Wireless/wireless_packet.cpp:
     complete
     .text       start:0x0210a1c0 end:0x0210a338
 
@@ -33,16 +33,11 @@ src/Wireless/packet_header_size.cpp:
 // provisional: file name and boundaries
 src/Wireless/wireless_state.cpp:
     complete
-    .text       start:0x0210a354 end:0x0210a64c
+    .text       start:0x0210a354 end:0x0210a660
     .data       start:0x0210a7e0 end:0x0210a820
     .bss        start:0x0210a828 end:0x0210aac0
 
 // provisional: file name and boundaries
-src/Wireless/beacon_buffer_invalidate.cpp:
-    complete
-    .text       start:0x0210a64c end:0x0210a660
-
-// provisional: file name and boundaries
-src/Wireless/wireless_error_and_state_nops.cpp:
+src/Wireless/wireless_empty_functions.cpp:
     complete
     .text       start:0x0210a660 end:0x0210a668

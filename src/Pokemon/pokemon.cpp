@@ -1,4 +1,4 @@
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "Pokemon/pokemon_data_table.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon_list.h"
@@ -6,7 +6,7 @@
 #include "Character/control_stubs_and_toon_table.h"
 #include "geometry_engine_reset_and_state.h"
 #include "Yakumono/yakumono.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 #pragma thumb off
 

@@ -5,7 +5,7 @@
 #include "Sprite/billboard.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
-#include "Sprite/character_and_billboard.h"
+#include "Sprite/billboard_draw.h"
 #include "Runtime/memory_clear.h"
 #include "fixed_divide_and_square_root.h"
 

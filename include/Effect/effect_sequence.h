@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Effect/effect_sequence_reset.h"
-#include "File/data_file_entry_get.h"
+#include "File/data_file_entries.h"
 
 class EffectMgr;
 

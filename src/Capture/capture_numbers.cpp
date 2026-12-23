@@ -4,7 +4,7 @@
 #include "Sprite/billboard.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
-#include "Sprite/character_and_billboard.h"
+#include "Sprite/billboard_draw.h"
 #include "Math/hardware_divide.h"
 #include "Sprite/anim_player.h"
 #include "Graphics/palette_blend.h"
@@ -12,15 +12,14 @@
 #include "Runtime/array_runtime.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "File/data_file_entry_get.h"
-#include "File/data_file_relocate.h"
+#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "Menu/menu_screens.h"
 #include "fixed_divide_and_square_root.h"
 #include "registers.h"
 #include "Map/map.h"
 #include "Pokemon/hit_rate.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 #pragma thumb on
 

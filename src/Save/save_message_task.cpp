@@ -4,7 +4,7 @@
 #include "Message/message_bitmap.h"
 #include "Message/message_window.h"
 #include "Message/message_window_show_close.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 #pragma thumb off
 

@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Collision/hit_area_class.h"
-#include "Effect/emitter_release.h"
 
 class HitAreaPool {
 public:

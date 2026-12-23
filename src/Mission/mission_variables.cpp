@@ -1,8 +1,8 @@
 #include "Mission/mission_variables.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"
-#include "Mission/mission_load_and_play_stats.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Mission/mission_data.h"
+#include "Save/save_file_mgr.h"
 #include "Character/character_talk.h"
 
 void SetVariable(MissionState *missionState, u32 variableId, u32 value) {

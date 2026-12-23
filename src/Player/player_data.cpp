@@ -1,40 +1,39 @@
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Menu/menu_screens.h"
 #include "File/compressible_file.h"
 #include "Memory/new_and_delete.h"
-#include "File/data_file_entry_find.h"
-#include "File/data_file_relocate.h"
+#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
-#include "Runtime/string_compare_n_and_find_char.h"
-#include "Runtime/string_copy.h"
+#include "Runtime/string_functions.h"
 #include "Runtime/memory_clear.h"
 #include "Runtime/array_runtime.h"
 #include "Map/map_bg.h"
-#include "Player/player_states_and_movement.h"
+#include "Player/player_motions.h"
 #include "Player/player.h"
 #include "types.h"
-#include "Mission/mission_load_and_play_stats.h"
+#include "Mission/mission_data.h"
 #include "Save/play_stats.h"
 #include "real_time_clock_requests.h"
-#include "Math/vector_resize.h"
+#include "Math/vector_math.h"
 #include "Character/character_mgr.h"
-#include "Math/vector_length_xz.h"
-#include "Math/vector_arithmetic.h"
 #include "processor_copy_and_fill_loops.h"
 #include "file_open_read_and_seek.h"
-#include "Mission/mission_data_and_triggers.h"
+#include "Mission/mission_triggers.h"
 #include "Map/map.h"
 #include "Yakumono/yakumono.h"
 #include "Message/message_text_mgr.h"
 #include "Script/script_threads.h"
 #include "Script/script_commands.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Save/save_file_mgr.h"
+#include "Weather/map_weather_set.h"
+#include "Player/player_pad.h"
+#include "Input/input_mgr.h"
+#include "Graphics/screen_point.h"
+#include "Character/character.h"
 
 PlayerData *gPlayerData;
-
-#pragma thumb on
 
 PlayerData::PlayerData() {
     CompressibleFile playerFile;
@@ -72,4 +71,8 @@ PlayerData::PlayerData() {
     }
 }
 
-#pragma thumb off
+PlayerData::~PlayerData() {
+    FreeBlock(mPlayerFile);
+    FreeBlock(mMyCharFile);
+    gPlayerData = NULL;
+}

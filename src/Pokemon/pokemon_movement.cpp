@@ -3,7 +3,7 @@
 #include "Math/wrap_radians.h"
 #include "Pokemon/pre_state_update.h"
 #include "Map/map.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
 #include "fixed_arctangent.h"
 

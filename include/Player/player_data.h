@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "Save/game_data.h"
+
 // bits of the game's unlock flags
 #define UNLOCK_FLAG_RENGER_NET 1
 #define UNLOCK_FLAG_PASSWORD 2

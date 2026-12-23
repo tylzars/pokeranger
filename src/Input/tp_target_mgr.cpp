@@ -1,5 +1,5 @@
 #include "Input/tp_target_mgr.h"
-#include "Player/player_states_and_movement.h"
+#include "Player/player_motions.h"
 #include "Player/player.h"
 #include "Save/game_data.h"
 #include "Character/character_mgr.h"
@@ -8,11 +8,11 @@
 #include "Math/sin_cos.h"
 #include "Character/spawns_from_character.h"
 #include "Player/player_data.h"
-#include "Save/save_file_mgr_and_key_masks.h"
-#include "Math/vector_arithmetic.h"
+#include "Save/save_file_mgr.h"
+#include "Math/vector_math.h"
 #include "Character/character_handle.h"
 #include "types.h"
-#include "Input/input_mgr_and_random_player_id.h"
+#include "Input/input_mgr.h"
 
 #pragma thumb off
 

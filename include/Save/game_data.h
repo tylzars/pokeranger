@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Character/script_control_and_microphone.h"
+#include "Character/script_controls.h"
 #include "Map/stored_map_special.h"
 #include "Pokemon/pokemon_spawn_params.h"
 

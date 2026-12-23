@@ -1,7 +1,7 @@
 #include "types.h"
 #include "Pokemon/pokemon_contact.h"
 #include "Character/character_handle.h"
-#include "Party/party_and_map_shake_calls.h"
+#include "Map/map_and_party_access.h"
 #include "Effect/effect_handle.h"
 #include "Pokemon/pokemon.h"
 #include "Save/game_data.h"

@@ -1,6 +1,6 @@
 #include "Message/message_text_mgr.h"
 #include "Menu/menu_screens.h"
-#include "Runtime/string_copy.h"
+#include "Runtime/string_functions.h"
 #include "Mission/mission_variables.h"
 #include "Memory/new_and_delete.h"
 #include "File/file_seek.h"
@@ -12,8 +12,8 @@
 #include "Mission/mission_state.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"
-#include "Mission/mission_load_and_play_stats.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Mission/mission_data.h"
+#include "Save/save_file_mgr.h"
 #include "Character/character_talk.h"
 
 #pragma thumb on

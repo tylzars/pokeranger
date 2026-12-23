@@ -22,7 +22,7 @@
 #include "Menu/hp_gauge.h"
 #include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
-#include "Memory/startup_memory_and_devices.h"
+#include "Memory/system_initialize.h"
 
 // A waza icon slot of the Yakumono menu that holds no kind.
 #define MENU_WAZA_SLOT_EMPTY 50

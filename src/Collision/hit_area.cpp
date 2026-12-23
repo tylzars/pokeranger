@@ -2,7 +2,7 @@
 #include "Collision/coll_common.h"
 #include "Collision/hit_area_class.h"
 #include "Effect/effect_control.h"
-#include "Graphics/line_scroll_and_shape_overlap.h"
+#include "Graphics/shape_hit_tests.h"
 #include "types.h"
 #include "Character/character.h"
 #include "Runtime/memory_clear.h"

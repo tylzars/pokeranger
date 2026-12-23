@@ -1,6 +1,5 @@
 #include "Pokemon/pokemon_reactions.h"
-#include "Party/party_and_map_shake_calls.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 #include "Player/player_data.h"
 #include "Map/map.h"
 #include "Pokemon/pokemon.h"

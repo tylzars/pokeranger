@@ -1,4 +1,4 @@
-#include "Sprite/character_and_billboard.h"
+#include "Sprite/billboard_draw.h"
 #include "Sprite/anim_command_runner.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Sprite/obj.h"
@@ -6,12 +6,10 @@
 #include "Graphics/call_queue.h"
 #include "Graphics/texture_vram.h"
 #include "Graphics/vram_upload.h"
-#include "Math/vector_resize.h"
-#include "Math/vector_arithmetic.h"
+#include "Math/vector_math.h"
 #include "Camera/map_camera.h"
 #include "Collision/map_collision.h"
-#include "Map/map_size_get.h"
-#include "Map/map_origin_get.h"
+#include "Map/map_access_queries.h"
 #include "Player/player.h"
 #include "Yakumono/yakumono_reactions.h"
 #include "interrupt_callbacks_and_enable_mask.h"
@@ -26,7 +24,7 @@
 #include "Yakumono/yakumono.h"
 #include "Menu/menu_screens.h"
 #include "File/compressible_file.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 enum ProbeFlag { PROBE_FLAG_OFF, PROBE_FLAG_ON };
 

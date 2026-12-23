@@ -2,8 +2,8 @@
 #include "Pokemon/pokemon.h"
 #include "Pokemon/hit_rate.h"
 #include "Sound/sound_mgr.h"
-#include "Map/map_origin_get.h"
-#include "Effect/effect_mgr_by_serial_and_owner.h"
+#include "Map/map_access_queries.h"
+#include "Effect/effect_mgr_picked_effects.h"
 #include "Save/game_data.h"
 #include "Yakumono/yakumono.h"
 

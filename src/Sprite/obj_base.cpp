@@ -1,10 +1,10 @@
 #include "Sprite/obj_base.h"
-#include "Save/save_file_mgr_and_key_masks.h"
-#include "Sprite/obj_mgr_bits.h"
+#include "Save/save_file_mgr.h"
+#include "Sprite/obj_mgr.h"
 #include "File/data_file_cache.h"
 #include "Memory/new_and_delete.h"
 #include "Message/text_printer.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 #pragma thumb off
 

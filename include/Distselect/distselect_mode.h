@@ -29,7 +29,7 @@ public:
 #include "Message/message_text_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sound/fgm_handle.h"
 
 void ModeDistselectVBlank();

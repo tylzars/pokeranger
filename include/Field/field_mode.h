@@ -81,7 +81,7 @@ struct SaveDataView {
 #include "Map/map_bg.h"
 #include "Message/text_printer.h"
 #include "Sound/fgm_handle.h"
-#include "Runtime/string_copy.h"
+#include "Runtime/string_functions.h"
 
 struct Billboard;
 class Item;
@@ -160,7 +160,7 @@ public:
 #include "Capture/capture_results.h"
 #include "Mode/capture_request.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Yakumono/yakumono.h"
 
 struct SaveData;
@@ -471,7 +471,7 @@ void MakeRoomInParty(s32 playerIndex);
 Vec3 RoundDownVec(Vec3 *pos);
 
 #include "Graphics/screen_point.h"
-#include "Sound/stream_and_waza_sound.h"
+#include "Sound/waza_sound.h"
 #include "Character/character.h"
 #include "Pokemon/pokemon.h"
 #include "Character/spawns_from_character.h"
@@ -483,9 +483,9 @@ void StartFieldYakumonoAbility(Yakumono *yakumono, Character *character);
 
 void MakeRoomInParty(s32 playerIndex);
 
-#include "Mission/mission_load_and_play_stats.h"
+#include "Mission/mission_data.h"
 #include "Menu/menu_screens.h"
-#include "Input/input_mgr_and_random_player_id.h"
+#include "Input/input_mgr.h"
 #include "Save/game_data.h"
 #include "Memory/new_and_delete.h"
 
@@ -547,7 +547,7 @@ BOOL IsAllowedCharacter(Character *character);
 #include "Player/player_pad.h"
 #include "Yakumono/map_object_records.h"
 #include "Input/touch_line.h"
-#include "Sprite/billboard_and_telop.h"
+#include "Sprite/telop.h"
 #include "Message/msg_window_and_script.h"
 #include "Player/player_data.h"
 #include "Message/message_window.h"

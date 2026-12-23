@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "Map/map.h"
+
 #define SCROLL_PATH_FINISHED 1
 #define SCROLL_PATH_LAST_NODE 2
 

@@ -1,10 +1,21 @@
 #include "Map/scroll_path.h"
-#include "Weather/map_weather_and_scroll_paths.h"
+#include "Weather/map_weather_set.h"
+#include "Map/scroll_path_points.h"
+#include "Weather/map_weather_layers.h"
+#include "Map/map.h"
+#include "types.h"
+#include "Graphics/screen_point.h"
 #include "fixed_divide_and_square_root.h"
 #include "fixed_vector_operations.h"
 #include "Math/b_spline.h"
-#include "Map/map.h"
-#include "types.h"
+
+static ScrollPathNode gScrollPathNode = {gScrollPathPoints, NULL, NULL, 0};
+static ScrollPathNode *gScrollPathRoots[2] = {&gScrollPathNode, NULL};
+static ScrollPathSet gScrollPathSet = {gScrollPathRoots, NULL, 0, 0};
+
+ScrollPathSet *GetScrollPathSet() {
+    return &gScrollPathSet;
+}
 
 #pragma thumb off
 
@@ -202,3 +213,5 @@ void ScrollPath::AdvanceScrollPathPoint(s32 growth) {
     mPointIndex++;
     mSegmentDistance = mSegmentDistance + growth - mSegmentLength;
 }
+
+#pragma thumb on

@@ -1,8 +1,8 @@
 #include "Sprite/obj.h"
 #include "Sprite/obj_matrix.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sprite/anim_player.h"
-#include "Sprite/obj_matrix_read.h"
+#include "Sprite/obj_mgr.h"
 #include "Graphics/obj_chars_vram_mgr.h"
 #include "Graphics/obj_palette_vram_mgr.h"
 #include "Menu/menu_screens.h"
@@ -11,9 +11,8 @@
 #include "Graphics/call_queue.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
-#include "Sprite/character_and_billboard.h"
-#include "Sprite/capture_and_obj_draw.h"
-#include "Sprite/obj_mgr_bits.h"
+#include "Sprite/billboard_draw.h"
+#include "Sprite/loop_effect_spawn.h"
 
 #pragma thumb off
 

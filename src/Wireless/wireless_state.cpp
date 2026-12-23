@@ -1,6 +1,15 @@
 #include "Wireless/wireless_state.h"
-#include "Wireless/wireless_link_and_beacon.h"
+#include "cache_flush_and_invalidate.h"
+#include "Wireless/wireless_link.h"
 #include "processor_copy_and_fill_loops.h"
+
+void InvalidateBeaconBuffer(void *buffer) {
+    DC_InvalidateRange(buffer, 0xc0);
+}
+
+void NopParentTable(ParentTable *table) {}
+
+void NopChildTable(ChildTable *table) {}
 
 static u16 gPeerIdText[10];
 static WirelessControl gWirelessControlMemory;

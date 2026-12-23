@@ -1,13 +1,27 @@
 #include "File/data_file_cache.h"
-#include "File/data_file_relocate.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "File/data_file_entries.h"
+#include "Save/save_file_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Memory/new_and_delete.h"
 #include "File/data_file_load.h"
 #include "File/compressible_file.h"
 #include "file_open_read_and_seek.h"
-#include "Runtime/string_append_and_compare.h"
+#include "Runtime/string_functions.h"
 #include "Message/text_printer.h"
+#include "Sprite/telop.h"
+#include "Sprite/anim_player.h"
+#include "Sprite/billboard.h"
+#include "Memory/heap_setting_exchange.h"
+#include "Menu/hp_gauge.h"
+#include "Math/vector_math.h"
+#include "types.h"
+#include "Graphics/texture_vram.h"
+#include "Graphics/palette_blend.h"
+#include "Sprite/anim_command_runner.h"
+#include "Sprite/billboard_draw.h"
+#include "registers.h"
+#include "Camera/camera.h"
+#include "Sound/sound_mgr.h"
 
 // Loads the file into a new block with one reference; mData stays NULL when it fails to open.
 CachedDataFile::CachedDataFile(const char *path) {
@@ -213,6 +227,15 @@ u8 *FindDataFileRefEntry(CachedDataFileRef *ref, const char *name) {
     GetDataFileCache();
     if (file != NULL) {
         return FindDataEntryByName(file, name);
+    }
+    return NULL;
+}
+
+u8 *GetDataFileRefEntryByIndex(CachedDataFileRef *ref, u32 index) {
+    CachedDataFile *file = ref->mFile;
+    GetDataFileCache();
+    if (file != NULL) {
+        return GetDataEntryByIndex(file, index);
     }
     return NULL;
 }

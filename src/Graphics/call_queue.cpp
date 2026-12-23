@@ -10,7 +10,7 @@
 #include "Menu/menu_screens.h"
 #include "types.h"
 #include "registers.h"
-#include "Memory/startup_memory_and_devices.h"
+#include "Memory/system_initialize.h"
 #include "Mode/game_main_loop.h"
 
 CallQueue *gCallQueue;

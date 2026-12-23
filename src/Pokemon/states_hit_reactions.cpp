@@ -4,7 +4,7 @@
 #include "Pokemon/pokemon_effect_spawns.h"
 #include "Map/map.h"
 #include "Sound/sound_mgr.h"
-#include "Map/map_screen_position.h"
+#include "Map/map_access_queries.h"
 
 // Hops once, then runs between picked points until the count ends.
 void Pokemon::UpdateHopThenRunState(Vec3 *velocity) {

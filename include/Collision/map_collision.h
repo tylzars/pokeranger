@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "Collision/wall_moves_and_map_bg.h"
+#include "Collision/wall_moves.h"
 #include "Character/character_mgr.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "Camera/map_camera.h"
 
 BOOL IsFlowLockedAt(MapColl &probe, Vec3 *pos);

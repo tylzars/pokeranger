@@ -1,12 +1,12 @@
 #include "Camera/map_camera.h"
-#include "Math/vector_arithmetic.h"
+#include "Math/vector_math.h"
 #include "Character/character_mgr.h"
 #include "Map/map.h"
 #include "fixed_vector_operations.h"
 #include "Character/character_handle.h"
 #include "Save/game_data.h"
 #include "Player/player_data.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Save/save_file_mgr.h"
 #include "Camera/camera.h"
 
 #pragma thumb on

@@ -6,7 +6,6 @@
 #include "Math/hardware_divide.h"
 #include "Effect/effect_emitter.h"
 #include "Effect/effect_control.h"
-#include "Effect/emitter_release.h"
 
 class Character;
 

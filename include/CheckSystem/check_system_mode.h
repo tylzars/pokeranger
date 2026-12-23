@@ -7,7 +7,7 @@
 #include "Graphics/bg.h"
 #include "Menu/menu_screens.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Message/message_text_mgr.h"
 #include "Message/message_window.h"
 

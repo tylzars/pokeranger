@@ -9,7 +9,7 @@
 #include "Map/map_access.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/effect_handle.h"
-#include "Math/vector_arithmetic.h"
+#include "Math/vector_math.h"
 #include "Math/hardware_divide.h"
 #include "fixed_divide_and_square_root.h"
 #include "File/data_file_cache.h"

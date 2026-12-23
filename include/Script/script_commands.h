@@ -42,7 +42,7 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 #include "Camera/map_camera.h"
 #include "Camera/map_camera_class.h"
 #include "Character/character_handle.h"
-#include "Sound/stream_and_waza_sound.h"
+#include "Sound/waza_sound.h"
 
 #include "Character/move_controls_and_palette_anim.h"
 
@@ -221,4 +221,4 @@ void StartPartyMapColorFade(s32 party, s32 color, s32 frames);
 s32 GetListYakumonoIndex(s32 listIndex);
 s32 GetSpeciesNo(s32 pokemonId);
 
-#include "Character/script_control_and_microphone.h"
+#include "Character/script_controls.h"

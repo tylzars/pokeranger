@@ -1,5 +1,5 @@
 #include "Runtime/type_info_classes.h"
-#include "Runtime/string_append_and_compare.h"
+#include "Runtime/string_functions.h"
 
 #pragma thumb off
 #pragma optimize_for_size off

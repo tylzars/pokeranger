@@ -3,9 +3,9 @@
 #include "types.h"
 #include "Map/map.h"
 #include "Mission/mission_condition.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
-#include "Collision/cell_terrain.h"
-#include "Math/vector_arithmetic.h"
+#include "Map/map_spawn_mgr.h"
+#include "Collision/map_coll_types.h"
+#include "Math/vector_math.h"
 
 struct MapFgmConditions {
     /* 00 */ Condition mConditions[2];

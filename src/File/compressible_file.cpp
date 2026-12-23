@@ -2,9 +2,7 @@
 #include "file_open_read_and_seek.h"
 #include "string_length_count.h"
 #include "Memory/new_and_delete.h"
-#include "Runtime/string_find_last_char.h"
-#include "Runtime/string_append_and_compare.h"
-#include "Runtime/string_copy.h"
+#include "Runtime/string_functions.h"
 
 #pragma optimization_level 0
 

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "Input/touch_and_keys.h"
+#include "Input/controller.h"
 #include "types.h"
 #include "Runtime/hsn_templates.h"
 #include "Sound/sound_mgr.h"
 #include "Menu/menu_screens.h"
-#include "Input/input_mgr_and_random_player_id.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Input/input_mgr.h"
+#include "Mode/mode_mgr.h"
 #include "Graphics/vblank_interrupt.h"
 
 struct StreamSound;

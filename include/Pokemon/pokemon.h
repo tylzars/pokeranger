@@ -5,7 +5,7 @@
 #include "Character/character_handle_struct.h"
 #include "Character/character.h"
 #include "Graphics/shadow_settings.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Map/map_spawn_mgr.h"
 #include "Effect/effect_handle.h"
 #include "Effect/polygon_effect_set_ref.h"
 

@@ -47,7 +47,7 @@ public:
 #include "Math/random.h"
 #include "Effect/polygon_effect.h"
 #include "Effect/effect_color_anim.h"
-#include "Effect/effect_sound_queue_and_flights.h"
+#include "Effect/effect_sound_queue.h"
 #include "Effect/effect_sequence.h"
 #include "Effect/effect_emitter.h"
 
@@ -231,7 +231,7 @@ public:
     /* 20 */ CommuArrowObj *mArrowObjs[4];
 };
 
-#include "Wireless/wireless_link_and_beacon.h"
+#include "Wireless/wireless_link.h"
 
 struct WirelessGameParameter;
 
@@ -247,7 +247,7 @@ struct WirelessGameParameter {
 };
 
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 
 void ReceiveBeaconEvent(u32 event);
 

@@ -2,9 +2,9 @@
 #include "Character/character_mgr.h"
 #include "Map/map.h"
 #include "Collision/cell_collision_and_radius.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "types.h"
-#include "Math/vector_arithmetic.h"
+#include "Math/vector_math.h"
 
 #pragma thumb off
 
@@ -342,9 +342,6 @@ void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
 }
 
 #include "Player/player.h"
-#include "Math/vector_arithmetic.h"
-#include "Math/vector_length_xz.h"
-#include "Math/vector_resize.h"
 
 static inline Map *FindCollMapAtPosition(Vec3 *pos) {
     MapMgr *mapMgr = gMapMgr;

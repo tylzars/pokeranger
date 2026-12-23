@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Effect/effect_color_anim_list_links.h"
-#include "File/data_file_entry_get.h"
+#include "File/data_file_entries.h"
 
 struct EffectColorAnimPool {
     /* 00 */ EffectColorAnim *mAnims;

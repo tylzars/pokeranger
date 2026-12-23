@@ -2,7 +2,7 @@
 #include "Pokemon/hit_rate.h"
 #include "Pokemon/pokemon.h"
 #include "Player/player_data.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Save/save_file_mgr.h"
 
 s32 Pokemon::ComputeFallAccel(s32 value) {
     return (value * -409) >> 12;

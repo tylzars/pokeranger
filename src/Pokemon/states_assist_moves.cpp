@@ -1,10 +1,10 @@
 #include "fixed_arctangent.h"
 #include "Math/wrap_radians.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 #include "Map/map.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
-#include "Effect/effect_mgr_by_serial_and_owner.h"
+#include "Effect/effect_mgr_picked_effects.h"
 #include "Pokemon/pokemon.h"
 
 // Fly in to the player, pick up the other object there and carry it off

@@ -6,7 +6,7 @@
 #include "Sprite/anim_channel_reset.h"
 #include "Graphics/color_fade_class.h"
 #include "Character/character_handle_struct.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "Effect/effect_handle.h"
 #include "Effect/effect_emitter.h"
 #include "Character/character.h"
@@ -14,7 +14,7 @@
 #include "Pokemon/segment_chain.h"
 #include "Map/map.h"
 #include "Pokemon/pokemon.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Map/map_spawn_mgr.h"
 
 // mStartKind of a reaction spawn
 #define REACTION_SPAWN_START_JUMP 1

@@ -71,3 +71,10 @@ struct WirelessControl;
 WirelessControl *GetWirelessControl();
 ParentParameter *GetParentParameter();
 void NopWirelessPacket(WirelessPacket *packet);
+
+struct ChildTable;
+struct ParentTable;
+
+void NopChildTable(ChildTable *table);
+void NopParentTable(ParentTable *table);
+void InvalidateBeaconBuffer(void *buffer);

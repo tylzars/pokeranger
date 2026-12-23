@@ -5,7 +5,7 @@
 #include "memory_copy_fill_and_search.h"
 #include "reentrant_thread_mutex.h"
 #include "thread_creation_and_scheduling.h"
-#include "Runtime/string_copy_limited.h"
+#include "Runtime/string_functions.h"
 
 static char sTimeFormat[] = "%T";
 static char sAmPmNames[] = "AM|PM";

@@ -50,7 +50,7 @@ struct ByteTableGrowBuffer : ByteTable {
 void *InitStaffrollEnd(void *end);
 
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Memory/new_and_delete.h"
 
 class ModeStaffroll;

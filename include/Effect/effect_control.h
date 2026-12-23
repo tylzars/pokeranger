@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Effect/effect_emitter.h"
-#include "Effect/emitter_release.h"
 #include "Collision/hit_area_class.h"
 #include "Character/character_handle_struct.h"
 #include "Memory/new_and_delete.h"
@@ -10,7 +9,7 @@
 #include "Effect/polygon_effect_spawn_and_list.h"
 #include "Effect/effect_color_anim.h"
 #include "Character/character.h"
-#include "Effect/effect_sound_queue_and_flights.h"
+#include "Effect/effect_sound_queue.h"
 
 #define EFFECT_MOVE_STRAIGHT 1
 #define EFFECT_MOVE_ARC_UP 2

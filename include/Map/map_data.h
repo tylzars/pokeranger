@@ -2,9 +2,9 @@
 
 #include "types.h"
 #include "Map/map_params.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "File/data_file.h"
-#include "Runtime/string_compare_n_and_find_char.h"
+#include "Runtime/string_functions.h"
 #include "Map/map_bg.h"
 
 // mArrivalWalkKind: the players slide in at once, or after a delay.

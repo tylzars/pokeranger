@@ -1,6 +1,6 @@
 #include "Capture/capture_line_collision.h"
 #include "Collision/hit_area.h"
-#include "Math/vector_arithmetic.h"
+#include "Math/vector_math.h"
 #include "Character/spawns_from_character.h"
 #include "Collision/hit_area_class.h"
 #include "Player/player.h"

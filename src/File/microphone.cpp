@@ -1,10 +1,10 @@
-#include "File/file_system_and_microphone.h"
+#include "File/file_system.h"
 #include "rom_archive_init_and_callbacks.h"
 #include "microphone_sampling_requests.h"
 #include "tick_counter_and_alarm_init.h"
 #include "power_management_commands.h"
 #include "Mode/game_main_loop.h"
-#include "Memory/startup_memory_and_devices.h"
+#include "Memory/system_initialize.h"
 
 #pragma optimization_level 0
 #pragma thumb on

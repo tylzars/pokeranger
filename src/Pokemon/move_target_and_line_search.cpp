@@ -1,6 +1,6 @@
 #include "Pokemon/move_target_and_line_search.h"
-#include "Player/player_position.h"
-#include "Map/map_origin_get.h"
+#include "Map/map_and_party_access.h"
+#include "Map/map_access_queries.h"
 #include "fixed_arctangent.h"
 #include "Yakumono/yakumono.h"
 #include "Math/wrap_radians.h"

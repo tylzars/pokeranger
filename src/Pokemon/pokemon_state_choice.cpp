@@ -1,6 +1,6 @@
 #include "Pokemon/pokemon_reactions.h"
-#include "Effect/effect_mgr_by_serial_and_owner.h"
-#include "Player/player_position.h"
+#include "Effect/effect_mgr_picked_effects.h"
+#include "Map/map_and_party_access.h"
 #include "Player/player_data.h"
 #include "Map/map.h"
 #include "Pokemon/pokemon.h"

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Memory/two_end_heap.h"
-#include "Memory/heap_base.h"
+#include "Memory/heap_mgr.h"
 #include <memory>
 
 #pragma push

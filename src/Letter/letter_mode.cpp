@@ -1,7 +1,7 @@
 #include "Letter/letter_mode.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Mode/mode_bank.h"
-#include "Input/input_mgr_and_random_player_id.h"
+#include "Input/input_mgr.h"
 #include "Save/game_data.h"
 #include "Mode/sound_mgr_and_game.h"
 #include "Sound/sound_mgr.h"
@@ -28,7 +28,7 @@
 #include "Script/script_threads.h"
 #include "Player/player_data.h"
 #include "Script/script_commands.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Save/save_file_mgr.h"
 #define LETTER_INTRO_FADE_FRAME 0x168
 #define LETTER_PICTURE_FRAME 0x1a4
 #define LETTER_DIM_FRAME 0x258

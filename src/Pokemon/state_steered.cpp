@@ -1,4 +1,4 @@
-#include "Input/input_mgr_and_random_player_id.h"
+#include "Input/input_mgr.h"
 #include "Menu/menu_screens.h"
 #include "Player/player_data.h"
 #include "Pokemon/pokemon.h"

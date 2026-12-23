@@ -1,7 +1,6 @@
 #include "Save/game_data.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 #include "Pokemon/pre_state_update.h"
-#include "Party/party_and_map_shake_calls.h"
 #include "Math/wrap_radians.h"
 #include "Yakumono/yakumono.h"
 #include "Sound/sound_mgr.h"

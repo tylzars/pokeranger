@@ -1,9 +1,7 @@
 #include "Yakumono/yakumono_csv.h"
 #include "Memory/new_and_delete.h"
 #include "File/compressible_file.h"
-#include "File/data_file_entry_get.h"
-#include "File/data_file_relocate.h"
-#include "File/data_file_entry_find.h"
+#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "Menu/menu_screens.h"
 

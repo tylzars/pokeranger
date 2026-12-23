@@ -1,7 +1,7 @@
 #include "types.h"
 #include "Pokemon/pokemon_contact.h"
 #include "Character/spawns_from_character.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 #include "Pokemon/pokemon.h"
 
 #pragma thumb on

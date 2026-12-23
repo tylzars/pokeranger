@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Capture/capture_line_class.h"
-#include "Capture/capture_line_edges_and_touch.h"
+#include "Capture/capture_line_geometry.h"
 
 BOOL AddLoopAroundCharacters(CaptureLine *line, LinePoint *points, s32 pointCount);
 void DrawLineLoops(CaptureLine *line);

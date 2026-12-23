@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "Graphics/texture_vram.h"
+
 // Way a map arrow points and moves.
 #define MAP_ARROW_NEG_Z 1
 #define MAP_ARROW_POS_Z 2
@@ -46,3 +47,5 @@ void DrawMapArrows(MapArrows *arrows);
 void AnimateMapArrows(MapArrows *arrows);
 void UpdateMapArrowFacing(MapArrows *arrows);
 void BuildMapArrows(MapArrows *arrows);
+BOOL IsMapArrowsHidden(MapArrows *mapArrows);
+void SetMapArrowsHidden(MapArrows *mapArrows, u8 hidden);

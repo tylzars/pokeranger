@@ -4,7 +4,7 @@
 #include "Sprite/anim_channel_reset.h"
 #include "types.h"
 #include "Sprite/anim_command_runner.h"
-#include "Sprite/character_and_billboard.h"
+#include "Sprite/billboard_draw.h"
 #include "Yakumono/yakumono.h"
 #include "Yakumono/yakumono_reactions.h"
 #include "Math/random.h"
@@ -12,7 +12,7 @@
 #include "Graphics/color_fade_class.h"
 #include "Character/spawns_from_character.h"
 #include "Map/map.h"
-#include "Player/player_states_and_movement.h"
+#include "Player/player_motions.h"
 
 #pragma thumb on
 

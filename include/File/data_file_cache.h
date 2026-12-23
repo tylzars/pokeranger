@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "File/data_file_entry_find.h"
-#include "File/data_file_entry_get.h"
+#include "File/data_file_entries.h"
 #include "Memory/new_and_delete.h"
 
 struct CachedDataFile;

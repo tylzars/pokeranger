@@ -1,13 +1,75 @@
 #include "Graphics/line_scroll_mgr.h"
+#include "Effect/effect_base.h"
+#include "Effect/polygon_effect_spawn_and_list.h"
+#include "Sprite/anim_player.h"
+#include "Sprite/billboard.h"
+#include "Graphics/palette_blend.h"
+#include "Graphics/texture_vram.h"
+#include "File/data_file_cache.h"
+#include "Memory/new_and_delete.h"
+#include "types.h"
+#include "Sprite/anim_command_runner.h"
+#include "Sprite/billboard_draw.h"
+#include "Sprite/telop.h"
+#include "Effect/polygon_effect.h"
+#include "registers.h"
+#include "Message/text_printer.h"
 #include "Script/script_commands.h"
 #include "identity_and_scale_matrices.h"
-#include "registers.h"
 #include "Map/map_bg.h"
 #include "Graphics/shadow_quad_draw.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "vertical_and_horizontal_blank_interrupts.h"
-#include "Mode/mode_mgr_classes.h"
-#include "Graphics/line_scroll_and_shape_overlap.h"
+#include "Mode/mode_mgr.h"
+#include "Graphics/shape_hit_tests.h"
+
+#pragma thumb off
+
+void GetMainBg0Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG0OFS & 0x1ff;
+    *outY = (reg_G2_BG0OFS & 0x1ff0000) >> 16;
+}
+
+void GetMainBg1Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG1OFS & 0x1ff;
+    *outY = (reg_G2_BG1OFS & 0x1ff0000) >> 16;
+}
+
+void GetMainBg2Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG2OFS & 0x1ff;
+    *outY = (reg_G2_BG2OFS & 0x1ff0000) >> 16;
+}
+
+void GetMainBg3Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2_BG3OFS & 0x1ff;
+    *outY = (reg_G2_BG3OFS & 0x1ff0000) >> 16;
+}
+
+void GetSubBg0Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG0OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG0OFS & 0x1ff0000) >> 16;
+}
+
+void GetSubBg1Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG1OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG1OFS & 0x1ff0000) >> 16;
+}
+
+void GetSubBg2Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG2OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG2OFS & 0x1ff0000) >> 16;
+}
+
+void GetSubBg3Offset(u32 *outX, u32 *outY) {
+    *outX = reg_G2S_DB_BG3OFS & 0x1ff;
+    *outY = (reg_G2S_DB_BG3OFS & 0x1ff0000) >> 16;
+}
+
+s32 GetMainBgMode() {
+    return reg_GX_DISPCNT & 7;
+}
+
+#pragma thumb on
 
 LineScrollLayer gLineScrollLayers[8] = {{0}};
 

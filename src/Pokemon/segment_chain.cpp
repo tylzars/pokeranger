@@ -1,6 +1,5 @@
 #include "Pokemon/segment_chain.h"
-#include "Runtime/string_append_and_compare.h"
-#include "Runtime/string_copy.h"
+#include "Runtime/string_functions.h"
 #include "Pokemon/haganeil_chain_data.h"
 #include "Player/player.h"
 #include "Character/control_stubs_and_toon_table.h"

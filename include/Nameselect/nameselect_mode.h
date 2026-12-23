@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Graphics/zsort_and_polygon_attr.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sprite/billboard.h"
 #include "Sound/fgm_handle.h"
 #include "Character/character_mgr.h"

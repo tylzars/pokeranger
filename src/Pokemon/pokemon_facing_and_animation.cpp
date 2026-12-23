@@ -6,7 +6,7 @@
 #include "Pokemon/carry_and_condition_starts.h"
 #include "fixed_arctangent.h"
 #include "Math/wrap_radians.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 
 void Pokemon::PlayLandingFgm() {
     u32 terrain = GetProbeTerrainAt(*this, GetPosition());

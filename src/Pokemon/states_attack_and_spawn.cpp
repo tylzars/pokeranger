@@ -1,8 +1,8 @@
 #include "Effect/polygon_effect.h"
 #include "Pokemon/states_attack_and_spawn.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Sound/sound_mgr.h"
-#include "Player/player_position.h"
+#include "Map/map_and_party_access.h"
 #include "Pokemon/pokemon.h"
 
 // Attacks once: plays its animation and sound, shows any effect and can do harm until the animation ends.

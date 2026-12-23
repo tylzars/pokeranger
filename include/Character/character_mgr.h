@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Character/character_handle_struct.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Map/map_spawn_mgr.h"
 #include "fixed_vector_operations.h"
 #include "Math/random.h"
 #include "Graphics/palette_blend.h"
@@ -11,7 +11,7 @@
 #include "Graphics/color_fade_class.h"
 #include "Input/tp_target_mgr.h"
 #include "Sprite/billboard_animator.h"
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 #include "Effect/effect_handle.h"
 #include "File/data_file_cache.h"
 #include "Character/character.h"

@@ -10,11 +10,11 @@
 #include "Graphics/bg_handle_construct.h"
 #include "Graphics/bg_handle.h"
 #include "Graphics/line_scroll_mgr.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Math/hardware_divide.h"
 #include "fixed_divide_and_square_root.h"
 #include "registers.h"
-#include "Collision/wall_moves_and_map_bg.h"
+#include "Collision/wall_moves.h"
 
 #pragma thumb off
 

@@ -2,7 +2,7 @@
 
 #include "Message/msg_window_and_script.h"
 #include "File/compressible_file.h"
-#include "Memory/startup_memory_and_devices.h"
+#include "Memory/system_initialize.h"
 
 static FontTableRow gMenuFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 

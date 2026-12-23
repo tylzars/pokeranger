@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Map/map_spawn_mgr.h"
 #include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"
 #include "Message/text_printer.h"

@@ -29,32 +29,32 @@ _ZN18ModeDictionaryInitD1Ev kind:function(thumb,size=0x14) addr:0x020fcda4 weak
 _ZN18ModeDictionaryInitD0Ev kind:function(thumb,size=0x1c) addr:0x020fcdb8 weak
 OV014_DATA_START kind:data(any) addr:0x020fcde0
 _ZTI18ModeDictionaryInit kind:data(any) addr:0x020fcdec weak
-@6939 kind:data(any) addr:0x020fcdf8 local
-@6940 kind:data(any) addr:0x020fce08 local
+@7034 kind:data(any) addr:0x020fcdf8 local
+@7035 kind:data(any) addr:0x020fce08 local
 gMenuFontTable kind:data(any) addr:0x020fce18 local
 _ZTS14ModeDictionary kind:data(any) addr:0x020fce28 weak
 _ZTS18ModeDictionaryInit kind:data(any) addr:0x020fce3c weak
-@8450 kind:data(any) addr:0x020fce54 local
-@8449 kind:data(any) addr:0x020fce6c local
+@8528 kind:data(any) addr:0x020fce54 local
+@8527 kind:data(any) addr:0x020fce6c local
 gDictionarySubBgNames kind:data(any) addr:0x020fce8c local
 _ZTV14ModeDictionary kind:data(any) addr:0x020fcf94
 data_ov014_020fcf9c kind:data(any) addr:0x020fcf9c
-@10093 kind:data(any) addr:0x020fd17c local
-@10094 kind:data(any) addr:0x020fd19c local
-@10095 kind:data(any) addr:0x020fd1b4 local
-@10262 kind:data(any) addr:0x020fd1c4 local
-@10263 kind:data(any) addr:0x020fd1e4 local
-@10264 kind:data(any) addr:0x020fd1f4 local
-@10265 kind:data(any) addr:0x020fd214 local
-@10342 kind:data(any) addr:0x020fd234 local
-@10343 kind:data(any) addr:0x020fd254 local
-@10344 kind:data(any) addr:0x020fd26c local
-@10345 kind:data(any) addr:0x020fd28c local
-@10346 kind:data(any) addr:0x020fd2a4 local
-@10347 kind:data(any) addr:0x020fd2c4 local
-@10369 kind:data(any) addr:0x020fd2dc local
-@10370 kind:data(any) addr:0x020fd2f4 local
-@10394 kind:data(any) addr:0x020fd304 local
-@10395 kind:data(any) addr:0x020fd320 local
+@10171 kind:data(any) addr:0x020fd17c local
+@10172 kind:data(any) addr:0x020fd19c local
+@10173 kind:data(any) addr:0x020fd1b4 local
+@10340 kind:data(any) addr:0x020fd1c4 local
+@10341 kind:data(any) addr:0x020fd1e4 local
+@10342 kind:data(any) addr:0x020fd1f4 local
+@10343 kind:data(any) addr:0x020fd214 local
+@10420 kind:data(any) addr:0x020fd234 local
+@10421 kind:data(any) addr:0x020fd254 local
+@10422 kind:data(any) addr:0x020fd26c local
+@10423 kind:data(any) addr:0x020fd28c local
+@10424 kind:data(any) addr:0x020fd2a4 local
+@10425 kind:data(any) addr:0x020fd2c4 local
+@10447 kind:data(any) addr:0x020fd2dc local
+@10448 kind:data(any) addr:0x020fd2f4 local
+@10472 kind:data(any) addr:0x020fd304 local
+@10473 kind:data(any) addr:0x020fd320 local
 _ZTV18ModeDictionaryInit kind:data(any) addr:0x020fd334 weak
 data_ov014_020fd33c kind:data(any) addr:0x020fd33c

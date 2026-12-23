@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Character/script_control_and_microphone.h"
+#include "Character/script_controls.h"
 #include "types.h"
 #include "Map/map_data.h"
 #include "Camera/map_screen_shake.h"
@@ -28,9 +28,8 @@ typedef struct MissionPoint {
 #include "Memory/new_and_delete.h"
 #include "Effect/effect_color_anim.h"
 #include "Effect/effect_sequence.h"
-#include "Effect/effect_sound_queue_and_flights.h"
-#include "Map/terrain_params_and_gene_lists.h"
-#include "Effect/emitter_release.h"
+#include "Effect/effect_sound_queue.h"
+#include "Map/gene_list_and_conditions.h"
 
 struct MenuParams;
 
@@ -65,11 +64,11 @@ BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 #include "Map/map_params.h"
 struct AreaTrigger;
 #include "Camera/shake_pattern_start.h"
-#include "Map/map_spawn_mgr_and_fgm_handles.h"
+#include "Map/map_spawn_mgr.h"
 #include "Collision/hit_area_class.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/effect_file_store.h"
-#include "Weather/map_weather_and_scroll_paths.h"
+#include "Weather/map_weather_set.h"
 #include "Weather/map_weather_layers.h"
 #include "Sound/fgm_handle.h"
 #include "Character/character.h"
@@ -819,7 +818,7 @@ s32 GetMapTerrainCaptureMapId(Map *map, s32 terrain);
 MapTerrainParams *FindMapTerrainParams(Map *map, u32 terrain);
 Vec3 ComputeMapRecordOrCenter(Map *map);
 
-#include "Collision/cell_terrain.h"
+#include "Collision/map_coll_types.h"
 
 struct MapCellOverride {
     /* 00 */ MapCellOverride *mPrev;

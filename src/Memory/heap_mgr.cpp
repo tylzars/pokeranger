@@ -1,8 +1,13 @@
-#include "Memory/heap_exp.h"
 #include "Memory/heap_mgr.h"
 #include "Mode/game_main_loop.h"
+#include "Memory/heap_exp.h"
 
 #pragma thumb off
+
+HSN::HeapBase::HeapBase(u32 *buffer, s32 size) {
+    HSN::HeapBase *parent = gHeapMgr->FindContainingHeap((u32) buffer, size, &gHeapMgr->mRootHeap);
+    AddToList(&parent->mChildHeaps);
+}
 
 HSN::HeapBase *HeapMgr::FindContainingHeap(u32 address, u32 size, HSN::HeapBase *heap) {
     if (heap->GetStart() <= address) {

@@ -8,7 +8,7 @@
 #include "Message/msg_window_and_script.h"
 #include "Message/message_text_mgr.h"
 #include "Mode/mode_bank.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #define DICTIONARY_ROW_COUNT 6
 
 struct BgDesc;

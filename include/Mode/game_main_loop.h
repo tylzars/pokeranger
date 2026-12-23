@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "Save/save_file_mgr_and_key_masks.h"
+#include "Save/save_file_mgr.h"
 
 #pragma push
 #pragma thumb off

@@ -4,7 +4,6 @@
 #include "Sprite/obj_base.h"
 #include "Sprite/obj.h"
 #include "Character/character_mgr.h"
-#include "Sprite/obj_mgr_bits.h"
 
 void FreeObjMatrix(Obj *obj);
 void SetObjMatrix(Obj *obj, s32 *values);

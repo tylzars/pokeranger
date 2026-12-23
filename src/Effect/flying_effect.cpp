@@ -10,8 +10,10 @@
 #include "Memory/new_and_delete.h"
 #include "Sprite/obj_matrix.h"
 #include "Map/map.h"
-
-#pragma thumb on
+#include "Effect/effect_sound_queue.h"
+#include "Effect/effect_control.h"
+#include "processor_copy_and_fill_loops.h"
+#include "Sound/waza_sound.h"
 
 FlyingEffect::FlyingEffect() {
     mEffect.mEmitter = NULL;
@@ -108,5 +110,22 @@ void FlyingEffectSet::StartNextEffect(Vec3 *startPos, Vec3 *targetPos) {
     mNextEffectIndex = mNextEffectIndex + 1;
     if (mNextEffectIndex >= 8) {
         mNextEffectIndex = 0;
+    }
+}
+
+BOOL TryTakeArrivedEffect(FlyingEffectSet *flyingEffects) {
+    if (flyingEffects->mArrivedCount != 0) {
+        flyingEffects->mArrivedCount = flyingEffects->mArrivedCount - 1;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void UpdateFlyingEffects(FlyingEffectSet *flyingEffects) {
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        if (flyingEffects->mEffects[i].UpdateFlight() != FALSE) {
+            flyingEffects->mArrivedCount = flyingEffects->mArrivedCount + 1;
+        }
     }
 }

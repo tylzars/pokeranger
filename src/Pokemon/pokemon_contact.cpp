@@ -1,9 +1,9 @@
 #include "Pokemon/pokemon_contact.h"
-#include "Map/map_screen_position.h"
+#include "Map/map_access_queries.h"
 #include "Map/map.h"
-#include "Graphics/line_scroll_and_shape_overlap.h"
+#include "Graphics/shape_hit_tests.h"
 #include "Math/arc_cosine.h"
-#include "Mode/mode_mgr_classes.h"
+#include "Mode/mode_mgr.h"
 #include "Pokemon/pokemon.h"
 
 BOOL Pokemon::TryTouch(s32 playerIndex, s32 mode) {

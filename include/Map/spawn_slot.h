@@ -7,8 +7,8 @@
 #include "Map/map_special.h"
 #include "Player/player_data.h"
 #include "Save/game_data.h"
-#include "Save/save_file_mgr_and_key_masks.h"
-#include "Math/vector_arithmetic.h"
+#include "Save/save_file_mgr.h"
+#include "Math/vector_math.h"
 
 class Map;
 struct MapSpawnSlot;

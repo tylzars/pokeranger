@@ -1,6 +1,6 @@
 #include "Pokemon/pokemon_data_table.h"
 #include "File/compressible_file.h"
-#include "File/data_file_relocate.h"
+#include "File/data_file_entries.h"
 #include "File/data_file_load.h"
 #include "Save/game_data.h"
 #include "Pokemon/pokemon.h"
