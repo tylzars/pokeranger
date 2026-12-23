@@ -249,8 +249,7 @@
 <rect class="linked" x="603.8" y="236.0" width="40.63" height="23.5"/>
 <text class="lbl" x="551.6" y="168.4">ov013 100.0%</text>
 <rect class="todo gap" x="648.4" y="173.4" width="53.6" height="87.0" stroke-width="2"/>
-<rect class="linked" x="648.4" y="174.4" width="44.82" height="85.0"/>
-<rect class="matched" x="693.2" y="174.4" width="8.78" height="85.0"/>
+<rect class="linked" x="648.4" y="174.4" width="53.60" height="85.0"/>
 <text class="lbl" x="650.4" y="168.4">itcm</text>
 <rect class="todo gap" x="549.6" y="282.4" width="62.7" height="62.7" stroke-width="2"/>
 <rect class="linked" x="549.6" y="283.4" width="62.74" height="60.7"/>
