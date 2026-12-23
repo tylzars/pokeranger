@@ -28,9 +28,7 @@
 
 MsgWindowMgr *gMsgWindowMgr;
 
-static FontTableRow gFontTable[] = {
-    {0, "font10x11.dat", "ptbl10x11.dat", 10, 14},
-};
+#include "main/code_020e89dc.h"
 
 KeyWaitObj::KeyWaitObj() : ObjBase(0, 0) {
     LoadDataFile("obj_next_msg.dat");
@@ -276,40 +274,16 @@ void MsgWindow::BuildBorder() {
 
 FontData *FindOrLoadFont(FontData **fonts, s32 slot) {
     if (fonts[slot] == NULL) {
-        CompressibleFile file;
-        FontTableRow *row = gFontTable;
+        FontTableRow *row = gMenuFontTable;
         s32 i;
-        FontData *font;
         for (i = 0; i < 1; i++) {
-            FontTableRow *candidate = &gFontTable[i];
+            FontTableRow *candidate = &gMenuFontTable[i];
             if (slot == candidate->mId) {
                 row = candidate;
                 break;
             }
         }
-        font = new FontData;
-        if (font != NULL) {
-            u8 glyphHeight = row->mGlyphHeight;
-            const char *widthFileName = row->mWidthFileName;
-            const char *glyphFileName = row->mGlyphFileName;
-            u32 size;
-            font->mCellWidth = row->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        fonts[slot] = font;
+        fonts[slot] = CreateFont(row);
     }
     return fonts[slot];
 }

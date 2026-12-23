@@ -203,7 +203,7 @@ gYattaObjDescName kind:data(any) addr:0x0210712c local
 @7568 kind:data(any) addr:0x0210715c local
 gSeikouObjDescName kind:data(any) addr:0x0210716c local
 gActionObjDescName kind:data(any) addr:0x0210717c local
-gCommuFontTable kind:data(any) addr:0x0210718c local
+gMenuFontTable kind:data(any) addr:0x0210718c local
 _ZTS13ModeCommuInit kind:data(any) addr:0x0210719c weak
 @7565 kind:data(any) addr:0x021071ac local
 gBiribiriObjDescName kind:data(any) addr:0x021071bc local

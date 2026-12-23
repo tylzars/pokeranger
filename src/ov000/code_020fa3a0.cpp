@@ -929,48 +929,8 @@ static inline u32 GetFileSelectBufferSize(CompressibleFile *file, s32 count) {
 }
 
 static inline FontHolder *LoadFileSelectFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
     FontHolder *holder;
-    FontTableRow *row;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == NULL) {
-        row = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                row = candidate;
-                break;
-            }
-        }
-        font = (FontData *) ::operator new(12);
-        if (font != NULL) {
-            u8 glyphHeight = row->mGlyphHeight;
-            widthFileName = row->mWidthFileName;
-            glyphFileName = row->mGlyphFileName;
-            font->mCellWidth = row->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     return holder;
 }
 

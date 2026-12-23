@@ -113,7 +113,6 @@ ModeLetter::ModeLetter() {
     SetTextSpacing(&printer, 0, 0);
     if (font.mFont == NULL) {
         FontTableRow *fontEntry = gMenuFontTable;
-        FontData *fontData;
         for (i = 0; i < 1; i++) {
             FontTableRow *candidate = &gMenuFontTable[i];
             if (0 == candidate->mId) {
@@ -121,30 +120,7 @@ ModeLetter::ModeLetter() {
                 break;
             }
         }
-        fontData = new FontData;
-        if (fontData != NULL) {
-            CompressibleFile file;
-            u32 size;
-            u8 height = fontEntry->mGlyphHeight;
-            const char *tableName = fontEntry->mWidthFileName;
-            const char *fontName = fontEntry->mGlyphFileName;
-            fontData->mCellWidth = fontEntry->mCellWidth;
-            fontData->mGlyphHeight = height;
-            InitAndOpenFile(&file, fontName);
-            size = GetFileDataSize(&file);
-            fontData->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mGlyphs, 0);
-            DC_FlushRange(fontData->mGlyphs, size);
-            OpenCompressibleFile(&file, tableName);
-            size = GetFileDataSize(&file);
-            fontData->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mWidths, 0);
-            DC_FlushRange(fontData->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        font.mFont = fontData;
+        font.mFont = CreateFont(fontEntry);
     }
     SetTextFont(&printer, font.mFont);
     mLineCount = 1;

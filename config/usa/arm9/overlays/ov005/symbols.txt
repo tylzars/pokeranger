@@ -93,7 +93,7 @@ _ZTI19MenuNameselectFirst kind:data(any) addr:0x020fd744 weak
 @6763 kind:data(any) addr:0x020fd750 local
 gNameselectKeyOverrides kind:data(any) addr:0x020fd760 local
 @6762 kind:data(any) addr:0x020fd770 local
-gNameselectFontTable kind:data(any) addr:0x020fd780 local
+gMenuFontTable kind:data(any) addr:0x020fd780 local
 _ZTS14ModeNameselect kind:data(any) addr:0x020fd790 weak
 @7484 kind:data(any) addr:0x020fd7a4 local
 _ZTS16NameselectPlayer kind:data(any) addr:0x020fd7b8 weak

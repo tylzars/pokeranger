@@ -7666,7 +7666,7 @@ data_020ebcc4 kind:data(any) addr:0x020ebcc4
 data_020ebcd0 kind:data(any) addr:0x020ebcd0
 data_020ebce0 kind:data(any) addr:0x020ebce0
 data_020ebcf0 kind:data(any) addr:0x020ebcf0
-gFontTable kind:data(any) addr:0x020ebd00
+gMenuFontTable kind:data(any) addr:0x020ebd00
 data_020ebd18 kind:data(any) addr:0x020ebd18
 data_020ebd24 kind:data(any) addr:0x020ebd24
 data_020ebd3c kind:data(any) addr:0x020ebd3c

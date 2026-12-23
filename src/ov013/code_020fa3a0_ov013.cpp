@@ -203,7 +203,7 @@ static EggCommand gEggScript0[29] = {
     {1, 4, 4080, 4128}, {0, 4, 0, 0},  {1, 4, 4096, 4096}, {0, 4, 0, 0},     {6, 0, 0, 0},
 };
 
-static FontTableRow gCommuFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+#include "main/code_020e89dc.h"
 
 static EggCommand *gEggScripts[] = {
     gEggScript0, gEggScript1, gEggScript2, gEggScript3, gEggScript4, gEggScript5,
@@ -258,52 +258,6 @@ void CommuAntennaObj::SetVisible(u8 visible) {
     if (visible == 0) {
         SetObjPosition(this, 0, 0xe0);
     }
-}
-
-static inline FontHolder *LoadCommuFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *row;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == NULL) {
-        row = gCommuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gCommuFontTable[i];
-            if (candidate->mId == 0) {
-                row = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != NULL) {
-            u8 glyphHeight = row->mGlyphHeight;
-            widthFileName = row->mWidthFileName;
-            glyphFileName = row->mGlyphFileName;
-            font->mCellWidth = row->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
 }
 
 static inline u32 GetCommuCharBufferSize(CompressibleFile *file, s32 count) {
@@ -2842,7 +2796,7 @@ void ModeCommu::ReleaseRnet9UpObj() {
 
 void ModeCommu::PrintBackButtonText(u32 textId) {
     SetTextBuffer(&mTextPrinter, 8, 2, mTextBuffer + 0xd00);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2859,7 +2813,7 @@ void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
     } else {
         SetTextBuffer(&mTextPrinter, 25, 4, mTextBuffer + 0xda0 + index * 800);
     }
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2874,7 +2828,7 @@ void ModeCommu::PrintMenuButtonText(u32 index, u16 *text, s32 oneLine) {
 
 void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
     SetTextBuffer(&mTextPrinter, 19, 2, mTextBuffer + 0xda0 + index * 0x130);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 4, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2888,7 +2842,7 @@ void ModeCommu::PrintListButtonText(u32 index, u16 *text) {
 
 void ModeCommu::PrintConfirmButtonText(u32 textId) {
     SetTextBuffer(&mTextPrinter, 10, 2, mTextBuffer + 0xda0);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2901,7 +2855,7 @@ void ModeCommu::PrintConfirmButtonText(u32 textId) {
 
 void ModeCommu::PrintStartButtonText() {
     SetTextBuffer(&mTextPrinter, 8, 4, mTextBuffer + 0xda0);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2914,7 +2868,7 @@ void ModeCommu::PrintStartButtonText() {
 
 void ModeCommu::PrintDayCountText() {
     SetTextBuffer(&mTextPrinter, 14, 2, mTextBuffer + 0xda0);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2925,7 +2879,7 @@ void ModeCommu::PrintDayCountText() {
                       mDayCountObj->mCharsVram->mBlock->mStart, mTextPrinter.mPixelsSize);
     gMessageTextMgr->mNumber1 = mDayCount;
     SetTextBuffer(&mTextPrinter, 7, 2, mTextBuffer + 0xe80);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     if (mDayCount < 100) {
         SetTextColors(&mTextPrinter, 11, 14, 0);
     } else {
@@ -2942,7 +2896,7 @@ void ModeCommu::PrintDayCountText() {
 
 void ModeCommu::PrintYesNoText() {
     SetTextBuffer(&mTextPrinter, 5, 2, mTextBuffer + 0xda0);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2954,7 +2908,7 @@ void ModeCommu::PrintYesNoText() {
                           0x380,
                       mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 5, 2, mTextBuffer + 0xdf0);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 0);
@@ -2973,7 +2927,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
     s32 i;
     if (mPasswordKeys != 0) {
         SetTextBuffer(&mTextPrinter, 20, 2, mTextBuffer + 0xda0);
-        SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+        SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
         SetTextColors(&mTextPrinter, 5, 6, 0);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mTextPrinter, 3, 0);
@@ -3000,7 +2954,7 @@ void ModeCommu::PrintPasswordText(u16 *text) {
 void ModeCommu::PrintMessageText(u16 *text) {
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 24, 8, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 0);
@@ -3015,7 +2969,7 @@ void ModeCommu::PrintMessageText(u16 *text) {
 void ModeCommu::PrintStatusText(u16 *text) {
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 22, 10, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 4);
@@ -3030,7 +2984,7 @@ void ModeCommu::PrintStatusText(u16 *text) {
 void ModeCommu::PrintPeerInfoText(s32 peer) {
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 28, 6, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 5, 6, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 8, 0);
@@ -3056,7 +3010,7 @@ void ModeCommu::PrintPeerInfoText(s32 peer) {
 void ModeCommu::PrintTitleText(u16 *text) {
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 12, 2, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 14, 10);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 0);
@@ -3071,7 +3025,7 @@ void ModeCommu::PrintTitleText(u16 *text) {
 void ModeCommu::PrintGuideText(u16 *text) {
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 25, 4, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 0);
@@ -3088,7 +3042,7 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
     if (deliveryIndex >= 0 && deliveryIndex < DELIVERY_MISSION_COUNT) {
         deliveryId = deliveryIndex + DELIVERY_MISSION_FIRST_ID;
         SetTextBuffer(&mTextPrinter, 23, 2, mTextBuffer);
-        SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+        SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
         SetTextColors(&mTextPrinter, 2, 3, 0);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mTextPrinter, 0, 0);
@@ -3122,7 +3076,7 @@ void ModeCommu::PrintDeliveryDetail(s32 deliveryIndex) {
 
 void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
     SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 4);
@@ -3144,7 +3098,7 @@ void ModeCommu::PrintTitleAndBody(s32 pairIndex, s32 number) {
 
 void ModeCommu::PrintPeerSendText(s32 peer) {
     SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 4);
@@ -3183,7 +3137,7 @@ void ModeCommu::PrintPeerSendText(s32 peer) {
 
 void ModeCommu::PrintPasswordTitle() {
     SetTextBuffer(&mTextPrinter, 26, 3, mTextBuffer);
-    SetTextFont(&mTextPrinter, LoadCommuFont()->mFont);
+    SetTextFont(&mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 4);

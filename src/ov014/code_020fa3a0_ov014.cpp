@@ -83,48 +83,8 @@ static inline u32 GetIconBufferSize(CompressibleFile *file, s32 count) {
 }
 
 static inline FontHolder *LoadDictionaryFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *tableName;
-    const char *fontName;
     FontHolder *font;
-    FontTableRow *fontEntry;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *fontData;
-    font = gFontHolder;
-    if (font->mFont == NULL) {
-        fontEntry = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontEntry = candidate;
-                break;
-            }
-        }
-        fontData = new FontData;
-        if (fontData != NULL) {
-            u8 height = fontEntry->mGlyphHeight;
-            tableName = fontEntry->mWidthFileName;
-            fontName = fontEntry->mGlyphFileName;
-            fontData->mCellWidth = fontEntry->mCellWidth;
-            fontData->mGlyphHeight = height;
-            InitAndOpenFile(&file, fontName);
-            size = GetFileDataSize(&file);
-            fontData->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mGlyphs, 0);
-            DC_FlushRange(fontData->mGlyphs, size);
-            OpenCompressibleFile(&file, tableName);
-            size = GetFileDataSize(&file);
-            fontData->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mWidths, 0);
-            DC_FlushRange(fontData->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        font->mFont = fontData;
-    }
+    font = LoadFont(0);
     return font;
 }
 
@@ -583,24 +543,8 @@ void ModeDictionary::PrintBody(u16 *text) {
     s32 line;
     s32 pos;
     s32 length;
-    CompressibleFile file;
-    CompressibleFile file2;
-    FontTableRow *fontEntry;
-    FontTableRow *fontEntry2;
-    FontTableRow *candidate;
-    FontTableRow *candidate2;
-    s32 fontIndex;
-    s32 fontIndex2;
-    const char *tableName;
-    const char *tableName2;
     FontHolder *font;
     FontHolder *font2;
-    u32 size;
-    u32 size2;
-    const char *fontName;
-    const char *fontName2;
-    FontData *fontData;
-    FontData *fontData2;
     u32 *pixels;
     u32 *pixels2;
     lineText = (u16 *) AllocBlock(40);
@@ -612,39 +556,7 @@ void ModeDictionary::PrintBody(u16 *text) {
         if (length == DICTIONARY_BODY_LINE_CHARS || text[pos] == '\n' || text[pos] == 0) {
             lineText[length] = 0;
             SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
-            font = gFontHolder;
-            if (font->mFont == NULL) {
-                fontEntry = gMenuFontTable;
-                for (fontIndex = 0; fontIndex < 1; fontIndex++) {
-                    candidate = &gMenuFontTable[fontIndex];
-                    if (candidate->mId == 0) {
-                        fontEntry = candidate;
-                        break;
-                    }
-                }
-                fontData = new FontData;
-                if (fontData != NULL) {
-                    u8 height = fontEntry->mGlyphHeight;
-                    tableName = fontEntry->mWidthFileName;
-                    fontName = fontEntry->mGlyphFileName;
-                    fontData->mCellWidth = fontEntry->mCellWidth;
-                    fontData->mGlyphHeight = height;
-                    InitAndOpenFile(&file, fontName);
-                    size = GetFileDataSize(&file);
-                    fontData->mGlyphs = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, fontData->mGlyphs, 0);
-                    DC_FlushRange(fontData->mGlyphs, size);
-                    OpenCompressibleFile(&file, tableName);
-                    size = GetFileDataSize(&file);
-                    fontData->mWidths = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, fontData->mWidths, 0);
-                    DC_FlushRange(fontData->mWidths, size);
-                    if (IsFileOpen(&file) != 0) {
-                        FS_CloseFile(&file);
-                    }
-                }
-                font->mFont = fontData;
-            }
+            font = LoadFont(0);
             SetTextFont(&mTextPrinter, font->mFont);
             if ((line & 1) != 0) {
                 SetTextColors(&mTextPrinter, 1, 4, 3);
@@ -669,39 +581,7 @@ void ModeDictionary::PrintBody(u16 *text) {
     lineText[0] = 0;
     for (; line < DICTIONARY_BODY_LINE_COUNT; line++) {
         SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
-        font2 = gFontHolder;
-        if (font2->mFont == NULL) {
-            fontEntry2 = gMenuFontTable;
-            for (fontIndex2 = 0; fontIndex2 < 1; fontIndex2++) {
-                candidate2 = &gMenuFontTable[fontIndex2];
-                if (candidate2->mId == 0) {
-                    fontEntry2 = candidate2;
-                    break;
-                }
-            }
-            fontData2 = new FontData;
-            if (fontData2 != NULL) {
-                u8 height2 = fontEntry2->mGlyphHeight;
-                tableName2 = fontEntry2->mWidthFileName;
-                fontName2 = fontEntry2->mGlyphFileName;
-                fontData2->mCellWidth = fontEntry2->mCellWidth;
-                fontData2->mGlyphHeight = height2;
-                InitAndOpenFile(&file2, fontName2);
-                size2 = GetFileDataSize(&file2);
-                fontData2->mGlyphs = (u8 *) AllocBlock(size2);
-                ReadFileData(&file2, fontData2->mGlyphs, 0);
-                DC_FlushRange(fontData2->mGlyphs, size2);
-                OpenCompressibleFile(&file2, tableName2);
-                size2 = GetFileDataSize(&file2);
-                fontData2->mWidths = (u8 *) AllocBlock(size2);
-                ReadFileData(&file2, fontData2->mWidths, 0);
-                DC_FlushRange(fontData2->mWidths, size2);
-                if (IsFileOpen(&file2) != 0) {
-                    FS_CloseFile(&file2);
-                }
-            }
-            font2->mFont = fontData2;
-        }
+        font2 = LoadFont(0);
         SetTextFont(&mTextPrinter, font2->mFont);
         if ((line & 1) != 0) {
             SetTextColors(&mTextPrinter, 1, 4, 3);

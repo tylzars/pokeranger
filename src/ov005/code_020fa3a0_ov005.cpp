@@ -93,7 +93,7 @@ static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0
 static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
-static FontTableRow gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+#include "main/code_020e89dc.h"
 static u32 gNameselectKeyTextIds[] = {0xce0010};
 static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 // Not copied, as NameselectSetString.mPage stays 0.
@@ -756,17 +756,12 @@ void MenuNameselectBase::PrintLines() {
     s32 charSpacing = 0;
     u16 tileIndex = 1;
     CompressibleFile file;
-    CompressibleFile nameFile;
     FontHolder *fontSlot;
     FontHolder *nameFontSlot;
     FontTableRow *fontRow;
     FontTableRow *row;
-    FontTableRow *nameFontRow;
-    FontTableRow *nameRow;
     FontData *fontData;
-    FontData *nameFontData;
     const char *widthPath;
-    const char *nameWidthPath;
     s32 j;
     s32 glyphSize;
     u32 widthSize;
@@ -776,9 +771,9 @@ void MenuNameselectBase::PrintLines() {
         SetTextBuffer(&mTextPrinter, 22, 2, mTextPixels);
         fontSlot = gFontHolder;
         if (fontSlot->mFont == NULL) {
-            fontRow = gNameselectFontTable;
+            fontRow = gMenuFontTable;
             for (j = firstRow; j < 1; j++) {
-                row = &gNameselectFontTable[j];
+                row = &gMenuFontTable[j];
                 if (row->mId == 0) {
                     fontRow = row;
                     break;
@@ -821,39 +816,7 @@ void MenuNameselectBase::PrintLines() {
         tileIndex += 44;
     }
     SetTextBuffer(&mTextPrinter, 9, 2, mTextPixels);
-    nameFontSlot = gFontHolder;
-    if (nameFontSlot->mFont == NULL) {
-        nameFontRow = gNameselectFontTable;
-        for (j = 0; j < 1; j++) {
-            nameRow = &gNameselectFontTable[j];
-            if (nameRow->mId == 0) {
-                nameFontRow = nameRow;
-                break;
-            }
-        }
-        nameFontData = new FontData;
-        if (nameFontData != NULL) {
-            u8 nameGlyphHeight = nameFontRow->mGlyphHeight;
-            nameWidthPath = nameFontRow->mWidthFileName;
-            glyphPath = nameFontRow->mGlyphFileName;
-            nameFontData->mCellWidth = nameFontRow->mCellWidth;
-            nameFontData->mGlyphHeight = nameGlyphHeight;
-            InitAndOpenFile(&nameFile, glyphPath);
-            glyphSize = GetFileDataSize(&nameFile);
-            nameFontData->mGlyphs = (u8 *) AllocBlock(glyphSize);
-            ReadFileData(&nameFile, nameFontData->mGlyphs, 0);
-            DC_FlushRange(nameFontData->mGlyphs, glyphSize);
-            OpenCompressibleFile(&nameFile, nameWidthPath);
-            widthSize = GetFileDataSize(&nameFile);
-            nameFontData->mWidths = (u8 *) AllocBlock(widthSize);
-            ReadFileData(&nameFile, nameFontData->mWidths, 0);
-            DC_FlushRange(nameFontData->mWidths, widthSize);
-            if (IsFileOpen(&nameFile) != 0) {
-                FS_CloseFile(&nameFile);
-            }
-        }
-        nameFontSlot->mFont = nameFontData;
-    }
+    nameFontSlot = LoadFont(0);
     SetTextFont(&mTextPrinter, nameFontSlot->mFont);
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);

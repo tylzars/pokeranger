@@ -286,28 +286,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
                 break;
             }
         }
-        font = new FontData;
-        if (font != NULL) {
-            u8 glyphHeight = entry->mGlyphHeight;
-            widthFileName = entry->mWidthFileName;
-            glyphFileName = entry->mGlyphFileName;
-            font->mCellWidth = entry->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != FALSE) {
-                FS_CloseFile(&file);
-            }
-        }
-        fonts[fontId].mFont = font;
+        fonts[fontId].mFont = CreateFont(entry);
     }
     mFont = fonts[fontId].mFont;
     SetMessageColors(this, params->mTextColors);

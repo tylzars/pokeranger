@@ -619,46 +619,8 @@ static ModeStaffroll *gModeStaffroll;
 #pragma thumb off
 
 static inline FontHolder *LoadStaffrollFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthName;
-    const char *glyphName;
     FontHolder *holder;
-    FontTableRow *fontEntry;
-    s32 i;
-    FontData *fontData;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontEntry = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            if (gMenuFontTable[i].mId == 0) {
-                fontEntry = &gMenuFontTable[i];
-                break;
-            }
-        }
-        fontData = new FontData;
-        if (fontData != 0) {
-            u8 glyphHeight = fontEntry->mGlyphHeight;
-            widthName = fontEntry->mWidthFileName;
-            glyphName = fontEntry->mGlyphFileName;
-            fontData->mCellWidth = fontEntry->mCellWidth;
-            fontData->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphName);
-            size = GetFileDataSize(&file);
-            fontData->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mGlyphs, 0);
-            DC_FlushRange(fontData->mGlyphs, size);
-            OpenCompressibleFile(&file, widthName);
-            size = GetFileDataSize(&file);
-            fontData->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, fontData->mWidths, 0);
-            DC_FlushRange(fontData->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = fontData;
-    }
+    holder = LoadFont(0);
     return holder;
 }
 

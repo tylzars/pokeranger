@@ -3758,16 +3758,8 @@ s32 MenuMiniMapCapture::PrintList(s32 forced) {
     u16 *buf;
     u16 *scoreText;
     s32 i;
-    s32 j;
     u32 pixelsOffset;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    FontData *font;
-    const char *glyphFileName;
-    const char *widthFileName;
-    u32 size;
-    CompressibleFile file;
 
     if (gMenuMgr->mCapturedChanged == 0 && forced == 0) {
         printed = 0;
@@ -3781,39 +3773,7 @@ s32 MenuMiniMapCapture::PrintList(s32 forced) {
             pixelsOffset = pixelsTile << 5;
             pixelsOffset &= ~3;
             SetTextBuffer(&mTextPrinter, 15, 2, (u32 *) ((u8 *) this + 0x1544 + pixelsOffset));
-            holder = gFontHolder;
-            if (holder->mFont == 0) {
-                fontRow = gMenuFontTable;
-                for (j = 0; j < 1; j++) {
-                    candidate = &gMenuFontTable[j];
-                    if (candidate->mId == 0) {
-                        fontRow = candidate;
-                        break;
-                    }
-                }
-                font = new FontData;
-                if (font != 0) {
-                    u8 glyphHeight = fontRow->mGlyphHeight;
-                    widthFileName = fontRow->mWidthFileName;
-                    glyphFileName = fontRow->mGlyphFileName;
-                    font->mCellWidth = fontRow->mCellWidth;
-                    font->mGlyphHeight = glyphHeight;
-                    InitAndOpenFile(&file, glyphFileName);
-                    size = GetFileDataSize(&file);
-                    font->mGlyphs = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, font->mGlyphs, 0);
-                    DC_FlushRange(font->mGlyphs, size);
-                    OpenCompressibleFile(&file, widthFileName);
-                    size = GetFileDataSize(&file);
-                    font->mWidths = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, font->mWidths, 0);
-                    DC_FlushRange(font->mWidths, size);
-                    if (IsFileOpen(&file) != 0) {
-                        FS_CloseFile(&file);
-                    }
-                }
-                holder->mFont = font;
-            }
+            holder = LoadFont(0);
             SetTextFont(&mTextPrinter, holder->mFont);
             mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
             SetTextStart(&mTextPrinter, 2, 0);
@@ -4068,53 +4028,13 @@ void PrintPlayerData(MenuPlayerSub *menu) {
     u32 experience;
     u32 dest;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    CompressibleFile file;
-    u32 size;
     u32 nextExperience;
-    const char *widthFileName;
-    const char *glyphFileName;
     u16 *text;
     u32 levelStartExperience;
     u32 pixelsSize;
     u32 *pixels;
     SetTextBuffer(&menu->mTextPrinter, 24, 2, menu->mTextPixels);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 3, 2);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -5053,15 +4973,10 @@ void MenuMissionQuestBase::PrintDetail() {
     u16 *missionText;
     MissionData *missionData;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
     s32 i;
     s32 missionIndex;
     s32 clampedIndex;
     u32 *pixels;
-    FontData *font;
-    CompressibleFile file;
-    u32 size;
     s32 rawIndex;
     if (mMissionId == 0x1000) {
         return;
@@ -5130,39 +5045,7 @@ void MenuMissionQuestBase::PrintDetail() {
                         *OFFSET_PTR(u32, OFFSET_PTR(u8, missionData->mScenarioList, missionIndex * 100), 0x54)));
     }
     SetTextBuffer(&mTextPrinter, 23, 2, mTextPixels);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            const char *widthFileName = fontRow->mWidthFileName;
-            const char *glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -5584,47 +5467,9 @@ s32 MenuRangerTest::HasMission() {
 
 void MenuRangerTest::PrintDetail() {
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    CompressibleFile file;
-    u32 size;
     u16 *text;
     SetTextBuffer(&mTextPrinter, 23, 2, mTextPixels);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            const char *widthFileName = fontRow->mWidthFileName;
-            const char *glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 3, 2);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -5749,52 +5594,6 @@ static inline FontHolder *LoadSetUpLabelFont(s32 firstRow, s32 glyphMaxSize, s32
             ReadFileData(&file, font->mWidths, widthMaxSize);
             DC_FlushRange(font->mWidths, size);
             if (IsSetUpLabelFontFileOpen(&file, closedResult) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
-static inline FontHolder *LoadSetUpHeadingFont() {
-    CompressibleFile file;
-    const char *widthFileName;
-    const char *glyphFileName;
-    u32 size;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
                 FS_CloseFile(&file);
             }
         }
@@ -6132,7 +5931,7 @@ void MenuSetUpBase::PrintBgLabels() {
     u32 pixelsSize;
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 14, 2, mTextPixels);
-    holder = LoadSetUpHeadingFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mTextPrinter, 2, 5, 4);
@@ -6149,7 +5948,7 @@ void MenuSetUpBase::PrintBgLabels() {
         LoadBG3CharSub(pixels, GetBlockOffset(GetBgCharsBlock(&mCreateBg)) + 0x7e0, pixelsSize);
     }
     SetTextBuffer(&mTextPrinter, 28, 2, mTextPixels);
-    holder = LoadSetUpHeadingFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&mTextPrinter, 2, 5, 4);
@@ -6681,49 +6480,6 @@ static inline u32 GetPokemonMenuBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline void LoadPokemonMenuFontHolder(FontHolder *holder) {
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    FontData *font;
-    CompressibleFile file;
-    s32 i;
-    s32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-}
-
 MenuPokemon::~MenuPokemon() {
     s32 i;
     QueueCallTwoArgs(gCallQueue, 128, 0, 0);
@@ -6994,8 +6750,7 @@ void MenuPokemon::PrintProfile() {
     s32 unused;
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
-    holder = gFontHolder;
-    LoadPokemonMenuFontHolder(holder);
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7106,8 +6861,7 @@ void MenuPokemon::PrintDescription() {
     s32 dest;
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 15, 2, mDescriptionTextPixels);
-    holder = gFontHolder;
-    LoadPokemonMenuFontHolder(holder);
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7128,8 +6882,7 @@ void MenuPokemon::PrintDescription() {
     QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
-    holder = gFontHolder;
-    LoadPokemonMenuFontHolder(holder);
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7225,95 +6978,6 @@ void MenuPokemon::SetupWazaIcons() {
     }
     if (IsFileOpen(&file) != 0) {
         FS_CloseFile(&file);
-    }
-}
-
-static inline FontHolder *LoadPokemonTapFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
-static inline void LoadPokemonTapFontHolder(FontHolder *holder) {
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    FontData *font;
-    CompressibleFile file;
-    s32 i;
-    s32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
     }
 }
 
@@ -7648,8 +7312,7 @@ void MenuPokemonTap::PrintProfile() {
     u16 *text;
     s32 length;
     SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
-    holder = gFontHolder;
-    LoadPokemonTapFontHolder(holder);
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7752,8 +7415,7 @@ void MenuPokemonTap::PrintDescription() {
     QueueCallThreeArgs(gCallQueue, 111, (s32) mTextPrinter.mPixels, dest, length);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
-    holder = gFontHolder;
-    LoadPokemonTapFontHolder(holder);
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -7850,52 +7512,6 @@ void MenuPokemonTap::SetupWazaIcons() {
 
 inline void *operator new(unsigned long size, FontData *place) {
     return place;
-}
-
-static inline FontHolder *LoadNewEntryFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
 }
 
 void MenuPokemonTap::UpdateObjPositions() {
@@ -8061,7 +7677,7 @@ void MenuPokemonNewEntry::PrintProfile() {
     s32 entryIndex = FindZukanPokemonEntry(&mZukanList, mParams.mNoInKind);
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 16, 2, &mTextPixels);
-    holder = LoadNewEntryFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -8319,7 +7935,7 @@ void MenuYakumono::PrintProfile() {
     u32 *buf;
     FontHolder *holder;
     SetTextBuffer(&mTextPrinter, 14, 4, &mTextPixels);
-    holder = LoadNewEntryFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 14, 15);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -8335,7 +7951,7 @@ void MenuYakumono::PrintProfile() {
     QueueCallThreeArgs(gCallQueue, 112, (s32) mTextPrinter.mPixels, labelDest, (u16) labelSize);
     buf = &mTextPixels;
     SetTextBuffer(&mTextPrinter, 13, 2, buf + 0x1c0);
-    holder = LoadNewEntryFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -8355,52 +7971,6 @@ static inline u32 GetYakumonoMenuBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline FontHolder *LoadYakumonoMenuFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 void MenuYakumono::PrintDescription() {
     FontHolder *holder;
     u32 *printedPixels;
@@ -8409,7 +7979,7 @@ void MenuYakumono::PrintDescription() {
     u32 *pixels;
     MapParams *mapParams = GetYakumonoMapMgrRecord(mParams.mMapId);
     SetTextBuffer(&mTextPrinter, 15, 2, mDescriptionTextPixels);
-    holder = LoadYakumonoMenuFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -8424,7 +7994,7 @@ void MenuYakumono::PrintDescription() {
     QueueYakumonoTextChars((s32) printedPixels, pixelsSize, GetBlockOffset(GetBgCharsBlock(&mMesBg)) + 0x20);
     pixels = mDescriptionTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 5, pixels + 0xf0);
-    holder = LoadYakumonoMenuFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -9857,52 +9427,6 @@ void MenuFile::SwapPickedPageButton() {
     SetZukanIconPriority(mPageButtons[button], 0);
 }
 
-static inline FontHolder *LoadFilePageLabelFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 void MenuFile::WaitPagePress() {
     s32 i;
     for (i = 0; i < 16; i++) {
@@ -10241,7 +9765,7 @@ void MenuFile::PrintPageLabel(s32 page, s32 button) {
         } else {
             SetTextBuffer(&mTextPrinter, 10, 2, mLabelTextPixels);
         }
-        holder = LoadFilePageLabelFont();
+        holder = LoadFont(0);
         SetTextFont(&mTextPrinter, holder->mFont);
         switch (GetObjAnim(&mPageButtons[button]->mObj)) {
             case 0:
@@ -10372,52 +9896,6 @@ void MenuFile::RefreshFileListMarks() {
     }
 }
 
-static inline FontHolder *LoadFileTitleFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 void MenuFile::PrintFileTitle() {
     u32 *buf;
     u16 *textBuffer;
@@ -10427,7 +9905,7 @@ void MenuFile::PrintFileTitle() {
     FontHolder *holder;
     SetObjPosition(mPageIconObjs[0], 0, 200);
     SetTextBuffer(&mTextPrinter, 12, 2, &mListTextPixels);
-    holder = LoadFileTitleFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -10516,7 +9994,7 @@ void MenuFile::PrintFileTitle() {
     }
     buf = &mListTextPixels;
     SetTextBuffer(&mTextPrinter, 28, 2, buf + 0xc0);
-    holder = LoadFileTitleFont();
+    holder = LoadFont(0);
     SetTextFont(&mTextPrinter, holder->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -10536,55 +10014,6 @@ static inline void SetFileRowTextBuffer(TextPrinter *printer, u8 *buffer, u32 ti
     tile = tile << 5;
     tile &= ~3;
     SetTextBuffer(printer, 19, 2, (u32 *) (buffer + tile));
-}
-
-static inline FontData *CreateFileRowFont(FontTableRow *fontRow) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
-    const char *widthFileName;
-    FontData *font = new FontData;
-    if (font != 0) {
-        u8 glyphHeight = fontRow->mGlyphHeight;
-        widthFileName = fontRow->mWidthFileName;
-        glyphFileName = fontRow->mGlyphFileName;
-        font->mCellWidth = fontRow->mCellWidth;
-        font->mGlyphHeight = glyphHeight;
-        InitAndOpenFile(&file, glyphFileName);
-        size = GetFileDataSize(&file);
-        font->mGlyphs = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mGlyphs, 0);
-        DC_FlushRange(font->mGlyphs, size);
-        OpenCompressibleFile(&file, widthFileName);
-        size = GetFileDataSize(&file);
-        font->mWidths = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mWidths, 0);
-        DC_FlushRange(font->mWidths, size);
-        if (IsFileOpen(&file) != 0) {
-            FS_CloseFile(&file);
-        }
-    }
-    return font;
-}
-
-static inline FontHolder *LoadFileRowFont() {
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        holder->mFont = CreateFileRowFont(fontRow);
-    }
-    return holder;
 }
 
 static inline s32 BuildFileEntryNumber(u16 *text, s32 number) {
@@ -10611,7 +10040,7 @@ void MenuFile::PrintFileRows() {
     bufferTile = 0;
     for (i = 0; i < 7; i++) {
         SetFileRowTextBuffer(&mTextPrinter, (u8 *) this + 0x1bd0, bufferTile);
-        holder = LoadFileRowFont();
+        holder = LoadFont(0);
         SetTextFont(&mTextPrinter, holder->mFont);
         if (((mScroll + i) & 1) != 0) {
             SetTextColors(&mTextPrinter, 1, 2, 3);
@@ -11403,55 +10832,6 @@ void MenuFile::PrintSelectedDetail() {
     }
 }
 
-static inline FontData *CreateFilePokemonFont(FontTableRow *fontRow) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
-    const char *widthFileName;
-    FontData *font = new FontData;
-    if (font != 0) {
-        u8 glyphHeight = fontRow->mGlyphHeight;
-        widthFileName = fontRow->mWidthFileName;
-        glyphFileName = fontRow->mGlyphFileName;
-        font->mCellWidth = fontRow->mCellWidth;
-        font->mGlyphHeight = glyphHeight;
-        InitAndOpenFile(&file, glyphFileName);
-        size = GetFileDataSize(&file);
-        font->mGlyphs = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mGlyphs, 0);
-        DC_FlushRange(font->mGlyphs, size);
-        OpenCompressibleFile(&file, widthFileName);
-        size = GetFileDataSize(&file);
-        font->mWidths = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mWidths, 0);
-        DC_FlushRange(font->mWidths, size);
-        if (IsFileOpen(&file) != 0) {
-            FS_CloseFile(&file);
-        }
-    }
-    return font;
-}
-
-static inline FontHolder *LoadFilePokemonFont() {
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        holder->mFont = CreateFilePokemonFont(fontRow);
-    }
-    return holder;
-}
-
 void MenuFile::PrintFilePokemonDetail(s32 entry) {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     u16 nameTile = 125;
@@ -11464,7 +10844,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     s32 fractionPos;
     if (mDetailPage != 0) {
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
-        fontHolder = LoadFilePokemonFont();
+        fontHolder = LoadFont(0);
         SetTextFont(&mTextPrinter, fontHolder->mFont);
         SetTextColors(&mTextPrinter, 2, 3, 1);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -11548,7 +10928,7 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
         nameTile += 0x80;
     } else {
         SetTextBuffer(&mTextPrinter, 16, 2, &mDetailTextPixels);
-        fontHolder = LoadFilePokemonFont();
+        fontHolder = LoadFont(0);
         SetTextFont(&mTextPrinter, fontHolder->mFont);
         SetTextColors(&mTextPrinter, 2, 3, 1);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -11653,52 +11033,6 @@ void MenuFile::PrintFilePokemonDetail(s32 entry) {
     FreeBlock(textBuffer);
 }
 
-static inline FontHolder *LoadFileYakumonoFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     u16 *textBuffer = (u16 *) AllocBlock(200);
     YakumonoZukanEntry zukanEntry = mListData.mYakumonoEntries[entry];
@@ -11706,7 +11040,7 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     u16 *text;
     void *pixels;
     SetTextBuffer(&mTextPrinter, 14, 2, &mDetailTextPixels);
-    fontHolder = LoadFileYakumonoFont();
+    fontHolder = LoadFont(0);
     SetTextFont(&mTextPrinter, fontHolder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -11719,7 +11053,7 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x1060, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 14, 2, &mDetailTextPixels);
-    fontHolder = LoadFileYakumonoFont();
+    fontHolder = LoadFont(0);
     SetTextFont(&mTextPrinter, fontHolder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -11730,7 +11064,7 @@ void MenuFile::PrintFileYakumonoDetail(u16 entry) {
     DC_FlushRange(mTextPrinter.mPixels, mTextPrinter.mPixelsSize);
     LoadBG1CharSub(mTextPrinter.mPixels, 0x13e0, mTextPrinter.mPixelsSize);
     SetTextBuffer(&mTextPrinter, 13, 2, &mDetailTextPixels);
-    fontHolder = LoadFileYakumonoFont();
+    fontHolder = LoadFont(0);
     SetTextFont(&mTextPrinter, fontHolder->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 1);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -12541,52 +11875,6 @@ static inline u32 GetCaptureBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline FontHolder *LoadCaptureTextFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 void MenuCapture::StartMenuClose() {
     FadeOutMenuScreens(this, 0, 1, 16, 0);
     if (IsItemObtained(gGameData->mPlayerRecords + gGameData->mPlayerRecordIndices[0], 12) == 0) {
@@ -12926,7 +12214,7 @@ void ClearCaptureText(MenuCapture *owner) {
     FontHolder *holder;
     u32 *pixels;
     SetTextBuffer(&menu->mTextPrinter, 28, 2, menu->mTextPixels);
-    holder = LoadCaptureTextFont();
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -12944,7 +12232,7 @@ void PrintCaptureNames(MenuCapture *owner) {
     FontHolder *holder;
     u16 *text;
     SetTextBuffer(&menu->mTextPrinter, 10, 2, menu->mTextPixels + 0x380);
-    holder = LoadCaptureTextFont();
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 2, 3, 1);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
@@ -13177,55 +12465,6 @@ static inline u32 GetContestBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline FontData *CreateContestFont(FontTableRow *fontRow) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
-    const char *widthFileName;
-    FontData *font = new FontData;
-    if (font != 0) {
-        u8 glyphHeight = fontRow->mGlyphHeight;
-        widthFileName = fontRow->mWidthFileName;
-        glyphFileName = fontRow->mGlyphFileName;
-        font->mCellWidth = fontRow->mCellWidth;
-        font->mGlyphHeight = glyphHeight;
-        InitAndOpenFile(&file, glyphFileName);
-        size = GetFileDataSize(&file);
-        font->mGlyphs = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mGlyphs, 0);
-        DC_FlushRange(font->mGlyphs, size);
-        OpenCompressibleFile(&file, widthFileName);
-        size = GetFileDataSize(&file);
-        font->mWidths = (u8 *) AllocBlock(size);
-        ReadFileData(&file, font->mWidths, 0);
-        DC_FlushRange(font->mWidths, size);
-        if (IsFileOpen(&file) != 0) {
-            FS_CloseFile(&file);
-        }
-    }
-    return font;
-}
-
-static inline FontHolder *LoadContestFont() {
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        holder->mFont = CreateContestFont(fontRow);
-    }
-    return holder;
-}
-
 void MenuContest::StartMenuClose() {
     FadeOutMenuScreens(this, 1, 1, 10, 0);
     mInputDisabled = 1;
@@ -13442,7 +12681,7 @@ void PrintContestLabels(MenuContest *menu) {
     FontHolder *holder;
     u32 dest;
     SetTextBuffer(&menu->mTextPrinter, 12, 2, OFFSET_PTR(u32, menu, 0x44));
-    holder = LoadContestFont();
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
     menu->mTextPrinter.mFlags &= ~2;
@@ -13830,52 +13069,6 @@ int MenuClearChecker::IsClearCheckerCloseChosen(int touchX, int touchY) {
     return 0;
 }
 
-static inline FontHolder *LoadClearCheckerFont() {
-    CompressibleFile file;
-    u32 size;
-    const char *widthFileName;
-    const char *glyphFileName;
-    FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    FontData *font;
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
-    return holder;
-}
-
 static inline u32 GetClearCheckerRowOffset(u32 row) {
     row = row * 0x980;
     return row;
@@ -14008,7 +13201,7 @@ void PrintClearCheckerTitle(MenuClearChecker *menu) {
     FontHolder *holder;
     u32 *pixels;
     SetTextBuffer(&menu->mTextPrinter, 12, 2, &menu->mTitleTextPixels);
-    holder = LoadClearCheckerFont();
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&menu->mTextPrinter, 1, 14, 13);
@@ -14024,7 +13217,7 @@ void PrintClearCheckerTitle(MenuClearChecker *menu) {
 void PrintClearCheckerButtonLabel(MenuClearChecker *menu) {
     FontHolder *holder;
     SetTextBuffer(&menu->mTextPrinter, 4, 2, &menu->mCloseTextPixels);
-    holder = LoadClearCheckerFont();
+    holder = LoadFont(0);
     SetTextFont(&menu->mTextPrinter, holder->mFont);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
@@ -14097,7 +13290,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     titleOffset = GetClearCheckerRowOffset(row);
     titleOffset = GetClearCheckerLabelOffset(titleOffset);
     SetTextBuffer(&menu->mTextPrinter, 24, 2, &menu->mRowTextPixels + (titleOffset >> 2));
-    SetTextFont(&menu->mTextPrinter, LoadClearCheckerFont()->mFont);
+    SetTextFont(&menu->mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
@@ -14111,7 +13304,7 @@ void PrintClearCheckerValue(MenuClearChecker *menu, int row, signed char lineInd
     valueOffset = row;
     valueOffset <<= 5;
     SetTextBuffer(&menu->mTextPrinter, 14, 2, &menu->mRowTextPixels + (valueOffset >> 2));
-    SetTextFont(&menu->mTextPrinter, LoadClearCheckerFont()->mFont);
+    SetTextFont(&menu->mTextPrinter, LoadFont(0)->mFont);
     SetTextColors(&menu->mTextPrinter, 1, 2, 0);
     menu->mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&menu->mTextPrinter, 0, 0);
@@ -14591,50 +13784,10 @@ void DeleteDictionaryArrows(MenuDictionary *menu) {
 }
 
 void PrintDictionaryTitle(MenuDictionary *menu, u16 *text) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    const char *widthFileName;
-    FontData *font;
     void *pixels;
     SetTextBuffer((&menu->mTextPrinter), 20, 3, menu->mTextPixels);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 3, 2);
     menu->mTextPrinter.mFlags &= ~2;
@@ -14653,24 +13806,8 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
     s32 j;
     s32 k;
     void *pixels;
-    CompressibleFile file;
-    CompressibleFile blankFile;
-    FontTableRow *fontRow;
-    FontTableRow *blankFontRow;
-    FontTableRow *candidate;
-    FontTableRow *blankCandidate;
-    s32 fontRowIndex;
-    s32 blankFontRowIndex;
-    const char *widthFileName;
-    const char *blankWidthFileName;
     FontHolder *holder;
     FontHolder *blankHolder;
-    u32 size;
-    u32 blankSize;
-    const char *glyphFileName;
-    const char *blankGlyphFileName;
-    FontData *font;
-    FontData *blankFont;
     line = (u16 *) AllocBlock(0x5c);
     i = 0;
     j = 0;
@@ -14680,39 +13817,7 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
         if (j == 45 || text[i] == 10 || text[i] == 0) {
             line[j] = 0;
             SetTextBuffer((&menu->mTextPrinter), 30, 2, menu->mTextPixels);
-            holder = gFontHolder;
-            if (holder->mFont == 0) {
-                fontRow = gMenuFontTable;
-                for (fontRowIndex = 0; fontRowIndex < 1; fontRowIndex++) {
-                    candidate = &gMenuFontTable[fontRowIndex];
-                    if (candidate->mId == 0) {
-                        fontRow = candidate;
-                        break;
-                    }
-                }
-                font = new FontData;
-                if (font != 0) {
-                    u8 glyphHeight = fontRow->mGlyphHeight;
-                    widthFileName = fontRow->mWidthFileName;
-                    glyphFileName = fontRow->mGlyphFileName;
-                    font->mCellWidth = fontRow->mCellWidth;
-                    font->mGlyphHeight = glyphHeight;
-                    InitAndOpenFile(&file, glyphFileName);
-                    size = GetFileDataSize(&file);
-                    font->mGlyphs = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, font->mGlyphs, 0);
-                    DC_FlushRange(font->mGlyphs, size);
-                    OpenCompressibleFile(&file, widthFileName);
-                    size = GetFileDataSize(&file);
-                    font->mWidths = (u8 *) AllocBlock(size);
-                    ReadFileData(&file, font->mWidths, 0);
-                    DC_FlushRange(font->mWidths, size);
-                    if (IsFileOpen(&file) != 0) {
-                        FS_CloseFile(&file);
-                    }
-                }
-                holder->mFont = font;
-            }
+            holder = LoadFont(0);
             SetTextFont((&menu->mTextPrinter), holder->mFont);
             if ((k & 1) != 0) {
                 SetTextColors((&menu->mTextPrinter), 1, 4, 3);
@@ -14738,39 +13843,7 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
     line[0] = 0;
     for (; k < 8; k++) {
         SetTextBuffer((&menu->mTextPrinter), 30, 2, menu->mTextPixels);
-        blankHolder = gFontHolder;
-        if (blankHolder->mFont == 0) {
-            blankFontRow = gMenuFontTable;
-            for (blankFontRowIndex = 0; blankFontRowIndex < 1; blankFontRowIndex++) {
-                blankCandidate = &gMenuFontTable[blankFontRowIndex];
-                if (blankCandidate->mId == 0) {
-                    blankFontRow = blankCandidate;
-                    break;
-                }
-            }
-            blankFont = new FontData;
-            if (blankFont != 0) {
-                u8 blankGlyphHeight = blankFontRow->mGlyphHeight;
-                blankWidthFileName = blankFontRow->mWidthFileName;
-                blankGlyphFileName = blankFontRow->mGlyphFileName;
-                blankFont->mCellWidth = blankFontRow->mCellWidth;
-                blankFont->mGlyphHeight = blankGlyphHeight;
-                InitAndOpenFile(&blankFile, blankGlyphFileName);
-                blankSize = GetFileDataSize(&blankFile);
-                blankFont->mGlyphs = (u8 *) AllocBlock(blankSize);
-                ReadFileData(&blankFile, blankFont->mGlyphs, 0);
-                DC_FlushRange(blankFont->mGlyphs, blankSize);
-                OpenCompressibleFile(&blankFile, blankWidthFileName);
-                blankSize = GetFileDataSize(&blankFile);
-                blankFont->mWidths = (u8 *) AllocBlock(blankSize);
-                ReadFileData(&blankFile, blankFont->mWidths, 0);
-                DC_FlushRange(blankFont->mWidths, blankSize);
-                if (IsFileOpen(&blankFile) != 0) {
-                    FS_CloseFile(&blankFile);
-                }
-            }
-            blankHolder->mFont = blankFont;
-        }
+        blankHolder = LoadFont(0);
         SetTextFont((&menu->mTextPrinter), blankHolder->mFont);
         if ((k & 1) != 0) {
             SetTextColors((&menu->mTextPrinter), 1, 4, 3);
@@ -14791,50 +13864,10 @@ void PrintDictionaryBody(MenuDictionary *menu, u16 *text) {
 }
 
 void PrintDictionaryListText(MenuDictionary *menu, u16 *text) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    const char *widthFileName;
-    FontData *font;
     void *pixels;
     SetTextBuffer((&menu->mTextPrinter), 26, 4, menu->mTextPixels);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 1, 2, 0);
     menu->mTextPrinter.mFlags &= ~2;
@@ -14848,49 +13881,9 @@ void PrintDictionaryListText(MenuDictionary *menu, u16 *text) {
 }
 
 void PrintDictionaryButtonLabel(MenuDictionary *menu) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    const char *widthFileName;
-    FontData *font;
     SetTextBuffer((&menu->mTextPrinter), 4, 2, menu->mTextPixels + 0x820);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     SetTextColors((&menu->mTextPrinter), 2, 3, 0);
     menu->mTextPrinter.mFlags &= ~2;
@@ -14904,50 +13897,10 @@ void PrintDictionaryButtonLabel(MenuDictionary *menu) {
 }
 
 void PrintDictionaryRow(MenuDictionary *menu, s32 row, u16 *text) {
-    CompressibleFile file;
-    u32 size;
-    const char *glyphFileName;
     FontHolder *holder;
-    FontTableRow *fontRow;
-    FontTableRow *candidate;
-    s32 i;
-    const char *widthFileName;
     s32 dest;
-    FontData *font;
     SetTextBuffer((&menu->mTextPrinter), 23, 2, menu->mTextPixels + 0x860 + row * 0x170);
-    holder = gFontHolder;
-    if (holder->mFont == 0) {
-        fontRow = gMenuFontTable;
-        for (i = 0; i < 1; i++) {
-            candidate = &gMenuFontTable[i];
-            if (candidate->mId == 0) {
-                fontRow = candidate;
-                break;
-            }
-        }
-        font = new FontData;
-        if (font != 0) {
-            u8 glyphHeight = fontRow->mGlyphHeight;
-            widthFileName = fontRow->mWidthFileName;
-            glyphFileName = fontRow->mGlyphFileName;
-            font->mCellWidth = fontRow->mCellWidth;
-            font->mGlyphHeight = glyphHeight;
-            InitAndOpenFile(&file, glyphFileName);
-            size = GetFileDataSize(&file);
-            font->mGlyphs = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mGlyphs, 0);
-            DC_FlushRange(font->mGlyphs, size);
-            OpenCompressibleFile(&file, widthFileName);
-            size = GetFileDataSize(&file);
-            font->mWidths = (u8 *) AllocBlock(size);
-            ReadFileData(&file, font->mWidths, 0);
-            DC_FlushRange(font->mWidths, size);
-            if (IsFileOpen(&file) != 0) {
-                FS_CloseFile(&file);
-            }
-        }
-        holder->mFont = font;
-    }
+    holder = LoadFont(0);
     SetTextFont((&menu->mTextPrinter), holder->mFont);
     if ((row & 1) != 0) {
         SetTextColors((&menu->mTextPrinter), 1, 4, 3);
