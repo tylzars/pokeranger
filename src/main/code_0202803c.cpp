@@ -180,7 +180,7 @@ void func_02028924(Unk02028004 *a, Unk02027124C *b, UnkStruct_020346f0 *c, s32 d
     b->mUnk_008e = d;
     b->mUnk_008b = 7;
     b->mUnk_008c = 0;
-    b->mUnk_008d = (u8) c->func_02044038();
+    b->mUnk_008d = (u8) c->GetRecordCaptureCountNeeded();
     func_020280dc(a, b);
 }
 

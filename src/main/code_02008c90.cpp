@@ -112,9 +112,9 @@ static inline Vec3 func_02009b68_inline2(const Vec3 &a) {
 }
 
 static inline void func_02009b68_inline3(Party *g, const Vec3 &v) {
-    g->mUnk_10.x = v.x;
-    g->mUnk_10.y = v.y;
-    g->mUnk_10.z = v.z;
+    g->mCameraGoal.x = v.x;
+    g->mCameraGoal.y = v.y;
+    g->mCameraGoal.z = v.z;
 }
 
 static inline Party *func_02009b68_inline4(s32 n) {

@@ -7,7 +7,8 @@
 #include "itcm/code_01ffa148.h"
 #include "main/code_02035760.h"
 
-void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c);
-void func_02020f68(CaptureLine *a);
-s32 func_020210c0(CaptureLine *a, s32 b, s32 c);
-void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e);
+void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCharacterCount);
+void UpdateRepeatLoops(CaptureLine *line);
+s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex);
+void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *character, s32 *loopFgm,
+                      s32 loopCharacterCount);

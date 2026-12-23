@@ -194,7 +194,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
     u32 roll;
 
     if (mKind == 2 && GetIdleAction() == 30 && mIdleActionTimer == 0) {
-        roll = func_02044ab4(100);
+        roll = MapRandomBelow(100);
         if (roll < GetIdleActionChance()) {
             func_02042e3c(0);
             if (mHidden) {
@@ -212,7 +212,7 @@ int UnkStruct_020346f0::TryStartRestAction() {
             return TRUE;
         }
         if (mNoActionTimer == 0 && GetIdleAction() == 19) {
-            roll = func_02044ab4(100);
+            roll = MapRandomBelow(100);
             if (roll < GetIdleActionChance()) {
                 SetState(46);
                 return TRUE;
@@ -281,7 +281,7 @@ void UnkStruct_020346f0::UpdateAirRestState(Vec3 *move) {
                     if (mStateTimer > limit) {
                         mUnk_61e = mUnk_61e + 1;
                         if (mUnk_61e > 20) {
-                            if (func_02044ab4(20) == 0) {
+                            if (MapRandomBelow(20) == 0) {
                                 mUnk_61e = 0;
                                 mTurnHeading = func_02044aa0(0x3244);
                             }

@@ -77,7 +77,7 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             }
             break;
         case 10:
-            mStateTimer = func_02044ab4(45);
+            mStateTimer = MapRandomBelow(45);
             mStep = 11;
             break;
         case 11:
@@ -196,7 +196,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             PlayWazaSound(gWazaSound, 0x2057);
             SetAnimation(5);
             func_02042e3c(0);
-            func_02040fe0(0);
+            SetTouchable(0);
             mStep = 1;
             break;
         case 1:
@@ -414,9 +414,9 @@ void UnkStruct_020346f0::func_0202ecc8(Vec3 *b) {
                 }
                 mUnk_6f3 = 0;
                 if (mUnk_623 != 0) {
-                    mUnk_6f0 = func_02044ab4(60) + 600;
+                    mUnk_6f0 = MapRandomBelow(60) + 600;
                 } else {
-                    mUnk_6f0 = func_02044ab4(300) + 1800;
+                    mUnk_6f0 = MapRandomBelow(300) + 1800;
                 }
                 SetState(2);
             } else {
@@ -566,7 +566,7 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
     s32 t;
     switch (mStep) {
         case 0:
-            func_020441fc();
+            ResetCaptureCount();
             mStep = 1;
             break;
         case 1:
@@ -583,7 +583,7 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
                 if (mStateValue == 0) {
                     switch (t) {
                         case 229:
-                            switch (func_02044ab4(3)) {
+                            switch (MapRandomBelow(3)) {
                                 case 1:
                                     t = 230;
                                     break;
@@ -596,21 +596,21 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
                             }
                             break;
                         case 230:
-                            if (func_02044ab4(2) == 1) {
+                            if (MapRandomBelow(2) == 1) {
                                 t = 232;
                             } else {
                                 t = 234;
                             }
                             break;
                         case 232:
-                            if (func_02044ab4(2) == 1) {
+                            if (MapRandomBelow(2) == 1) {
                                 t = 230;
                             } else {
                                 t = 234;
                             }
                             break;
                         case 234:
-                            if (func_02044ab4(2) == 1) {
+                            if (MapRandomBelow(2) == 1) {
                                 t = 230;
                             } else {
                                 t = 232;
@@ -630,9 +630,9 @@ void UnkStruct_020346f0::func_0202e838(Vec3 *b) {
             if (mStateTimer == 0) {
                 mUnk_6f3 = 0;
                 if (vfunc_4() == 229) {
-                    mUnk_6f0 = func_02044ab4(60) + 600;
+                    mUnk_6f0 = MapRandomBelow(60) + 600;
                 } else {
-                    mUnk_6f0 = func_02044ab4(120) + 1320;
+                    mUnk_6f0 = MapRandomBelow(120) + 1320;
                 }
                 SetState(2);
             }
@@ -647,7 +647,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
     u32 t;
     switch (mStep) {
         case 0:
-            func_020441fc();
+            ResetCaptureCount();
             FaceHeading();
             if (vfunc_76()->y > 0) {
                 mStep = 1;
@@ -682,7 +682,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
         case 10:
             if (IsAnimEnding(&mUnk_2a8, mUnk_38) != 0) {
                 mUnk_6f3 = 0;
-                t = func_02044ab4(3);
+                t = MapRandomBelow(3);
                 if (t == mUnk_6f2) {
                     t++;
                     if ((s32) t >= 3) {
@@ -691,7 +691,7 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
                 }
                 mUnk_6f2 = t;
                 if (vfunc_4() == 7) {
-                    mUnk_6f0 = func_02044ab4(60) + 600;
+                    mUnk_6f0 = MapRandomBelow(60) + 600;
                     switch (t) {
                         case 0:
                             t = 422;
@@ -705,9 +705,9 @@ void UnkStruct_020346f0::func_0202e630(Vec3 *b) {
                     }
                 } else {
                     if (vfunc_4() == 8) {
-                        mUnk_6f0 = func_02044ab4(60) + 3600;
+                        mUnk_6f0 = MapRandomBelow(60) + 3600;
                     } else {
-                        mUnk_6f0 = func_02044ab4(120) + 840;
+                        mUnk_6f0 = MapRandomBelow(120) + 840;
                     }
                     switch (t) {
                         case 0:
@@ -811,7 +811,7 @@ void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
             v = GetAngleVector(mHeading);
             Vec3 w = GetFacingPointPosition(GetFacing());
             if (vfunc_4() == 141) {
-                switch (func_02044ab4(3)) {
+                switch (MapRandomBelow(3)) {
                     case 0:
                         t = 403;
                         break;
@@ -824,7 +824,7 @@ void UnkStruct_020346f0::func_0202e338(Vec3 *b) {
                 }
                 StopAllEffectsByOwner(&mUnk_2f8->mUnk_19b0, (s32) this);
             } else {
-                switch (func_02044ab4(3)) {
+                switch (MapRandomBelow(3)) {
                     case 0:
                         t = 406;
                         break;

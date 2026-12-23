@@ -26,7 +26,7 @@ Vec3 PickOffViewPoint(UnkStruct_020346f0 *actor) {
     point.z -= actor->vfunc_76()->y;
     s32 quadrant;
     if (actor->func_020043d8() != 0) {
-        quadrant = func_02044ab4(4);
+        quadrant = MapRandomBelow(4);
     } else {
         quadrant = (actor->GetPointQuadrant(&point) + 2) & 3;
     }
@@ -34,38 +34,38 @@ Vec3 PickOffViewPoint(UnkStruct_020346f0 *actor) {
     margin = margin + margin;
     switch (quadrant) {
         case 0:
-            if ((func_02044ab4(2) & 1) != 0) {
+            if ((MapRandomBelow(2) & 1) != 0) {
                 point.x += -(margin + 0x80) << 9;
-                point.z += (margin + func_02044ab4(0x60)) << 9;
+                point.z += (margin + MapRandomBelow(0x60)) << 9;
             } else {
-                point.x += -(func_02044ab4(0x80) + margin) << 9;
+                point.x += -(MapRandomBelow(0x80) + margin) << 9;
                 point.z += (margin + 0x60) << 9;
             }
             break;
         case 1:
-            if ((func_02044ab4(2) & 1) != 0) {
+            if ((MapRandomBelow(2) & 1) != 0) {
                 point.x += -(margin + 0x80) << 9;
-                point.z += -(margin + func_02044ab4(0x60)) << 9;
+                point.z += -(margin + MapRandomBelow(0x60)) << 9;
             } else {
-                point.x += -(func_02044ab4(0x80) + margin) << 9;
+                point.x += -(MapRandomBelow(0x80) + margin) << 9;
                 point.z += -(margin + 0x60) << 9;
             }
             break;
         case 2:
-            if ((func_02044ab4(2) & 1) != 0) {
+            if ((MapRandomBelow(2) & 1) != 0) {
                 point.x += (margin + 0x80) << 9;
-                point.z += -(margin + func_02044ab4(0x60)) << 9;
+                point.z += -(margin + MapRandomBelow(0x60)) << 9;
             } else {
-                point.x += (func_02044ab4(0x80) + margin) << 9;
+                point.x += (MapRandomBelow(0x80) + margin) << 9;
                 point.z += -(margin + 0x60) << 9;
             }
             break;
         default:
-            if ((func_02044ab4(2) & 1) != 0) {
+            if ((MapRandomBelow(2) & 1) != 0) {
                 point.x += (margin + 0x80) << 9;
-                point.z += (margin + func_02044ab4(0x60)) << 9;
+                point.z += (margin + MapRandomBelow(0x60)) << 9;
             } else {
-                point.x += (func_02044ab4(0x80) + margin) << 9;
+                point.x += (MapRandomBelow(0x80) + margin) << 9;
                 point.z += (margin + 0x60) << 9;
             }
             break;

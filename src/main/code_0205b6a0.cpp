@@ -1475,7 +1475,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
 }
 
 MapSpecialLaplace::MapSpecialLaplace(Unk02040018E *a, s32 b) {
-    if (func_02016ed4(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
+    if (GetPartyRideKind(&(*(GameData **) &gGameData)->mParties[gGameData->mLocalPlayerIndex]) != 3) {
         Vec3 w = func_0205032c(a, b);
         w.x += 0x6000;
         func_0205bfa4(a, &w);

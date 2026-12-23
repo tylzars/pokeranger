@@ -134,50 +134,52 @@ int ComputeLength2D(int sideX, int sideZ) {
     return FX_Sqrt((s32) ((wideX * wideX) >> 12) + (s32) ((wideZ * wideZ) >> 12));
 }
 
-s32 func_02044678(Vec3 *a, s32 b) {
-    const Vec3 &v = func_02024a4c_inline();
-    s32 x = v.x;
-    s32 z = v.z;
-    if (a->x > x - b && a->x < x + b + 0x100 && a->z > z - b && a->z < z + b + 0xc0) {
-        return 1;
+// True when x and z lie in the 0x100 by 0xc0 box at the view origin, widened by margin.
+BOOL IsPointNearView(Vec3 *point, s32 margin) {
+    const Vec3 &viewOrigin = func_02024a4c_inline();
+    s32 x = viewOrigin.x;
+    s32 z = viewOrigin.z;
+    if (point->x > x - margin && point->x < x + margin + 0x100 && point->z > z - margin &&
+        point->z < z + margin + 0xc0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_020346f0::func_0204462c(s32 b, s32 c, Vec3 *d) {
+void UnkStruct_020346f0::GetMemberFollowPosition(s32 player, s32 member, Vec3 *output) {
     if (mUnk_623 != 0) {
-        func_02016284(&gGameData->mParties[b], c, d);
+        GetFlyingSidePosition(&gGameData->mParties[player], member, output);
     } else {
-        func_02016298(&gGameData->mParties[b], c, d);
+        GetGroundSidePosition(&gGameData->mParties[player], member, output);
     }
 }
 
-void UnkStruct_020346f0::func_02044504(u32 b) {
-    Vec3 v;
-    SetVec(&v, 0, 0, 0);
-    if ((b & 0x20) != 0 && mKind == 0) {
+void UnkStruct_020346f0::ApplyPokemonFlags(u32 flags) {
+    Vec3 unused;
+    SetVec(&unused, 0, 0, 0);
+    if ((flags & 0x20) != 0 && mKind == 0) {
         if (mUnk_6f4 != 0) {
             SetState21WithAngle(mUnk_5f4);
         } else {
             SetState21();
         }
-    } else if ((b & 0x10) != 0) {
+    } else if ((flags & 0x10) != 0) {
         mUnk_4a8 &= ~0x10;
-    } else if ((b & 2) != 0) {
+    } else if ((flags & 2) != 0) {
         ApplyCondition2();
-    } else if ((b & 4) != 0) {
+    } else if ((flags & 4) != 0) {
         ApplyCondition4();
-    } else if ((b & 8) != 0) {
+    } else if ((flags & 8) != 0) {
         ApplyCondition8();
-    } else if ((b & 0x100) != 0 && mKind == 0) {
-        Vec3 *p = GetPlayerPosition();
-        mTargetX = p->x;
-        mTargetY = p->y;
-        mTargetZ = p->z;
+    } else if ((flags & 0x100) != 0 && mKind == 0) {
+        Vec3 *playerPosition = GetPlayerPosition();
+        mTargetX = playerPosition->x;
+        mTargetY = playerPosition->y;
+        mTargetZ = playerPosition->z;
         mTargetSet = 1;
         mRunning = 1;
         SetState(3);
-    } else if ((b & 0x400) != 0) {
+    } else if ((flags & 0x400) != 0) {
         mHidden = 1;
         mUnk_8c |= 1;
         mUnk_520.mHidden = 1;
@@ -185,31 +187,31 @@ void UnkStruct_020346f0::func_02044504(u32 b) {
     }
 }
 
-int UnkStruct_020346f0::func_020444f4() {
+int UnkStruct_020346f0::GetSpeciesIdWrapper() {
     return vfunc_4();
 }
 
-s32 UnkStruct_020346f0::func_020444cc() {
+s32 UnkStruct_020346f0::IsCapturableNow() {
     if (mUnk_626 != 0 && mHidden != 0) {
         return 0;
     }
     return mUnk_628;
 }
 
-void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
-    u8 r7;
+void UnkStruct_020346f0::SetCaptureCount(s32 loopCount, s32 loopCharacterCount) {
+    u8 previousCount;
     if (mUnk_639 != 0) {
         return;
     }
-    r7 = mUnk_63d;
+    previousCount = mUnk_63d;
     if (mUnk_632 != 0) {
         mUnk_630 = 0;
         SetState(2);
     }
-    if (b > 255) {
-        b = 255;
+    if (loopCount > 255) {
+        loopCount = 255;
     }
-    mUnk_63d = b;
+    mUnk_63d = loopCount;
     if (mUnk_63d != 0) {
         mUnk_63c = 1;
     }
@@ -241,65 +243,65 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
                     break;
             }
     }
-    Unk0203f27cB *r1 = mRecord;
-    s32 r6 = r1->mBaseExperience;
-    if (b > 0) {
-        if (r7 < b) {
-            s32 t = r1->mUnk_1c;
-            if (t > 0) {
-                s32 u = r1->mUnk_1e;
-                s32 d = b - func_02044038();
-                if (d > 0) {
-                    s32 g;
-                    PokemonDataTable *h = gPokemonDataTable;
-                    d--;
-                    if ((u32) d > 31) {
-                        d = 31;
+    Unk0203f27cB *record = mRecord;
+    s32 baseExperience = record->mBaseExperience;
+    if (loopCount > 0) {
+        if (previousCount < loopCount) {
+            s32 surplusExperience = record->mUnk_1c;
+            if (surplusExperience > 0) {
+                s32 experienceCurve = record->mUnk_1e;
+                s32 extraLoops = loopCount - GetRecordCaptureCountNeeded();
+                if (extraLoops > 0) {
+                    s32 percent;
+                    PokemonDataTable *table = gPokemonDataTable;
+                    extraLoops--;
+                    if ((u32) extraLoops > 31) {
+                        extraLoops = 31;
                     }
-                    g = *(u8 *) (u * 32 + ((u8 *) h->mExperienceData + d));
-                    if (g > 0) {
-                        t = t * g;
-                        mSurplusExperienceBonus += t / 100;
+                    percent = *(u8 *) (experienceCurve * 32 + ((u8 *) table->mExperienceData + extraLoops));
+                    if (percent > 0) {
+                        surplusExperience = surplusExperience * percent;
+                        mSurplusExperienceBonus += surplusExperience / 100;
                     }
                 }
             }
-            s32 w;
-            switch (c) {
+            s32 bonus;
+            switch (loopCharacterCount) {
                 case 0:
                 case 1:
-                    w = 0;
+                    bonus = 0;
                     break;
                 case 2:
-                    w = r6 * 50 / 100;
+                    bonus = baseExperience * 50 / 100;
                     break;
                 case 3:
-                    w = r6 * 70 / 100;
+                    bonus = baseExperience * 70 / 100;
                     break;
                 default:
-                    w = r6 * 100 / 100;
+                    bonus = baseExperience * 100 / 100;
                     break;
             }
-            mTargetCountExperienceBonus = w;
+            mTargetCountExperienceBonus = bonus;
         }
     } else {
         mSurplusExperienceBonus = 0;
         mTargetCountExperienceBonus = 0;
     }
-    if (mUnk_5f0 != 0 && r7 < b) {
-        s32 i = mUnk_5f0 - 1;
-        if (IsEffectAlive(&mUnk_574[i]) != 0) {
-            Vec3 v = *GetEffectPos(&mUnk_574[i]);
-            Unk0206a318C o;
-            StopEffect(&mUnk_574[i]);
-            Unk0206a318B *z = 0;
-            mUnk_574[i].mUnk_00 = z;
-            if (z != 0) {
-                mUnk_574[i].mUnk_04 = z->mUnk_4c;
+    if (mUnk_5f0 != 0 && previousCount < loopCount) {
+        s32 offset = mUnk_5f0 - 1;
+        if (IsEffectAlive(&mUnk_574[offset]) != 0) {
+            Vec3 position = *GetEffectPos(&mUnk_574[offset]);
+            Unk0206a318C newEffect;
+            StopEffect(&mUnk_574[offset]);
+            Unk0206a318B *cleared = 0;
+            mUnk_574[offset].mUnk_00 = cleared;
+            if (cleared != 0) {
+                mUnk_574[offset].mUnk_04 = cleared->mUnk_4c;
             } else {
-                mUnk_574[i].mUnk_04 = (s32) z;
+                mUnk_574[offset].mUnk_04 = (s32) cleared;
             }
             PlayWazaSound(gWazaSound, 0x201b);
-            SpawnPlainEffect(&o, this, 0x129, &v, 0, 0, 0xffff);
+            SpawnPlainEffect(&newEffect, this, 0x129, &position, 0, 0, 0xffff);
         }
         mUnk_5f0--;
         if (mUnk_5f0 == 0) {
@@ -311,17 +313,17 @@ void UnkStruct_020346f0::func_02044264(s32 b, s32 c) {
     }
 }
 
-void UnkStruct_020346f0::func_020441fc() {
-    UnkStruct_020f44bc_2 *p;
+void UnkStruct_020346f0::ResetCaptureCount() {
+    UnkStruct_020f44bc_2 *map;
 
     if (mUnk_639 != 0) {
         return;
     }
     mUnk_63d = 0;
     if (mKind == 2) {
-        p = data_020f44bc->mUnk_6f2c;
-        if (p != 0 && p->mUnk_19e8 != 0) {
-            func_02026ff0(p->mUnk_19e8, this);
+        map = data_020f44bc->mUnk_6f2c;
+        if (map != 0 && map->mUnk_19e8 != 0) {
+            func_02026ff0(map->mUnk_19e8, this);
         }
     }
     mUnk_718 = 0;
@@ -329,7 +331,7 @@ void UnkStruct_020346f0::func_020441fc() {
     mTargetCountExperienceBonus = 0;
 }
 
-void UnkStruct_020346f0::func_02044160() {
+void UnkStruct_020346f0::ReactToLineBreak() {
     if (mUnk_639 != 0) {
         return;
     }
@@ -352,24 +354,24 @@ void UnkStruct_020346f0::func_02044160() {
             }
             mUnk_640 = 0;
             StopEffects();
-            mUnk_6f0 = func_02044ab4(0x3c) + 0x258;
+            mUnk_6f0 = MapRandomBelow(0x3c) + 0x258;
             mUnk_623 = 1;
     }
 }
 
-void UnkStruct_020346f0::func_02044148(s32 b) {
+void UnkStruct_020346f0::SetCaptureRoll(s32 roll) {
     if (mUnk_639 == 0) {
-        mUnk_63f = b;
+        mUnk_63f = roll;
     }
 }
 
-void UnkStruct_020346f0::func_020440e4() {
+void UnkStruct_020346f0::CountDrawnLoop() {
     mUnk_718++;
     mUnk_71c++;
     if (mUnk_718 > mUnk_720) {
         mUnk_720 = mUnk_718;
     }
-    if (func_02044044() >= 100) {
+    if (GetCapturePercent() >= 100) {
         if (mUnk_718 <= 1) {
             mUnk_728 = 1;
         } else {
@@ -380,88 +382,90 @@ void UnkStruct_020346f0::func_020440e4() {
     }
 }
 
-int UnkStruct_020346f0::func_020440b8() {
+BOOL UnkStruct_020346f0::IsNotInState15To18() {
     switch (mState) {
         case 0xf:
         case 0x10:
         case 0x11:
         case 0x12:
-            return 0;
+            return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-int UnkStruct_020346f0::func_020440a4() {
+BOOL UnkStruct_020346f0::IsMovingToPoint() {
     if (mState == 0x65) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_02044090() {
+BOOL UnkStruct_020346f0::IsInSteeredState() {
     if (mState == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 UnkStruct_020346f0::func_02044070() {
+// True when a line loop adds nothing to the count.
+s32 UnkStruct_020346f0::IgnoresLoops() {
     if ((mUnk_4a8 & 0x10) != 0) {
         return 1;
     }
     return mUnk_66a;
 }
 
-s32 UnkStruct_020346f0::func_02044064() {
+s32 UnkStruct_020346f0::IsIgnoringHits() {
     return mUnk_66a;
 }
-
-s32 UnkStruct_020346f0::func_02044060() {
-    return 0;
+// Always false.
+BOOL UnkStruct_020346f0::IsCapturedInstantly() {
+    return FALSE;
 }
 
-int UnkStruct_020346f0::func_02044044() {
+int UnkStruct_020346f0::GetCapturePercent() {
     if ((s32) mUnk_63d >= (s32) mUnk_63e) {
         return 100;
     }
     return 0;
 }
 
-s32 UnkStruct_020346f0::func_02044038() {
+s32 UnkStruct_020346f0::GetRecordCaptureCountNeeded() {
     return mRecord->mUnk_1f;
 }
 
-void UnkStruct_020346f0::func_02043fbc() {
-    Vec3 v;
-    Vec3 *p = vfunc_80();
-    v.x = p->x;
-    v.y = p->y;
-    v.z = p->z;
-    Unk0206a318C q;
-    s32 r1;
+void UnkStruct_020346f0::SpawnCaptureFullEffect() {
+    Vec3 position;
+    Vec3 *current = vfunc_80();
+    position.x = current->x;
+    position.y = current->y;
+    position.z = current->z;
+    Unk0206a318C effect;
+    s32 effectId;
     if (IsLargeSize() != 0) {
-        r1 = 0xeb;
+        effectId = 0xeb;
     } else if (IsSmallSize() != 0) {
-        r1 = 0xe9;
+        effectId = 0xe9;
     } else {
-        r1 = 0xea;
+        effectId = 0xea;
     }
-    SetEffectHandle(&q, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, r1, 0, &v, 0, 0, 0xffff, 0, 0, 6));
+    SetEffectHandle(&effect,
+                    SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, effectId, 0, &position, 0, 0, 0xffff, 0, 0, 6));
 }
 
-int UnkStruct_020346f0::func_02043f8c() {
-    u8 r5;
+BOOL UnkStruct_020346f0::IsCaptureRollWon() {
+    u8 roll;
     if (func_0203fdf4() != 0) {
-        return 0;
+        return FALSE;
     }
-    r5 = mUnk_63f;
-    if (func_02044044() > r5) {
-        return 1;
+    roll = mUnk_63f;
+    if (GetCapturePercent() > roll) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void UnkStruct_020346f0::func_02043e5c() {
+void UnkStruct_020346f0::RequestLineHitReaction() {
     if ((s32) mUnk_640 > 0) {
         return;
     }
@@ -646,7 +650,7 @@ int UnkStruct_020346f0::GetExperienceReward() {
 int UnkStruct_020346f0::StartFollowerJumpSpin(Unk02003260A *target) {
     if (mKind == 1) {
         SetCharacterHandle((Unk02003260G *) &mOtherObject, target);
-        func_02040fe0(0);
+        SetTouchable(0);
         mClaimed = 1;
         SetState(0x4f);
         return TRUE;
@@ -799,9 +803,9 @@ void UnkStruct_020346f0::SetState21WithBit7() {
 }
 
 void UnkStruct_020346f0::PrepareState21() {
-    func_02040fe0(0);
+    SetTouchable(0);
     func_02042e3c(0);
-    func_020441fc();
+    ResetCaptureCount();
     mHidden = 1;
     mUnk_8c |= 1;
     mUnk_520.mHidden = 1;
@@ -875,7 +879,7 @@ void UnkStruct_020346f0::EnterState115() {
     mUnk_520.mHidden = 1;
     mUnk_418 &= ~0x10;
     mUnk_2be = 0;
-    func_02040fe0(0);
+    SetTouchable(0);
     SetState(0x73);
 }
 

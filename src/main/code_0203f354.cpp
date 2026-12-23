@@ -42,7 +42,7 @@ int UnkStruct_020346f0::TryStartActionState() {
             break;
         case 0x88:
             mUnk_6f3 = state;
-            mUnk_6f0 = func_02044ab4(0xb4) + 0xe10;
+            mUnk_6f0 = MapRandomBelow(0xb4) + 0xe10;
             mUnk_704 = (mUnk_706 = state);
             func_0202cd68(this, 0x89);
             state = 0x60;
@@ -50,7 +50,7 @@ int UnkStruct_020346f0::TryStartActionState() {
         case 0x89:
             if (mUnk_63d != 0 || mState == 0x5c) {
                 mUnk_6f3 = 0;
-                mUnk_6f0 = func_02044ab4(300) + 0x2d0;
+                mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
                 mUnk_704 = (mUnk_706 = 0);
                 func_0202cd68(this, 0x88);
             }

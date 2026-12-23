@@ -8,13 +8,13 @@
 #include "main/code_020654c4.h"
 #include "main/code_02065610.h"
 
-struct Unk0200889cB {
+struct MapChangeOption {
     /* 00 */ u8 pad_00[0xa];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
+    /* 0a */ u16 mMapId;
+    /* 0c */ s32 mRecordName;
 };
 
-struct Unk0200889cA {
+struct MapChangeSpawnView {
     /* 00 */ u8 pad_00[0x10];
-    /* 10 */ Unk0200889cB *mUnk_10;
+    /* 10 */ MapChangeOption *mOption;
 };

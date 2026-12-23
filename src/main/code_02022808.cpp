@@ -79,7 +79,7 @@ void func_02022808(CaptureLine *a) {
                 if (c > 0) {
                     func_020232e0(a, s1, s2, t);
                 }
-                if (!func_02021460(a, a->mUnk_1014[a->mUnk_4c78], k + 1)) {
+                if (!AddLoopAroundCharacters(a, a->mUnk_1014[a->mUnk_4c78], k + 1)) {
                     func_02020788(a);
                 }
                 a->mUnk_4c78++;

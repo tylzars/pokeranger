@@ -22,110 +22,110 @@
 
 #pragma thumb off
 
-void func_02022078(CaptureLine *a) {
-    s32 r;
-    s32 t;
-    a->mUnk_1004 = a->mUnk_1000;
-    a->mUnk_4dbc = 0;
-    a->mUnk_4c83 = 0;
-    if (a->mUnk_4c9c != 0) {
-        a->mUnk_4c9c--;
+void UpdateCaptureLine(CaptureLine *line) {
+    s32 hitCharacter;
+    s32 hitArea;
+    line->mUnk_1004 = line->mUnk_1000;
+    line->mUnk_4dbc = 0;
+    line->mUnk_4c83 = 0;
+    if (line->mUnk_4c9c != 0) {
+        line->mUnk_4c9c--;
     }
-    func_02025a54(a);
-    func_02025858(a);
-    a->mUnk_e2b0 = 0;
-    func_02021f0c(a, a->mUnk_4c84, a->mUnk_4c86, 0x4000);
-    if (a->mUnk_4c80 != 0) {
-        if (a->mUnk_1004 != a->mUnk_1000 && a->mUnk_1000 >= 0) {
-            func_02022808(a);
-            func_020225a0(a);
+    func_02025a54(line);
+    func_02025858(line);
+    line->mUnk_e2b0 = 0;
+    UpdateLinePoints(line, line->mUnk_4c84, line->mUnk_4c86, 0x4000);
+    if (line->mUnk_4c80 != 0) {
+        if (line->mUnk_1004 != line->mUnk_1000 && line->mUnk_1000 >= 0) {
+            func_02022808(line);
+            TrimLineToLimit(line);
         }
     }
-    if (a->mUnk_4c82 != 0) {
-        func_020222a8(a);
-        a->mUnk_dd50.y = -100;
-        a->mUnk_dd50.x = a->mUnk_dd50.y;
+    if (line->mUnk_4c82 != 0) {
+        FinishLineCaptures(line);
+        line->mUnk_dd50.y = -100;
+        line->mUnk_dd50.x = line->mUnk_dd50.y;
     }
-    a->mUnk_4c94 = 0;
-    r = CollideLineWithCharacters(a);
-    t = CollideLineWithHitAreas(a);
-    if (r != 0 || t != 0) {
-        func_020261d0(a);
+    line->mUnk_4c94 = 0;
+    hitCharacter = CollideLineWithCharacters(line);
+    hitArea = CollideLineWithHitAreas(line);
+    if (hitCharacter != 0 || hitArea != 0) {
+        func_020261d0(line);
     }
-    func_02020f68(a);
-    func_020254e8(a);
-    func_02025140(a);
-    func_02024edc(a);
-    func_02024a4c(a);
-    func_020247a8(a);
-    func_020242a0(a);
-    func_02024698(a);
-    func_02024278(a);
-    func_02024244(a);
-    func_02024550(a);
-    func_0202421c(a);
-    func_02024114(a);
-    func_02023fc8(a);
-    func_02023760(a);
-    func_02023760(a);
-    func_0202360c(a);
-    func_02023168(a);
-    func_02022ffc(a);
-    func_02026ca8(a->mUnk_4dc0, 0x80);
-    func_02022f98(a);
-    UpdateFlyingEffects((FlyingEffectSet *) &a->mUnk_01f8);
-    if (TryTakeArrivedEffect((FlyingEffectSet *) &a->mUnk_01f8) != 0) {
+    UpdateRepeatLoops(line);
+    func_020254e8(line);
+    func_02025140(line);
+    func_02024edc(line);
+    func_02024a4c(line);
+    func_020247a8(line);
+    func_020242a0(line);
+    func_02024698(line);
+    func_02024278(line);
+    func_02024244(line);
+    func_02024550(line);
+    func_0202421c(line);
+    func_02024114(line);
+    func_02023fc8(line);
+    func_02023760(line);
+    func_02023760(line);
+    func_0202360c(line);
+    func_02023168(line);
+    func_02022ffc(line);
+    func_02026ca8(line->mUnk_4dc0, 0x80);
+    func_02022f98(line);
+    UpdateFlyingEffects((FlyingEffectSet *) &line->mUnk_01f8);
+    if (TryTakeArrivedEffect((FlyingEffectSet *) &line->mUnk_01f8) != 0) {
         func_02070808(data_020f4724, 5);
     }
-    MenuBase *p = data_020f4724->mUnk_09c;
-    s32 e = a->mUnk_e200;
-    if (p != 0) {
-        p->func_v16(e);
+    MenuBase *menu = data_020f4724->mUnk_09c;
+    s32 typeTimer = line->mUnk_e200;
+    if (menu != 0) {
+        menu->func_v16(typeTimer);
     }
-    a->mUnk_e2b8++;
+    line->mUnk_e2b8++;
 }
 
-void func_02021f0c(CaptureLine *a, s32 b, s32 c, s32 d) {
-    s32 r5 = 0;
-    s32 r4 = a->mUnk_1000;
-    if (a->mUnk_4c80 != 0) {
-        if (a->mUnk_4c81 != 0) {
-            a->mUnk_1000 = r5;
-        } else if (r4 >= 0) {
-            s32 x = (s16) a->mUnk_0400[r4].mUnk_00;
-            s32 y = (s16) a->mUnk_0400[r4].mUnk_02;
-            s32 v2 = b - x;
-            s32 v1 = c - y;
-            r5 = FX_Sqrt(v2 * v2 + v1 * v1 << 12);
-            if (r5 >= d) {
-                if (a->mUnk_1000 < 127) {
-                    a->mUnk_1000++;
+void UpdateLinePoints(CaptureLine *line, s32 touchX, s32 touchY, s32 minDistance) {
+    s32 segmentLength = 0;
+    s32 previousHead = line->mUnk_1000;
+    if (line->mUnk_4c80 != 0) {
+        if (line->mUnk_4c81 != 0) {
+            line->mUnk_1000 = segmentLength;
+        } else if (previousHead >= 0) {
+            s32 x = (s16) line->mUnk_0400[previousHead].mUnk_00;
+            s32 y = (s16) line->mUnk_0400[previousHead].mUnk_02;
+            s32 deltaX = touchX - x;
+            s32 deltaY = touchY - y;
+            segmentLength = FX_Sqrt(deltaX * deltaX + deltaY * deltaY << 12);
+            if (segmentLength >= minDistance) {
+                if (line->mUnk_1000 < 127) {
+                    line->mUnk_1000++;
                 }
             }
         }
-        if (r4 != a->mUnk_1000) {
-            a->mUnk_0400[a->mUnk_1000].mUnk_00 = b;
-            a->mUnk_0400[a->mUnk_1000].mUnk_02 = c;
-            a->mUnk_0400[a->mUnk_1000].mUnk_14 = r5;
-            a->mUnk_1008 += r5;
-            a->mUnk_4db4 += r5;
-            SetLineEdgePoints(a, a->mUnk_0400, a->mUnk_1000, 0x4000);
+        if (previousHead != line->mUnk_1000) {
+            line->mUnk_0400[line->mUnk_1000].mUnk_00 = touchX;
+            line->mUnk_0400[line->mUnk_1000].mUnk_02 = touchY;
+            line->mUnk_0400[line->mUnk_1000].mUnk_14 = segmentLength;
+            line->mUnk_1008 += segmentLength;
+            line->mUnk_4db4 += segmentLength;
+            SetLineEdgePoints(line, line->mUnk_0400, line->mUnk_1000, 0x4000);
         }
     }
-    if (a->mUnk_4c82 != 0) {
-        if (a->mUnk_1000 >= 0) {
-            a->mUnk_4c83 = 1;
-            a->mUnk_1000 = -1;
+    if (line->mUnk_4c82 != 0) {
+        if (line->mUnk_1000 >= 0) {
+            line->mUnk_4c83 = 1;
+            line->mUnk_1000 = -1;
         }
-        a->mUnk_1008 = 0;
+        line->mUnk_1008 = 0;
     }
-    a->mUnk_e2b0 += r5;
+    line->mUnk_e2b0 += segmentLength;
 }
 
-void func_02021e14(CaptureLine *a) {
-    if (a->mUnk_4c98 != 0) {
-        a->mUnk_4c98 = a->mUnk_4c98 - 1;
-        if ((a->mUnk_4c98 & 3) != 0) {
+void DrawScreenFlash(CaptureLine *line) {
+    if (line->mUnk_4c98 != 0) {
+        line->mUnk_4c98 = line->mUnk_4c98 - 1;
+        if ((line->mUnk_4c98 & 3) != 0) {
             reg_G3_COLOR = 0x7fff;
         } else {
             reg_G3_COLOR = 31;
@@ -140,12 +140,12 @@ void func_02021e14(CaptureLine *a) {
         reg_G3_VTX_XY = 0x1000f000;
         reg_G3_END_VTXS = 0;
     } else {
-        func_02020114(data_020f18c8, a->mUnk_e3cc);
+        func_02020114(data_020f18c8, line->mUnk_e3cc);
     }
 }
 
-void CaptureLine::func_02021cc0() {
-    func_02021c6c();
+void CaptureLine::Draw() {
+    NopCaptureLine();
     if (mUnk_0004.func_v0() == 0) {
         return;
     }
@@ -163,7 +163,7 @@ void CaptureLine::func_02021cc0() {
         reg_G3_POLYGON_ATTR = (func_020669c4(&mUnk_5888) << 24) | 0xc0 | ((u & 0xff) << 16);
         mUnk_5888.vfunc_0c();
     }
-    func_02021830(this);
+    DrawFlashAndLine(this);
     func_02026864(mUnk_4dc0, 0x80, mUnk_e2b8);
     mUnk_0004.func_v1();
 }

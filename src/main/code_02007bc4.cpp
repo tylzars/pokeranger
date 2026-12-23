@@ -109,7 +109,7 @@ Unk02003260A *UnkStruct_02007bc4::func_02008488() {
         s32 i = FindMemberIndex(&gGameData->mParties[mUnk_558], a);
         Party *p = &gGameData->mParties[mUnk_558];
         if (p->mMembers[i].mKind == 1) {
-            p->mMembers[i].mUnk_34.mUnk_30 = 0;
+            p->mMembers[i].mData.mRidden = 0;
         }
         a->vfunc_d0();
         a->vfunc_128(vfunc_130());
@@ -142,7 +142,7 @@ enum Unk02008364A { Unk02008364A_0, Unk02008364A_1 };
 
 static inline Unk02008364A func_02008364_inline(Party *p, s32 i) {
     Unk02008364A z = Unk02008364A_0;
-    if (p->mMembers[i].mKind == 1 && p->mMembers[i].mUnk_34.mUnk_30 != 0) {
+    if (p->mMembers[i].mKind == 1 && p->mMembers[i].mData.mRidden != 0) {
         z = Unk02008364A_1;
     }
     return z;
@@ -329,7 +329,7 @@ void Player::func_v2(CollCommon *b) {
                 return;
             }
             Party *y = &gGameData->mParties[self->mUnk_558];
-            data_020f18c8->vfunc_51(self->mUnk_558, &y->mUnk_10, v2);
+            data_020f18c8->vfunc_51(self->mUnk_558, &y->mCameraGoal, v2);
             self->mUnk_61a = 60;
         } else if (v1 == 2) {
             Unk02007bc4A i1 = (Unk02007bc4A) self->mUnk_5f0;

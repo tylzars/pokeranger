@@ -22,7 +22,7 @@
 
 s32 ScriptThread::func_0209f880(s32) {
     s32 y;
-    Unk02017450A s;
+    PokemonMemberRecord s;
     Vec3 v1;
     Vec3 v2;
     Vec3 v3;
@@ -85,14 +85,14 @@ s32 ScriptThread::func_0209f880(s32) {
         case 11:
             if (o->vfunc_08() == 3) {
                 UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-                s.mUnk_00 = o->vfunc_10();
-                s.mUnk_08 = 0;
-                s.mUnk_0c.mUnk_00 = *o->vfunc_130();
-                s.mUnk_24 = o->vfunc_2c();
-                s.mUnk_26 = o->vfunc_28();
+                s.mSpecies = o->vfunc_10();
+                s.mPokemonFlags = 0;
+                s.mPosition.mVec = *o->vfunc_130();
+                s.mSpawnMapId = o->vfunc_2c();
+                s.mSpawnId = o->vfunc_28();
                 s.mUnk_2c = 0;
-                s.mUnk_04 = 1;
-                s.mUnk_28 = mPartyIndex;
+                s.mKind = 1;
+                s.mPlayerIndex = mPartyIndex;
                 s.mUnk_2a = 0;
                 s32 w = o->mUnk_478;
                 if (o != 0) {

@@ -16,4 +16,4 @@ int func_02044854(int a);
 
 s32 RemapKind(s32 kind);
 
-s32 func_02044678(Vec3 *a, s32 b);
+BOOL IsPointNearView(Vec3 *point, s32 margin);

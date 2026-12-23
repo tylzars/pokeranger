@@ -59,7 +59,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             mUnk_86 = e;
             mStateValue = 2;
             mUnk_714 = 0;
-            d = func_02044044();
+            d = GetCapturePercent();
             if (d < 10) {
                 c = 60;
             } else if (d <= 39) {
@@ -75,7 +75,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             } else {
                 c = 120;
             }
-            if (func_02043f8c() != 0) {
+            if (IsCaptureRollWon() != 0) {
                 mUnk_638 = 1;
                 c = 120;
                 if (vfunc_4() == 139) {
@@ -164,7 +164,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     mHidden = 0;
                 } else {
                     mHidden = 1;
-                    if (func_0203fdf4() != 0 && func_02044044() >= 100 && GetAnimation() != 6) {
+                    if (func_0203fdf4() != 0 && GetCapturePercent() >= 100 && GetAnimation() != 6) {
                         d = GetFacing();
                         if (d == 1) {
                             d = 0;
@@ -188,7 +188,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             if (k3.y <= 0) {
                 k3.y = 0;
                 mStep = 35;
-                if (func_0203fdf4() != 0 && func_02044044() >= 100) {
+                if (func_0203fdf4() != 0 && GetCapturePercent() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
@@ -215,7 +215,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             mUnk_637 = 0;
             mUnk_4fc[0].func_v2(6);
             mStep = 40;
-            if (func_0203fdf4() != 0 && func_02044044() >= 100) {
+            if (func_0203fdf4() != 0 && GetCapturePercent() >= 100) {
                 mStep = 36;
             }
             break;
@@ -232,7 +232,7 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             if (p->mPulseKiriOn != 0) {
                 SetMapWeatherPulseKiri(p, 0, 30);
             }
-            func_02043fbc();
+            SpawnCaptureFullEffect();
             mUnk_635 = 1;
             mStateTimer = 30;
             mStep = 51;

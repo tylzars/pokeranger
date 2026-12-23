@@ -4,7 +4,7 @@
 // Resets the per-action flags and values to their starting values.
 void UnkStruct_020346f0::ResetActionFields() {
     mUnk_2b6 = 1;
-    func_02040fe0(1);
+    SetTouchable(1);
     mRunning = FALSE;
     mFootstepsEnabled = 0;
     mVelocityY = 0;

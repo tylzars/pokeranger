@@ -13,21 +13,21 @@ void HSN::CameraStd::func_v1() {
     reg_G3_MTX_POP = 1;
 }
 
-void CaptureLine::func_02021c70() {
+void CaptureLine::DrawLoops() {
     if (mUnk_0004.func_v0() == 0) {
         return;
     }
-    func_0202173c(this);
+    DrawLineLoops(this);
     mUnk_0004.func_v1();
 }
 
-void func_02021c6c() {}
+void NopCaptureLine() {}
 
-void func_02021b80(CaptureLine *a) {
-    Unk020b63a0 *p;
-    s32 i;
-    s32 t = a->mUnk_e3c0 != 0;
-    if (t != 0) {
+void SetupLineDraw(CaptureLine *line) {
+    Unk020b63a0 *texture;
+    s32 type;
+    s32 enabled = line->mUnk_e3c0 != 0;
+    if (enabled != 0) {
         reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 0x10;
     } else {
         reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfef;
@@ -35,200 +35,202 @@ void func_02021b80(CaptureLine *a) {
     reg_G3_LIGHT_VECTOR = 0x7fc00;
     reg_G3_COLOR = 0x7fff;
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    i = a->mUnk_e1f8;
-    if (a->mUnk_004c[i] == 0) {
-        i = 0;
+    type = line->mUnk_e1f8;
+    if (line->mUnk_004c[type] == 0) {
+        type = 0;
     }
-    p = &a->mUnk_0094[i];
-    reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(p) >> 3);
-    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(p) >> 4;
+    texture = &line->mUnk_0094[type];
+    reg_G3_TEXIMAGE_PARAM = 0x4c920000 | (GetVramTextureOffset(texture) >> 3);
+    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(texture) >> 4;
 }
 
-void func_02021b64(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
-    func_020218ac(a, b, c, d, e);
+// Passes straight on to the strip draw; the demo pen path tests the points first.
+void DrawLineStripWrapper(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+    DrawLineStrip(line, points, segmentCount, depth, scrolls);
 }
 
-void func_02021b40(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
-    if (b != 0) {
-        func_020218ac(a, b, c, d, e);
+void DrawLineStripIfPoints(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+    if (points != 0) {
+        DrawLineStrip(line, points, segmentCount, depth, scrolls);
     }
 }
 
-void func_020218ac(CaptureLine *a, Unk02022808B *b, s32 c, s16 d, u8 e) {
-    s32 f = 0xf800;
-    s32 g;
-    s32 h;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 l;
-    Unk02022808D *s;
-    if (e != 0) {
-        if (a->mUnk_e1f8 != 3 && a->mUnk_e1f8 != 6) {
-            f = ((a->mUnk_e2b4 >> 12 & 15) << 12) - 0x800;
+void DrawLineStrip(CaptureLine *line, Unk02022808B *points, s32 segmentCount, s16 depth, u8 scrolls) {
+    s32 texturePosition = 0xf800;
+    s32 polygonId;
+    s32 previousLeftX;
+    s32 previousLeftY;
+    s32 previousRightX;
+    s32 previousRightY;
+    s32 point;
+    Unk02022808D *edge;
+    if (scrolls != 0) {
+        if (line->mUnk_e1f8 != 3 && line->mUnk_e1f8 != 6) {
+            texturePosition = ((line->mUnk_e2b4 >> 12 & 15) << 12) - 0x800;
         }
-        a->mUnk_e2b4 = a->mUnk_e2b4 - 0x1000;
+        line->mUnk_e2b4 = line->mUnk_e2b4 - 0x1000;
     }
-    h = ((b->mUnk_04.mUnk_00 - 0x80000) << 9) >> 16;
-    i = (s16) (b->mUnk_04.mUnk_04 - 0x60000 >> 7);
-    j = (s16) (b->mUnk_04.mUnk_08 - 0x80000 >> 7);
-    k = ((b->mUnk_04.mUnk_0c - 0x60000) << 9) >> 16;
-    g = 4;
-    for (l = 1; l <= c; l++) {
-        s32 m;
-        s32 n;
-        s32 o;
-        s32 q;
-        s32 r;
-        s32 t;
-        reg_G3_POLYGON_ATTR = 0x1f00c0 | (g << 24);
-        if (f > 0x20000) {
-            f -= 0x20000;
+    previousLeftX = ((points->mUnk_04.mUnk_00 - 0x80000) << 9) >> 16;
+    previousLeftY = (s16) (points->mUnk_04.mUnk_04 - 0x60000 >> 7);
+    previousRightX = (s16) (points->mUnk_04.mUnk_08 - 0x80000 >> 7);
+    previousRightY = ((points->mUnk_04.mUnk_0c - 0x60000) << 9) >> 16;
+    polygonId = 4;
+    for (point = 1; point <= segmentCount; point++) {
+        s32 leftX;
+        s32 leftY;
+        s32 rightX;
+        s32 rightY;
+        s32 temp;
+        s32 startCoord;
+        reg_G3_POLYGON_ATTR = 0x1f00c0 | (polygonId << 24);
+        if (texturePosition > 0x20000) {
+            texturePosition -= 0x20000;
         }
-        s = (Unk02022808D *) (&b[l].mUnk_04);
-        m = s->mUnk_00 - 0x80000 >> 7;
-        m = (s16) m;
-        n = b[l].mUnk_04.mUnk_04 - 0x60000 << 9 >> 16;
-        o = (s16) (b[l].mUnk_04.mUnk_08 - 0x80000 >> 7);
-        q = b[l].mUnk_04.mUnk_0c - 0x60000 << 9 >> 16;
-        r = f;
-        f += b[l].mUnk_14;
-        t = (u16) ((r << 8) >> 16);
+        edge = (Unk02022808D *) (&points[point].mUnk_04);
+        leftX = edge->mUnk_00 - 0x80000 >> 7;
+        leftX = (s16) leftX;
+        leftY = points[point].mUnk_04.mUnk_04 - 0x60000 << 9 >> 16;
+        rightX = (s16) (points[point].mUnk_04.mUnk_08 - 0x80000 >> 7);
+        rightY = points[point].mUnk_04.mUnk_0c - 0x60000 << 9 >> 16;
+        temp = texturePosition;
+        texturePosition += points[point].mUnk_14;
+        startCoord = (u16) ((temp << 8) >> 16);
         reg_G3_BEGIN_VTXS = 1;
-        reg_G3_TEXCOORD = 0xfff8 | (t << 16);
-        reg_G3_VTX_16 = (u16) h | ((u16) i << 16);
-        reg_G3_VTX_16 = (u16) d;
-        r = (u16) ((f << 8) >> 16);
-        reg_G3_TEXCOORD = 0xfff8 | (r << 16);
-        reg_G3_VTX_XY = (u16) m | ((u16) n << 16);
-        reg_G3_TEXCOORD = (r << 16) | 0xf8;
-        reg_G3_VTX_XY = (u16) o | ((u16) q << 16);
-        reg_G3_TEXCOORD = (t << 16) | 0xf8;
-        reg_G3_VTX_XY = (u16) j | ((u16) k << 16);
-        h = m;
-        i = n;
-        j = o;
-        k = q;
+        reg_G3_TEXCOORD = 0xfff8 | (startCoord << 16);
+        reg_G3_VTX_16 = (u16) previousLeftX | ((u16) previousLeftY << 16);
+        reg_G3_VTX_16 = (u16) depth;
+        temp = (u16) ((texturePosition << 8) >> 16);
+        reg_G3_TEXCOORD = 0xfff8 | (temp << 16);
+        reg_G3_VTX_XY = (u16) leftX | ((u16) leftY << 16);
+        reg_G3_TEXCOORD = (temp << 16) | 0xf8;
+        reg_G3_VTX_XY = (u16) rightX | ((u16) rightY << 16);
+        reg_G3_TEXCOORD = (startCoord << 16) | 0xf8;
+        reg_G3_VTX_XY = (u16) previousRightX | ((u16) previousRightY << 16);
+        previousLeftX = leftX;
+        previousLeftY = leftY;
+        previousRightX = rightX;
+        previousRightY = rightY;
         reg_G3_END_VTXS = 0;
-        if (a->mUnk_e3c4 != 0) {
-            g++;
-            if (g > 15) {
-                g = 4;
+        if (line->mUnk_e3c4 != 0) {
+            polygonId++;
+            if (polygonId > 15) {
+                polygonId = 4;
             }
         }
     }
 }
 
-void func_02021830(CaptureLine *a) {
-    func_02021e14(a);
-    func_02021b80(a);
-    if (a->mUnk_1000 >= 1) {
+void DrawFlashAndLine(CaptureLine *line) {
+    DrawScreenFlash(line);
+    SetupLineDraw(line);
+    if (line->mUnk_1000 >= 1) {
         if (gInputMgr->mUseDemoPen == 0) {
-            func_02021b64(a, a->mUnk_0400, a->mUnk_1000, 0, 1);
+            DrawLineStripWrapper(line, line->mUnk_0400, line->mUnk_1000, 0, 1);
         } else {
-            func_02021b40(a, a->mUnk_0400, a->mUnk_1000, 0, 1);
+            DrawLineStripIfPoints(line, line->mUnk_0400, line->mUnk_1000, 0, 1);
         }
     }
 }
 
-void func_0202173c(CaptureLine *a) {
+void DrawLineLoops(CaptureLine *line) {
     s32 i;
-    s32 n;
-    s32 z = 0;
-    s32 y = 0;
-    func_02021b80(a);
-    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&a->mUnk_0094[18]) >> 4;
-    for (i = 0; i < a->mUnk_4c7c; i++) {
-        u8 *r = (u8 *) a + i * 20;
-        n = *(s32 *) (r + 0x4c14);
-        if (n >= 1) {
-            s32 x = *(s32 *) (r + 0x4c20) >> 16;
-            reg_G3_COLOR = (u16) (x | (x << 5) | (x << 10));
+    s32 pointCount;
+    s32 demoNoScroll = 0;
+    s32 touchNoScroll = 0;
+    SetupLineDraw(line);
+    reg_G3_TEXPLTT_BASE = GetVramPaletteOffset(&line->mUnk_0094[18]) >> 4;
+    for (i = 0; i < line->mUnk_4c7c; i++) {
+        u8 *entry = (u8 *) line + i * 20;
+        pointCount = *(s32 *) (entry + 0x4c14);
+        if (pointCount >= 1) {
+            s32 brightness = *(s32 *) (entry + 0x4c20) >> 16;
+            reg_G3_COLOR = (u16) (brightness | (brightness << 5) | (brightness << 10));
             if (gInputMgr->mUseDemoPen == 0) {
-                func_02021b64(a, a->mUnk_1014[i], n, *(s16 *) (r + 0x4c24), y);
+                DrawLineStripWrapper(line, line->mUnk_1014[i], pointCount, *(s16 *) (entry + 0x4c24), touchNoScroll);
             } else {
-                func_02021b40(a, a->mUnk_1014[i], n, *(s16 *) (r + 0x4c24), z);
+                DrawLineStripIfPoints(line, line->mUnk_1014[i], pointCount, *(s16 *) (entry + 0x4c24), demoNoScroll);
             }
         }
     }
 }
 
-static inline Vec3 func_02021460_inline() {
-    Vec3 u;
+static inline Vec3 GetLoopViewOrigin() {
+    Vec3 zero;
     if (data_020f44bc->mUnk_6f2c != 0) {
         return data_020f44bc->mUnk_6f2c->mUnk_19ec;
     }
-    u.z = 0;
-    u.y = 0;
-    u.x = 0;
-    return u;
+    zero.z = 0;
+    zero.y = 0;
+    zero.x = 0;
+    return zero;
 }
 
-s32 func_02021460(CaptureLine *a, Unk02022808B *b, s32 c) {
-    Vec3 v;
-    UnkStruct_020346f0 *l[10];
-    UnkStruct_020346f0 *p;
-    s32 n;
-    s32 m;
+s32 AddLoopAroundCharacters(CaptureLine *line, Unk02022808B *points, s32 pointCount) {
+    Vec3 viewOrigin;
+    UnkStruct_020346f0 *inside[10];
+    UnkStruct_020346f0 *character;
+    s32 insideCount;
+    s32 loopFgm;
     s32 i;
     s32 k;
-    Unk02022808B *f;
-    v = func_02021460_inline();
-    n = 0;
-    for (p = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mFirst; p != 0; p = p->mUnk_490) {
-        if ((p->mUnk_418 & 16) != 0 && (p->mUnk_2bf & 1) != 0 && p->mUnk_636 == 0 && p->mUnk_639 == 0 &&
-            p->func_020444cc() != 0) {
-            Vec3 *q = p->vfunc_80();
-            s32 x = q->x - v.x - 0x1000 >> 9;
-            s32 z = q->z - q->y - v.z - 0x600 >> 9;
-            s32 h = 0;
-            s32 e;
-            s32 d;
-            for (d = 0; d < c - 1; d++) {
-                f = (Unk02022808B *) (&b[d]);
-                if (func_01ffa668(x, z, -100, z, (s16) f->mUnk_00, (s16) f->mUnk_02, (s16) b[d + 1].mUnk_00,
-                                  (s16) b[d + 1].mUnk_02)) {
-                    h++;
+    Unk02022808B *point;
+    viewOrigin = GetLoopViewOrigin();
+    insideCount = 0;
+    for (character = ((const MapMgr *) data_020f44bc)->mUnk_6f2c->vfunc_10()->mFirst; character != 0;
+         character = character->mUnk_490) {
+        if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
+            character->mUnk_639 == 0 && character->IsCapturableNow() != 0) {
+            Vec3 *worldPos = character->vfunc_80();
+            s32 x = worldPos->x - viewOrigin.x - 0x1000 >> 9;
+            s32 z = worldPos->z - worldPos->y - viewOrigin.z - 0x600 >> 9;
+            s32 crossings = 0;
+            s32 isInside;
+            s32 segment;
+            for (segment = 0; segment < pointCount - 1; segment++) {
+                point = (Unk02022808B *) (&points[segment]);
+                if (func_01ffa668(x, z, -100, z, (s16) point->mUnk_00, (s16) point->mUnk_02,
+                                  (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                    crossings++;
                 }
             }
 
-            if ((h & 1) == 0) {
-                e = 0;
+            if ((crossings & 1) == 0) {
+                isInside = 0;
             } else {
-                h = 0;
-                for (d = 0; d < c - 1; d++) {
-                    f = (Unk02022808B *) (&b[d]);
-                    if (func_01ffa668(x, z, x, -100, (s16) f->mUnk_00, (s16) f->mUnk_02, (s16) b[d + 1].mUnk_00,
-                                      (s16) b[d + 1].mUnk_02)) {
-                        h++;
+                crossings = 0;
+                for (segment = 0; segment < pointCount - 1; segment++) {
+                    point = (Unk02022808B *) (&points[segment]);
+                    if (func_01ffa668(x, z, x, -100, (s16) point->mUnk_00, (s16) point->mUnk_02,
+                                      (s16) points[segment + 1].mUnk_00, (s16) points[segment + 1].mUnk_02)) {
+                        crossings++;
                     }
                 }
 
-                if ((h & 1) != 0) {
-                    e = 1;
+                if ((crossings & 1) != 0) {
+                    isInside = 1;
                 } else {
-                    e = 0;
+                    isInside = 0;
                 }
             }
-            if (e != 0) {
-                l[n] = p;
-                n++;
+            if (isInside != 0) {
+                inside[insideCount] = character;
+                insideCount++;
             }
         }
     }
 
-    m = -1;
-    for (i = 0; i < n; i++) {
-        UnkStruct_020346f0 *r = l[i];
-        func_02021130(a, 1, r, &m, n);
-        if (a->mUnk_e1f8 == 1) {
-            func_02020ea8(a, r, n);
+    loopFgm = -1;
+    for (i = 0; i < insideCount; i++) {
+        UnkStruct_020346f0 *looped = inside[i];
+        AddCharacterLoop(line, 1, looped, &loopFgm, insideCount);
+        if (line->mUnk_e1f8 == 1) {
+            AddRepeatLoops(line, looped, insideCount);
         }
     }
 
-    if (n <= 0) {
+    if (insideCount <= 0) {
         return 0;
     }
-    a->mUnk_0178[1].func_v2(m);
+    line->mUnk_0178[1].func_v2(loopFgm);
     return 1;
 }

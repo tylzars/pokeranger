@@ -41,7 +41,7 @@ void UnkStruct_020346f0::func_02036f7c(Vec3 *b) {
         }
     }
     if (c != 0) {
-        func_02040fe0(1);
+        SetTouchable(1);
         if (IsBlockedPosition(vfunc_76()) == 0) {
             func_02042e3c(1);
         }
@@ -162,7 +162,7 @@ void UnkStruct_020346f0::func_02036e08(Vec3 *b) {
         }
         case 11:
             if (mUnk_643 != 0) {
-                func_02040fe0(0);
+                SetTouchable(0);
                 switch (vfunc_17()) {
                     case 7:
                         SetState(111);

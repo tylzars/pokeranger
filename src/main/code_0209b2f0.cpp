@@ -592,7 +592,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 4:
-                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->func_020440b8();
+                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->IsNotInState15To18();
                 break;
             case 6: {
                 UnkStruct_02007bc4 *p = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
@@ -627,7 +627,7 @@ s32 ScriptThread::func_0209bc7c(s32) {
                 mUnk_34[++mStackTop] = 0;
                 break;
             case 8:
-                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->func_02044090();
+                mUnk_34[++mStackTop] = ((UnkStruct_020346f0 *) o)->IsInSteeredState();
                 break;
             case 9:
                 StartFollowerRunsToPosition(&gGameData->mParties[mPartyIndex], 0);

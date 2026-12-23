@@ -17,166 +17,168 @@
 
 #pragma thumb off
 
-void func_020225a0(CaptureLine *a) {
-    s32 r4;
-    s32 r8;
+void TrimLineToLimit(CaptureLine *line) {
+    s32 length;
+    s32 limit;
     s32 i;
     s32 j;
-    s32 k;
-    s32 d;
-    s32 m;
-    s32 b;
-    if (a->mUnk_1000 < 0) {
+    s32 dropCount;
+    s32 room;
+    s32 shift;
+    s32 source;
+    if (line->mUnk_1000 < 0) {
         return;
     }
-    r4 = FX_DivS32(a->mUnk_1008, a->mUnk_100c);
-    r8 = func_02026f58(a);
-    d = r8 - r4;
-    if (d >= 0) {
-        if (a->mUnk_1000 < 127) {
+    length = FX_DivS32(line->mUnk_1008, line->mUnk_100c);
+    limit = func_02026f58(line);
+    room = limit - length;
+    if (room >= 0) {
+        if (line->mUnk_1000 < 127) {
             return;
         }
-        s32 t = a->mUnk_0400[0].mUnk_14;
-        a->mUnk_1008 -= t;
-        a->mUnk_e2b4 += t;
-        FX_DivS32(a->mUnk_1008, a->mUnk_100c);
-        for (i = 1; i <= a->mUnk_1000; i++) {
-            a->mUnk_0400[i - 1].mUnk_00 = a->mUnk_0400[i].mUnk_00;
-            a->mUnk_0400[i - 1].mUnk_02 = a->mUnk_0400[i].mUnk_02;
-            *((Unk02003260W *) (&a->mUnk_0400[i - 1].mUnk_04)) = *((Unk02003260W *) (&a->mUnk_0400[i].mUnk_04));
-            a->mUnk_0400[i - 1].mUnk_14 = a->mUnk_0400[i].mUnk_14;
+        s32 firstLength = line->mUnk_0400[0].mUnk_14;
+        line->mUnk_1008 -= firstLength;
+        line->mUnk_e2b4 += firstLength;
+        FX_DivS32(line->mUnk_1008, line->mUnk_100c);
+        for (i = 1; i <= line->mUnk_1000; i++) {
+            line->mUnk_0400[i - 1].mUnk_00 = line->mUnk_0400[i].mUnk_00;
+            line->mUnk_0400[i - 1].mUnk_02 = line->mUnk_0400[i].mUnk_02;
+            *((Unk02003260W *) (&line->mUnk_0400[i - 1].mUnk_04)) = *((Unk02003260W *) (&line->mUnk_0400[i].mUnk_04));
+            line->mUnk_0400[i - 1].mUnk_14 = line->mUnk_0400[i].mUnk_14;
         }
 
-        a->mUnk_0400[0].mUnk_14 = 0;
-        a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
-        a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
-        SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
-        a->mUnk_1000--;
+        line->mUnk_0400[0].mUnk_14 = 0;
+        line->mUnk_55c0.x = (s16) line->mUnk_0400[0].mUnk_00 - 128 << 5;
+        line->mUnk_55c0.y = (s16) line->mUnk_0400[0].mUnk_02 - 96 << 5;
+        SetBillboardPosition(&line->mUnk_5888, &line->mUnk_55c0);
+        line->mUnk_1000--;
     } else {
-        k = 0;
-        while (d < 0) {
-            k++;
-            s32 t = a->mUnk_0400[k].mUnk_14;
-            a->mUnk_1008 -= t;
-            a->mUnk_e2b4 += t;
-            d = r8 - FX_DivS32(a->mUnk_1008, a->mUnk_100c);
+        dropCount = 0;
+        while (room < 0) {
+            dropCount++;
+            s32 droppedLength = line->mUnk_0400[dropCount].mUnk_14;
+            line->mUnk_1008 -= droppedLength;
+            line->mUnk_e2b4 += droppedLength;
+            room = limit - FX_DivS32(line->mUnk_1008, line->mUnk_100c);
         }
 
-        m = k;
-        m -= 1;
-        for (j = 1; j <= a->mUnk_1000 - m; j++) {
-            a->mUnk_0400[j - 1].mUnk_00 = a->mUnk_0400[j + m].mUnk_00;
-            a->mUnk_0400[j - 1].mUnk_02 = a->mUnk_0400[j + m].mUnk_02;
-            b = j;
-            b += m;
-            *((Unk02003260W *) (&a->mUnk_0400[j - 1].mUnk_04)) = *((Unk02003260W *) (&a->mUnk_0400[b].mUnk_04));
-            a->mUnk_0400[j - 1].mUnk_14 = a->mUnk_0400[j + m].mUnk_14;
+        shift = dropCount;
+        shift -= 1;
+        for (j = 1; j <= line->mUnk_1000 - shift; j++) {
+            line->mUnk_0400[j - 1].mUnk_00 = line->mUnk_0400[j + shift].mUnk_00;
+            line->mUnk_0400[j - 1].mUnk_02 = line->mUnk_0400[j + shift].mUnk_02;
+            source = j;
+            source += shift;
+            *((Unk02003260W *) (&line->mUnk_0400[j - 1].mUnk_04)) =
+                *((Unk02003260W *) (&line->mUnk_0400[source].mUnk_04));
+            line->mUnk_0400[j - 1].mUnk_14 = line->mUnk_0400[j + shift].mUnk_14;
         }
 
-        a->mUnk_0400[0].mUnk_14 = 0;
-        a->mUnk_55c0.x = (s16) a->mUnk_0400[0].mUnk_00 - 128 << 5;
-        a->mUnk_55c0.y = (s16) a->mUnk_0400[0].mUnk_02 - 96 << 5;
-        SetBillboardPosition(&a->mUnk_5888, &a->mUnk_55c0);
-        a->mUnk_1000 -= k;
+        line->mUnk_0400[0].mUnk_14 = 0;
+        line->mUnk_55c0.x = (s16) line->mUnk_0400[0].mUnk_00 - 128 << 5;
+        line->mUnk_55c0.y = (s16) line->mUnk_0400[0].mUnk_02 - 96 << 5;
+        SetBillboardPosition(&line->mUnk_5888, &line->mUnk_55c0);
+        line->mUnk_1000 -= dropCount;
     }
 }
 
-void func_020222a8(CaptureLine *a) {
-    UnkStruct_020346f0 *v1[10];
-    s32 n = 0;
-    s32 f = 0;
+// Stylus lifted: rolls each looped Pokemon against its capture percent.
+void FinishLineCaptures(CaptureLine *line) {
+    UnkStruct_020346f0 *looped[10];
+    s32 loopedCount = 0;
+    s32 failed = 0;
     s32 i = 0;
-    UnkStruct_020346f0 *t = 0;
-    Unk02003260A *u = 0;
-    s32 o = 1;
-    s32 h = 100;
-    s32 c;
-    s32 g;
-    s32 g2;
-    s32 w;
-    s32 v2;
-    s32 z1 = 0;
-    s32 z2 = 0;
-    s32 z3 = 0;
-    s32 m = 255;
-    UnkStruct_020346f0 *q;
-    UnkStruct_020346f0 *e;
-    s32 b;
+    UnkStruct_020346f0 *noCharacter = 0;
+    Unk02003260A *clearedHandle = 0;
+    s32 one = 1;
+    s32 rollRange = 100;
+    s32 neededCount;
+    s32 success;
+    s32 specialPending;
+    s32 capturedCount;
+    s32 order;
+    s32 noSuccess = 0;
+    s32 notHandled = 0;
+    s32 noSpecial = 0;
+    s32 failRoll = 255;
+    UnkStruct_020346f0 *other;
+    UnkStruct_020346f0 *character;
+    s32 index;
     for (i = 0; i < 10; i++) {
-        Unk02026ff0B *p = &a->mUnk_4cb8[i];
-        if (IsCharacterHandleValid(p) != 0) {
-            if (IsCharacterHandleValid(p) != 0) {
-                e = (UnkStruct_020346f0 *) p->mUnk_00.mUnk_00;
+        Unk02026ff0B *entry = &line->mUnk_4cb8[i];
+        if (IsCharacterHandleValid(entry) != 0) {
+            if (IsCharacterHandleValid(entry) != 0) {
+                character = (UnkStruct_020346f0 *) entry->mUnk_00.mUnk_00;
             } else {
-                e = t;
+                character = noCharacter;
             }
-            if ((e->mUnk_418 & 0x10) && (e->mUnk_2bf & 1) && e->mUnk_636 == 0 && e->mUnk_639 == 0 && e->mUnk_63d != 0 &&
-                e->func_02044064() == 0) {
-                v1[n] = e;
-                n++;
-                e->func_02044148(RandomBelow(&data_020f44bc->mUnk_04, h));
-                if (a->mUnk_4da8 != 0) {
-                    if (e->func_02043f8c() == 0) {
-                        f = o;
+            if ((character->mUnk_418 & 0x10) && (character->mUnk_2bf & 1) && character->mUnk_636 == 0 &&
+                character->mUnk_639 == 0 && character->mUnk_63d != 0 && character->IsIgnoringHits() == 0) {
+                looped[loopedCount] = character;
+                loopedCount++;
+                character->SetCaptureRoll(RandomBelow(&data_020f44bc->mUnk_04, rollRange));
+                if (line->mUnk_4da8 != 0) {
+                    if (character->IsCaptureRollWon() == 0) {
+                        failed = one;
                     }
                 }
-                SetCharacterHandle(&p->mUnk_00, u);
+                SetCharacterHandle(&entry->mUnk_00, clearedHandle);
             } else {
-                e->func_020441fc();
+                character->ResetCaptureCount();
             }
         }
     }
-    if (a->mUnk_4da8 != 0) {
-        c = 0;
-        q = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst;
-        while (q != 0) {
-            if ((q->mUnk_418 & 0x10) && q->mKind == 2) {
-                c++;
+    if (line->mUnk_4da8 != 0) {
+        neededCount = 0;
+        other = data_020f44bc->mUnk_6f2c->vfunc_10()->mFirst;
+        while (other != 0) {
+            if ((other->mUnk_418 & 0x10) && other->mKind == 2) {
+                neededCount++;
             }
-            q = q->mUnk_490;
+            other = other->mUnk_490;
         }
-        if (n < c) {
-            f = 1;
+        if (loopedCount < neededCount) {
+            failed = 1;
         }
     }
-    g2 = a->mUnk_e1f8 == 14;
-    w = 0;
-    for (v2 = 0; v2 < n; v2++) {
-        g = z1;
-        e = v1[v2];
-        if (f != 0) {
-            e->func_02044148(m);
-        } else if (e->func_02043f8c() != 0) {
-            g = o;
-            w++;
+    specialPending = line->mUnk_e1f8 == 14;
+    capturedCount = 0;
+    for (order = 0; order < loopedCount; order++) {
+        success = noSuccess;
+        character = looped[order];
+        if (failed != 0) {
+            character->SetCaptureRoll(failRoll);
+        } else if (character->IsCaptureRollWon() != 0) {
+            success = one;
+            capturedCount++;
         }
-        s32 k = z2;
-        if (g == 0 && g2 != 0) {
-            e->SetState93();
-            g2 = z3;
-            k = o;
-            func_02026444(a);
+        s32 handled = notHandled;
+        if (success == 0 && specialPending != 0) {
+            character->SetState93();
+            specialPending = noSpecial;
+            handled = one;
+            func_02026444(line);
         }
-        if (k == 0) {
-            e->mUnk_639 = v2 + 1;
-            if (e->func_02043f8c() != 0) {
-                func_02028814(&a->mUnk_5b48, e);
-            }
-        }
-    }
-    if (f == 0) {
-        for (b = 0; b < n; b++) {
-            e = v1[b];
-            if (e->func_02043f8c() != 0) {
-                e->mUnk_72c = w;
-                data_020f44bc->mUnk_6f2c->vfunc_50(e, w);
+        if (handled == 0) {
+            character->mUnk_639 = order + 1;
+            if (character->IsCaptureRollWon() != 0) {
+                func_02028814(&line->mUnk_5b48, character);
             }
         }
     }
-    if (a->mUnk_4dac < w) {
-        a->mUnk_4dac = w;
+    if (failed == 0) {
+        for (index = 0; index < loopedCount; index++) {
+            character = looped[index];
+            if (character->IsCaptureRollWon() != 0) {
+                character->mUnk_72c = capturedCount;
+                data_020f44bc->mUnk_6f2c->vfunc_50(character, capturedCount);
+            }
+        }
     }
-    if (w >= 2) {
-        a->mUnk_4db0++;
+    if (line->mUnk_4dac < capturedCount) {
+        line->mUnk_4dac = capturedCount;
+    }
+    if (capturedCount >= 2) {
+        line->mUnk_4db0++;
     }
 }

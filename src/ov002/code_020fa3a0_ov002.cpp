@@ -2226,19 +2226,19 @@ void func_ov002_021089dc(s32 a, Unk02003260A *b) {
     } else {
         k = 0;
     }
-    func_02016efc(p, k);
+    SetPartyRideKind(p, k);
     r = FindMemberIndex(&gGameData->mParties[a], b);
     if (r != -1) {
         p = &gGameData->mParties[a];
         if (p->mMembers[r].mKind == 1) {
-            p->mMembers[r].mUnk_34.mUnk_30 = 1;
+            p->mMembers[r].mData.mRidden = 1;
         }
     }
 }
 
 void func_ov002_02108994(s32 a, Vec3 b, u8 c, u8 d) {
     GetPlayerCharacter(&gGameData->mParties[a])->func_02008364(&b, c, d);
-    func_02016ea4(&gGameData->mParties[a]);
+    ClearPartyRide(&gGameData->mParties[a]);
 }
 
 UnkStruct_02007bc4 *func_ov002_0210893c(Unk02003260C *a) {
@@ -2478,7 +2478,7 @@ s32 ModeField::func_ov002_02108254(s32 b, MapRecord *c, Unk02040018E *d, s32 e, 
             }
         } else {
             f = 0;
-            if (func_02016ed4(&gGameData->mParties[b]) == 3) {
+            if (GetPartyRideKind(&gGameData->mParties[b]) == 3) {
                 if (func_ov002_02108254_inlineB(d->mUnk_1a68) == 0) {
                     f = 1;
                     func_ov002_02108994(b, v, 1, 1);
@@ -2691,7 +2691,7 @@ s32 ModeField::func_v77(s32 a, UnkStruct_020346f0 *b, s32 c) {
                     e = &q->mMembers[i];
                     if (e->mKind == 1) {
                         if (IsCharacterHandleValid(&e->mCharacter) != 0) {
-                            t = e->mCharacter.mUnk_00;
+                            t = e->mCharacter.mObject;
                         } else {
                             t = 0;
                         }
@@ -4326,7 +4326,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 a->mUnk_00->func_v41(a->mUnk_0c);
                 {
                     UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
-                    if (func_02016ed4(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) !=
+                    if (GetPartyRideKind(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) !=
                         0) {
                         Vec3 *v = p->vfunc_130();
                         func_ov002_02108994(a->mUnk_0c, *v, 1, 0);
@@ -4438,7 +4438,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                         d = 1;
                     } else if (a->mUnk_7d == 105 || a->mUnk_84 == 105) {
                         if (a->mUnk_68 == func_ov002_021001a4_inline12(a->mUnk_1cD)) {
-                            if (func_02016ed4(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
+                            if (GetPartyRideKind(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
                                 func_ov002_021089dc(a->mUnk_0c, func_ov002_0210893c(a->mUnk_1c));
                             } else {
                                 func_ov002_02108994(
@@ -4450,7 +4450,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                             }
                             a->mUnk_08 = 0;
                             e = 1;
-                        } else if (func_02016ed4(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
+                        } else if (GetPartyRideKind(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
                             d = 1;
                         }
                     } else if (a->mUnk_7d == 100) {
@@ -5073,9 +5073,9 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
                 {
                     UnkStruct_02007bc4 *q = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                     if (q != 0) {
-                        if (func_02016ed4(
+                        if (GetPartyRideKind(
                                 func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) != 0 &&
-                            func_02016ed4(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
+                            GetPartyRideKind(func_ov002_021001a4_inline(gGameData, a->mUnk_0c)) != 3) {
                             Vec3 *v = q->vfunc_130();
                             func_ov002_02108994(a->mUnk_0c, *v, 0, 0);
                         }
@@ -5472,7 +5472,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
             if (p != 0 && p->vfunc_198() != 0) {
                 break;
             }
-            if (func_02016ed4(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) == 0 &&
+            if (GetPartyRideKind(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) == 0 &&
                 a->mUnk_ab != 0) {
                 ReturnRecalledFollowers(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
                 a->mUnk_ab = 0;
@@ -5939,7 +5939,7 @@ s32 func_ov002_021001a4(Unk020fb90c *a) {
         case 67: {
             UnkStruct_02007bc4 *p = GetPlayerCharacter(func_ov002_021001a4_inline(gGameData, a->mUnk_0c));
             UnkStruct_02007bc4 *q;
-            if (func_02016ed4(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) != 0) {
+            if (GetPartyRideKind(func_ov002_021061dc(func_ov002_021061e8(func_ov002_02106230()), a->mUnk_0c)) != 0) {
                 Vec3 *v = p->vfunc_130();
                 func_ov002_02108994(a->mUnk_0c, *v, 1, 0);
             }
@@ -7837,7 +7837,7 @@ void Unk020fb90c::func_ov002_020ff090() {
     u16 r6;
     u8 b;
     Unk02003260J *v7;
-    Unk02017450A s;
+    PokemonMemberRecord s;
     Unk02003260G g[24];
     Unk02003260A *v8[24];
     Unk02003260G *v9;
@@ -7903,24 +7903,24 @@ void Unk020fb90c::func_ov002_020ff090() {
                             v4 = 1;
                         } else if (mUnk_214 == 0) {
                             b = mUnk_21c.mUnk_00[i].mUnk_08;
-                            s.mUnk_00 = m;
-                            s.mUnk_04 = 1;
-                            s.mUnk_08 = 0;
-                            s.mUnk_24 = mUnk_1c->mUnk_08;
+                            s.mSpecies = m;
+                            s.mKind = 1;
+                            s.mPokemonFlags = 0;
+                            s.mSpawnMapId = mUnk_1c->mUnk_08;
                             if (r4 != 0) {
-                                s.mUnk_0c.mUnk_00 = *r4->vfunc_130();
-                                s.mUnk_18 = (s32) r4->mUnk_6b8.mDataTable;
-                                s.mUnk_26 = (mUnk_1c->mUnk_19e4 != 0) ? (func_02058cf0(mUnk_1c->mUnk_19e4, r4)) : (-1);
+                                s.mPosition.mVec = *r4->vfunc_130();
+                                s.mHeading = (s32) r4->mUnk_6b8.mDataTable;
+                                s.mSpawnId = (mUnk_1c->mUnk_19e4 != 0) ? (func_02058cf0(mUnk_1c->mUnk_19e4, r4)) : (-1);
                                 r6 = r4->mUnk_478;
                             } else {
-                                s.mUnk_0c.mUnk_00.x = mUnk_1f4.x;
-                                s.mUnk_0c.mUnk_00.y = mUnk_1f4.y;
-                                s.mUnk_0c.mUnk_00.z = mUnk_1f4.z;
-                                s.mUnk_18 = 0x3244;
-                                s.mUnk_26 = -1;
+                                s.mPosition.mVec.x = mUnk_1f4.x;
+                                s.mPosition.mVec.y = mUnk_1f4.y;
+                                s.mPosition.mVec.z = mUnk_1f4.z;
+                                s.mHeading = 0x3244;
+                                s.mSpawnId = -1;
                                 r6 = 0;
                             }
-                            s.mUnk_28 = mUnk_0c;
+                            s.mPlayerIndex = mUnk_0c;
                             s.mUnk_2c = 0;
                             s.mUnk_2a = 0;
                             func_ov002_020ff76c(mUnk_1ec.mUnk_00);
@@ -7948,7 +7948,7 @@ void Unk020fb90c::func_ov002_020ff090() {
                     mUnk_2cc[i].mUnk_08B.mUnk_00 = mUnk_21c.mUnk_00[i].mUnk_0c.mUnk_00;
                     mUnk_2cc[i].mUnk_08B.mUnk_04 = mUnk_21c.mUnk_00[i].mUnk_0c.mUnk_04;
                     if (r4 != 0) {
-                        ((UnkStruct_020346f0 *) r4)->func_02044504(p->mUnk_4a8);
+                        ((UnkStruct_020346f0 *) r4)->ApplyPokemonFlags(p->mUnk_4a8);
                     }
                 }
                 SetCharacterHandle(&mUnk_21c.mUnk_00[i].mUnk_0c, 0);
@@ -8541,9 +8541,9 @@ static inline void func_ov002_020fe284_inline(Vec3 *d, Vec3 s) {
 }
 
 static inline void func_ov002_020fe284_inline2(Party *g, const Vec3 &v) {
-    g->mUnk_10.x = v.x;
-    g->mUnk_10.y = v.y;
-    g->mUnk_10.z = v.z;
+    g->mCameraGoal.x = v.x;
+    g->mCameraGoal.y = v.y;
+    g->mCameraGoal.z = v.z;
 }
 
 s32 Unk020fb90c::func_ov002_020fe284(MapRecord *a, MapSnatch *b) {
@@ -9622,7 +9622,7 @@ void Unk020fb90c::func_ov002_020fc654(s32 b) {
         if (v1[i].mKind == 1) {
             Unk02003260A *x;
             if (IsCharacterHandleValid(&e->mCharacter) != 0) {
-                x = e->mCharacter.mUnk_00;
+                x = e->mCharacter.mObject;
             } else {
                 x = t;
             }
@@ -9664,7 +9664,7 @@ s32 Unk020fb90c::func_ov002_020fc544(u32 b, s32 c) {
         if (v1[b].mKind == 1) {
             UnkStruct_02007bc4 *p;
             if (IsCharacterHandleValid(&e->mCharacter) != 0) {
-                p = e->mCharacter.mUnk_00;
+                p = e->mCharacter.mObject;
             } else {
                 p = 0;
             }
@@ -9700,7 +9700,7 @@ void Unk020fb90c::func_ov002_020fc460(u32 b) {
         s32 f = 0;
         Party *g = &gGameData->mParties[mUnk_0c];
         if (g->mMembers[b].mKind == 1) {
-            if (g->mMembers[b].mUnk_34.mUnk_30 != 0) {
+            if (g->mMembers[b].mData.mRidden != 0) {
                 f = 1;
             }
         }
@@ -9771,7 +9771,7 @@ s32 Unk020fb90c::func_ov002_020fc264(s32 *b, s32 c) {
                     Party *g = &d[mUnk_0c];
                     s32 f = 0;
                     if (g->mMembers[i].mKind == 1) {
-                        if (g->mMembers[i].mUnk_34.mUnk_30 != 0) {
+                        if (g->mMembers[i].mData.mRidden != 0) {
                             f = 1;
                         }
                     }

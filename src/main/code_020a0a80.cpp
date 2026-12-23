@@ -443,17 +443,17 @@ s32 ScriptThread::func_020a1058(s32) {
 }
 
 s32 ScriptThread::func_020a0f7c(s32) {
-    Unk02017450A s;
+    PokemonMemberRecord s;
     s32 a = mUnk_34[mStackTop--];
     Unk02003260A *o = GetMemberCharacter(&gGameData->mParties[mPartyIndex], 0);
-    s.mUnk_00 = a;
-    s.mUnk_08 = 0;
-    s.mUnk_0c.mUnk_00 = *o->vfunc_130();
-    s.mUnk_24 = 0;
-    s.mUnk_26 = -1;
+    s.mSpecies = a;
+    s.mPokemonFlags = 0;
+    s.mPosition.mVec = *o->vfunc_130();
+    s.mSpawnMapId = 0;
+    s.mSpawnId = -1;
     s.mUnk_2c = 0;
-    s.mUnk_04 = 1;
-    s.mUnk_28 = mPartyIndex;
+    s.mKind = 1;
+    s.mPlayerIndex = mPartyIndex;
     s.mUnk_2a = 0;
     Unk02003260A *q =
         SpawnPartyCharacter(&gGameData->mParties[mPartyIndex],

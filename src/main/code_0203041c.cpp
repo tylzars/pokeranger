@@ -71,7 +71,7 @@ void UnkStruct_020346f0::UpdateState32(Vec3 *step) {
             }
             break;
         case 2:
-            mStateTimer = func_02044ab4(120) + 180;
+            mStateTimer = MapRandomBelow(120) + 180;
             mStep = 3;
             break;
         case 3:

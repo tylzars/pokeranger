@@ -8,49 +8,49 @@
 
 #pragma thumb on
 
-void func_02044cc0(SegmentChain *a) {
-    if (a->mOwner->vfunc_2() == 5) {
+void UpdateSegmentHitAreas(SegmentChain *chain) {
+    if (chain->mOwner->vfunc_2() == 5) {
         return;
     }
-    SegmentHitAreaDef *r6 = a->mData->mHitAreaDefs;
+    SegmentHitAreaDef *areaDef = chain->mData->mHitAreaDefs;
     s32 i = 0;
-    s32 v1 = 0;
-    s32 v2 = a->mOwner->func_020444cc();
-    s32 r7;
-    if (a->mOwner->mUnk_2be == 2) {
-        r7 = ~0;
+    s32 distance = 0;
+    s32 capturable = chain->mOwner->IsCapturableNow();
+    s32 strength;
+    if (chain->mOwner->mUnk_2be == 2) {
+        strength = ~0;
     } else {
-        r7 = 0;
+        strength = 0;
     }
-    for (; r6 != 0 && r6->mExtent != 0; r6++, i++) {
-        HitArea *p;
-        v1 += r6->mSpacing;
-        SegmentChain *v3 = (SegmentChain *) ((u8 *) a + i * 4);
-        p = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mHitAreaIds[0]);
-        if (p == 0) {
-            v3->mHitAreaIds[0] =
-                AddHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, a->mOwner, 0, 0, r6->mExtent, 0x1000, r7);
-            p = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, v3->mHitAreaIds[0]);
+    for (; areaDef != 0 && areaDef->mExtent != 0; areaDef++, i++) {
+        HitArea *area;
+        distance += areaDef->mSpacing;
+        SegmentChain *indexedChain = (SegmentChain *) ((u8 *) chain + i * 4);
+        area = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, indexedChain->mHitAreaIds[0]);
+        if (area == 0) {
+            indexedChain->mHitAreaIds[0] = AddHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, chain->mOwner, 0, 0,
+                                                      areaDef->mExtent, 0x1000, strength);
+            area = FindHitArea(&data_020f44bc->mUnk_6f2c->mUnk_798, indexedChain->mHitAreaIds[0]);
         }
-        if (p != 0) {
-            if ((a->mFlags & 0x10) != 0 && v2 != 0) {
-                Vec3 v = *GetTrailPoint(a, (v1 - a->mHeadDistance) >> 11);
-                if (r7 == ~0) {
-                    if (a->mOwner->vfunc_2() != 3) {
-                        r7 = a->mOwner->mUnk_6a0;
+        if (area != 0) {
+            if ((chain->mFlags & 0x10) != 0 && capturable != 0) {
+                Vec3 position = *GetTrailPoint(chain, (distance - chain->mHeadDistance) >> 11);
+                if (strength == ~0) {
+                    if (chain->mOwner->vfunc_2() != 3) {
+                        strength = chain->mOwner->mUnk_6a0;
                     } else {
-                        r7 = 0;
+                        strength = 0;
                     }
                 }
-                p->mStrength = r7;
-                p->mPosX = v.x;
-                p->mPosY = v.y;
-                p->mPosZ = v.z;
-                p->mFlags |= 1;
-                p->mKindBits = a->mHitTypeBits;
-                p->mTargetMask = a->mHitTargetMask;
+                area->mStrength = strength;
+                area->mPosX = position.x;
+                area->mPosY = position.y;
+                area->mPosZ = position.z;
+                area->mFlags |= 1;
+                area->mKindBits = chain->mHitTypeBits;
+                area->mTargetMask = chain->mHitTargetMask;
             } else {
-                p->mFlags &= ~1;
+                area->mFlags &= ~1;
             }
         }
     }

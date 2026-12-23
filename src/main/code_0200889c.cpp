@@ -97,11 +97,11 @@ s32 UnkStruct_02007bc4::func_02008968(s32 spawnId) {
     Unk02040018E *map = mUnk_2f8;
     s32 requested = 0;
     if (spawnId != -1) {
-        Unk0200889cA *spawn = (Unk0200889cA *) func_02058e9c(map->mUnk_19e4, spawnId);
+        MapChangeSpawnView *spawn = (MapChangeSpawnView *) func_02058e9c(map->mUnk_19e4, spawnId);
         if (spawn != NULL) {
-            Unk0200889cB *option = spawn->mUnk_10;
-            if (option != NULL && option->mUnk_0a != 0 && option->mUnk_0c != 0) {
-                requested = data_020f18c8->vfunc_17(mUnk_558, option->mUnk_0a, option->mUnk_0c, 1);
+            MapChangeOption *option = spawn->mOption;
+            if (option != NULL && option->mMapId != 0 && option->mRecordName != 0) {
+                requested = data_020f18c8->vfunc_17(mUnk_558, option->mMapId, option->mRecordName, 1);
             }
         }
     }

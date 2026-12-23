@@ -21,7 +21,7 @@ int UnkStruct_020346f0::GetRandomHeight() {
         range = record->mHeightRange;
     }
     if (range != 0) {
-        range = func_02044ab4(range);
+        range = MapRandomBelow(range);
     }
     return (base + range) << 9;
 }

@@ -15,11 +15,11 @@
 void Map::vfunc_51() {}
 
 void UnkStruct_020346f0::func_02035678() {
-    int b = func_02044044();
+    int b = GetCapturePercent();
     SetAnimation(0);
     mUnk_636 = 0;
     mUnk_639 = 0;
-    func_020441fc();
+    ResetCaptureCount();
     func_02042e3c(1);
     mUnk_638 = 0;
     ResetActionFields();
@@ -83,7 +83,7 @@ void UnkStruct_020346f0::func_020355a4() {
         mUnk_84 = f;
         mUnk_86 = e;
         if ((mStateValue - 2) % 16 == 0) {
-            mUnk_714 = (u8) func_02044ab4(20);
+            mUnk_714 = (u8) MapRandomBelow(20);
         }
     } else {
         mUnk_714 = mUnk_714 - 1;

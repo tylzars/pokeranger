@@ -493,7 +493,7 @@ Player::Player(Unk02003260D *spawn, Unk02003260C *map)
             } else {
             else_h:
                 if (spawn->mUnk_08 == 4) {
-                    func_02016ea4(&gGameData->mParties[a->mUnk_558]);
+                    ClearPartyRide(&gGameData->mParties[a->mUnk_558]);
                 }
                 for (i = 0; i < 3; i++) {
                     if ((s32) a->mUnk_554 == gPlayerIdCharacters[i].mPlayerId) {

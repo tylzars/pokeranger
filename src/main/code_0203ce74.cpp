@@ -208,13 +208,13 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
         object->mUnk_662 = 1;
         object->mUnk_663 = 0;
         object->mUnk_664 = 0;
-        object->func_0204462c(player, member, point);
+        object->GetMemberFollowPosition(player, member, point);
         return;
     }
-    if (gGameData->mParties[player].func_020161f4(member) == 0) {
+    if (gGameData->mParties[player].IsMemberTrailClear(member) == 0) {
         return;
     }
-    if (gGameData->mParties[player].func_02016144(member) != 0) {
+    if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
         return;
     }
     object->mUnk_662 = 0;
@@ -257,7 +257,7 @@ void UpdateFollowPoint(UnkStruct_020346f0 *object) {
         if (object->IsBlockedPosition(point) != 0) {
             if (step <= 2) {
                 object->mUnk_662 = 1;
-                object->func_0204462c(player, member, point);
+                object->GetMemberFollowPosition(player, member, point);
                 return;
             }
             if (angle >= 0) {
@@ -279,17 +279,17 @@ int TryWarpOffView(UnkStruct_020346f0 *object) {
     if (object->func_020043d8() == 0) {
         int player = object->vfunc_13();
         s32 member = object->vfunc_99();
-        if (gGameData->mParties[player].func_02016144(member) != 0) {
-            Vec3 point = gGameData->mParties[player].func_020160c0(member);
+        if (gGameData->mParties[player].CanMemberSkipAhead(member) != 0) {
+            Vec3 point = gGameData->mParties[player].GetMemberSkipPosition(member);
             s32 size = object->mRecord->mSize;
             s32 halfSize = size / 2;
             range = 0;
             range = (s32) (range + size);
             range += halfSize;
-            if (func_02044678(&point, range) == 0) {
+            if (IsPointNearView(&point, range) == 0) {
                 object->vfunc_74(point);
                 SetBillboardPosition(&object->mUnk_08, &point);
-                gGameData->mParties[player].func_02016048(member);
+                gGameData->mParties[player].SkipMemberAhead(member);
                 return TRUE;
             }
         }

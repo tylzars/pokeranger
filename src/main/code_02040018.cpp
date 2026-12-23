@@ -199,8 +199,8 @@ Vec3 func_02040720(UnkStruct_020346f0 *a) {
                 break;
         }
         r = GetMapOrigin(&a->mUnk_2f8);
-        r.x = r.x + ((p + func_02044ab4(u - p)) << 9);
-        r.z = r.z + ((q + func_02044ab4(v - q)) << 9);
+        r.x = r.x + ((p + MapRandomBelow(u - p)) << 9);
+        r.z = r.z + ((q + MapRandomBelow(v - q)) << 9);
     } else {
         Vec3 *g = &a->mHomePosition;
         r.x = g->x;
@@ -227,11 +227,11 @@ void func_02040518(UnkStruct_020346f0 *a) {
         if (a->mKind == 0 || a->mKind == 2) {
             r = a->GetRandomTargetChance();
             if (r != 0) {
-                if (func_02044ab4(100) < r) {
+                if (MapRandomBelow(100) < r) {
                     if (a->mKind == 2 && func_02040288(a) == 0) {
                         v4 = a->mRecord->mUnk_30->mRandomTargetChance[1];
                         if (v4 != 0) {
-                            if (func_02044ab4(100) < v4) {
+                            if (MapRandomBelow(100) < v4) {
                                 f = 1;
                             }
                         }
@@ -431,7 +431,7 @@ int func_02040198(UnkStruct_020346f0 *a) {
     int v = a->vfunc_4();
     if (v == 0xe7 || v == 0xe9 || v == 0xeb) {
         if (a->mUnk_639 != 0) {
-            if (a->func_02044044() >= 100) {
+            if (a->GetCapturePercent() >= 100) {
                 return 1;
             }
         }

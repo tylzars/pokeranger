@@ -412,7 +412,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
     func_02046d9c(&a->mUnk_344, 1);
     a->mUnk_358 = 4;
     (&a->mUnk_344)->vfunc_2(a);
-    a->func_02040fe0(1);
+    a->SetTouchable(1);
     switch (a->mKind) {
         case 1:
         case 2:

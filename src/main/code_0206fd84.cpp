@@ -7680,7 +7680,7 @@ void MenuPokemonTap::func_v33() {
         n = CountPokemonMembers(gGameData->mParties);
         for (i = 0; i < n; i++) {
             if (CountPokemonMembers(gGameData->mParties) != 0) {
-                k = gGameData->mParties[0].mMembers[mUnk_0040].mUnk_34.mUnk_00.mUnk_00.mUnk_00;
+                k = gGameData->mParties[0].mMembers[mUnk_0040].mData.mRecord.mPokemon.mSpecies;
             } else {
                 k = 0;
             }
@@ -7690,7 +7690,7 @@ void MenuPokemonTap::func_v33() {
             func_0208c9d4(this, 1);
         }
         if (CountPokemonMembers(gGameData->mParties) != 0) {
-            k = gGameData->mParties[0].mMembers[mUnk_0040].mUnk_34.mUnk_00.mUnk_00.mUnk_00;
+            k = gGameData->mParties[0].mMembers[mUnk_0040].mData.mRecord.mPokemon.mSpecies;
         } else {
             k = 0;
         }
@@ -7704,7 +7704,7 @@ void MenuPokemonTap::func_v34() {
     s32 v;
     if (mUnk_5fd8 == 14) {
         if (CountPokemonMembers(gGameData->mParties) != 0) {
-            v = gGameData->mParties[0].mMembers[mUnk_0040].mUnk_34.mUnk_00.mUnk_00.mUnk_00;
+            v = gGameData->mParties[0].mMembers[mUnk_0040].mData.mRecord.mPokemon.mSpecies;
         } else {
             v = 0;
         }

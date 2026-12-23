@@ -24,7 +24,7 @@ u16 UnkStruct_020346f0::AdvanceJumpMove(Vec3 *move, int speed) {
             mVelocityY = GetJumpVelocity();
             if (mMoveKind == 8) {
                 if (mKind == 0 || mKind == 2) {
-                    if (func_02044ab4(100) < GetIdleActionChance()) {
+                    if (MapRandomBelow(100) < GetIdleActionChance()) {
                         mVelocityY <<= 1;
                     }
                 }
@@ -84,7 +84,7 @@ u16 UnkStruct_020346f0::AdvanceSlowingMove(Vec3 *move, int speed) {
             e = speed;
             if (mUnk_6d2 != 0) {
                 nextState = GetRestState();
-            } else if (func_02044ab4(10) == 0) {
+            } else if (MapRandomBelow(10) == 0) {
                 mRetargetTimer = 1;
             }
         } else {
@@ -120,7 +120,7 @@ u16 UnkStruct_020346f0::AdvanceSwerveMove(Vec3 *move, int speed) {
                 SetAnimation(13);
             }
         }
-        mRetargetTimer = func_02044ab4(60) + 30;
+        mRetargetTimer = MapRandomBelow(60) + 30;
         mTargetHeading = GetTargetHeading();
         v = mHeading;
         mHeading = WrapRadians(v + func_02044aa0(2) * 0x1922);

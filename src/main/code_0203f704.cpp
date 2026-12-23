@@ -16,7 +16,7 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
     Vec3 *r;
     Vec3 *s;
 
-    if (func_02044ab4(100) < 50) {
+    if (MapRandomBelow(100) < 50) {
         maxDistance = 9999;
         if (mKind == 0) {
             maxDistance = GetHomeAreaExtent();
@@ -43,7 +43,7 @@ u16 UnkStruct_020346f0::PickOtherAsTarget() {
             }
         }
         if (count > 0) {
-            other = candidates[func_02044ab4(count)];
+            other = candidates[MapRandomBelow(count)];
             if (other->vfunc_41()) {
                 const Vec3 &target = other->vfunc_42();
                 mTargetX = target.x;

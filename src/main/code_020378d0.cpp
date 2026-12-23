@@ -46,7 +46,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
             StopRecordEffect();
             mUnk_61e = mRecord->mUnk_28->mEffectCountBase;
             if (mRecord->mUnk_28->mEffectCountRange != 0) {
-                mUnk_61e = mUnk_61e + (s16) func_02044ab4(mRecord->mUnk_28->mEffectCountRange + 1);
+                mUnk_61e = mUnk_61e + (s16) MapRandomBelow(mRecord->mUnk_28->mEffectCountRange + 1);
             }
             if (GetAnimation() == 1 && mMoveKind == 9 && mUnk_625 != 0) {
                 secondValue = 1;
@@ -175,7 +175,7 @@ void UnkStruct_020346f0::UpdateRecordEffectState(Vec3 *move) {
                     if (mRepeatsEffect != 0 && mRepeatRemaining != 0) {
                         mRepeatRemaining = mRepeatRemaining - 1;
                         if (mRepeatRemaining != 0) {
-                            value = func_02044ab4(2) != 0 ? 0x1922 : -0x1922;
+                            value = MapRandomBelow(2) != 0 ? 0x1922 : -0x1922;
                             mHeading = WrapRadians(value + mHeading);
                             FaceHeading();
                             SetState(8);

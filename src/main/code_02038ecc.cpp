@@ -21,7 +21,7 @@ s32 UnkStruct_020346f0::NextBobOffset(s32 speed) {
         case 37:
             if ((mBobAngle & 0xffff) == 0) {
                 quarter = speed >> 2;
-                mBobHeight = quarter + func_02044ab4(quarter);
+                mBobHeight = quarter + MapRandomBelow(quarter);
             }
             offset = mBobHeight * gSinCosTable[(((mBobAngle & 0xffff) >> 4)) << 1] >> 12;
             mBobAngle += 0x400;

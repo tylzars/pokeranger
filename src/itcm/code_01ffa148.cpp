@@ -553,7 +553,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
     s32 x2, y2;
 
     c = a->mUnk_4c78;
-    ty = b->func_02044070() == 1 ? 8 : 7;
+    ty = b->IgnoresLoops() == 1 ? 8 : 7;
     const Vec3 &v = func_01ffa148_inline();
     u0 = v.x;
     u1 = v.z;
@@ -605,7 +605,7 @@ extern "C" void func_01ffa148(CaptureLine *a, UnkStruct_020346f0 *b) {
             j = m;
         }
     }
-    if (b->func_02044070() == 0) {
+    if (b->IgnoresLoops() == 0) {
         func_02062d74(&data_020f4724->mUnk_0b4, &x2, &y2);
         x2 = u0 + ((x2 + 8) << 9);
         y2 = u1 + ((y2 + 3) << 9);

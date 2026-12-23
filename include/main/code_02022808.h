@@ -158,8 +158,8 @@ struct CaptureLine {
     }
     CaptureLine();
     ~CaptureLine();
-    virtual void func_02021cc0();
-    virtual void func_02021c70();
+    virtual void Draw();
+    virtual void DrawLoops();
 
     /* 0x0004 */ HSN::CameraStd mUnk_0004;
     /* 0x0048 */ void *mUnk_48;

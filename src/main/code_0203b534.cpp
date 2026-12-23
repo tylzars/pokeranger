@@ -38,7 +38,7 @@ void UnkStruct_020346f0::SetKind0IdleState() {
 int UnkStruct_020346f0::PickKind0IdleState() {
     u32 chance = GetIdleActionChance();
     u32 targetChance;
-    if (func_02044ab4(100) < chance) {
+    if (MapRandomBelow(100) < chance) {
         switch (GetIdleAction()) {
             case 26:
                 if (mRestOverrideState == 0) {
@@ -113,7 +113,7 @@ int UnkStruct_020346f0::PickKind0IdleState() {
         }
     }
     targetChance = GetRandomTargetChance();
-    if (targetChance != 0 && func_02044ab4(100) < targetChance) {
+    if (targetChance != 0 && MapRandomBelow(100) < targetChance) {
         Vec3 *p = GetPlayerPosition();
         Vec3 *q = GetPlayerPosition();
         s32 d = ComputeLength2D(p->x - mHomePosition.x, q->z - mHomePosition.z);
@@ -125,7 +125,7 @@ int UnkStruct_020346f0::PickKind0IdleState() {
         }
     }
     if (mRecord->mUnk_14 != 0) {
-        if (func_02044ab4(100) < chance) {
+        if (MapRandomBelow(100) < chance) {
             return 41;
         }
     }

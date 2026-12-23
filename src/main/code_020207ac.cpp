@@ -23,17 +23,17 @@ static inline Vec3 GetViewOrigin() {
 }
 
 static inline void CopyPosition(Vec3 *dst, Vec3 *src) {
-    Vec3 y;
-    y.x = src->x;
-    y.y = src->y;
-    y.z = src->z;
-    CopyVec(dst, &y);
+    Vec3 copy;
+    copy.x = src->x;
+    copy.y = src->y;
+    copy.z = src->z;
+    CopyVec(dst, &copy);
 }
 
 // Tests the drawn line against the characters and records where it is hit.
 s32 CollideLineWithCharacters(CaptureLine *line) {
     BOOL hit;
-    BOOL g;
+    BOOL headHit;
     s32 lastPoint = line->mUnk_1000;
     Vec3 endPos;
     Vec3 startPos;
@@ -48,7 +48,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         return FALSE;
     }
     hit = FALSE;
-    g = FALSE;
+    headHit = FALSE;
     viewOrigin = GetViewOrigin();
     SetVec(&endPos, (s16) line->mUnk_0400[lastPoint].mUnk_00, 0, (s16) line->mUnk_0400[lastPoint].mUnk_02);
     SetVec(&startPos, (s16) line->mUnk_0400[0].mUnk_00, 0, (s16) line->mUnk_0400[0].mUnk_02);
@@ -60,12 +60,12 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
         s32 angle;
         s32 sine;
         if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
-            character->func_020444cc() != 0) {
+            character->IsCapturableNow() != 0) {
             worldPos = character->vfunc_80();
             SetVec(&charPos, (worldPos->x - viewOrigin.x - 0x1000) >> 9, 0,
                    (worldPos->z - worldPos->y - viewOrigin.z - 0x600) >> 9);
             radius = character->vfunc_79() >> 9;
-            if (line->mUnk_4c9c == 0 && g == 0 && character->mUnk_65e != 0) {
+            if (line->mUnk_4c9c == 0 && headHit == 0 && character->mUnk_65e != 0) {
                 strength = character->mUnk_6a0 / 10;
                 if (line->mUnk_4c94 < strength) {
                     CopyVec(&line->mUnk_4ca0, &endPos);
@@ -74,8 +74,8 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                     line->mUnk_4cac.y = 0;
                     line->mUnk_4c94 = strength;
                 }
-                g = TRUE;
-                hit = g;
+                headHit = TRUE;
+                hit = headHit;
             } else {
                 deltaX = startPos.x - charPos.x;
                 deltaZ = startPos.z - charPos.z;
@@ -101,7 +101,7 @@ s32 CollideLineWithCharacters(CaptureLine *line) {
                         SetEffectHandle(&effect, SpawnEffect(&data_020f44bc->mUnk_6f2c->mUnk_19b0, 0xbc, 0, &effectPos,
                                                              0, 0, 0xffff, 0, 0, 6));
                     } else {
-                        character->func_02043e5c();
+                        character->RequestLineHitReaction();
                     }
                     if (line->mUnk_4c9c == 0 && character->mUnk_668 == 0) {
                         if (line->mUnk_4c94 == 0) {

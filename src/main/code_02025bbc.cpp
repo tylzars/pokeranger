@@ -48,8 +48,8 @@ void func_020261d0(CaptureLine *a) {
             } else {
                 x = 0;
             }
-            x->func_02044160();
-            x->func_020441fc();
+            x->ReactToLineBreak();
+            x->ResetCaptureCount();
             SetCharacterHandle(&r->mUnk_00, 0);
         }
     }

@@ -232,7 +232,7 @@ void UnkStruct_020346f0::UpdateGroupLeadership() {
         return;
     }
     if (mLeadsGroup != 0) {
-        if (func_02044ab4(100) < 1) {
+        if (MapRandomBelow(100) < 1) {
             mLeadsGroup = 0;
         }
         return;

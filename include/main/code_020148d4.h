@@ -3,8 +3,8 @@
 #include "types.h"
 
 struct Unk02003260A;
-struct Unk02017450A;
-struct Unk020175a8A;
+struct PokemonMemberRecord;
+struct PlayerMemberRecord;
 struct Party;
 struct PokemonDataEntry;
 
@@ -14,7 +14,7 @@ void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex);
 void RemoveMemberCharacter(Party *party, Unk02003260A *character);
 void RemoveMemberAt(Party *party, u32 index);
 s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index);
-s32 InsertPokemonMember(Party *party, Unk02017450A *source, u16 tag, s32 index);
+s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index);
 s32 func_020176e4(Party *party);
 void func_02017708(Party *party, Unk02003260A *character, s32 enabled);
 void func_0201772c(Party *a, s32 b, s32 c);
@@ -42,17 +42,25 @@ class UnkStruct_02007bc4;
 // mKind values of a party member
 #define PARTY_MEMBER_POKEMON 1
 #define PARTY_MEMBER_PLAYER 2
-struct Unk02017a30I {
-    /* 0x00 */ s16 mUnk_00;
-    /* 0x02 */ s16 mUnk_02;
+struct StoredSpawnIds {
+    /* 0x00 */ s16 mSpawnMapId;
+    /* 0x02 */ s16 mSpawnId;
 };
 
-struct Unk02017a30J {
-    /* 0x00 */ s16 mUnk_00;
+struct StoredPlayerIndex {
+    /* 0x00 */ s16 mPlayerIndex;
     /* 0x02 */ u8 mUnk_02;
     /* 0x03 */ u8 pad_03;
 };
 
+// TrailPoint.mFlags bits
+#define TRAIL_POINT_JUMP 2
+#define TRAIL_POINT_LADDER 4
+#define TRAIL_POINT_CUT 0x10
+// points in the party trail ring
+#define TRAIL_LENGTH 64
+// widest gap between party members along the trail
+#define FOLLOW_SPACING_MAX 0x3000
 struct TrailPoint {
     /* 0x00 */ TrailPoint *mOlder;
     /* 0x04 */ TrailPoint *mNewer;
@@ -64,21 +72,21 @@ struct TrailPoint {
     /* 0x21 */ u8 pad_21[0x3];
 };
 
-struct Unk02017450B {
-    /* 0x00 */ Vec3 mUnk_00;
+struct MemberPosition {
+    /* 0x00 */ Vec3 mVec;
 };
 
-struct Unk02017450A {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
-    /* 0x0c */ Unk02017450B mUnk_0c;
-    /* 0x18 */ s32 mUnk_18;
+struct PokemonMemberRecord {
+    /* 0x00 */ s32 mSpecies;
+    /* 0x04 */ s32 mKind;
+    /* 0x08 */ s32 mPokemonFlags;
+    /* 0x0c */ MemberPosition mPosition;
+    /* 0x18 */ s32 mHeading;
     /* 0x1c */ s32 mUnk_1c;
     /* 0x20 */ s32 mUnk_20;
-    /* 0x24 */ s16 mUnk_24;
-    /* 0x26 */ s16 mUnk_26;
-    /* 0x28 */ s16 mUnk_28;
+    /* 0x24 */ s16 mSpawnMapId;
+    /* 0x26 */ s16 mSpawnId;
+    /* 0x28 */ s16 mPlayerIndex;
     /* 0x2a */ u8 mUnk_2a;
     /* 0x2b */ u8 pad_2b;
     /* 0x2c */ s32 mUnk_2c;
@@ -90,31 +98,31 @@ struct Unk020175a8B {
 
 struct Unk020175a8C {
     union {
-        /* 0x00 */ s32 mUnk_00;
+        /* 0x00 */ s32 mPlayerType;
         /* 0x00 */ s16 mUnk_00s[2];
     };
-    /* 0x04 */ s32 mUnk_04;
+    /* 0x04 */ s32 mSpawnId;
 };
 
-struct Unk020175a8A {
-    /* 0x00 */ s16 mUnk_00;
+struct PlayerMemberRecord {
+    /* 0x00 */ s16 mPlayerIndex;
     /* 0x02 */ u8 pad_02[0x2];
-    /* 0x04 */ s32 mUnk_04;
-    /* 0x08 */ s32 mUnk_08;
+    /* 0x04 */ s32 mPlayerKind;
+    /* 0x08 */ s32 mRideKind;
     /* 0x0c */ Unk020175a8B mUnk_0c;
-    /* 0x18 */ Unk02017450B mUnk_18;
-    /* 0x24 */ s32 mUnk_24;
-    /* 0x28 */ Unk020175a8C mUnk_28;
+    /* 0x18 */ MemberPosition mPosition;
+    /* 0x24 */ s32 mHeading;
+    /* 0x28 */ Unk020175a8C mIds;
 };
 
-union Unk02017a30D {
-    /* 0x00 */ Unk02017450A mUnk_00;
-    /* 0x00 */ Unk020175a8A mUnk_00B;
+union MemberRecord {
+    /* 0x00 */ PokemonMemberRecord mPokemon;
+    /* 0x00 */ PlayerMemberRecord mUnk_00B;
 };
 
-struct Unk02017a30E {
-    /* 0x00 */ UnkStruct_02007bc4 *mUnk_00;
-    /* 0x04 */ u32 mUnk_04;
+struct PartyCharacterHandle {
+    /* 0x00 */ UnkStruct_02007bc4 *mObject;
+    /* 0x04 */ u32 mSerial;
 };
 
 struct TrailTarget {
@@ -126,52 +134,52 @@ struct TrailTarget {
     /* 0x10 */ Vec3 mPosition;
 };
 
-struct Unk02017a30G {
-    /* 0x00 */ Unk02017a30D mUnk_00;
-    /* 0x30 */ u8 mUnk_30;
-    /* 0x31 */ u8 mUnk_31;
+struct MemberData {
+    /* 0x00 */ MemberRecord mRecord;
+    /* 0x30 */ u8 mRidden;
+    /* 0x31 */ u8 mNotRemovable;
     /* 0x32 */ u8 pad_32[0x2];
 };
 
 struct PartyMember {
     /* 0x00 */ s32 mKind;
-    /* 0x04 */ Unk02017a30E mCharacter;
-    /* 0x0c */ s16 mUnk_0c;
-    /* 0x0e */ u16 mUnk_0e;
+    /* 0x04 */ PartyCharacterHandle mCharacter;
+    /* 0x0c */ s16 mTalkScriptId;
+    /* 0x0e */ u16 mCharacterId;
     /* 0x10 */ u32 mUnk_10;
     /* 0x14 */ TrailTarget mTrailTarget;
-    /* 0x30 */ u8 mUnk_30;
+    /* 0x30 */ u8 mGroundBound;
     /* 0x31 */ u8 mRecalled;
     /* 0x32 */ u8 mSnapToHead;
-    /* 0x34 */ Unk02017a30G mUnk_34;
+    /* 0x34 */ MemberData mData;
 };
 
 struct Party {
-    void func_02016048(s32 b);
-    Vec3 func_020160c0(s32 b);
-    s32 func_02016144(s32 b);
-    s32 func_020161f4(s32 b);
-    s32 func_0201625c(s32 b, Vec3 *c);
-    s32 func_02016270(s32 b, Vec3 *c);
+    void SkipMemberAhead(s32 b);
+    Vec3 GetMemberSkipPosition(s32 b);
+    BOOL CanMemberSkipAhead(s32 b);
+    BOOL IsMemberTrailClear(s32 b);
+    s32 GetFlyingTrailPosition(s32 b, Vec3 *c);
+    s32 GetGroundTrailPosition(s32 b, Vec3 *c);
     void CutTrailLoops();
-    s32 InsertPlayerMember(Unk020175a8A *b, u16 c, s32 d);
+    s32 InsertPlayerMember(PlayerMemberRecord *b, u16 c, s32 d);
     void AssignMemberIndices();
     /* 0x00 */ u32 mPlayerIndex;
     /* 0x04 */ Vec3 mPosition;
-    /* 0x10 */ Vec3 mUnk_10;
+    /* 0x10 */ Vec3 mCameraGoal;
     /* 0x1c */ s32 mSpacing;
     /* 0x20 */ u32 mMemberCount;
     /* 0x24 */ PartyMember mMembers[24];
-    /* 0x9e4 */ s32 mUnk_9e4;
+    /* 0x9e4 */ s32 mUpdateFrames;
     /* 0x9e8 */ s32 mStillFrames;
-    /* 0x9ec */ s32 mUnk_9ec;
-    /* 0x9f0 */ s32 mUnk_9f0;
-    /* 0x9f4 */ s32 mUnk_9f4;
+    /* 0x9ec */ s32 mPrevPixelX;
+    /* 0x9f0 */ s32 mPrevPixelY;
+    /* 0x9f4 */ s32 mPrevPixelZ;
     /* 0x9f8 */ s16 mTrailHeadIndex;
     /* 0x9fa */ s16 mTrailTailIndex;
     /* 0x9fc */ s32 mTrailSerial;
-    /* 0xa00 */ TrailPoint mTrail[64];
-    /* 0x1300 */ s8 mTrailLinks[64];
+    /* 0xa00 */ TrailPoint mTrail[TRAIL_LENGTH];
+    /* 0x1300 */ s8 mTrailLinks[TRAIL_LENGTH];
 };
 
 s32 func_02017a30(Party *party, u32 index);
@@ -179,15 +187,17 @@ s32 IsPartnerMember(Party *party, u32 index);
 
 void UpdateFollowSpacing(Party *party);
 void UpdateTrailTargets(Party *party);
-s32 func_02016284(Party *a, s32 b, Vec3 *c);
-s32 func_02016298(Party *a, s32 b, Vec3 *c);
-s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 e, u8 f);
+s32 GetFlyingSidePosition(Party *party, s32 member, Vec3 *output);
+s32 GetGroundSidePosition(Party *party, s32 member, Vec3 *output);
+// member index of the place behind the last member
+#define FOLLOW_MEMBER_REAR 255
+s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep);
 void ResetTrail(Party *party);
 s32 GetTrailLength(Party *party);
-void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e);
-void func_02016ea4(Party *party);
-s32 func_02016ed4(Party *party);
-void func_02016efc(Party *party, s32 value);
+void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e);
+void ClearPartyRide(Party *party);
+s32 GetPartyRideKind(Party *party);
+void SetPartyRideKind(Party *party, s32 rideKind);
 
 s32 func_020179d8(Party *party);
 s32 FindPartnerIndex(Party *party);
@@ -257,7 +267,7 @@ struct Unk0201800cB {
     /* 0x04 */ s32 mUnk_04;
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;
-    /* 0x10 */ Unk02017450B mUnk_10;
+    /* 0x10 */ MemberPosition mUnk_10;
     /* 0x1c */ s32 mUnk_1c;
     /* 0x20 */ s32 mUnk_20;
     /* 0x24 */ s32 mUnk_24;
@@ -283,7 +293,7 @@ struct Unk0201800cC {
     /* 0x08 */ s32 mUnk_08;
     /* 0x0c */ s32 mUnk_0c;
     /* 0x10 */ Unk020175a8B mUnk_10;
-    /* 0x1c */ Unk02017450B mUnk_1c;
+    /* 0x1c */ MemberPosition mUnk_1c;
     /* 0x28 */ s32 mUnk_28;
     /* 0x2c */ Unk020175a8C mUnk_2c;
     /* 0x34 */ u8 pad_34[0xc];
@@ -500,16 +510,16 @@ struct Unk02014c24W {
     /* 0x0c */ u32 mUnk_0c;
     /* 0x10 */ union {
         u16 mUnk_10[6];
-        Unk02017450B mUnk_10D;
+        MemberPosition mUnk_10D;
     };
-    /* 0x1c */ Unk02017450B mUnk_1c;
+    /* 0x1c */ MemberPosition mUnk_1c;
     /* 0x28 */ union {
         u32 mUnk_28;
-        Unk02017a30I mUnk_28b;
+        StoredSpawnIds mUnk_28b;
     };
     /* 0x2c */ union {
         u32 mUnk_2c;
-        Unk02017a30J mUnk_2cb;
+        StoredPlayerIndex mUnk_2cb;
     };
     /* 0x30 */ u32 mUnk_30;
     /* 0x34 */ u8 mUnk_34;

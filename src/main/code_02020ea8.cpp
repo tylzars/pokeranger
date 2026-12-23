@@ -9,188 +9,189 @@
 
 #pragma thumb off
 
-void func_02021130(CaptureLine *a, s32 b, UnkStruct_020346f0 *c, s32 *d, s32 e) {
-    s32 k;
-    s32 f;
+void AddCharacterLoop(CaptureLine *line, s32 isDrawnLoop, UnkStruct_020346f0 *character, s32 *loopFgm,
+                      s32 loopCharacterCount) {
+    s32 slot;
+    s32 ignored;
     s32 i;
     s32 j;
-    s32 t = 0;
-    Unk02003260A *u = 0;
-    Unk02026ff0B *p;
-    Unk02026ff0B *q;
-    s32 x;
-    if (e > 1) {
-        a->mUnk_5b48.mUnk_1e = 0x3e0;
+    s32 noCharacter = 0;
+    Unk02003260A *cleared = 0;
+    Unk02026ff0B *entry;
+    Unk02026ff0B *freeEntry;
+    s32 value;
+    if (loopCharacterCount > 1) {
+        line->mUnk_5b48.mUnk_1e = 0x3e0;
     } else {
-        a->mUnk_5b48.mUnk_1e = 0x25f;
+        line->mUnk_5b48.mUnk_1e = 0x25f;
     }
-    if (c->func_02043e38() != 0) {
-        if (a->mUnk_e1f8 == 1 && c->func_02044044() < 100) {
-            a->mUnk_5b48.mUnk_1c = 0x51df;
+    if (character->func_02043e38() != 0) {
+        if (line->mUnk_e1f8 == 1 && character->GetCapturePercent() < 100) {
+            line->mUnk_5b48.mUnk_1c = 0x51df;
         } else {
-            a->mUnk_5b48.mUnk_1c = 0x7dc0;
+            line->mUnk_5b48.mUnk_1c = 0x7dc0;
         }
-        func_020288b0(&a->mUnk_5b48, c);
+        func_020288b0(&line->mUnk_5b48, character);
     }
-    k = -1;
-    f = c->func_02044070();
+    slot = -1;
+    ignored = character->IgnoresLoops();
     for (i = 0; i < 10; i++) {
-        p = &a->mUnk_4cb8[i];
-        if (IsCharacterHandleValid(p) != 0) {
-            if (IsCharacterHandleValid(p) != 0) {
-                x = (s32) p->mUnk_00.mUnk_00;
+        entry = &line->mUnk_4cb8[i];
+        if (IsCharacterHandleValid(entry) != 0) {
+            if (IsCharacterHandleValid(entry) != 0) {
+                value = (s32) entry->mUnk_00.mUnk_00;
             } else {
-                x = t;
+                value = noCharacter;
             }
-            if ((s32) c == x) {
-                if (f == 0) {
-                    a->mUnk_4cb8[i].mUnk_08++;
+            if ((s32) character == value) {
+                if (ignored == 0) {
+                    line->mUnk_4cb8[i].mUnk_08++;
                 }
-                k = i;
+                slot = i;
                 break;
             }
         }
     }
-    if (k < 0) {
+    if (slot < 0) {
         for (j = 0; j < 10; j++) {
-            q = &a->mUnk_4cb8[j];
-            if (IsCharacterHandleValid(q) == 0) {
-                SetCharacterHandle(&q->mUnk_00, (Unk02003260A *) c);
-                if (f == 0) {
-                    a->mUnk_4cb8[j].mUnk_08 = 1;
+            freeEntry = &line->mUnk_4cb8[j];
+            if (IsCharacterHandleValid(freeEntry) == 0) {
+                SetCharacterHandle(&freeEntry->mUnk_00, (Unk02003260A *) character);
+                if (ignored == 0) {
+                    line->mUnk_4cb8[j].mUnk_08 = 1;
                 } else {
-                    a->mUnk_4cb8[j].mUnk_08 = 0;
+                    line->mUnk_4cb8[j].mUnk_08 = 0;
                 }
-                k = j;
+                slot = j;
                 break;
             }
         }
     }
-    if (k >= 0) {
-        c->func_02044264(a->mUnk_4cb8[k].mUnk_08, e);
-        if (b != 0) {
-            c->func_020440e4();
+    if (slot >= 0) {
+        character->SetCaptureCount(line->mUnk_4cb8[slot].mUnk_08, loopCharacterCount);
+        if (isDrawnLoop != 0) {
+            character->CountDrawnLoop();
         }
-        if (c->func_02044044() >= 100) {
-            c->func_02043fbc();
+        if (character->GetCapturePercent() >= 100) {
+            character->SpawnCaptureFullEffect();
         }
-        if (b != 0) {
-            func_01ffa148(a, c);
+        if (isDrawnLoop != 0) {
+            func_01ffa148(line, character);
         }
-        x = c->mUnk_63d - 1;
-        if (x < 99) {
-            s32 r = c->func_02044038();
-            if (r > 0) {
-                r--;
+        value = character->mUnk_63d - 1;
+        if (value < 99) {
+            s32 needed = character->GetRecordCaptureCountNeeded();
+            if (needed > 0) {
+                needed--;
             }
-            x = func_020210c0(a, x, r);
+            value = GetLoopFgm(line, value, needed);
         } else {
-            c->func_02044148(0);
-            c->mUnk_639 = k + 1;
-            func_02028814(&a->mUnk_5b48, c);
-            c->mUnk_72c = 1;
-            UnkStruct_020f44bc_2 *m = data_020f44bc->mUnk_6f2c;
-            m->vfunc_50(c, 1);
-            SetCharacterHandle(&a->mUnk_4cb8[k].mUnk_00, u);
-            x = 53;
+            character->SetCaptureRoll(0);
+            character->mUnk_639 = slot + 1;
+            func_02028814(&line->mUnk_5b48, character);
+            character->mUnk_72c = 1;
+            UnkStruct_020f44bc_2 *map = data_020f44bc->mUnk_6f2c;
+            map->vfunc_50(character, 1);
+            SetCharacterHandle(&line->mUnk_4cb8[slot].mUnk_00, cleared);
+            value = 53;
         }
-        if (*d < x) {
-            *d = x;
+        if (*loopFgm < value) {
+            *loopFgm = value;
         }
     }
-    if (c->func_02044060() != 0) {
-        Unk02026ff0B *r = &a->mUnk_4cb8[k];
-        if (IsCharacterHandleValid(r) != 0) {
-            c->mUnk_639 = k + 1;
-            SetCharacterHandle(&r->mUnk_00, u);
-            if (*d < 53) {
-                *d = 53;
+    if (character->IsCapturedInstantly() != 0) {
+        Unk02026ff0B *loopedEntry = &line->mUnk_4cb8[slot];
+        if (IsCharacterHandleValid(loopedEntry) != 0) {
+            character->mUnk_639 = slot + 1;
+            SetCharacterHandle(&loopedEntry->mUnk_00, cleared);
+            if (*loopFgm < 53) {
+                *loopFgm = 53;
             }
         }
     }
 }
 
-s32 func_020210c0(CaptureLine *a, s32 b, s32 c) {
-    s32 d = c - b;
-    if (d >= 5) {
+s32 GetLoopFgm(CaptureLine *line, s32 loopIndex, s32 neededIndex) {
+    s32 remaining = neededIndex - loopIndex;
+    if (remaining >= 5) {
         return 48;
     }
-    if (c >= 6) {
-        if (d >= 0) {
-            return 53 - d;
+    if (neededIndex >= 6) {
+        if (remaining >= 0) {
+            return 53 - remaining;
         }
-        return 48 + (-1 - d) % 5;
+        return 48 + (-1 - remaining) % 5;
     }
-    if (b == c) {
+    if (loopIndex == neededIndex) {
         return 53;
     }
-    if (b >= 6) {
-        b = (b - 1) % 5;
+    if (loopIndex >= 6) {
+        loopIndex = (loopIndex - 1) % 5;
     }
-    return 48 + b;
+    return 48 + loopIndex;
 }
 
-void func_02020f68(CaptureLine *a) {
-    s32 f = 0;
+void UpdateRepeatLoops(CaptureLine *line) {
+    s32 looped = 0;
     s32 i;
-    s32 t = 0;
-    Unk02003260A *u = 0;
-    s32 z = 0;
-    s32 o = 1;
-    s32 m = -1;
-    u8 *r;
-    u8 *q;
-    Unk02026ff0B *p;
+    s32 noCharacter = 0;
+    Unk02003260A *cleared = 0;
+    s32 isDrawnLoop = 0;
+    s32 one = 1;
+    s32 loopFgm = -1;
+    u8 *entry;
+    u8 *timer;
+    Unk02026ff0B *handle;
     for (i = 0; i < 10; i++) {
-        s32 k = i * 12;
-        p = &a->mUnk_4d30[i];
-        if (IsCharacterHandleValid(p) != 0) {
-            r = (u8 *) a + k;
-            q = r + 0x4d38;
-            if (r[0x4d38] != 0) {
-                *q = r[0x4d38] - 1;
-                if (*q == 0) {
-                    UnkStruct_020346f0 *c;
-                    if (IsCharacterHandleValid(p) != 0) {
-                        c = (UnkStruct_020346f0 *) p->mUnk_00.mUnk_00;
+        s32 offset = i * 12;
+        handle = &line->mUnk_4d30[i];
+        if (IsCharacterHandleValid(handle) != 0) {
+            entry = (u8 *) line + offset;
+            timer = entry + 0x4d38;
+            if (entry[0x4d38] != 0) {
+                *timer = entry[0x4d38] - 1;
+                if (*timer == 0) {
+                    UnkStruct_020346f0 *character;
+                    if (IsCharacterHandleValid(handle) != 0) {
+                        character = (UnkStruct_020346f0 *) handle->mUnk_00.mUnk_00;
                     } else {
-                        c = (UnkStruct_020346f0 *) t;
+                        character = (UnkStruct_020346f0 *) noCharacter;
                     }
-                    if ((c->mUnk_418 & 16) != 0 && (c->mUnk_2bf & 1) != 0 && c->mUnk_636 == 0 &&
-                        c->func_020444cc() != 0) {
-                        func_02021130(a, z, c, &m, r[0x4d3a]);
-                        f = o;
+                    if ((character->mUnk_418 & 16) != 0 && (character->mUnk_2bf & 1) != 0 && character->mUnk_636 == 0 &&
+                        character->IsCapturableNow() != 0) {
+                        AddCharacterLoop(line, isDrawnLoop, character, &loopFgm, entry[0x4d3a]);
+                        looped = one;
                     }
-                    r[0x4d39]--;
-                    if (r[0x4d39] != 0) {
-                        *q = 15;
+                    entry[0x4d39]--;
+                    if (entry[0x4d39] != 0) {
+                        *timer = 15;
                     } else {
-                        SetCharacterHandle(&p->mUnk_00, u);
+                        SetCharacterHandle(&handle->mUnk_00, cleared);
                     }
                 }
             }
         }
     }
-    if (f != 0) {
-        a->mUnk_0178[1].func_v2(m);
+    if (looped != 0) {
+        line->mUnk_0178[1].func_v2(loopFgm);
     }
 }
 
-void func_02020ea8(CaptureLine *a, UnkStruct_020346f0 *b, s32 c) {
+void AddRepeatLoops(CaptureLine *line, UnkStruct_020346f0 *character, s32 loopCharacterCount) {
     s32 i;
     for (i = 0; i < 10; i++) {
-        Unk02026ff0B *e = &a->mUnk_4d30[i];
-        if (IsCharacterHandleValid(e) == 0) {
+        Unk02026ff0B *entry = &line->mUnk_4d30[i];
+        if (IsCharacterHandleValid(entry) == 0) {
             enum Unk02020ea8A { Unk02020ea8A_0 };
-            Unk02020ea8A k = (Unk02020ea8A) b->mRecord->mUnk_02;
-            u8 *q = gPokemonDataTable->mTypeLines;
-            s32 n = (q + k)[20];
-            s32 r = b->GetHitRate(1);
-            if (n >= 2 && r >= 100) {
-                SetCharacterHandle(&e->mUnk_00, (Unk02003260A *) b);
-                a->mUnk_4d30[i].mUnk_08 = 15;
-                a->mUnk_4d30[i].mUnk_09 = n - 1;
-                a->mUnk_4d30[i].mUnk_0a = c;
+            Unk02020ea8A type = (Unk02020ea8A) character->mRecord->mUnk_02;
+            u8 *typeLines = gPokemonDataTable->mTypeLines;
+            s32 totalLoops = (typeLines + type)[20];
+            s32 hitRate = character->GetHitRate(1);
+            if (totalLoops >= 2 && hitRate >= 100) {
+                SetCharacterHandle(&entry->mUnk_00, (Unk02003260A *) character);
+                line->mUnk_4d30[i].mUnk_08 = 15;
+                line->mUnk_4d30[i].mUnk_09 = totalLoops - 1;
+                line->mUnk_4d30[i].mUnk_0a = loopCharacterCount;
             }
             break;
         }

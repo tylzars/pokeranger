@@ -8,6 +8,6 @@ void AdvanceSegmentChain(SegmentChain *chain) {
     s32 enabled = (chain->mFlags & 1) != 0;
     if (enabled) {
         PlaceSegmentsAlongTrail(chain);
-        func_02044cc0(chain);
+        UpdateSegmentHitAreas(chain);
     }
 }

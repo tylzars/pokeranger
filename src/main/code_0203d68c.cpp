@@ -185,8 +185,8 @@ void UnkStruct_020346f0::func_0203dc48(Vec3 *b) {
             if (b->x != 0 || b->z != 0) {
                 if (vfunc_76()->y == 0) {
                     s32 d = FX_Atan2(b->x, b->z);
-                    d = WrapRadians(d + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
-                    s32 e = func_02044ab4(0x400);
+                    d = WrapRadians(d + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+                    s32 e = MapRandomBelow(0x400);
                     Vec3 *f = vfunc_76();
                     Vec3 g;
                     g.x = f->x;
@@ -242,8 +242,8 @@ void UnkStruct_020346f0::func_0203db0c(Vec3 *b, int c) {
     if (d != 0 && (c & 7) == 0) {
         if (b->x != 0 || b->z != 0) {
             s32 f = FX_Atan2(b->x, b->z);
-            f = WrapRadians(f + (func_02044ab4(2) != 0 ? 0x1922 : -0x1922));
-            s32 g = func_02044ab4(0x800);
+            f = WrapRadians(f + (MapRandomBelow(2) != 0 ? 0x1922 : -0x1922));
+            s32 g = MapRandomBelow(0x800);
             Vec3 *h = vfunc_76();
             Vec3 i;
             i.x = h->x;

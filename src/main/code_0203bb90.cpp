@@ -19,7 +19,7 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
     switch (GetIdleAction()) {
         case 26:
             if (func_02040288(this) != 0) {
-                if (func_02044ab4(100) < chance) {
+                if (MapRandomBelow(100) < chance) {
                     if (mRestOverrideState == 0) {
                         mRestOverrideState = 1;
                         mStateValue = GetIdleActionValue();
@@ -31,7 +31,7 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
             break;
         case 27:
             if (func_02040288(this) != 0) {
-                if (func_02044ab4(100) < chance) {
+                if (MapRandomBelow(100) < chance) {
                     mRunning = TRUE;
                 }
             }
@@ -39,13 +39,13 @@ u16 UnkStruct_020346f0::PickKind2IdleState() {
     }
     if (noActionTimer == 0) {
         if (GetIdleAction() == 8) {
-            if (func_02040288(this) != 0 && func_02044ab4(100) < chance) {
+            if (func_02040288(this) != 0 && MapRandomBelow(100) < chance) {
                 mUnk_680 = 1;
             } else {
                 mUnk_680 = 2;
             }
         }
-        if (chance > func_02044ab4(100)) {
+        if (chance > MapRandomBelow(100)) {
             if (GetIdleAction() == 22) {
                 return 11;
             }

@@ -29,7 +29,7 @@ u16 UnkStruct_020346f0::AdvanceGlideMove(Vec3 *move, s32 speed) {
             if (mState == 22) {
                 mTargetHeight = 0;
             } else {
-                u32 g = func_02044ab4(100);
+                u32 g = MapRandomBelow(100);
                 if (g < GetHeightChangeChance() || mTargetHeight == 0) {
                     if (mMoveKind == 24) {
                         mTargetHeight = GetRandomHeight();

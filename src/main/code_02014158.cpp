@@ -172,14 +172,14 @@ void func_0201417c(PlayerPad *a, UnkStruct_02007bc4 *b, s32 c, s32 d) {
     Vec3 w;
     Vec3 x;
     f = b->vfunc_18c();
-    if (gGameData->mParties[c].func_020161f4(f) == 0) {
+    if (gGameData->mParties[c].IsMemberTrailClear(f) == 0) {
         e = 1;
     } else {
         e = 0;
     }
-    gGameData->mParties[c].func_0201625c(f, &a->mUnk_30);
+    gGameData->mParties[c].GetFlyingTrailPosition(f, &a->mUnk_30);
     if (e != 0 || IsProbePointFree(&b->mUnk_2fc, &a->mUnk_30) == 0) {
-        gGameData->mParties[b->vfunc_34()].func_0201625c(f, &a->mUnk_30);
+        gGameData->mParties[b->vfunc_34()].GetFlyingTrailPosition(f, &a->mUnk_30);
     }
     a->mUnk_3c = h;
     a->mUnk_2c = 0;

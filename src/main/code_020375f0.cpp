@@ -73,14 +73,14 @@ void UnkStruct_020346f0::SpawnRecordEffect(Unk0206a318C *handle, int value, Vec3
     }
     value = mRecord->mUnk_28->mEffectId;
     if (value == 0x18e) {
-        if (func_02044ab4(2) != 0) {
+        if (MapRandomBelow(2) != 0) {
             value = 0x18f;
         }
     }
     if (mState == 13) {
         int row = 0;
         int total = 0;
-        int roll = func_02044ab4(100);
+        int roll = MapRandomBelow(100);
         for (; gEffectWeights[row].mEffectId != 0; row++) {
             total += gEffectWeights[row].mWeight;
             if (total >= roll) {

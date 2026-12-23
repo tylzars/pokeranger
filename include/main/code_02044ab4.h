@@ -4,4 +4,4 @@
 #include "main/code_02003260.h"
 #include "main/code_020b2bd4.h"
 
-u32 func_02044ab4(s32 a);
+u32 MapRandomBelow(s32 bound);

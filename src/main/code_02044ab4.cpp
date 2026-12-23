@@ -3,6 +3,6 @@
 
 #pragma thumb on
 
-u32 func_02044ab4(s32 a) {
-    return RandomBelow(&data_020f44bc->mUnk_04, a);
+u32 MapRandomBelow(s32 bound) {
+    return RandomBelow(&data_020f44bc->mUnk_04, bound);
 }

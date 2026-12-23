@@ -12,25 +12,25 @@
 void UnkStruct_020346f0::SetGroundEffect(int enable) {
     if (enable) {
         Vec3 position;
-        Unk0206a318C d;
-        Unk0206a318C e;
-        Unk0206a318C f;
-        Vec3 *p = vfunc_76();
-        Vec3 *q = vfunc_76();
-        SetVec(&position, p->x, 0, q->z);
+        Unk0206a318C largeEffect;
+        Unk0206a318C smallEffect;
+        Unk0206a318C effect;
+        Vec3 *xSource = vfunc_76();
+        Vec3 *zSource = vfunc_76();
+        SetVec(&position, xSource->x, 0, zSource->z);
         if (IsLargeSize() != 0) {
             if (IsEffectAlive(&mGroundEffect) == 0) {
-                SpawnPlainEffect(&d, this, 0xc1, &position, 0, 0, 0xffff);
-                mGroundEffect = d;
+                SpawnPlainEffect(&largeEffect, this, 0xc1, &position, 0, 0, 0xffff);
+                mGroundEffect = largeEffect;
             }
         } else if (IsSmallSize() != 0) {
             if (IsEffectAlive(&mGroundEffect) == 0) {
-                SpawnPlainEffect(&e, this, 0xbf, &position, 0, 0, 0xffff);
-                mGroundEffect = e;
+                SpawnPlainEffect(&smallEffect, this, 0xbf, &position, 0, 0, 0xffff);
+                mGroundEffect = smallEffect;
             }
         } else if (IsEffectAlive(&mGroundEffect) == 0) {
-            SpawnPlainEffect(&f, this, 0xc0, &position, 0, 0, 0xffff);
-            mGroundEffect = f;
+            SpawnPlainEffect(&effect, this, 0xc0, &position, 0, 0, 0xffff);
+            mGroundEffect = effect;
         }
     } else if (IsEffectAlive(&mGroundEffect) != 0) {
         StopEffectBySerial(&mUnk_2f8->mUnk_19b0, &mGroundEffect);

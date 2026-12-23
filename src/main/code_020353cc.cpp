@@ -67,7 +67,7 @@ void UnkStruct_020346f0::func_020353cc(Vec3 *b) {
         case 20:
             mUnk_634 = 0;
             func_02042e3c(1);
-            func_020441fc();
+            ResetCaptureCount();
             ResetActionFields();
             if (DoesVanish() != 0) {
                 SpawnEffectPairBelow();

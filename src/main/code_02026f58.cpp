@@ -20,7 +20,7 @@ void func_02026f78(CaptureLine *a) {
             } else {
                 x = t;
             }
-            x->func_020441fc();
+            x->ResetCaptureCount();
             SetCharacterHandle(&p->mUnk_00, u);
         }
     }

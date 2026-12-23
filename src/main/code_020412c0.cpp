@@ -6,12 +6,12 @@
 
 s32 UnkStruct_020346f0::GetRandomRestTime() {
     if (mKind == 0) {
-        return mRecord->mUnk_2c->mRestTimeBase + func_02044ab4(mRecord->mUnk_2c->mRestTimeRange);
+        return mRecord->mUnk_2c->mRestTimeBase + MapRandomBelow(mRecord->mUnk_2c->mRestTimeRange);
     }
     if (mKind == 1) {
-        return mRecord->mUnk_34->mRestTimeBase + func_02044ab4(mRecord->mUnk_34->mRestTimeRange);
+        return mRecord->mUnk_34->mRestTimeBase + MapRandomBelow(mRecord->mUnk_34->mRestTimeRange);
     }
     if (mKind == 2) {
-        return mRecord->mUnk_30->mRestTimeBase + func_02044ab4(mRecord->mUnk_30->mRestTimeRange);
+        return mRecord->mUnk_30->mRestTimeBase + MapRandomBelow(mRecord->mUnk_30->mRestTimeRange);
     }
 }

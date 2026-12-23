@@ -37,7 +37,7 @@ u16 UnkStruct_020346f0::AdvanceSlopeMove(Vec3 *move, int speed) {
                 case 103:
                     break;
                 default:
-                    g = func_02044ab4(100);
+                    g = MapRandomBelow(100);
                     if (g < GetHeightChangeChance() || mTargetHeight == 0) {
                         mTargetHeight = mTargetHeight > 0 ? 0 : GetRandomHeight();
                     }

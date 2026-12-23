@@ -51,7 +51,7 @@ int func_02042fb8() {
 
 int UnkStruct_020346f0::func_02042f7c() {
     if (mState != 0x51) {
-        func_02040fe0(0);
+        SetTouchable(0);
         func_02042e3c(0);
         mUnk_650 = 0;
         SetState(0x51);
@@ -62,7 +62,7 @@ int UnkStruct_020346f0::func_02042f7c() {
 
 int UnkStruct_020346f0::func_02042f38() {
     if (mState != 0x51) {
-        func_02040fe0(0);
+        SetTouchable(0);
         func_02042e3c(0);
         mUnk_650 = 0;
         SetState(0x51);
@@ -74,7 +74,7 @@ int UnkStruct_020346f0::func_02042f38() {
 
 int UnkStruct_020346f0::func_02042ef4() {
     if (mState != 0x52) {
-        func_02040fe0(0);
+        SetTouchable(0);
         func_02042e3c(0);
         mUnk_650 = 0;
         mUnk_651 = 1;

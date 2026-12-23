@@ -124,7 +124,7 @@ void UnkStruct_02053f40::func_02053c00() {
     switch (mUnk_a4) {
         case 1: {
             Party *p = &gGameData->mParties[mUnk_a8];
-            Vec3 *q = &p->mUnk_10;
+            Vec3 *q = &p->mCameraGoal;
             x = q->x;
             y = q->y;
             z = q->z;

@@ -1041,7 +1041,7 @@ void func_02018864(PlayerRecord *a, s32 b) {
 void InitParty(Party *party, s32 playerIndex) {
     s32 i;
     party->mPlayerIndex = playerIndex;
-    party->mSpacing = 0x3000;
+    party->mSpacing = FOLLOW_SPACING_MAX;
     party->mMemberCount = 0;
     for (i = 0; i < 24; i++) {
         ResetPartyMember((Unk02017fd0 *) &party->mMembers[i]);
@@ -1053,45 +1053,45 @@ void SetupStartMembers(Party *party, s32 withPartner) {
     u16 zeroes[6];
     party->mMemberCount = 1;
     party->mMembers[0].mKind = PARTY_MEMBER_PLAYER;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = 1;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = 0;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mPlayerKind = 1;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mRideKind = 0;
     __clear(zeroes, 12);
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[0] = zeroes[0];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[1] = zeroes[1];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[2] = zeroes[2];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[3] = zeroes[3];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[4] = zeroes[4];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[5] = zeroes[5];
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = party->mPlayerIndex;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = party->mPosition.x;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = party->mPosition.y;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = party->mPosition.z;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = 0;
-    party->mMembers[0].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 =
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[0] = zeroes[0];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[1] = zeroes[1];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[2] = zeroes[2];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[3] = zeroes[3];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[4] = zeroes[4];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[5] = zeroes[5];
+    party->mMembers[0].mData.mRecord.mUnk_00B.mPlayerIndex = party->mPlayerIndex;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.x = party->mPosition.x;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.y = party->mPosition.y;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mPosition.mVec.z = party->mPosition.z;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mHeading = 0;
+    party->mMembers[0].mData.mRecord.mUnk_00B.mIds.mPlayerType =
         GetPlayerType(gGameData->mPlayerRecords + gGameData->mUnk_56e6[party->mPlayerIndex]);
-    party->mMembers[0].mUnk_0c = 0;
+    party->mMembers[0].mTalkScriptId = 0;
     party->mMembers[0].mUnk_10 = 0;
     party->mMembers[0].mRecalled = 0;
     if (withPartner != 0) {
         party->mMemberCount = 2;
         party->mMembers[PARTY_MEMBER_POKEMON].mKind = 1;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_00 =
+        party->mMembers[1].mData.mRecord.mPokemon.mSpecies =
             func_020194f4(gGameData->mPlayerRecords + gGameData->mUnk_56e6[party->mPlayerIndex]);
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = 1;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = 0;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = party->mPosition.x;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = party->mPosition.y;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = party->mPosition.z;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = 0;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = 0;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = 0;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = -1;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = -1;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = party->mPlayerIndex;
-        party->mMembers[1].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = 0;
-        party->mMembers[1].mUnk_34.mUnk_30 = 0;
-        party->mMembers[1].mUnk_0e = 0xff00;
-        party->mMembers[1].mUnk_0c = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mKind = 1;
+        party->mMembers[1].mData.mRecord.mPokemon.mPokemonFlags = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.x = party->mPosition.x;
+        party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.y = party->mPosition.y;
+        party->mMembers[1].mData.mRecord.mPokemon.mPosition.mVec.z = party->mPosition.z;
+        party->mMembers[1].mData.mRecord.mPokemon.mHeading = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mUnk_1c = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mUnk_20 = 0;
+        party->mMembers[1].mData.mRecord.mPokemon.mSpawnMapId = -1;
+        party->mMembers[1].mData.mRecord.mPokemon.mSpawnId = -1;
+        party->mMembers[1].mData.mRecord.mPokemon.mPlayerIndex = party->mPlayerIndex;
+        party->mMembers[1].mData.mRecord.mPokemon.mUnk_2c = 0;
+        party->mMembers[1].mData.mRidden = 0;
+        party->mMembers[1].mCharacterId = 0xff00;
+        party->mMembers[1].mTalkScriptId = 0;
         party->mMembers[1].mUnk_10 = 0;
         party->mMembers[1].mRecalled = 0;
     }
@@ -1106,43 +1106,42 @@ void SaveParty(Party *party, SaveData *save) {
     save->mUnk_0ec4.mUnk_004[0] = party->mPosition.x;
     save->mUnk_0ec4.mUnk_004[1] = party->mPosition.y;
     save->mUnk_0ec4.mUnk_004[2] = party->mPosition.z;
-    save->mUnk_0ec4.mUnk_004[3] = party->mUnk_10.x;
-    save->mUnk_0ec4.mUnk_004[4] = party->mUnk_10.y;
-    save->mUnk_0ec4.mUnk_004[5] = party->mUnk_10.z;
+    save->mUnk_0ec4.mUnk_004[3] = party->mCameraGoal.x;
+    save->mUnk_0ec4.mUnk_004[4] = party->mCameraGoal.y;
+    save->mUnk_0ec4.mUnk_004[5] = party->mCameraGoal.z;
     for (i = 0; i < party->mMemberCount; i++) {
         SaveMemberState(&party->mMembers[i]);
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             save->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 1;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_04 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_08;
-            *(Unk020175a8B *) save->mUnk_0ec4.mUnk_rows[i].mUnk_10 =
-                party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24;
-            Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00;
-            u32 y = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_04 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind;
+            *(Unk020175a8B *) save->mUnk_0ec4.mUnk_rows[i].mUnk_10 = party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c = party->mMembers[i].mData.mRecord.mUnk_00B.mPosition;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_28 = party->mMembers[i].mData.mRecord.mUnk_00B.mHeading;
+            Unk020184c8A x = (Unk020184c8A) party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType;
+            u32 y = party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mSpawnId;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_2c = x;
             save->mUnk_0ec4.mUnk_rows[i].mUnk_30 = y;
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
             save->mUnk_0ec4.mUnk_rows[i].mUnk_00 = 0;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_04w = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_04;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_10D = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mUnk_00.x = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mUnk_00.y = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_1c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mUnk_00.z = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_20;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mUnk_00 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mUnk_02 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mUnk_00 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_28;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mUnk_02 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2a;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_30 = party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2c;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_34 = party->mMembers[i].mUnk_34.mUnk_30;
-            save->mUnk_0ec4.mUnk_rows[i].mUnk_35 = party->mMembers[i].mUnk_34.mUnk_31;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_04w = party->mMembers[i].mData.mRecord.mPokemon.mSpecies;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_08 = party->mMembers[i].mData.mRecord.mPokemon.mKind;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_0c = party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_10D = party->mMembers[i].mData.mRecord.mPokemon.mPosition;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.x = party->mMembers[i].mData.mRecord.mPokemon.mHeading;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.y = party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_1c.mVec.z = party->mMembers[i].mData.mRecord.mPokemon.mUnk_20;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mSpawnMapId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_28b.mSpawnId = party->mMembers[i].mData.mRecord.mPokemon.mSpawnId;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mPlayerIndex = party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_2cb.mUnk_02 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_30 = party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_34 = party->mMembers[i].mData.mRidden;
+            save->mUnk_0ec4.mUnk_rows[i].mUnk_35 = party->mMembers[i].mData.mNotRemovable;
         }
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_38 = party->mMembers[i].mUnk_0c;
-        save->mUnk_0ec4.mUnk_rows[i].mUnk_3a = party->mMembers[i].mUnk_0e;
+        save->mUnk_0ec4.mUnk_rows[i].mUnk_38 = party->mMembers[i].mTalkScriptId;
+        save->mUnk_0ec4.mUnk_rows[i].mUnk_3a = party->mMembers[i].mCharacterId;
         save->mUnk_0ec4.mUnk_rows[i].mUnk_3c = party->mMembers[i].mUnk_10;
         save->mUnk_0ec4.mUnk_rows[i].mUnk_01 = party->mMembers[i].mRecalled;
     }
@@ -1162,41 +1161,41 @@ void CopyPartyFromSaveData(Party *party, SaveData *save) {
     party->mPosition.x = view->mUnk_ec8.x;
     party->mPosition.y = view->mUnk_ec8.y;
     party->mPosition.z = view->mUnk_ec8.z;
-    party->mUnk_10.x = view->mUnk_ed4.x;
-    party->mUnk_10.y = view->mUnk_ed4.y;
-    party->mUnk_10.z = view->mUnk_ed4.z;
+    party->mCameraGoal.x = view->mUnk_ed4.x;
+    party->mCameraGoal.y = view->mUnk_ed4.y;
+    party->mCameraGoal.z = view->mUnk_ed4.z;
     for (i = 0; i < party->mMemberCount; i++) {
         if (view->mUnk_ee0[i].mUnk_00 != 0) {
             party->mMembers[i].mKind = PARTY_MEMBER_PLAYER;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = view->mUnk_ee0B[i].mUnk_04;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = view->mUnk_ee0B[i].mUnk_08;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = view->mUnk_ee0B[i].mUnk_0c;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = view->mUnk_ee0B[i].mUnk_10;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = view->mUnk_ee0B[i].mUnk_1c;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = view->mUnk_ee0B[i].mUnk_28;
-            Unk020182c8A x = (Unk020182c8A) view->mUnk_ee0B[i].mUnk_2c.mUnk_00;
-            Unk020182c8B y = (Unk020182c8B) view->mUnk_ee0B[i].mUnk_2c.mUnk_04;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = (s32) x;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = (s32) y;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerIndex = view->mUnk_ee0B[i].mUnk_04;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind = view->mUnk_ee0B[i].mUnk_08;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mRideKind = view->mUnk_ee0B[i].mUnk_0c;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mUnk_0c = view->mUnk_ee0B[i].mUnk_10;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPosition = view->mUnk_ee0B[i].mUnk_1c;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mHeading = view->mUnk_ee0B[i].mUnk_28;
+            Unk020182c8A x = (Unk020182c8A) view->mUnk_ee0B[i].mUnk_2c.mPlayerType;
+            Unk020182c8B y = (Unk020182c8B) view->mUnk_ee0B[i].mUnk_2c.mSpawnId;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mPlayerType = (s32) x;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mIds.mSpawnId = (s32) y;
         } else {
             party->mMembers[i].mKind = PARTY_MEMBER_POKEMON;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = view->mUnk_ee0[i].mUnk_04;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = view->mUnk_ee0[i].mUnk_08;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = view->mUnk_ee0[i].mUnk_0c;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = view->mUnk_ee0[i].mUnk_10;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = view->mUnk_ee0[i].mUnk_1c;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = view->mUnk_ee0[i].mUnk_20;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = view->mUnk_ee0[i].mUnk_24;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = view->mUnk_ee0[i].mUnk_28;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = view->mUnk_ee0[i].mUnk_2a;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = view->mUnk_ee0[i].mUnk_2c;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = view->mUnk_ee0[i].mUnk_2e;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = view->mUnk_ee0[i].mUnk_30;
-            party->mMembers[i].mUnk_34.mUnk_30 = view->mUnk_ee0[i].mUnk_34;
-            party->mMembers[i].mUnk_34.mUnk_31 = view->mUnk_ee0[i].mUnk_35;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpecies = view->mUnk_ee0[i].mUnk_04;
+            party->mMembers[i].mData.mRecord.mPokemon.mKind = view->mUnk_ee0[i].mUnk_08;
+            party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags = view->mUnk_ee0[i].mUnk_0c;
+            party->mMembers[i].mData.mRecord.mPokemon.mPosition = view->mUnk_ee0[i].mUnk_10;
+            party->mMembers[i].mData.mRecord.mPokemon.mHeading = view->mUnk_ee0[i].mUnk_1c;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_1c = view->mUnk_ee0[i].mUnk_20;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_20 = view->mUnk_ee0[i].mUnk_24;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId = view->mUnk_ee0[i].mUnk_28;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnId = view->mUnk_ee0[i].mUnk_2a;
+            party->mMembers[i].mData.mRecord.mPokemon.mPlayerIndex = view->mUnk_ee0[i].mUnk_2c;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2a = view->mUnk_ee0[i].mUnk_2e;
+            party->mMembers[i].mData.mRecord.mPokemon.mUnk_2c = view->mUnk_ee0[i].mUnk_30;
+            party->mMembers[i].mData.mRidden = view->mUnk_ee0[i].mUnk_34;
+            party->mMembers[i].mData.mNotRemovable = view->mUnk_ee0[i].mUnk_35;
         }
-        party->mMembers[i].mUnk_0c = view->mUnk_ee0[i].mUnk_38;
-        party->mMembers[i].mUnk_0e = view->mUnk_ee0[i].mUnk_3a;
+        party->mMembers[i].mTalkScriptId = view->mUnk_ee0[i].mUnk_38;
+        party->mMembers[i].mCharacterId = view->mUnk_ee0[i].mUnk_3a;
         party->mMembers[i].mUnk_10 = view->mUnk_ee0[i].mUnk_3c;
         party->mMembers[i].mRecalled = view->mUnk_ee0[i].mUnk_01;
     }
@@ -1206,14 +1205,14 @@ void func_02018280(Party *party) {
     u32 i;
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            if (party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2) {
+            if (party->mMembers[i].mData.mRecord.mUnk_00B.mPlayerKind == 2) {
                 RemoveMemberAt(party, i);
                 func_02018280(party);
                 return;
             }
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = 0;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = -1;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnMapId = 0;
+            party->mMembers[i].mData.mRecord.mPokemon.mSpawnId = -1;
         }
     }
 }
@@ -1319,45 +1318,46 @@ UnkStruct_02007bc4 *SpawnMemberCharacter(PartyMember *member, Unk02040018E *map)
     if (member->mKind == 2) {
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
-            Player((Unk02003260D *) &member->mUnk_34.mUnk_00, (Unk02003260C *) map);
-        if (member->mUnk_34.mUnk_00.mUnk_00B.mUnk_04 == 2 && member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 != -1) {
+            Player((Unk02003260D *) &member->mData.mRecord, (Unk02003260C *) map);
+        if (member->mData.mRecord.mUnk_00B.mPlayerKind == 2 && member->mData.mRecord.mUnk_00B.mIds.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
+                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
                 if (oldCharacter != NULL) {
                     if (oldCharacter != NULL) {
                         oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(spawns, (Unk02003260A *) character, member->mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04);
+                func_02058c0c(spawns, (Unk02003260A *) character, member->mData.mRecord.mUnk_00B.mIds.mSpawnId);
             }
         }
     } else if (member->mKind == 1) {
         MapSpawnMgr *spawns;
         character = (UnkStruct_02007bc4 *) new (func_020038b0(data_020f1884))
-            Pokemon((Unk02040018S *) &member->mUnk_34.mUnk_00, map);
-        if (member->mUnk_34.mUnk_00.mUnk_00.mUnk_24 == map->mUnk_08 && member->mUnk_34.mUnk_00.mUnk_00.mUnk_26 != -1) {
+            Pokemon((Unk02040018S *) &member->mData.mRecord, map);
+        if (member->mData.mRecord.mPokemon.mSpawnMapId == map->mUnk_08 &&
+            member->mData.mRecord.mPokemon.mSpawnId != -1) {
             spawns = map->mUnk_19e4;
             if (spawns != NULL) {
-                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
+                Unk02003260A *oldCharacter = func_02058c70(spawns, member->mData.mRecord.mPokemon.mSpawnId);
                 if (oldCharacter != NULL) {
                     if (oldCharacter != NULL) {
                         oldCharacter->vfunc_04();
                     }
                 }
-                func_02058c0c(spawns, (Unk02003260A *) character, member->mUnk_34.mUnk_00.mUnk_00.mUnk_26);
+                func_02058c0c(spawns, (Unk02003260A *) character, member->mData.mRecord.mPokemon.mSpawnId);
             }
         }
-        if (member->mUnk_34.mUnk_30 != 0) {
+        if (member->mData.mRidden != 0) {
             character->vfunc_cc();
         }
-        if (member->mUnk_34.mUnk_31 != 0) {
+        if (member->mData.mNotRemovable != 0) {
             character->mUnk_418 |= 0x01000000;
         }
     }
     SetCharacterHandle((Unk02003260G *) &member->mCharacter, character);
-    character->mUnk_46c = member->mUnk_0c;
-    character->mUnk_478 = member->mUnk_0e;
+    character->mUnk_46c = member->mTalkScriptId;
+    character->mUnk_478 = member->mCharacterId;
     if (member->mRecalled != 0) {
         member->mRecalled = 0;
         RecallMember(member);
@@ -1372,7 +1372,7 @@ void SaveMemberState(PartyMember *member) {
     if (IsCharacterHandleValid(&member->mCharacter)) {
         UnkStruct_02007bc4 *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mUnk_00;
+            character = member->mCharacter.mObject;
         } else {
             character = NULL;
         }
@@ -1380,29 +1380,29 @@ void SaveMemberState(PartyMember *member) {
             if (member->mKind == 2) {
                 Vec3 *position = character->vfunc_130();
                 Unk020175a8B copy;
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = position->x;
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = position->y;
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = position->z;
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = character->vfunc_138();
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = character->mUnk_750;
+                member->mData.mRecord.mUnk_00B.mPosition.mVec.x = position->x;
+                member->mData.mRecord.mUnk_00B.mPosition.mVec.y = position->y;
+                member->mData.mRecord.mUnk_00B.mPosition.mVec.z = position->z;
+                member->mData.mRecord.mUnk_00B.mHeading = character->vfunc_138();
+                member->mData.mRecord.mUnk_00B.mRideKind = character->mUnk_750;
                 copy = *(Unk020175a8B *) &character->mUnk_5f4;
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[0] = copy.mUnk_00[0];
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[1] = copy.mUnk_00[1];
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[2] = copy.mUnk_00[2];
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[3] = copy.mUnk_00[3];
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[4] = copy.mUnk_00[4];
-                member->mUnk_34.mUnk_00.mUnk_00B.mUnk_0c.mUnk_00[5] = copy.mUnk_00[5];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[0] = copy.mUnk_00[0];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[1] = copy.mUnk_00[1];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[2] = copy.mUnk_00[2];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[3] = copy.mUnk_00[3];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[4] = copy.mUnk_00[4];
+                member->mData.mRecord.mUnk_00B.mUnk_0c.mUnk_00[5] = copy.mUnk_00[5];
             } else if (member->mKind == 1) {
                 Vec3 *position = character->vfunc_130();
-                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = position->x;
-                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = position->y;
-                member->mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = position->z;
-                member->mUnk_34.mUnk_00.mUnk_00.mUnk_18 = character->vfunc_138();
-                member->mUnk_34.mUnk_00.mUnk_00.mUnk_08 = *(s32 *) &character->mUnk_4a8;
-                member->mUnk_34.mUnk_31 = (character->mUnk_418 & 0x01000000) != 0 ? 1 : 0;
+                member->mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
+                member->mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
+                member->mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
+                member->mData.mRecord.mPokemon.mHeading = character->vfunc_138();
+                member->mData.mRecord.mPokemon.mPokemonFlags = *(s32 *) &character->mUnk_4a8;
+                member->mData.mNotRemovable = (character->mUnk_418 & 0x01000000) != 0 ? 1 : 0;
             }
-            member->mUnk_0c = character->mUnk_46c;
-            member->mUnk_0e = character->mUnk_478;
+            member->mTalkScriptId = character->mUnk_46c;
+            member->mCharacterId = character->mUnk_478;
         }
     }
 }
@@ -1412,7 +1412,7 @@ void ReleaseMemberCharacter(PartyMember *member) {
     if (IsCharacterHandleValid(&member->mCharacter)) {
         UnkStruct_02007bc4 *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mUnk_00;
+            character = member->mCharacter.mObject;
         } else {
             character = NULL;
         }
@@ -1430,14 +1430,14 @@ void RecallMember(PartyMember *member) {
     if (member->mRecalled == 0) {
         UnkStruct_02007bc4 *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mUnk_00;
+            character = member->mCharacter.mObject;
         } else {
             character = NULL;
         }
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (member->mKind == 1) {
-                    if (member->mUnk_34.mUnk_30 != 0) {
+                    if (member->mData.mRidden != 0) {
                         goto L1;
                     }
                 }
@@ -1459,23 +1459,23 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
     if (member->mRecalled != 0) {
         UnkStruct_02007bc4 *character;
         if (IsCharacterHandleValid(&member->mCharacter)) {
-            character = member->mCharacter.mUnk_00;
+            character = member->mCharacter.mObject;
         } else {
             character = NULL;
         }
         if (character != NULL) {
             if (member->mKind == 1) {
                 if (member->mKind == 1) {
-                    if (member->mUnk_34.mUnk_30 != 0) {
+                    if (member->mData.mRidden != 0) {
                         goto L1;
                     }
                 }
                 {
-                    Unk02017450B shifted;
+                    MemberPosition shifted;
                     character->vfunc_d0();
-                    shifted = *(Unk02017450B *) position;
-                    shifted.mUnk_00.z -= 0x200;
-                    character->vfunc_128(&shifted.mUnk_00);
+                    shifted = *(MemberPosition *) position;
+                    shifted.mVec.z -= 0x200;
+                    character->vfunc_128(&shifted.mVec);
                 }
             } else if (member->mKind == 2) {
                 func_0200411c((Character *) character, 0);
@@ -1497,18 +1497,18 @@ void ReturnRecalledMember(PartyMember *member, Vec3 *position) {
 void SetPartyPosition(Party *party, Vec3 *position, s32 angle) {
     u32 i;
     party->mPosition = *position;
-    party->mUnk_10 = *position;
+    party->mCameraGoal = *position;
     for (i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == 2) {
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.x = position->x;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.y = position->y;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_18.mUnk_00.z = position->z;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = angle;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPosition.mVec.x = position->x;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPosition.mVec.y = position->y;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mPosition.mVec.z = position->z;
+            party->mMembers[i].mData.mRecord.mUnk_00B.mHeading = angle;
         } else if (party->mMembers[i].mKind == 1) {
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.x = position->x;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.y = position->y;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_0c.mUnk_00.z = position->z;
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = angle;
+            party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.x = position->x;
+            party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.y = position->y;
+            party->mMembers[i].mData.mRecord.mPokemon.mPosition.mVec.z = position->z;
+            party->mMembers[i].mData.mRecord.mPokemon.mHeading = angle;
         }
     }
 }
@@ -1527,7 +1527,7 @@ void ReleasePartyCharacter(Party *party, u32 index) {
 
 UnkStruct_02007bc4 *GetMemberCharacter(Party *party, u32 index) {
     if (IsCharacterHandleValid((u8 *) &party->mMembers[index] + 4)) {
-        return party->mMembers[index].mCharacter.mUnk_00;
+        return party->mMembers[index].mCharacter.mObject;
     }
     return NULL;
 }
@@ -1538,7 +1538,7 @@ UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
     for (; i < count; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
-                return party->mMembers[i].mCharacter.mUnk_00;
+                return party->mMembers[i].mCharacter.mObject;
             }
             return NULL;
         }
@@ -1548,7 +1548,7 @@ UnkStruct_02007bc4 *GetPlayerCharacter(Party *party) {
 
 static inline UnkStruct_02007bc4 *func_02017b74_inline(Party *a, u32 b) {
     if (IsCharacterHandleValid((u8 *) &a->mMembers[b] + 4)) {
-        return a->mMembers[b].mCharacter.mUnk_00;
+        return a->mMembers[b].mCharacter.mObject;
     }
     return NULL;
 }
@@ -1590,7 +1590,7 @@ s32 IsPartnerMember(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         s32 isMatch = 0;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mUnk_0e == 0xff00) {
+            if (party->mMembers[index].mCharacterId == 0xff00) {
                 isMatch = 1;
             }
         }
@@ -1603,7 +1603,7 @@ s32 func_02017a30(Party *party, u32 index) {
     if (index < party->mMemberCount) {
         s32 isMatch = 0;
         if (party->mMembers[index].mKind == PARTY_MEMBER_POKEMON) {
-            if (party->mMembers[index].mUnk_0e == 0xff02) {
+            if (party->mMembers[index].mCharacterId == 0xff02) {
                 isMatch = 1;
             }
         }
@@ -1664,13 +1664,13 @@ s32 func_020178c4(Party *party) {
             if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
                 tag = func_02017b74_inline(party, i)->mUnk_478;
             } else {
-                tag = party->mMembers[i].mUnk_0e;
+                tag = party->mMembers[i].mCharacterId;
             }
             if (tag != 0xff00) {
                 if (IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)) {
                     tag = func_02017b74_inline(party, i)->mUnk_478;
                 } else {
-                    tag = party->mMembers[i].mUnk_0e;
+                    tag = party->mMembers[i].mCharacterId;
                 }
                 if (tag != 0xff02) {
                     count++;
@@ -1689,7 +1689,7 @@ enum Unk020177fcA { Unk020177fcA_0, Unk020177fcA_1 };
 
 static inline Unk020177fcA func_020177fc_inline(Party *a, u32 b, u32 c) {
     Unk020177fcA r = Unk020177fcA_0;
-    if (a->mMembers[b].mKind == PARTY_MEMBER_POKEMON && a->mMembers[b].mUnk_0e == c) {
+    if (a->mMembers[b].mKind == PARTY_MEMBER_POKEMON && a->mMembers[b].mCharacterId == c) {
         r = Unk020177fcA_1;
     }
     return r;
@@ -1703,13 +1703,13 @@ s32 func_020177fc(Party *party, u32 index) {
         s32 isCandidate;
         UnkStruct_02007bc4 *character;
         PokemonDataTable *p;
-        Unk02017a30D saved;
+        MemberRecord saved;
         isPartner = func_020177fc_inline(party, index, 0xff00);
         if (isPartner) {
             isCandidate = 0;
-        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mUnk_0e == 0xff02) {
+        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mCharacterId == 0xff02) {
             isCandidate = 0;
-        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mUnk_34.mUnk_31 == 0) {
+        } else if (kind == PARTY_MEMBER_POKEMON && party->mMembers[index].mData.mNotRemovable == 0) {
             isCandidate = 1;
         } else {
             isCandidate = 0;
@@ -1724,9 +1724,9 @@ s32 func_020177fc(Party *party, u32 index) {
                 return TRUE;
             }
         } else {
-            saved = member->mUnk_34.mUnk_00;
+            saved = member->mData.mRecord;
             if (gPokemonDataTable != 0) {
-                if (IsAllowedSpecies(gPokemonDataTable, saved.mUnk_00.mUnk_00)) {
+                if (IsAllowedSpecies(gPokemonDataTable, saved.mPokemon.mSpecies)) {
                     return TRUE;
                 }
             }
@@ -1764,8 +1764,8 @@ void func_0201772c(Party *a, s32 b, s32 c) {
         } else {
             f = 0;
         }
-        a->mMembers[b].mUnk_34.mUnk_31 = f;
-        p = &a->mMembers[b].mCharacter.mUnk_00;
+        a->mMembers[b].mData.mNotRemovable = f;
+        p = &a->mMembers[b].mCharacter.mObject;
         o = IsCharacterHandleValid(p) ? *p : 0;
         if (o != 0) {
             if (f) {
@@ -1797,7 +1797,7 @@ s32 func_020176e4(Party *party) {
 
 enum Unk020175a8E { Unk020175a8E_0 };
 
-s32 Party::InsertPlayerMember(Unk020175a8A *source, u16 tag, s32 index) {
+s32 Party::InsertPlayerMember(PlayerMemberRecord *source, u16 tag, s32 index) {
     s32 i;
     if (index == -1) {
         index = mMemberCount;
@@ -1810,27 +1810,27 @@ s32 Party::InsertPlayerMember(Unk020175a8A *source, u16 tag, s32 index) {
     }
     ResetPartyMember((Unk02017fd0 *) &mMembers[index]);
     mMembers[index].mKind = PARTY_MEMBER_PLAYER;
-    mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_00 = source->mUnk_00;
-    mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_04 = source->mUnk_04;
-    mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_08 = source->mUnk_08;
-    mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_0c = source->mUnk_0c;
-    mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_18 = source->mUnk_18;
+    mMembers[index].mData.mRecord.mUnk_00B.mPlayerIndex = source->mPlayerIndex;
+    mMembers[index].mData.mRecord.mUnk_00B.mPlayerKind = source->mPlayerKind;
+    mMembers[index].mData.mRecord.mUnk_00B.mRideKind = source->mRideKind;
+    mMembers[index].mData.mRecord.mUnk_00B.mUnk_0c = source->mUnk_0c;
+    mMembers[index].mData.mRecord.mUnk_00B.mPosition = source->mPosition;
     {
         Unk020175a8E e;
         s32 y;
-        mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_24 = source->mUnk_24;
-        e = (Unk020175a8E) source->mUnk_28.mUnk_00;
-        y = source->mUnk_28.mUnk_04;
-        mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_00 = e;
-        mMembers[index].mUnk_34.mUnk_00.mUnk_00B.mUnk_28.mUnk_04 = y;
+        mMembers[index].mData.mRecord.mUnk_00B.mHeading = source->mHeading;
+        e = (Unk020175a8E) source->mIds.mPlayerType;
+        y = source->mIds.mSpawnId;
+        mMembers[index].mData.mRecord.mUnk_00B.mIds.mPlayerType = e;
+        mMembers[index].mData.mRecord.mUnk_00B.mIds.mSpawnId = y;
     }
-    mMembers[index].mUnk_0e = tag;
+    mMembers[index].mCharacterId = tag;
     mMemberCount++;
     AssignMemberIndices();
     return index;
 }
 
-s32 InsertPokemonMember(Party *party, Unk02017450A *source, u16 tag, s32 index) {
+s32 InsertPokemonMember(Party *party, PokemonMemberRecord *source, u16 tag, s32 index) {
     s32 i;
     if (index == -1) {
         index = party->mMemberCount;
@@ -1843,28 +1843,28 @@ s32 InsertPokemonMember(Party *party, Unk02017450A *source, u16 tag, s32 index) 
     }
     ResetPartyMember((Unk02017fd0 *) &party->mMembers[index]);
     party->mMembers[index].mKind = PARTY_MEMBER_POKEMON;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_00 = source->mUnk_00;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_04 = source->mUnk_04;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = source->mUnk_08;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_0c = source->mUnk_0c;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_18 = source->mUnk_18;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_1c = source->mUnk_1c;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_20 = source->mUnk_20;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_24 = source->mUnk_24;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_26 = source->mUnk_26;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_28 = source->mUnk_28;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_2a = source->mUnk_2a;
-    party->mMembers[index].mUnk_34.mUnk_00.mUnk_00.mUnk_2c = source->mUnk_2c;
-    party->mMembers[index].mUnk_34.mUnk_30 = 0;
-    party->mMembers[index].mUnk_34.mUnk_31 = 0;
-    party->mMembers[index].mUnk_0e = tag;
+    party->mMembers[index].mData.mRecord.mPokemon.mSpecies = source->mSpecies;
+    party->mMembers[index].mData.mRecord.mPokemon.mKind = source->mKind;
+    party->mMembers[index].mData.mRecord.mPokemon.mPokemonFlags = source->mPokemonFlags;
+    party->mMembers[index].mData.mRecord.mPokemon.mPosition = source->mPosition;
+    party->mMembers[index].mData.mRecord.mPokemon.mHeading = source->mHeading;
+    party->mMembers[index].mData.mRecord.mPokemon.mUnk_1c = source->mUnk_1c;
+    party->mMembers[index].mData.mRecord.mPokemon.mUnk_20 = source->mUnk_20;
+    party->mMembers[index].mData.mRecord.mPokemon.mSpawnMapId = source->mSpawnMapId;
+    party->mMembers[index].mData.mRecord.mPokemon.mSpawnId = source->mSpawnId;
+    party->mMembers[index].mData.mRecord.mPokemon.mPlayerIndex = source->mPlayerIndex;
+    party->mMembers[index].mData.mRecord.mPokemon.mUnk_2a = source->mUnk_2a;
+    party->mMembers[index].mData.mRecord.mPokemon.mUnk_2c = source->mUnk_2c;
+    party->mMembers[index].mData.mRidden = 0;
+    party->mMembers[index].mData.mNotRemovable = 0;
+    party->mMembers[index].mCharacterId = tag;
     party->mMemberCount++;
     party->AssignMemberIndices();
     return index;
 }
 
 s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
-    Unk020175a8A entry;
+    PlayerMemberRecord entry;
     u16 zeroes[6];
     s32 i;
     s32 x;
@@ -1873,8 +1873,8 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
     s32 kind = character->vfunc_08();
     if (kind != 1 && kind == 2) {
         r = character->mUnk_2f8->mUnk_19e4;
-        entry.mUnk_04 = 2;
-        entry.mUnk_08 = 0;
+        entry.mPlayerKind = 2;
+        entry.mRideKind = 0;
         __clear(zeroes, 12);
         entry.mUnk_0c.mUnk_00[0] = zeroes[0];
         entry.mUnk_0c.mUnk_00[1] = zeroes[1];
@@ -1882,19 +1882,19 @@ s32 AddPlayerCharacter(Party *party, Unk02003260A *character, s32 index) {
         entry.mUnk_0c.mUnk_00[3] = zeroes[3];
         entry.mUnk_0c.mUnk_00[4] = zeroes[4];
         entry.mUnk_0c.mUnk_00[5] = zeroes[5];
-        entry.mUnk_00 = party->mPlayerIndex;
-        entry.mUnk_28.mUnk_00s[0] = character->vfunc_10();
+        entry.mPlayerIndex = party->mPlayerIndex;
+        entry.mIds.mUnk_00s[0] = character->vfunc_10();
         typeId = character->vfunc_10();
         x = -1;
         if (typeId == x && character->mUnk_48c == 2) {
             x = character->mUnk_55c;
         }
-        entry.mUnk_28.mUnk_00s[1] = x;
-        entry.mUnk_28.mUnk_04 = func_02058cf0(r, character);
-        entry.mUnk_18.mUnk_00.x = 0;
-        entry.mUnk_18.mUnk_00.y = 0;
-        entry.mUnk_18.mUnk_00.z = 0;
-        entry.mUnk_24 = 0;
+        entry.mIds.mUnk_00s[1] = x;
+        entry.mIds.mSpawnId = func_02058cf0(r, character);
+        entry.mPosition.mVec.x = 0;
+        entry.mPosition.mVec.y = 0;
+        entry.mPosition.mVec.z = 0;
+        entry.mHeading = 0;
         i = party->InsertPlayerMember(&entry, character->mUnk_478, index);
         SetCharacterHandle((Unk02003260G *) &party->mMembers[i].mCharacter, character);
         ((UnkStruct_02007bc4 *) character)->vfunc_190(i);
@@ -1936,7 +1936,7 @@ void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex) {
     for (i = 0; i < party->mMemberCount; i++) {
         if (func_02017b74_inline(party, i) == character) {
             s32 current;
-            swapped.mCharacter.mUnk_00 = 0;
+            swapped.mCharacter.mObject = 0;
             swapped.mTrailTarget.mPoint = 0;
             swapped.mTrailTarget.mHasPosition = 0;
             swapped.mTrailTarget.mHeadDistance = 0;
@@ -1962,208 +1962,210 @@ void MoveMemberToIndex(Party *party, Unk02003260A *character, s32 targetIndex) {
     }
 }
 
-void func_02016efc(Party *party, s32 value) {
+void SetPartyRideKind(Party *party, s32 rideKind) {
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = value;
+            party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags = rideKind;
         }
     }
 }
 
-s32 func_02016ed4(Party *party) {
+s32 GetPartyRideKind(Party *party) {
     u32 i = 0;
     u32 count = party->mMemberCount;
     for (; i < count; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            return party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08;
+            return party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags;
         }
     }
     return 0;
 }
 
-void func_02016ea4(Party *party) {
-    s32 z = 0;
-    s32 y = 0;
+// Ends the ride: no ride kind for the players, no Pokemon marked as ridden.
+void ClearPartyRide(Party *party) {
+    s32 notRidden = 0;
+    s32 noRideKind = 0;
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == PARTY_MEMBER_PLAYER) {
-            party->mMembers[i].mUnk_34.mUnk_00.mUnk_00.mUnk_08 = y;
+            party->mMembers[i].mData.mRecord.mPokemon.mPokemonFlags = noRideKind;
         } else if (party->mMembers[i].mKind == PARTY_MEMBER_POKEMON) {
-            party->mMembers[i].mUnk_34.mUnk_30 = z;
+            party->mMembers[i].mData.mRidden = notRidden;
         }
     }
 }
 
-static inline TrailPoint *func_02016b30_inline(Party *a, s32 x) {
-    return &a->mTrail[x];
+static inline TrailPoint *GetPartyTrailSlot(Party *party, s32 slot) {
+    return &party->mTrail[slot];
 }
 
+// Cuts the first loop between two linked trail points that holds no member's target.
 void Party::CutTrailLoops() {
-    Vec3 *v1;
-    s32 n = GetTrailLength(this);
+    Vec3 *position;
+    s32 length = GetTrailLength(this);
     s32 i = 0;
-    s32 p0 = 0;
-    s32 p1 = 0;
-    s32 p2 = 0;
-    s32 v5;
-    s32 d;
-    u32 v3;
-    u32 v4;
-    for (; i < n; i++) {
+    s32 firstMember = 0;
+    s32 notValid = 0;
+    s32 noSlot = 0;
+    s32 memberCount;
+    s32 dropCount;
+    u32 linkSerial;
+    u32 slotSerial;
+    for (; i < length; i++) {
         if (i < 3) {
             continue;
         }
-        s32 r7 = mTrailHeadIndex - i;
-        if (r7 < 0) {
-            r7 += 64;
+        s32 slot = mTrailHeadIndex - i;
+        if (slot < 0) {
+            slot += TRAIL_LENGTH;
         }
-        s32 v = mTrailLinks[r7];
-        if (v == ~p2) {
+        s32 linkSlot = mTrailLinks[slot];
+        if (linkSlot == ~noSlot) {
             continue;
         }
-        v3 = mTrail[v].mSerial;
-        v4 = mTrail[r7].mSerial;
-        v5 = mMemberCount;
-        s32 j = p0;
-        for (; j < v5; j++) {
-            s32 t = p1;
-            u32 v6;
-            TrailPoint *v7 = mMembers[j].mTrailTarget.mPoint;
-            if (v7 != 0) {
-                v6 = mMembers[j].mTrailTarget.mSerial;
-                if (v6 == v7->mSerial) {
-                    t = 1;
+        linkSerial = mTrail[linkSlot].mSerial;
+        slotSerial = mTrail[slot].mSerial;
+        memberCount = mMemberCount;
+        s32 j = firstMember;
+        for (; j < memberCount; j++) {
+            s32 isValid = notValid;
+            u32 serial;
+            TrailPoint *point = mMembers[j].mTrailTarget.mPoint;
+            if (point != 0) {
+                serial = mMembers[j].mTrailTarget.mSerial;
+                if (serial == point->mSerial) {
+                    isValid = 1;
                 }
             }
-            if (t != 0) {
-                v6 = mMembers[j].mTrailTarget.mSerial;
-                if (v3 >= v6 - 1) {
-                    if (v6 + 1 >= v4) {
+            if (isValid != 0) {
+                serial = mMembers[j].mTrailTarget.mSerial;
+                if (linkSerial >= serial - 1) {
+                    if (serial + 1 >= slotSerial) {
                         break;
                     }
                 }
             }
         }
-        if (j != v5) {
+        if (j != memberCount) {
             continue;
         }
-        d = v - r7 - 2;
-        if (d < 0) {
-            d += 64;
+        dropCount = linkSlot - slot - 2;
+        if (dropCount < 0) {
+            dropCount += TRAIL_LENGTH;
         }
-        s32 r4 = v - 1;
-        if (r4 < 0) {
-            r4 += 64;
+        s32 middleSlot = linkSlot - 1;
+        if (middleSlot < 0) {
+            middleSlot += TRAIL_LENGTH;
         }
-        Vec3 v8;
-        u8 v10[24];
-        Vec3 t1;
-        Vec3 t2;
-        u32 v11[24];
-        v8.z = 0;
-        v8.y = 0;
-        v8.x = 0;
-        TrailPoint *g1 = &mTrail[r7];
-        v1 = &g1->mPosition;
-        t1 = *v1;
-        AddToVec(&v8, &t1);
-        TrailPoint *g2 = &mTrail[v];
-        v1 = &g2->mPosition;
-        t2 = *v1;
-        AddToVec(&v8, &t2);
-        v8.x >>= 1;
-        v8.y >>= 1;
-        v8.z >>= 1;
-        mTrail[r4].mPosition.x = v8.x;
-        mTrail[r4].mPosition.y = v8.y;
-        mTrail[r4].mPosition.z = v8.z;
-        mTrail[r4].mFlags = 0;
-        mTrail[r4].mFlags |= 0x10;
-        s32 m1 = ~0;
-        mTrailLinks[r7] = m1;
-        mTrailLinks[r4] = m1;
-        for (; i < n; i++) {
-            s32 x;
-            u32 v9;
-            s32 w;
-            x = mTrailHeadIndex - i;
-            if (x < 0) {
-                x += 64;
+        Vec3 middle;
+        u8 hasTarget[24];
+        Vec3 first;
+        Vec3 second;
+        u32 targetSerials[24];
+        middle.z = 0;
+        middle.y = 0;
+        middle.x = 0;
+        TrailPoint *slotPoint = &mTrail[slot];
+        position = &slotPoint->mPosition;
+        first = *position;
+        AddToVec(&middle, &first);
+        TrailPoint *linkPoint = &mTrail[linkSlot];
+        position = &linkPoint->mPosition;
+        second = *position;
+        AddToVec(&middle, &second);
+        middle.x >>= 1;
+        middle.y >>= 1;
+        middle.z >>= 1;
+        mTrail[middleSlot].mPosition.x = middle.x;
+        mTrail[middleSlot].mPosition.y = middle.y;
+        mTrail[middleSlot].mPosition.z = middle.z;
+        mTrail[middleSlot].mFlags = 0;
+        mTrail[middleSlot].mFlags |= TRAIL_POINT_CUT;
+        s32 noLink = ~0;
+        mTrailLinks[slot] = noLink;
+        mTrailLinks[middleSlot] = noLink;
+        for (; i < length; i++) {
+            s32 otherSlot;
+            u32 otherSerial;
+            s32 otherLink;
+            otherSlot = mTrailHeadIndex - i;
+            if (otherSlot < 0) {
+                otherSlot += TRAIL_LENGTH;
             }
-            w = mTrailLinks[x];
-            if (w == ~0) {
+            otherLink = mTrailLinks[otherSlot];
+            if (otherLink == ~0) {
                 continue;
             }
-            v9 = mTrail[w].mSerial;
-            if (v3 > v9) {
-                if (v9 > v4) {
-                    mTrailLinks[x] = m1;
+            otherSerial = mTrail[otherLink].mSerial;
+            if (linkSerial > otherSerial) {
+                if (otherSerial > slotSerial) {
+                    mTrailLinks[otherSlot] = noLink;
                     continue;
                 }
             }
-            if (v9 <= v4) {
-                s32 y = d + w;
-                if (y < 0) {
-                    y += 64;
-                } else if (y >= 64) {
-                    y -= 64;
+            if (otherSerial <= slotSerial) {
+                s32 newLink = dropCount + otherLink;
+                if (newLink < 0) {
+                    newLink += TRAIL_LENGTH;
+                } else if (newLink >= TRAIL_LENGTH) {
+                    newLink -= TRAIL_LENGTH;
                 }
-                mTrailLinks[x] = y;
+                mTrailLinks[otherSlot] = newLink;
             }
         }
-        s32 t;
+        s32 stillValid;
         s32 k;
-        for (k = 0; k < v5; k++) {
-            t = 0;
-            TrailPoint *v7 = mMembers[k].mTrailTarget.mPoint;
-            if (v7 != 0) {
-                u32 v12 = mMembers[k].mTrailTarget.mSerial;
-                if (v12 == v7->mSerial) {
-                    t = 1;
+        for (k = 0; k < memberCount; k++) {
+            stillValid = 0;
+            TrailPoint *targetPoint = mMembers[k].mTrailTarget.mPoint;
+            if (targetPoint != 0) {
+                u32 pointSerial = mMembers[k].mTrailTarget.mSerial;
+                if (pointSerial == targetPoint->mSerial) {
+                    stillValid = 1;
                 }
             }
-            v10[k] = t;
-            v11[k] = mMembers[k].mTrailTarget.mSerial;
+            hasTarget[k] = stillValid;
+            targetSerials[k] = mMembers[k].mTrailTarget.mSerial;
         }
-        s32 h = mTrailHeadIndex - n;
-        if (h < 0) {
-            h += 64;
+        s32 endSlot = mTrailHeadIndex - length;
+        if (endSlot < 0) {
+            endSlot += TRAIL_LENGTH;
         }
-        r4--;
-        if (r4 < 0) {
-            r4 += 64;
+        middleSlot--;
+        if (middleSlot < 0) {
+            middleSlot += TRAIL_LENGTH;
         }
-        while (r7 != h) {
-            mTrail[r4].mSerial = mTrail[r7].mSerial;
-            mTrail[r4].mPosition = mTrail[r7].mPosition;
-            mTrail[r4].mStepLength = mTrail[r7].mStepLength;
-            mTrail[r4].mHeadDistance = mTrail[r7].mHeadDistance;
-            mTrail[r4].mPosition = mTrail[r7].mPosition;
-            mTrail[r4].mFlags = mTrail[r7].mFlags;
-            mTrailLinks[r4] = mTrailLinks[r7];
-            r4--;
-            if (r4 < 0) {
-                r4 += 64;
+        while (slot != endSlot) {
+            mTrail[middleSlot].mSerial = mTrail[slot].mSerial;
+            mTrail[middleSlot].mPosition = mTrail[slot].mPosition;
+            mTrail[middleSlot].mStepLength = mTrail[slot].mStepLength;
+            mTrail[middleSlot].mHeadDistance = mTrail[slot].mHeadDistance;
+            mTrail[middleSlot].mPosition = mTrail[slot].mPosition;
+            mTrail[middleSlot].mFlags = mTrail[slot].mFlags;
+            mTrailLinks[middleSlot] = mTrailLinks[slot];
+            middleSlot--;
+            if (middleSlot < 0) {
+                middleSlot += TRAIL_LENGTH;
             }
-            r7--;
-            if (r7 < 0) {
-                r7 += 64;
+            slot--;
+            if (slot < 0) {
+                slot += TRAIL_LENGTH;
             }
         }
-        for (k = 0; k < v5; k++) {
-            if (v10[k] != 0) {
-                if (v11[k] <= v4) {
-                    for (s32 l = 0; l < n - d; l++) {
-                        s32 x = mTrailHeadIndex - l;
-                        if (x < 0) {
-                            x += 64;
+        for (k = 0; k < memberCount; k++) {
+            if (hasTarget[k] != 0) {
+                if (targetSerials[k] <= slotSerial) {
+                    for (s32 stepsBack = 0; stepsBack < length - dropCount; stepsBack++) {
+                        s32 stepSlot = mTrailHeadIndex - stepsBack;
+                        if (stepSlot < 0) {
+                            stepSlot += TRAIL_LENGTH;
                         }
-                        if (v11[k] == mTrail[x].mSerial) {
-                            mMembers[k].mTrailTarget.mPoint = func_02016b30_inline(this, x);
-                            if (func_02016b30_inline(this, x) != 0) {
-                                mMembers[k].mTrailTarget.mSerial = mTrail[x].mSerial;
-                                mMembers[k].mTrailTarget.mHeadDistance = mTrail[x].mHeadDistance;
-                                v1 = &func_02016b30_inline(this, x)->mPosition;
-                                mMembers[k].mTrailTarget.mPosition = *v1;
+                        if (targetSerials[k] == mTrail[stepSlot].mSerial) {
+                            mMembers[k].mTrailTarget.mPoint = GetPartyTrailSlot(this, stepSlot);
+                            if (GetPartyTrailSlot(this, stepSlot) != 0) {
+                                mMembers[k].mTrailTarget.mSerial = mTrail[stepSlot].mSerial;
+                                mMembers[k].mTrailTarget.mHeadDistance = mTrail[stepSlot].mHeadDistance;
+                                position = &GetPartyTrailSlot(this, stepSlot)->mPosition;
+                                mMembers[k].mTrailTarget.mPosition = *position;
                                 mMembers[k].mTrailTarget.mHasPosition = 1;
                             }
                             break;
@@ -2172,145 +2174,146 @@ void Party::CutTrailLoops() {
                 }
             }
         }
-        mTrailTailIndex += d;
-        if (mTrailTailIndex >= 64) {
-            mTrailTailIndex -= 64;
+        mTrailTailIndex += dropCount;
+        if (mTrailTailIndex >= TRAIL_LENGTH) {
+            mTrailTailIndex -= TRAIL_LENGTH;
         }
         break;
     }
 }
 
-static inline TrailPoint *func_02015d6c_inline(Party *a, s32 i) {
-    if (i < 0) {
-        i = 0;
+static inline TrailPoint *GetTrailPointBack(Party *party, s32 stepsBack) {
+    if (stepsBack < 0) {
+        stepsBack = 0;
     }
-    if (i >= GetTrailLength(a)) {
-        i = GetTrailLength(a) - 1;
+    if (stepsBack >= GetTrailLength(party)) {
+        stepsBack = GetTrailLength(party) - 1;
     }
-    s32 x = a->mTrailHeadIndex - i;
-    if (x < 0) {
-        x += 64;
+    s32 slot = party->mTrailHeadIndex - stepsBack;
+    if (slot < 0) {
+        slot += TRAIL_LENGTH;
     }
-    return &a->mTrail[x];
+    return &party->mTrail[slot];
 }
 
-static inline Vec3 *func_0201676c_inline(TrailPoint *n1) {
-    return &n1->mPosition;
+static inline Vec3 *GetTrailPointPosition(TrailPoint *point) {
+    return &point->mPosition;
 }
 
-void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e) {
-    Vec3 v1;
-    Vec3 v3;
-    Vec3 v5;
-    Vec3 v2;
-    Vec3 v4;
-    Vec3 v6;
-    Vec3 *v7;
+void AddTrailPoint(Party *party, Vec3 *position, s32 jumping, s32 onLadder, u8 e) {
+    Vec3 delta;
+    Vec3 previousDelta;
+    Vec3 linkDelta;
+    Vec3 newPosition;
+    Vec3 positionCopy;
+    Vec3 currentPosition;
+    Vec3 *linkPosition;
     s32 addPoint = 0;
     s32 length = GetTrailLength(party);
     s32 moved;
-    s32 f;
-    s32 h;
-    TrailPoint *i;
-    s32 j;
+    s32 flag8Bit;
+    s32 ladderBit;
+    TrailPoint *candidate;
+    s32 jumpBit;
     if (length == 0) {
         moved = addPoint;
         party->mTrailTailIndex = moved;
         party->mTrailHeadIndex = party->mTrailTailIndex;
     } else {
-        TrailPoint *n7 = func_02015d6c_inline(party, 0);
-        Vec3 *q7 = &n7->mPosition;
-        v1 = *q7;
-        v2 = *position;
-        SubtractFromVec(&v1, &v2);
-        moved = VEC_Mag(&v1);
+        TrailPoint *newest = GetTrailPointBack(party, 0);
+        Vec3 *newestPosition = &newest->mPosition;
+        delta = *newestPosition;
+        newPosition = *position;
+        SubtractFromVec(&delta, &newPosition);
+        moved = VEC_Mag(&delta);
         if (moved < 0x200) {
             return;
         }
-        if (n7->mFlags & 2 && c) {
+        if (newest->mFlags & TRAIL_POINT_JUMP && jumping) {
             return;
         }
         if (length == 1) {
             addPoint = 1;
         } else {
-            TrailPoint *n1 = func_02015d6c_inline(party, 1);
-            u8 f1 = n1->mFlags;
-            u8 f7 = n7->mFlags;
-            if ((f7 & 2) != 0 != ((f1 & 2) != 0) || (f7 & 4) != 0 != ((f1 & 4) != 0) ||
-                (f7 & 8) != 0 != ((f1 & 8) != 0) || n7->mStepLength >= 0x2000) {
+            TrailPoint *previous = GetTrailPointBack(party, 1);
+            u8 previousFlags = previous->mFlags;
+            u8 newestFlags = newest->mFlags;
+            if ((newestFlags & TRAIL_POINT_JUMP) != 0 != ((previousFlags & 2) != 0) ||
+                (newestFlags & TRAIL_POINT_LADDER) != 0 != ((previousFlags & 4) != 0) ||
+                (newestFlags & 8) != 0 != ((previousFlags & 8) != 0) || newest->mStepLength >= 0x2000) {
                 addPoint = 1;
             } else {
-                v3 = *func_0201676c_inline(n1);
-                v4 = *position;
-                SubtractFromVec(&v3, &v4);
-                moved = VEC_Mag(&v3);
+                previousDelta = *GetTrailPointPosition(previous);
+                positionCopy = *position;
+                SubtractFromVec(&previousDelta, &positionCopy);
+                moved = VEC_Mag(&previousDelta);
                 addPoint = 0;
             }
         }
     }
     if (addPoint != 0) {
         party->mTrailHeadIndex++;
-        if (party->mTrailHeadIndex == 64) {
+        if (party->mTrailHeadIndex == TRAIL_LENGTH) {
             party->mTrailHeadIndex = 0;
         }
         if (party->mTrailTailIndex == party->mTrailHeadIndex) {
             party->mTrailTailIndex++;
-            if (party->mTrailTailIndex == 64) {
+            if (party->mTrailTailIndex == TRAIL_LENGTH) {
                 party->mTrailTailIndex = 0;
             }
         }
         party->mTrailSerial++;
     }
-    TrailPoint *g = &party->mTrail[party->mTrailHeadIndex];
-    g->mSerial = party->mTrailSerial;
-    g->mStepLength = 0;
-    g->mHeadDistance = 0;
-    g->mPosition = *position;
-    g->mFlags = 1;
-    if (c) {
-        g->mFlags |= 2;
+    TrailPoint *point = &party->mTrail[party->mTrailHeadIndex];
+    point->mSerial = party->mTrailSerial;
+    point->mStepLength = 0;
+    point->mHeadDistance = 0;
+    point->mPosition = *position;
+    point->mFlags = 1;
+    if (jumping) {
+        point->mFlags |= TRAIL_POINT_JUMP;
     }
-    if (d) {
-        g->mFlags |= 4;
+    if (onLadder) {
+        point->mFlags |= TRAIL_POINT_LADDER;
     }
     if (e) {
-        g->mFlags |= 8;
+        point->mFlags |= 8;
     }
-    g->mStepLength = moved;
-    s32 m1 = ~0;
-    party->mTrailLinks[party->mTrailHeadIndex] = m1;
+    point->mStepLength = moved;
+    s32 noLink = ~0;
+    party->mTrailLinks[party->mTrailHeadIndex] = noLink;
     party->CutTrailLoops();
-    s32 v9 = 0;
-    s32 v10 = -1;
-    s32 v11 = 0x2000;
-    s32 v12 = GetTrailLength(party);
-    s32 z = 0;
-    for (s32 k = 0; k < v12; k++) {
-        s32 r7 = party->mTrailHeadIndex - k;
-        if (r7 < 0) {
-            r7 += 64;
+    s32 headDistance = 0;
+    s32 bestSlot = -1;
+    s32 bestLength = 0x2000;
+    s32 count = GetTrailLength(party);
+    s32 zero = 0;
+    for (s32 k = 0; k < count; k++) {
+        s32 slot = party->mTrailHeadIndex - k;
+        if (slot < 0) {
+            slot += TRAIL_LENGTH;
         }
-        party->mTrail[r7].mHeadDistance = v9;
-        v9 += party->mTrail[r7].mStepLength;
+        party->mTrail[slot].mHeadDistance = headDistance;
+        headDistance += party->mTrail[slot].mStepLength;
         if (k > 3) {
-            if (party->mTrailLinks[r7] == ~z) {
-                u8 v14 = g->mFlags;
-                u8 v13 = party->mTrail[r7].mFlags;
-                j = (v14 & 2) ? (1) : (z);
-                if (((v13 & 2) ? (1) : (z)) == j) {
-                    h = (v14 & 4) ? (1) : (z);
-                    if (((v13 & 4) ? (1) : (z)) == h) {
-                        f = (v14 & 8) ? (1) : (z);
-                        if (((v13 & 8) ? (1) : (z)) == f) {
-                            i = &party->mTrail[r7];
-                            v7 = &i->mPosition;
-                            v5 = *v7;
-                            v6 = *position;
-                            SubtractFromVec(&v5, &v6);
-                            s32 m = GetVecLengthXZ(&v5);
-                            if (v11 > m) {
-                                v11 = m;
-                                v10 = r7;
+            if (party->mTrailLinks[slot] == ~zero) {
+                u8 pointFlags = point->mFlags;
+                u8 slotFlags = party->mTrail[slot].mFlags;
+                jumpBit = (pointFlags & TRAIL_POINT_JUMP) ? (1) : (zero);
+                if (((slotFlags & TRAIL_POINT_JUMP) ? (1) : (zero)) == jumpBit) {
+                    ladderBit = (pointFlags & TRAIL_POINT_LADDER) ? (1) : (zero);
+                    if (((slotFlags & TRAIL_POINT_LADDER) ? (1) : (zero)) == ladderBit) {
+                        flag8Bit = (pointFlags & 8) ? (1) : (zero);
+                        if (((slotFlags & 8) ? (1) : (zero)) == flag8Bit) {
+                            candidate = &party->mTrail[slot];
+                            linkPosition = &candidate->mPosition;
+                            linkDelta = *linkPosition;
+                            currentPosition = *position;
+                            SubtractFromVec(&linkDelta, &currentPosition);
+                            s32 gap = GetVecLengthXZ(&linkDelta);
+                            if (bestLength > gap) {
+                                bestLength = gap;
+                                bestSlot = slot;
                             }
                         }
                     }
@@ -2319,7 +2322,7 @@ void AddTrailPoint(Party *party, Vec3 *position, s32 c, s32 d, u8 e) {
         }
     }
 
-    party->mTrailLinks[v10] = party->mTrailHeadIndex;
+    party->mTrailLinks[bestSlot] = party->mTrailHeadIndex;
 }
 
 s32 GetTrailLength(Party *party) {
@@ -2335,30 +2338,30 @@ s32 GetTrailLength(Party *party) {
 
 void ResetTrail(Party *party) {
     s32 i = 0;
-    party->mUnk_9ec = party->mUnk_9f0 = party->mUnk_9f4 = 0;
-    party->mUnk_9e4 = 0;
+    party->mPrevPixelX = party->mPrevPixelY = party->mPrevPixelZ = 0;
+    party->mUpdateFrames = 0;
     party->mStillFrames = 0;
     party->mTrailHeadIndex = -1;
     party->mTrailTailIndex = 0;
     party->mTrailSerial = 0;
-    TrailPoint *lastPoint = &party->mTrail[63];
-    s32 z = 0;
-    for (; i < 64; i++) {
-        TrailPoint *n = &party->mTrail[i];
-        if (n) {
-            n->mOlder = i > 0 ? &party->mTrail[i - 1] : lastPoint;
-            n->mNewer = i < 63 ? &party->mTrail[i + 1] : &party->mTrail[0];
-            n->mSerial = z;
-            n->mStepLength = z;
-            n->mHeadDistance = z;
-            n->mFlags = z;
+    TrailPoint *lastPoint = &party->mTrail[TRAIL_LENGTH - 1];
+    s32 initial = 0;
+    for (; i < TRAIL_LENGTH; i++) {
+        TrailPoint *point = &party->mTrail[i];
+        if (point) {
+            point->mOlder = i > 0 ? &party->mTrail[i - 1] : lastPoint;
+            point->mNewer = i < TRAIL_LENGTH - 1 ? &party->mTrail[i + 1] : &party->mTrail[0];
+            point->mSerial = initial;
+            point->mStepLength = initial;
+            point->mHeadDistance = initial;
+            point->mFlags = initial;
         }
         party->mTrailLinks[i] = ~0;
     }
-    s32 v2 = party->mMemberCount;
+    s32 memberCount = party->mMemberCount;
     s32 zero;
     s32 j = zero = 0;
-    for (; j < v2; j++) {
+    for (; j < memberCount; j++) {
         party->mMembers[j].mTrailTarget.mPoint = 0;
         party->mMembers[j].mTrailTarget.mHasPosition = zero;
         party->mMembers[j].mTrailTarget.mHeadDistance = zero;
@@ -2367,391 +2370,397 @@ void ResetTrail(Party *party) {
     }
 }
 
-static inline void func_020162ac_inline(Vec3 *a, const Vec3 &b) {
-    Vec3 c;
-    c = b;
-    SubtractFromVec(a, &c);
+static inline void SubtractTrailVecCopy(Vec3 *vec, const Vec3 &other) {
+    Vec3 copy;
+    copy = other;
+    SubtractFromVec(vec, &copy);
 }
 
-static inline void func_020162ac_inline2(Vec3 *a, const Vec3 &b) {
-    Vec3 c;
-    c = b;
-    AddToVec(a, &c);
+static inline void AddTrailVecCopy(Vec3 *vec, const Vec3 &other) {
+    Vec3 copy;
+    copy = other;
+    AddToVec(vec, &copy);
 }
 
-static inline Vec3 *func_020162ac_inline3(Party *a) {
-    return &a->mPosition;
+static inline Vec3 *GetPartyPositionPtr(Party *party) {
+    return &party->mPosition;
 }
 
-static inline Vec3 *func_020162ac_inline4(TrailTarget *a) {
-    return &a->mPosition;
+static inline Vec3 *GetTrailTargetPosition(TrailTarget *trailTarget) {
+    return &trailTarget->mPosition;
 }
 
-s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 e, u8 f) {
-    s32 t = party->mSpacing;
-    s32 r7 = member * t;
-    if (member == 255) {
-        r7 = party->mMemberCount * t;
-        s32 n = GetTrailLength(party);
-        if (n < 2) {
-            *output = *func_020162ac_inline3(party);
+// Point of the trail where the member belongs; FOLLOW_MEMBER_REAR asks for the place behind the last one.
+s32 GetFollowPosition(Party *party, s32 member, Vec3 *output, u8 d, u8 groundBound, u8 sideStep) {
+    s32 spacingOrValid = party->mSpacing;
+    s32 distance = member * spacingOrValid;
+    if (member == FOLLOW_MEMBER_REAR) {
+        distance = party->mMemberCount * spacingOrValid;
+        s32 length = GetTrailLength(party);
+        if (length < 2) {
+            *output = *GetPartyPositionPtr(party);
         } else {
             s32 i = 1;
-            for (; i < n; i++) {
-                TrailPoint *p = func_02015d6c_inline(party, i - 1);
-                TrailPoint *q = func_02015d6c_inline(party, i);
-                if (q->mHeadDistance > r7) {
-                    s32 r = DivideFixed(r7 - p->mHeadDistance, q->mHeadDistance - p->mHeadDistance);
-                    if (r <= 0) {
-                        *output = *func_0201676c_inline(p);
-                    } else if (r >= 0x1000) {
-                        *output = *func_0201676c_inline(q);
+            for (; i < length; i++) {
+                TrailPoint *newerPoint = GetTrailPointBack(party, i - 1);
+                TrailPoint *olderPoint = GetTrailPointBack(party, i);
+                if (olderPoint->mHeadDistance > distance) {
+                    s32 ratio = DivideFixed(distance - newerPoint->mHeadDistance,
+                                            olderPoint->mHeadDistance - newerPoint->mHeadDistance);
+                    if (ratio <= 0) {
+                        *output = *GetTrailPointPosition(newerPoint);
+                    } else if (ratio >= 0x1000) {
+                        *output = *GetTrailPointPosition(olderPoint);
                     } else {
-                        Vec3 w;
-                        w = *func_0201676c_inline(q);
-                        func_020162ac_inline(&w, *func_0201676c_inline(p));
-                        ResizeVec(&w, r);
-                        func_020162ac_inline2(&w, *func_0201676c_inline(p));
-                        *output = w;
+                        Vec3 between;
+                        between = *GetTrailPointPosition(olderPoint);
+                        SubtractTrailVecCopy(&between, *GetTrailPointPosition(newerPoint));
+                        ResizeVec(&between, ratio);
+                        AddTrailVecCopy(&between, *GetTrailPointPosition(newerPoint));
+                        *output = between;
                     }
                     break;
                 }
             }
-            if (i == n) {
-                *output = *func_0201676c_inline(func_02015d6c_inline(party, n - 1));
+            if (i == length) {
+                *output = *GetTrailPointPosition(GetTrailPointBack(party, length - 1));
             }
         }
         return 1;
     }
-    party->mMembers[member].mUnk_30 = e;
-    TrailTarget *s = &party->mMembers[member].mTrailTarget;
-    t = 0;
-    TrailPoint *n = s->mPoint;
-    if (n != 0) {
-        if (s->mSerial == n->mSerial) {
-            t = 1;
+    party->mMembers[member].mGroundBound = groundBound;
+    TrailTarget *trailTarget = &party->mMembers[member].mTrailTarget;
+    spacingOrValid = 0;
+    TrailPoint *point = trailTarget->mPoint;
+    if (point != 0) {
+        if (trailTarget->mSerial == point->mSerial) {
+            spacingOrValid = 1;
         }
     }
-    if (t != 0) {
-        TrailPoint *m = n->mNewer;
-        s32 l = n->mHeadDistance;
-        if (l > 0 && (e == 0 || (!(n->mFlags & 2) && !(m->mFlags & 4))) && m->mHeadDistance < r7 && r7 <= l) {
-            r7 = DivideFixed(r7 - m->mHeadDistance, l - m->mHeadDistance);
-            if (r7 <= 0) {
-                *output = *func_0201676c_inline(m);
-            } else if (r7 >= 0x1000) {
-                *output = *func_0201676c_inline(n);
+    if (spacingOrValid != 0) {
+        TrailPoint *newer = point->mNewer;
+        s32 pointDistance = point->mHeadDistance;
+        if (pointDistance > 0 &&
+            (groundBound == 0 || (!(point->mFlags & TRAIL_POINT_JUMP) && !(newer->mFlags & TRAIL_POINT_LADDER))) &&
+            newer->mHeadDistance < distance && distance <= pointDistance) {
+            distance = DivideFixed(distance - newer->mHeadDistance, pointDistance - newer->mHeadDistance);
+            if (distance <= 0) {
+                *output = *GetTrailPointPosition(newer);
+            } else if (distance >= 0x1000) {
+                *output = *GetTrailPointPosition(point);
             } else {
-                Vec3 w;
-                w = *func_0201676c_inline(n);
-                func_020162ac_inline(&w, *func_0201676c_inline(m));
-                ResizeVec(&w, r7);
-                func_020162ac_inline2(&w, *func_0201676c_inline(m));
-                *output = w;
+                Vec3 between;
+                between = *GetTrailPointPosition(point);
+                SubtractTrailVecCopy(&between, *GetTrailPointPosition(newer));
+                ResizeVec(&between, distance);
+                AddTrailVecCopy(&between, *GetTrailPointPosition(newer));
+                *output = between;
             }
-            if (f != 0 && member > 0) {
-                Vec3 u;
-                u = *func_0201676c_inline(m);
-                func_020162ac_inline(&u, *func_0201676c_inline(n));
-                if (GetVecLengthXZ(&u) > 0) {
-                    NormalizeVecXZ(&u);
-                    u.x = MUL_FIXED12_ROUNDED(u.x, 0x1000);
-                    u.z = MUL_FIXED12_ROUNDED(u.z, 0x1000);
+            if (sideStep != 0 && member > 0) {
+                Vec3 direction;
+                direction = *GetTrailPointPosition(newer);
+                SubtractTrailVecCopy(&direction, *GetTrailPointPosition(point));
+                if (GetVecLengthXZ(&direction) > 0) {
+                    NormalizeVecXZ(&direction);
+                    direction.x = MUL_FIXED12_ROUNDED(direction.x, 0x1000);
+                    direction.z = MUL_FIXED12_ROUNDED(direction.z, 0x1000);
                     member &= 1;
                     if (member != 0) {
-                        output->x -= u.z;
-                        output->z += u.x;
+                        output->x -= direction.z;
+                        output->z += direction.x;
                     } else {
-                        output->x += u.z;
-                        output->z -= u.x;
+                        output->x += direction.z;
+                        output->z -= direction.x;
                     }
                 }
             }
         } else {
-            *output = *func_0201676c_inline(n);
+            *output = *GetTrailPointPosition(point);
         }
-    } else if (s->mHasPosition != 0) {
-        *output = *func_020162ac_inline4(s);
+    } else if (trailTarget->mHasPosition != 0) {
+        *output = *GetTrailTargetPosition(trailTarget);
     } else {
-        void *h = &party->mMembers[member].mCharacter;
-        if (IsCharacterHandleValid(h)) {
-            *output = *GetCharacterHandlePosition((Unk02003260G *) h);
+        void *handle = &party->mMembers[member].mCharacter;
+        if (IsCharacterHandleValid(handle)) {
+            *output = *GetCharacterHandlePosition((Unk02003260G *) handle);
         } else {
-            *output = *func_020162ac_inline3(party);
+            *output = *GetPartyPositionPtr(party);
         }
     }
     return 1;
 }
 
-s32 func_02016298(Party *a, s32 b, Vec3 *c) {
-    return GetFollowPosition(a, b, c, 0, 1, 1);
+s32 GetGroundSidePosition(Party *party, s32 member, Vec3 *output) {
+    return GetFollowPosition(party, member, output, 0, 1, 1);
 }
 
-s32 func_02016284(Party *a, s32 b, Vec3 *c) {
-    return GetFollowPosition(a, b, c, 0, 0, 1);
+s32 GetFlyingSidePosition(Party *party, s32 member, Vec3 *output) {
+    return GetFollowPosition(party, member, output, 0, 0, 1);
 }
 
-s32 Party::func_02016270(s32 b, Vec3 *c) {
-    return GetFollowPosition(this, b, c, 0, 1, 0);
+s32 Party::GetGroundTrailPosition(s32 member, Vec3 *output) {
+    return GetFollowPosition(this, member, output, 0, 1, 0);
 }
 
-s32 Party::func_0201625c(s32 b, Vec3 *c) {
-    return GetFollowPosition(this, b, c, 0, 0, 0);
+s32 Party::GetFlyingTrailPosition(s32 member, Vec3 *output) {
+    return GetFollowPosition(this, member, output, 0, 0, 0);
 }
 
-s32 Party::func_020161f4(s32 b) {
-    if (b == 255) {
-        return 0;
+BOOL Party::IsMemberTrailClear(s32 member) {
+    if (member == FOLLOW_MEMBER_REAR) {
+        return FALSE;
     }
-    s32 t = 0;
-    TrailPoint *n = mMembers[b].mTrailTarget.mPoint;
-    if (n != 0) {
-        u32 v1 = mMembers[b].mTrailTarget.mSerial;
-        if (v1 == n->mSerial) {
-            t = 1;
+    s32 isValid = 0;
+    TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
+    if (point != 0) {
+        u32 serial = mMembers[member].mTrailTarget.mSerial;
+        if (serial == point->mSerial) {
+            isValid = 1;
         }
     }
-    if (t != 0) {
-        while (n->mHeadDistance > 0) {
-            u8 f = n->mFlags;
-            if (f & 2) {
-                return 0;
+    if (isValid != 0) {
+        while (point->mHeadDistance > 0) {
+            u8 flags = point->mFlags;
+            if (flags & TRAIL_POINT_JUMP) {
+                return FALSE;
             }
-            if (f & 4) {
-                return 0;
+            if (flags & TRAIL_POINT_LADDER) {
+                return FALSE;
             }
-            if (f & 8) {
-                return 0;
+            if (flags & 8) {
+                return FALSE;
             }
-            n = n->mNewer;
+            point = point->mNewer;
         }
     }
-    return 1;
+    return TRUE;
 }
 
-s32 Party::func_02016144(s32 b) {
-    if (b == 255) {
-        return 0;
+BOOL Party::CanMemberSkipAhead(s32 member) {
+    if (member == FOLLOW_MEMBER_REAR) {
+        return FALSE;
     }
-    s32 t = 0;
-    TrailPoint *n = mMembers[b].mTrailTarget.mPoint;
-    if (n != 0) {
-        u32 v1 = mMembers[b].mTrailTarget.mSerial;
-        if (v1 == n->mSerial) {
-            t = 1;
+    s32 isValid = 0;
+    TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
+    if (point != 0) {
+        u32 serial = mMembers[member].mTrailTarget.mSerial;
+        if (serial == point->mSerial) {
+            isValid = 1;
         }
     }
-    if (t != 0) {
-        if ((n->mFlags & 2) != 0 || (n->mNewer->mFlags & 4) != 0) {
-            s32 r = 0;
-            for (; n->mHeadDistance > 0;) {
-                n = n->mNewer;
-                u8 f = n->mFlags;
-                if ((f & 2) == 0 && (f & 4) == 0) {
-                    r = 1;
-                    Unk02003260A **h = (Unk02003260A **) &mMembers[b].mCharacter;
-                    Unk02003260A *o = IsCharacterHandleValid(h) ? *h : 0;
-                    if (o != 0) {
-                        if (o->vfunc_94(&n->mPosition, o->mUnk_3ec)) {
-                            r = 0;
+    if (isValid != 0) {
+        if ((point->mFlags & TRAIL_POINT_JUMP) != 0 || (point->mNewer->mFlags & TRAIL_POINT_LADDER) != 0) {
+            s32 canSkip = 0;
+            for (; point->mHeadDistance > 0;) {
+                point = point->mNewer;
+                u8 flags = point->mFlags;
+                if ((flags & TRAIL_POINT_JUMP) == 0 && (flags & TRAIL_POINT_LADDER) == 0) {
+                    canSkip = 1;
+                    Unk02003260A **handle = (Unk02003260A **) &mMembers[member].mCharacter;
+                    Unk02003260A *character = IsCharacterHandleValid(handle) ? *handle : 0;
+                    if (character != 0) {
+                        if (character->vfunc_94(&point->mPosition, character->mUnk_3ec)) {
+                            canSkip = 0;
                         }
                     }
                     break;
                 }
             }
-            return r;
+            return canSkip;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-Vec3 Party::func_020160c0(s32 b) {
-    if (b == 255) {
+Vec3 Party::GetMemberSkipPosition(s32 member) {
+    if (member == FOLLOW_MEMBER_REAR) {
         return mPosition;
     }
-    if (func_02016144(b)) {
-        TrailPoint *m = mMembers[b].mTrailTarget.mPoint->mNewer;
-        u8 f;
-        while (((f = m->mFlags) & 2) || (f & 4)) {
-            if (m->mHeadDistance == 0) {
-                return m->mPosition;
+    if (CanMemberSkipAhead(member)) {
+        TrailPoint *point = mMembers[member].mTrailTarget.mPoint->mNewer;
+        u8 flags;
+        while (((flags = point->mFlags) & TRAIL_POINT_JUMP) || (flags & TRAIL_POINT_LADDER)) {
+            if (point->mHeadDistance == 0) {
+                return point->mPosition;
             }
-            m = m->mNewer;
+            point = point->mNewer;
         }
-        return m->mPosition;
+        return point->mPosition;
     }
-    Vec3 v;
-    func_02016270(b, &v);
-    return v;
+    Vec3 position;
+    GetGroundTrailPosition(member, &position);
+    return position;
 }
 
-void Party::func_02016048(s32 b) {
-    if (b == 255) {
+void Party::SkipMemberAhead(s32 member) {
+    if (member == FOLLOW_MEMBER_REAR) {
         return;
     }
-    s32 t = 0;
-    TrailPoint *n = mMembers[b].mTrailTarget.mPoint;
-    if (n != 0) {
-        u32 v1 = mMembers[b].mTrailTarget.mSerial;
-        if (v1 == n->mSerial) {
-            t = 1;
+    s32 isValid = 0;
+    TrailPoint *point = mMembers[member].mTrailTarget.mPoint;
+    if (point != 0) {
+        u32 serial = mMembers[member].mTrailTarget.mSerial;
+        if (serial == point->mSerial) {
+            isValid = 1;
         }
     }
-    if (t != 0) {
-        TrailPoint *m = n->mNewer;
-        while ((m->mFlags & 2) || (m->mFlags & 4)) {
-            if (m->mHeadDistance == 0) {
+    if (isValid != 0) {
+        TrailPoint *newer = point->mNewer;
+        while ((newer->mFlags & TRAIL_POINT_JUMP) || (newer->mFlags & TRAIL_POINT_LADDER)) {
+            if (newer->mHeadDistance == 0) {
                 break;
             }
-            m = m->mNewer;
+            newer = newer->mNewer;
         }
-        mMembers[b].mTrailTarget.mPoint = m;
-        if (m != 0) {
-            mMembers[b].mTrailTarget.mSerial = m->mSerial;
-            mMembers[b].mTrailTarget.mHeadDistance = m->mHeadDistance;
-            Vec3 *p = &m->mPosition;
-            mMembers[b].mTrailTarget.mPosition = *p;
-            mMembers[b].mTrailTarget.mHasPosition = 1;
+        mMembers[member].mTrailTarget.mPoint = newer;
+        if (newer != 0) {
+            mMembers[member].mTrailTarget.mSerial = newer->mSerial;
+            mMembers[member].mTrailTarget.mHeadDistance = newer->mHeadDistance;
+            Vec3 *position = &newer->mPosition;
+            mMembers[member].mTrailTarget.mPosition = *position;
+            mMembers[member].mTrailTarget.mHasPosition = 1;
         }
     }
 }
 
 void UpdateTrailTargets(Party *party) {
-    Vec3 v1, v2, v3, v4;
+    Vec3 delta, current, newerPosition, currentCopy;
     s32 length = GetTrailLength(party);
     u32 i;
     s32 wanted;
-    s32 d1;
-    u8 *v6;
+    s32 distance;
+    u8 *flags;
     if (length < 2) {
         return;
     }
-    s32 v7 = 1;
+    s32 one = 1;
     enum Unk02015d6cA { Unk02015d6cA_0 };
-    Unk02015d6cA t5 = (Unk02015d6cA) func_02015d6c_inline(party, length - 1);
-    TrailPoint *v5 = (TrailPoint *) t5;
+    Unk02015d6cA oldestValue = (Unk02015d6cA) GetTrailPointBack(party, length - 1);
+    TrailPoint *oldest = (TrailPoint *) oldestValue;
     for (i = 1; i < party->mMemberCount; i++) {
-        PartyMember *e = &party->mMembers[i];
-        if (IsCharacterHandleValid(&e->mCharacter)) {
+        PartyMember *member = &party->mMembers[i];
+        if (IsCharacterHandleValid(&member->mCharacter)) {
             wanted = i * party->mSpacing;
-            s32 v8 = 0;
-            TrailPoint *v9 = e->mTrailTarget.mPoint;
-            if (v9 != 0) {
-                u32 v10 = e->mTrailTarget.mSerial;
-                if (v10 == v9->mSerial) {
-                    v8 = v7;
+            s32 isValid = 0;
+            TrailPoint *point = member->mTrailTarget.mPoint;
+            if (point != 0) {
+                u32 serial = member->mTrailTarget.mSerial;
+                if (serial == point->mSerial) {
+                    isValid = one;
                 }
             }
-            if (v8 != 0) {
-                TrailPoint *m = v9->mNewer;
-                if (v9->mHeadDistance != 0) {
-                    Vec3 *p = GetCharacterHandlePosition((Unk02003260G *) &e->mCharacter);
-                    Vec3 *q = &v9->mPosition;
-                    v1 = *q;
-                    v2 = *p;
-                    SubtractFromVec(&v1, &v2);
-                    d1 = GetVecLengthXZ(&v1);
-                    q = &m->mPosition;
-                    v3 = *q;
-                    CopyVec(&v1, &v3);
-                    v4 = *p;
-                    SubtractFromVec(&v1, &v4);
-                    s32 d2 = GetVecLengthXZ(&v1);
-                    s32 r2 = e->mKind == PARTY_MEMBER_POKEMON ? v7 : 0;
-                    v6 = &v9->mFlags;
-                    s32 v11 = *v6 & 2;
-                    if (v11 != 0 && d1 > d2) {
-                        e->mTrailTarget.mPoint = m;
-                        if (m != 0) {
-                            e->mTrailTarget.mSerial = m->mSerial;
-                            e->mTrailTarget.mHeadDistance = m->mHeadDistance;
-                            q = &m->mPosition;
-                            e->mTrailTarget.mPosition = *q;
-                            e->mTrailTarget.mHasPosition = v7;
+            if (isValid != 0) {
+                TrailPoint *newer = point->mNewer;
+                if (point->mHeadDistance != 0) {
+                    Vec3 *characterPosition = GetCharacterHandlePosition((Unk02003260G *) &member->mCharacter);
+                    Vec3 *position = &point->mPosition;
+                    delta = *position;
+                    current = *characterPosition;
+                    SubtractFromVec(&delta, &current);
+                    distance = GetVecLengthXZ(&delta);
+                    position = &newer->mPosition;
+                    newerPosition = *position;
+                    CopyVec(&delta, &newerPosition);
+                    currentCopy = *characterPosition;
+                    SubtractFromVec(&delta, &currentCopy);
+                    s32 newerDistance = GetVecLengthXZ(&delta);
+                    s32 isPokemon = member->mKind == PARTY_MEMBER_POKEMON ? one : 0;
+                    flags = &point->mFlags;
+                    s32 jumpFlag = *flags & TRAIL_POINT_JUMP;
+                    if (jumpFlag != 0 && distance > newerDistance) {
+                        member->mTrailTarget.mPoint = newer;
+                        if (newer != 0) {
+                            member->mTrailTarget.mSerial = newer->mSerial;
+                            member->mTrailTarget.mHeadDistance = newer->mHeadDistance;
+                            position = &newer->mPosition;
+                            member->mTrailTarget.mPosition = *position;
+                            member->mTrailTarget.mHasPosition = one;
                         }
-                    } else if (m->mHeadDistance >= wanted) {
-                        if (e->mUnk_30 == 0 || (v11 == 0 && (m->mFlags & 4) == 0)) {
-                            if (r2 != 0 || d1 < 0x2000) {
-                                e->mTrailTarget.mPoint = m;
-                                if (m != 0) {
-                                    e->mTrailTarget.mSerial = m->mSerial;
-                                    e->mTrailTarget.mHeadDistance = m->mHeadDistance;
-                                    q = &m->mPosition;
-                                    e->mTrailTarget.mPosition = *q;
-                                    e->mTrailTarget.mHasPosition = v7;
+                    } else if (newer->mHeadDistance >= wanted) {
+                        if (member->mGroundBound == 0 || (jumpFlag == 0 && (newer->mFlags & TRAIL_POINT_LADDER) == 0)) {
+                            if (isPokemon != 0 || distance < 0x2000) {
+                                member->mTrailTarget.mPoint = newer;
+                                if (newer != 0) {
+                                    member->mTrailTarget.mSerial = newer->mSerial;
+                                    member->mTrailTarget.mHeadDistance = newer->mHeadDistance;
+                                    position = &newer->mPosition;
+                                    member->mTrailTarget.mPosition = *position;
+                                    member->mTrailTarget.mHasPosition = one;
                                 }
                             }
                         }
                     }
                 }
-            } else if (e->mSnapToHead != 0) {
-                TrailPoint *h = func_02015d6c_inline(party, 0);
-                e->mTrailTarget.mPoint = h;
-                if (h != 0) {
-                    e->mTrailTarget.mSerial = h->mSerial;
-                    e->mTrailTarget.mHeadDistance = h->mHeadDistance;
-                    Vec3 *q = &h->mPosition;
-                    e->mTrailTarget.mPosition = *q;
-                    e->mTrailTarget.mHasPosition = v7;
+            } else if (member->mSnapToHead != 0) {
+                TrailPoint *newest = GetTrailPointBack(party, 0);
+                member->mTrailTarget.mPoint = newest;
+                if (newest != 0) {
+                    member->mTrailTarget.mSerial = newest->mSerial;
+                    member->mTrailTarget.mHeadDistance = newest->mHeadDistance;
+                    Vec3 *position = &newest->mPosition;
+                    member->mTrailTarget.mPosition = *position;
+                    member->mTrailTarget.mHasPosition = one;
                 }
-                e->mSnapToHead = 0;
+                member->mSnapToHead = 0;
             } else {
-                if (e->mTrailTarget.mHasPosition != 0) {
-                    wanted = e->mTrailTarget.mHeadDistance;
+                if (member->mTrailTarget.mHasPosition != 0) {
+                    wanted = member->mTrailTarget.mHeadDistance;
                 }
-                e->mTrailTarget.mPoint = v5;
-                if (v5 != 0) {
-                    e->mTrailTarget.mSerial = v5->mSerial;
-                    e->mTrailTarget.mHeadDistance = v5->mHeadDistance;
-                    Vec3 *q = &v5->mPosition;
-                    e->mTrailTarget.mPosition = *q;
-                    e->mTrailTarget.mHasPosition = v7;
+                member->mTrailTarget.mPoint = oldest;
+                if (oldest != 0) {
+                    member->mTrailTarget.mSerial = oldest->mSerial;
+                    member->mTrailTarget.mHeadDistance = oldest->mHeadDistance;
+                    Vec3 *position = &oldest->mPosition;
+                    member->mTrailTarget.mPosition = *position;
+                    member->mTrailTarget.mHasPosition = one;
                 }
-                for (s32 j = v7; j < length; j++) {
-                    TrailPoint *h = func_02015d6c_inline(party, j);
-                    if (h->mHeadDistance > wanted) {
-                        e->mTrailTarget.mPoint = h;
-                        if (h != 0) {
-                            e->mTrailTarget.mSerial = h->mSerial;
-                            e->mTrailTarget.mHeadDistance = h->mHeadDistance;
-                            Vec3 *q = &h->mPosition;
-                            e->mTrailTarget.mPosition = *q;
-                            e->mTrailTarget.mHasPosition = v7;
+                for (s32 j = one; j < length; j++) {
+                    TrailPoint *stepPoint = GetTrailPointBack(party, j);
+                    if (stepPoint->mHeadDistance > wanted) {
+                        member->mTrailTarget.mPoint = stepPoint;
+                        if (stepPoint != 0) {
+                            member->mTrailTarget.mSerial = stepPoint->mSerial;
+                            member->mTrailTarget.mHeadDistance = stepPoint->mHeadDistance;
+                            Vec3 *position = &stepPoint->mPosition;
+                            member->mTrailTarget.mPosition = *position;
+                            member->mTrailTarget.mHasPosition = one;
                         }
                         break;
                     }
                 }
             }
         } else {
-            e->mTrailTarget.mPoint = 0;
-            e->mTrailTarget.mHasPosition = 0;
-            e->mTrailTarget.mHeadDistance = 0;
-            e->mTrailTarget.mPosition.x = e->mTrailTarget.mPosition.y = e->mTrailTarget.mPosition.z = 0;
+            member->mTrailTarget.mPoint = 0;
+            member->mTrailTarget.mHasPosition = 0;
+            member->mTrailTarget.mHeadDistance = 0;
+            member->mTrailTarget.mPosition.x = member->mTrailTarget.mPosition.y = member->mTrailTarget.mPosition.z = 0;
         }
     }
 }
 
+// Closes the party up when it stands still and a Pokemon member is out of view.
 void UpdateFollowSpacing(Party *party) {
     if (party->mStillFrames < 40) {
-        party->mSpacing = 0x3000;
+        party->mSpacing = FOLLOW_SPACING_MAX;
         return;
     }
     s32 offscreenIndex = 0;
     s32 offscreenRadius = 0;
-    Unk02003260A *z = 0;
+    Unk02003260A *noCharacter = 0;
     for (u32 i = 0; i < party->mMemberCount; i++) {
         if (party->mMembers[i].mKind == 1) {
-            Unk02003260A *o =
-                IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4) ? party->mMembers[i].mCharacter.mUnk_00 : z;
-            if (o) {
-                Unk02040018E *p = o->mUnk_2f8;
-                if (p) {
-                    s32 q = o->mUnk_3ec + 8;
-                    s32 w = -q;
-                    if (func_0204fe90((Unk0204fe90 *) p, o->vfunc_130(), w, w) == 0) {
+            Unk02003260A *character = IsCharacterHandleValid((u8 *) &party->mMembers[i] + 4)
+                                          ? party->mMembers[i].mCharacter.mObject
+                                          : noCharacter;
+            if (character) {
+                Unk02040018E *map = character->mUnk_2f8;
+                if (map) {
+                    s32 radius = character->mUnk_3ec + 8;
+                    s32 margin = -radius;
+                    if (func_0204fe90((Unk0204fe90 *) map, character->vfunc_130(), margin, margin) == 0) {
                         offscreenIndex = i;
-                        offscreenRadius = q;
+                        offscreenRadius = radius;
                     }
                 }
             }
@@ -2759,8 +2768,8 @@ void UpdateFollowSpacing(Party *party) {
     }
     if (offscreenIndex != 0) {
         party->mSpacing = (0xc000 - offscreenRadius) / offscreenIndex;
-        if (party->mSpacing > 0x3000) {
-            party->mSpacing = 0x3000;
+        if (party->mSpacing > FOLLOW_SPACING_MAX) {
+            party->mSpacing = FOLLOW_SPACING_MAX;
         }
     }
 }
@@ -2952,15 +2961,15 @@ void UpdateParty(Party *party) {
         cellX = x >> 9;
         cellY = y >> 9;
         cellZ = z >> 9;
-        if (cellX != party->mUnk_9ec || cellY != party->mUnk_9f0 || cellZ != party->mUnk_9f4) {
-            party->mUnk_9ec = cellX;
-            party->mUnk_9f0 = cellY;
-            party->mUnk_9f4 = cellZ;
+        if (cellX != party->mPrevPixelX || cellY != party->mPrevPixelY || cellZ != party->mPrevPixelZ) {
+            party->mPrevPixelX = cellX;
+            party->mPrevPixelY = cellY;
+            party->mPrevPixelZ = cellZ;
             party->mStillFrames = 0;
         } else {
             party->mStillFrames++;
         }
-        party->mUnk_9e4++;
+        party->mUpdateFrames++;
         UpdateTrailTargets(party);
     }
 }
@@ -3546,7 +3555,7 @@ void NopTrailPointConstructor(void *a) {}
 Party *ConstructParty(Party *party) {
     PartyMember *member = party->mMembers;
     do {
-        member->mCharacter.mUnk_00 = 0;
+        member->mCharacter.mObject = 0;
         member->mTrailTarget.mPoint = 0;
         member->mTrailTarget.mHasPosition = 0;
         member->mTrailTarget.mHeadDistance = 0;

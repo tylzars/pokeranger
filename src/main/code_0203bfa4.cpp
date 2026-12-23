@@ -373,12 +373,12 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         case 0xcb:
             if (a->mKind == 2) {
                 a->mUnk_623 = 0;
-                a->mUnk_6f0 = func_02044ab4(300) + 0x708;
+                a->mUnk_6f0 = MapRandomBelow(300) + 0x708;
             }
             break;
         case 0x81:
             if (a->mKind == 2) {
-                a->mUnk_6f0 = func_02044ab4(300) + 0x2d0;
+                a->mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
                 if (a->vfunc_4() == 0x88) {
                     u16 *p = &a->mUnk_706;
                     *p = 0;
@@ -434,7 +434,7 @@ void func_0203c3c8(UnkStruct_020346f0 *a) {
         a->mUnk_6a0 = a->mRecord->mUnk_28->mUnk_07;
         a->mUnk_2be = 2;
     }
-    a->func_02044504(a->mUnk_4a8);
+    a->ApplyPokemonFlags(a->mUnk_4a8);
     if (a->mState == 0) {
         if (a->mKind == 2) {
             switch (a->mRecord->mUnk_30->mUnk_26) {
@@ -466,7 +466,7 @@ void func_0203c23c(UnkStruct_020346f0 *a) {
     a->ResetActionFields();
     if (a->mKind == 2 && func_020401ec(a) != 0) {
         a->func_02042e3c(0);
-        a->func_020441fc();
+        a->ResetCaptureCount();
         a->SetState(0x5b);
         return;
     }
@@ -518,7 +518,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
             case 6:
                 RequestEffectFinishByOwner(&a->mUnk_2f8->mUnk_19b0, (s32) a);
                 func_0202cd68(a, 8);
-                a->mUnk_6f0 = func_02044ab4(60) + 0xe10;
+                a->mUnk_6f0 = MapRandomBelow(60) + 0xe10;
                 return 0;
             case 7:
                 if (a->mKind == 2) {
@@ -565,7 +565,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
             case 0x88:
                 if (func_02040288(a) != 0) {
                     u16 *q;
-                    a->mUnk_6f0 = func_02044ab4(180) + 0xe10;
+                    a->mUnk_6f0 = MapRandomBelow(180) + 0xe10;
                     q = &a->mUnk_706;
                     *q = 0;
                     a->mUnk_704 = *q;
@@ -579,7 +579,7 @@ int func_0203bfa4(UnkStruct_020346f0 *a) {
                 return 0;
             case 0x89: {
                 u16 *q;
-                a->mUnk_6f0 = func_02044ab4(300) + 0x2d0;
+                a->mUnk_6f0 = MapRandomBelow(300) + 0x2d0;
                 q = &a->mUnk_706;
                 *q = 0;
                 a->mUnk_704 = *q;

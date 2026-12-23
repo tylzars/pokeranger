@@ -91,23 +91,23 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
             side = func_02044854(angle);
             switch (side) {
                 case 0:
-                    side = func_02044ab4(2) == 0 ? 2 : 1;
+                    side = MapRandomBelow(2) == 0 ? 2 : 1;
                     break;
                 case 1:
-                    side = func_02044ab4(2) == 0 ? 3 : 1;
+                    side = MapRandomBelow(2) == 0 ? 3 : 1;
                     break;
                 case 2:
-                    side = func_02044ab4(2) == 0 ? 3 : 0;
+                    side = MapRandomBelow(2) == 0 ? 3 : 0;
                     break;
                 case 3:
-                    side = func_02044ab4(2) == 0 ? 2 : 0;
+                    side = MapRandomBelow(2) == 0 ? 2 : 0;
                     break;
             }
         } else {
-            side = func_02044ab4(4);
+            side = MapRandomBelow(4);
         }
     } else {
-        side = func_02044ab4(4);
+        side = MapRandomBelow(4);
     }
     Vec3 target = GetMapOrigin(&mUnk_2f8);
     s32 margin = 16 - mStateValue;
@@ -116,18 +116,18 @@ int UnkStruct_020346f0::StartRunToViewEdge() {
     switch (side) {
         case 0:
             target.x += margin << 9;
-            target.z += func_02044ab4(height) << 9;
+            target.z += MapRandomBelow(height) << 9;
             break;
         case 1:
             target.x += width << 9;
-            target.z += func_02044ab4(height) << 9;
+            target.z += MapRandomBelow(height) << 9;
             break;
         case 2:
-            target.x += func_02044ab4(width) << 9;
+            target.x += MapRandomBelow(width) << 9;
             target.z += margin << 9;
             break;
         default:
-            target.x += func_02044ab4(width) << 9;
+            target.x += MapRandomBelow(width) << 9;
             target.z += height << 9;
             break;
     }
