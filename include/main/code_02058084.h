@@ -3,10 +3,6 @@
 #include "types.h"
 #include "main/code_02058450.h"
 
-struct Unk02058084B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
 
 s32 GetProbeTerrainDepth(MapColl *probe, Vec3 *pos);
 s32 IsAtFullTerrainHeight(MapColl *probe, Vec3 *pos);

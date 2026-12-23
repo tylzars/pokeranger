@@ -55,10 +55,10 @@ static inline MapCellAttr *GetProbeCellAttr(MapColl *probe, s32 x, s32 z) {
     if (header != NULL && x >= 0 && x < header->mWidth && z >= 0 && z < header->mHeight) {
         u16 *cells = header->mCells + header->mWidth * z;
         u16 cell = cells[x];
-        if ((cell & 0x8000) > 0) {
-            return map->mUnk_1ae8[cell & 0x7fff].mUnk_0c;
+        if ((cell & MAP_CELL_OVERRIDE) > 0) {
+            return map->mUnk_1ae8[cell & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
         }
-        return &header->mAttrs[cell & 0xff];
+        return &header->mAttrs[cell & MAP_CELL_ATTR_INDEX];
     }
     return &map->mUnk_0008;
 }

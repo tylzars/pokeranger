@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define MAP_CELL_OVERRIDE 0x8000
+#define MAP_CELL_OVERRIDE_INDEX 0x7fff
+#define MAP_CELL_ATTR_INDEX 0xff
+#define MAP_CELL_COLL_ENTRY 0x7f00
 #define FLOW_DIR_NEG_Z 0
 #define FLOW_DIR_POS_Z 0x10
 #define FLOW_DIR_NEG_X 0x20
@@ -30,14 +34,6 @@ struct MapCollHeader {
     /* 18 */ s32 mRecordCount;
 };
 
-struct Unk02058450A {
-    /* 0000 */ u8 pad_0000[0xc];
-    /* 000c */ MapCellAttr mUnk_000c;
-    /* 0014 */ u8 pad_0014[0x340];
-    /* 0354 */ MapCollHeader *mUnk_0354;
-    /* 0358 */ u8 pad_0358[0x1790];
-    /* 1ae8 */ Unk0204fc00B *mUnk_1ae8;
-};
 
 struct FlowKind {
     /* 00 */ s32 mSpeed;

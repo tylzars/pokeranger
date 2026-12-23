@@ -16,15 +16,15 @@
 #include "main/code_020586a8.h"
 #include "main/code_0200cd7c.h"
 
-struct Unk02009520 {
-    /* 0x00 */ s32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
+struct RecentPosition {
+    /* 0x00 */ s32 mX;
+    /* 0x04 */ s32 mZ;
 };
 
-s32 func_02008c90(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_020094ec(UnkStruct_02007bc4 *a, Vec3 *b, Vec3 *c);
-s32 func_02009520(UnkStruct_02007bc4 *a, Vec3 *b);
-void func_02009568(UnkStruct_02007bc4 *a, Vec3 *b);
-s32 func_02009620(UnkStruct_02007bc4 *a, Vec3 b, Vec3 c, Vec3 *d);
-s32 func_02009ad8(Unk02003260A *a);
-void func_02009b68(Unk02003260A *a);
+BOOL TryPassTriggersAndMapEntries(UnkStruct_02007bc4 *character, Vec3 *oldPos, Vec3 *newPos);
+BOOL PushPlayerOutOfCharacters(UnkStruct_02007bc4 *character, Vec3 *newPosition, Vec3 *pushedPosition);
+BOOL PopRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position);
+void PushRecentPosition(UnkStruct_02007bc4 *character, Vec3 *position);
+BOOL MoveAndSlideToFreeSide(UnkStruct_02007bc4 *character, Vec3 pos, Vec3 target, Vec3 *result);
+s32 GetCharacterDrawAlpha(Unk02003260A *character);
+void UpdateCharacterAfterMove(Unk02003260A *character);

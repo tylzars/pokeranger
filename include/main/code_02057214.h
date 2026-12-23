@@ -26,7 +26,7 @@ s32 GetBaseFlowMode(Unk02058450E *mapSpecial);
 s32 MoveAndStopAtHit(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result);
 s32 MoveWithoutCollision(MapColl *probe, Vec3 *pos, Vec3 *target, Vec3 *result);
 s32 FindSidestepDirection(MapColl *probe, Vec3 *pos, Vec3 *move, Vec3 *direction);
-s32 IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ);
+BOOL IsAreaFreeAtCellOffset(MapColl *probe, Vec3 *pos, s32 cellsX, s32 cellsZ);
 s32 IsMapCellOverridden(Vec3 *pos);
 s32 GetMapTerrainAt(Vec3 *pos);
 s32 GetMapNonFlowCollisionBitsAt(Vec3 *pos, s32 mask);

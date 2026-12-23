@@ -121,7 +121,7 @@ extern "C" void func_01ff97a8(UnkStruct_02007bc4 *player) {
     }
     AddToVec(&drawPos, (Vec3 *) &(const Vec3 &) GetDrawOffset(player));
     Vec3 secondPos = drawPos;
-    s32 drawAlpha = func_02009ad8(player);
+    s32 drawAlpha = GetCharacterDrawAlpha(player);
     s32 useDepth = 1;
     s32 atFullHeight = 0;
     if (player->mUnk_750 == 3) {

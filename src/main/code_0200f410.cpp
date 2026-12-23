@@ -517,7 +517,7 @@ Player::Player(Unk02003260D *spawn, Map *map) : Character(map), mUnk_480(NULL), 
                     }
                 }
                 a->mUnk_554 = m;
-                a->mUnk_55e = 0x78;
+                a->mUnk_55e = MEMBER_RECALL_DELAY_FRAMES;
                 a->mUnk_564 = 0;
                 a->mUnk_565 = 0;
                 a->mUnk_566 = 0;

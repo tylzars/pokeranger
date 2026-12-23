@@ -9,7 +9,7 @@ s32 GetProbeCollisionAt(MapColl *probe, Vec3 *pos) {
     if (probe->mMap != NULL) {
         MapCellAttr cell;
         MapCellAttr result;
-        func_02057ffc(&result, probe->mMap, pos);
+        ComputeMapCellPos(&result, probe->mMap, pos);
         cell = result;
         return GetCellCollision(probe, &cell);
     }

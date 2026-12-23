@@ -43,8 +43,8 @@ void WirelessPacket::BuildPacket(void *data, u32 size, u32 resend, u32 transferI
         MI_CpuCopy8(data, (u8 *) this + mHeaderSize, size);
     }
     NopWirelessPacket(this);
-    if (tags[0].mEncryption == 1) {
-        XorWithRandom(mLinkTag.mSeedOrMatchId, size + mHeaderSize - 4, (u32 *) &mGameTag);
+    if (tags[0].mEncryption == WIRELESS_SCRAMBLED) {
+        XorWithRandom(mLinkTag.mSeedOrMatchId, size + mHeaderSize - sizeof(WirelessTag), (u32 *) &mGameTag);
     }
 }
 
@@ -60,14 +60,14 @@ struct WirelessPacketView {
 
 void UnscrambleWirelessPacket(WirelessPacketView *packet) {
     GetBeaconTags();
-    if (packet->mEncryption == 1) {
+    if (packet->mEncryption == WIRELESS_SCRAMBLED) {
         u32 seed = XorWithRandom(packet->mSeed, 12, packet->mScrambledHeader);
         XorWithRandom(seed, packet->mHeaderSize + packet->mDataSize - 16, packet->mData);
     }
 }
 
-s32 IsPacketCrcOk(u8 *packet) {
-    if (*(u16 *) (packet + 10) == GetCRC16(0, packet + packet[12], *(u32 *) (packet + 12) >> 8)) {
+s32 IsPacketCrcOk(WirelessPacket *packet) {
+    if (packet->mCrc == GetCRC16(0, (u8 *) packet + packet->mHeaderSize, packet->mDataSize)) {
         return TRUE;
     }
     return FALSE;

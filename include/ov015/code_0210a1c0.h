@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-s32 IsPacketCrcOk(u8 *packet);
+s32 IsPacketCrcOk(struct WirelessPacket *packet);
 
 struct WirelessPacketView;
 void UnscrambleWirelessPacket(WirelessPacketView *packet);

@@ -27,7 +27,7 @@ void MoveMapCharacters(CharacterHandle *list) {
 void UpdateMapCharactersAfterMove(CharacterHandle *list) {
     Unk02003260A *character;
     for (character = list->mCharacter; character != NULL; character = character->mUnk_484) {
-        func_02009b68(character);
+        UpdateCharacterAfterMove(character);
     }
 }
 

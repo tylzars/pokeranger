@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "code_020d0988.h"
+#define WIRELESS_SCRAMBLED 1
 #define BEACON_STATE_STOP 0
 #define BEACON_STATE_IDLE 1
 #define BEACON_STATE_SCANNING 2

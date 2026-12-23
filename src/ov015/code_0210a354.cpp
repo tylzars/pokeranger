@@ -103,7 +103,7 @@ ChildTable *GetChildTable() {
 }
 
 void ClearChildTable() {
-    MI_CpuFill8(GetChildTable(), 0, 0x68);
+    MI_CpuFill8(GetChildTable(), 0, sizeof(ChildTable));
 }
 
 WirelessTransfer *GetTransfer() {
@@ -163,25 +163,26 @@ void SplitPeerId(u32 peerId, u32 *lowPart, u32 *highPart) {
     *highPart = peerId / 10000 % 10000;
 }
 
+// The last eight digits of the peer id as two groups of four, low group first, with a comma between.
 u16 *BuildPeerIdText(u32 peerId) {
     u32 lowPart;
     u32 highPart;
     SplitPeerId(peerId, &lowPart, &highPart);
-    gPeerIdText[0] = lowPart / 1000 + 48;
+    gPeerIdText[0] = lowPart / 1000 + '0';
     lowPart %= 1000;
-    gPeerIdText[1] = lowPart / 100 + 48;
+    gPeerIdText[1] = lowPart / 100 + '0';
     lowPart %= 100;
-    gPeerIdText[2] = lowPart / 10 + 48;
+    gPeerIdText[2] = lowPart / 10 + '0';
     lowPart %= 10;
-    gPeerIdText[3] = lowPart + 48;
-    gPeerIdText[4] = 44;
-    gPeerIdText[5] = highPart / 1000 + 48;
+    gPeerIdText[3] = lowPart + '0';
+    gPeerIdText[4] = ',';
+    gPeerIdText[5] = highPart / 1000 + '0';
     highPart %= 1000;
-    gPeerIdText[6] = highPart / 100 + 48;
+    gPeerIdText[6] = highPart / 100 + '0';
     highPart %= 100;
-    gPeerIdText[7] = highPart / 10 + 48;
+    gPeerIdText[7] = highPart / 10 + '0';
     highPart %= 10;
-    gPeerIdText[8] = highPart + 48;
+    gPeerIdText[8] = highPart + '0';
     gPeerIdText[9] = 0;
     return gPeerIdText;
 }

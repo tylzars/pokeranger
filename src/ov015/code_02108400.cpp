@@ -496,7 +496,7 @@ void ReceiveTransferReply(WirelessMessage *message) {
             UnscrambleWirelessPacket(transfer->mRecvPacketView);
             if (packet->mTransferId == transfer->mTransferId) {
                 NopWirelessPacket(transfer->mRecvPacket);
-                if (IsPacketCrcOk(transfer->mRecvBytes) && packet->mResend != 1) {
+                if (IsPacketCrcOk(transfer->mRecvPacket) && packet->mResend != 1) {
                     transfer->mState = TRANSFER_STATE_DONE;
                 } else {
                     transfer->mState = TRANSFER_STATE_READY;
@@ -550,7 +550,7 @@ void ReceiveTransferData(WirelessMessage *message) {
                 if (packet->mTransferId == transfer->mTransferId) {
                     NopWirelessPacket(transfer->mRecvPacket);
                     transfer->mState = TRANSFER_STATE_READY;
-                    if (IsPacketCrcOk(transfer->mRecvBytes)) {
+                    if (IsPacketCrcOk(transfer->mRecvPacket)) {
                         if (packet->mTransferId == TRANSFER_ID_READY) {
                             ReceiveReadyPacket(message);
                         } else {
@@ -900,7 +900,7 @@ u16 InitWireless(Unk0210922c *gameParameter, u32 workMemory) {
     control->mIsFinished = 0;
     control->mBeaconTags[0].mProtocolId = 15;
     control->mBeaconTags[0].mVersion = 1;
-    control->mBeaconTags[0].mEncryption = 1;
+    control->mBeaconTags[0].mEncryption = WIRELESS_SCRAMBLED;
     control->mBeaconTags[1].mProtocolId = gameParameter->mUnk_00.mProtocolId;
     control->mBeaconTags[1].mVersion = gameParameter->mUnk_00.mVersion;
     control->mBeaconTags[1].mEncryption = gameParameter->mUnk_00.mEncryption;

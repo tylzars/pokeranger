@@ -4,4 +4,4 @@
 #include "main/code_02003260.h"
 #include "main/code_02058450.h"
 
-void func_02057ffc(MapCellAttr *a, Map *b, Vec3 *c);
+void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos);

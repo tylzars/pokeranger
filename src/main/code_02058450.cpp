@@ -15,10 +15,10 @@ s32 GetCellTerrain(MapColl *probe, MapCellAttr *cell) {
         if (header != NULL && x >= 0 && (u32) x < header->mWidth && y >= 0 && (u32) y < header->mHeight) {
             u16 *row = header->mCells + header->mWidth * y;
             u16 value = row[x];
-            if ((value & 0x8000) > 0) {
-                attr = map->mUnk_1ae8[value & 0x7fff].mUnk_0c;
+            if ((value & MAP_CELL_OVERRIDE) > 0) {
+                attr = map->mUnk_1ae8[value & MAP_CELL_OVERRIDE_INDEX].mUnk_0c;
             } else {
-                attr = &header->mAttrs[value & 0xff];
+                attr = &header->mAttrs[value & MAP_CELL_ATTR_INDEX];
             }
         } else {
             attr = &map->mUnk_0008;

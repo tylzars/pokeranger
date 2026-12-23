@@ -4,25 +4,25 @@
 
 #pragma thumb off
 
-void func_02057ffc(MapCellAttr *a, Map *b, Vec3 *c) {
+void ComputeMapCellPos(MapCellAttr *cell, Map *map, Vec3 *pos) {
     struct W {
         s32 g;
         s32 h;
         W() {}
         ~W() {}
     } w;
-    Vec3 d;
-    Vec3 f;
+    Vec3 relative;
+    Vec3 originCopy;
 
-    d = *c;
-    Vec3 e = b->mUnk_19ec;
-    f = e;
+    relative = *pos;
+    Vec3 origin = map->mUnk_19ec;
+    originCopy = origin;
 
-    SubtractFromVec(&d, &f);
-    s32 g = d.x >> 12;
-    s32 h = d.z >> 12;
+    SubtractFromVec(&relative, &originCopy);
+    s32 g = relative.x >> 12;
+    s32 h = relative.z >> 12;
     w.g = g;
     w.h = h;
-    a->mCollision = g;
-    a->mTerrain = h;
+    cell->mCollision = g;
+    cell->mTerrain = h;
 }
