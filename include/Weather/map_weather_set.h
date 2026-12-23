@@ -4,7 +4,6 @@
 #include "Graphics/screen_point.h"
 #include "Math/random.h"
 #include "Graphics/texture_vram.h"
-#include "Math/vec3_clear.h"
 
 // Fade state of the kaze and sandstorm layers.
 #define MAP_WEATHER_FADE_OFF 0

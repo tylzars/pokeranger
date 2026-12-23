@@ -6,7 +6,6 @@
 #include "Effect/jagged_beam_create_and_stops.h"
 #include "Collision/hit_area.h"
 #include "Effect/effect_control.h"
-#include "Collision/hit_area_class.h"
 #include "Effect/emitter_functions.h"
 #include "Sprite/billboard.h"
 #include "Effect/polygon_effect.h"
@@ -65,3 +64,6 @@ EffectControl *FindFirstEffectByIdOwner(EffectMgr *manager, s32 effectId, Charac
 EffectControl *FindNextEffectByIdOwner(EffectMgr *manager, s32 effectId, Character *owner);
 s32 GetEffectBaseHitExtent(EffectMgr *manager, s32 effectId);
 void StopEffectBySerial(EffectMgr *manager, EffectHandle *handle);
+
+class EffectControl;
+class EffectMgr;

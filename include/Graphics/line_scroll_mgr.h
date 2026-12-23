@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
+#include "Effect/polygon_effect.h"
 
 #define LINE_SCROLL_STATE_IDLE 0
 #define LINE_SCROLL_STATE_STARTING 1

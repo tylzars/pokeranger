@@ -61,9 +61,7 @@ BOOL RecordFreshCaptures(MapSnatch *mapSnatch);
 
 #include "Map/map_params.h"
 struct AreaTrigger;
-#include "Camera/shake_pattern_start.h"
 #include "Map/map_spawn_mgr.h"
-#include "Collision/hit_area_class.h"
 #include "Graphics/color_fade_class.h"
 #include "Effect/effect_file_store.h"
 #include "Weather/map_weather_set.h"

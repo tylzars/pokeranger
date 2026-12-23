@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Graphics/screen_fade.h"
 #include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
+#include "Effect/polygon_effect.h"
 
 class EffectFadeBase : public EffectBase {
 public:

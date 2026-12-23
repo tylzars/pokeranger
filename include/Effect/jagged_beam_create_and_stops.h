@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Effect/effect_csv_tables.h"
-#include "Effect/polygon_effect_set_ref.h"
+#include "Effect/polygon_effect.h"
 #include "Character/character_handle.h"
 #include "Math/hardware_divide.h"
 #include "Effect/effect_emitter.h"

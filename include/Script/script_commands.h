@@ -36,7 +36,6 @@ void ReloadSoundForBaseSeq(s32 partyIndex, s32 seqId, s32 fadeFrames);
 #include "Weather/map_weather_layers.h"
 #include "Character/character_script_remove.h"
 #include "Camera/map_screen_shake.h"
-#include "Camera/shake_pattern_start.h"
 #include "Camera/map_camera.h"
 #include "Camera/map_camera_class.h"
 #include "Character/character_handle.h"

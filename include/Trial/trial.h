@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Trial/trial_data_tables.h"
 #include "Effect/effect_base.h"
-#include "Effect/polygon_effect_spawn_and_list.h"
+#include "Effect/polygon_effect.h"
 #include "Math/random.h"
 #include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"

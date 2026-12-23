@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "Effect/effect_handle.h"
-#include "Effect/effect_stop_by_serial.h"
 
 #define FLYING_EFFECT_FLIGHT_FRAMES 32
 #define FLYING_EFFECT_TOTAL_FRAMES 36

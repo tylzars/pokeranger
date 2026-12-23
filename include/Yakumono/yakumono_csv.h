@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "Sprite/anim_channel_reset.h"
-#include "Yakumono/yakumono_reactions.h"
+#include "Yakumono/yakumono.h"
 
 struct YakumonoRow;
 struct YakumonoAnim;

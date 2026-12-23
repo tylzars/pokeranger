@@ -1,4 +1,4 @@
-#include "Sprite/billboard_delete.h"
+#include "types.h"
 #include "Sprite/billboard.h"
 
 #pragma thumb off

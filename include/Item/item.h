@@ -3,7 +3,6 @@
 #include "types.h"
 #include "Item/item_table.h"
 #include "Effect/effect_handle.h"
-#include "Effect/effect_stop_by_serial.h"
 #include "Character/character_handle_struct.h"
 #include "Sound/fgm_handle.h"
 
