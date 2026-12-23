@@ -4024,11 +4024,11 @@ MapYakumonoList *Map::GetYakumonoList() {
     return &mYakumonoList;
 }
 
-Yakumono *MapYakumonoList::func_ov002_021061b4() {
+Yakumono *MapYakumonoList::GetFirstYakumono() {
     return mHead;
 }
 
-Yakumono *Yakumono::func_ov002_021061a8() {
+Yakumono *Yakumono::GetNextYakumono() {
     return mNext;
 }
 
@@ -4142,7 +4142,7 @@ void SetWeatherLayersHidden(Map *character, u8 value) {
     character->mWeather.mLayersHidden = value;
 }
 
-s32 MissionState::func_ov002_02106034() {
+s32 MissionState::GetMissionId() {
     return mMissionId;
 }
 
@@ -4182,7 +4182,7 @@ Item *MapItemList::GetFirstItem() {
     return mHead;
 }
 
-Item *Item::func_ov002_02105fc0() {
+Item *Item::GetNextItem() {
     return mNext;
 }
 
@@ -4274,7 +4274,7 @@ inline void AddTrialMapStat(PlayStats *playStats, Map *trialMap) {
 }
 
 inline s32 GetMaskedHeldKeys(Unk02001af4 *keyState) {
-    return GetHeldKeys(keyState) & func_02001afc(keyState);
+    return GetHeldKeys(keyState) & GetCyanOutlineKeyMask(keyState);
 }
 
 inline void SetUnusedEffectHandle(EffectEmitter *emitter) {
@@ -4683,13 +4683,13 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                     if (a->mExitBgAnim != NULL) {
                         StartMapBgAnim(a->mMap->mMapBg, a->mExitBgAnim);
                     } else if (a->mExitKind == 2) {
-                        Yakumono *p = a->mMap->GetYakumonoList()->func_ov002_021061b4();
+                        Yakumono *p = a->mMap->GetYakumonoList()->GetFirstYakumono();
                         while (p != NULL) {
                             if (p->GetCharacterId() == 130) {
                                 StartYakumonoAnim(p, 16);
                                 break;
                             }
-                            p = p->func_ov002_021061a8();
+                            p = p->GetNextYakumono();
                         }
                     }
                     StartMapSecondFgmSequence(a->mMap, a->mExitFgmSequenceId);
@@ -5357,13 +5357,13 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
             if (a->mExitBgAnim != NULL) {
                 StartMapBgAnim(a->mMap->mMapBg, a->mExitBgAnim);
             } else if (a->mExitKind == 2) {
-                Yakumono *p = a->mMap->GetYakumonoList()->func_ov002_021061b4();
+                Yakumono *p = a->mMap->GetYakumonoList()->GetFirstYakumono();
                 while (p != NULL) {
                     if (p->GetCharacterId() == 130) {
                         StartYakumonoAnim(p, 16);
                         break;
                     }
-                    p = p->func_ov002_021061a8();
+                    p = p->GetNextYakumono();
                 }
             }
             StartMapSecondFgmSequence(a->mMap, a->mExitFgmSequenceId);
@@ -5519,13 +5519,13 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 if (record->mBgAnimScript != NULL) {
                     StartMapBgAnim(a->mMap->mMapBg, record->mBgAnimScript);
                 } else if (record->mArrivalWalkKind == 2) {
-                    Yakumono *p = a->mMap->GetYakumonoList()->func_ov002_021061b4();
+                    Yakumono *p = a->mMap->GetYakumonoList()->GetFirstYakumono();
                     while (p != NULL) {
                         if (p->GetCharacterId() == 130) {
                             StartYakumonoAnim(p, 16);
                             break;
                         }
-                        p = p->func_ov002_021061a8();
+                        p = p->GetNextYakumono();
                     }
                 }
                 StartMapFgmSequence(a->mMap, record->mFgmSequenceId);
@@ -6403,7 +6403,7 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                     if (k == 0) {
                         a->mLoadedSave = NULL;
                     }
-                    k = GetMissionState()->func_ov002_02106034();
+                    k = GetMissionState()->GetMissionId();
                     if (k >= DELIVERY_MISSION_FIRST_ID && k <= DELIVERY_MISSION_LAST_ID) {
                         a->mStep = 4000;
                     } else {
@@ -6544,11 +6544,10 @@ s32 UpdateFieldPlayer(FieldPlayer *a) {
                 for (q = p->GetPokemonList()->GetFirstMapPokemon(); q != NULL; q = q->GetNextMapPokemon()) {
                     SetMapTint0Disabled(q, 0);
                 }
-                for (Yakumono *s = p->GetYakumonoList()->func_ov002_021061b4(); s != NULL;
-                     s = s->func_ov002_021061a8()) {
+                for (Yakumono *s = p->GetYakumonoList()->GetFirstYakumono(); s != NULL; s = s->GetNextYakumono()) {
                     SetMapTint0Disabled(s, 0);
                 }
-                for (Item *t = p->GetItemList()->GetFirstItem(); t != NULL; t = t->func_ov002_02105fc0()) {
+                for (Item *t = p->GetItemList()->GetFirstItem(); t != NULL; t = t->GetNextItem()) {
                     SetMapTint0Disabled(t, 0);
                 }
                 SetMapBlackCover(a->mMap, 1, 120);

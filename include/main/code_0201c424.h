@@ -7,7 +7,7 @@ struct ScriptMgr;
 struct MissionDataView;
 
 struct MissionState {
-    s32 func_ov002_02106034();
+    s32 GetMissionId();
 
     /* 00 */ s32 mMissionId;
     /* 04 */ s32 mMissionInfoIndex;

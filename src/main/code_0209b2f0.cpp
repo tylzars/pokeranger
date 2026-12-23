@@ -3122,11 +3122,11 @@ s32 ScriptThread::ScriptProcessTargetCharacter(s32) {
             mStack[++mStackTop] = 0;
             break;
         case 8:
-            func_02003d4c(character, FALSE);
+            SetCharacterAnimPaused(character, FALSE);
             mStack[++mStackTop] = 0;
             break;
         case 9:
-            func_02003d4c(character, TRUE);
+            SetCharacterAnimPaused(character, TRUE);
             mStack[++mStackTop] = 0;
             break;
         case 10:

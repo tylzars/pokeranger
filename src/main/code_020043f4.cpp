@@ -44,7 +44,7 @@ void Character::UpdateAnim() {
             prevAnimIndex = mFacing;
             animIndex = GetDirectionAnimIndex(prevAnimIndex, GetHeading(), mFacingMode);
             if (animIndex != mFacing) {
-                func_02003d04(this, animIndex, 0);
+                SetCharacterAnim(this, animIndex, FALSE);
             }
         }
         billboard = &(Billboard &) *this;

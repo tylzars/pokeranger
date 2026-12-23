@@ -50,9 +50,9 @@ void SetCharacterTurnEnabled(Character *character, s32 enabled) {
     if (enabled) {
         if ((character->mCharacterFlags & 0x1000) == 0) {
             character->mCharacterFlags |= 0x1000;
-            func_02003d04(
+            SetCharacterAnim(
                 character,
-                GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode), 0);
+                GetDirectionAnimIndex(character->mFacing, character->mCharacterHeading, character->mFacingMode), FALSE);
         }
     } else {
         if ((character->mCharacterFlags & 0x1000) != 0) {

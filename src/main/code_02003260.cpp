@@ -76,7 +76,7 @@ s32 Character::GetMapIconKind() {
     return 0;
 }
 
-void func_02003d4c(Character *character, s32 paused) {
+void SetCharacterAnimPaused(Character *character, s32 paused) {
     if (paused != 0) {
         character->mCharacterFlags &= ~0x400;
     } else {
@@ -84,7 +84,7 @@ void func_02003d4c(Character *character, s32 paused) {
     }
 }
 
-s32 func_02003d04(Character *character, u32 b, s32 force) {
+s32 SetCharacterAnim(Character *character, u32 b, s32 force) {
     if ((character->mCharacterFlags & 0x800) != 0 || force != 0) {
         SetAnim(&character->mAnim, character->mData, b);
         character->mFacing = b;

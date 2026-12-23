@@ -26,25 +26,25 @@ void Pokemon::SetAnimation(int animation) {
             if (animation == 3) {
                 switch (facing) {
                     case 0:
-                        func_02003d04(this, 0, 1);
+                        SetCharacterAnim(this, 0, TRUE);
                         SetCharacterObjDesc(this, 3);
                         break;
                     case 1:
-                        func_02003d04(this, 0, 1);
+                        SetCharacterAnim(this, 0, TRUE);
                         SetCharacterObjDesc(this, 4);
                         break;
                     case 2:
-                        func_02003d04(this, 1, 1);
+                        SetCharacterAnim(this, 1, TRUE);
                         SetCharacterObjDesc(this, 4);
                         break;
                     case 3:
-                        func_02003d04(this, 1, 1);
+                        SetCharacterAnim(this, 1, TRUE);
                         SetCharacterObjDesc(this, 3);
                         break;
                 }
             } else {
                 SetCharacterObjDesc(this, animation);
-                func_02003d04(this, facing, 1);
+                SetCharacterAnim(this, facing, TRUE);
             }
         } else {
             SetCharacterObjDesc(this, animation);

@@ -202,7 +202,6 @@ struct WipeFileBuffer {
     /* 08 */ s32 mTimer;
 };
 
-
 class MapWeatherLayers {
 public:
     inline MapWeatherLayers(Map *a);
@@ -273,7 +272,7 @@ class MapYakumonoList {
 public:
     MapYakumonoList();
     ~MapYakumonoList();
-    Yakumono *func_ov002_021061b4();
+    Yakumono *GetFirstYakumono();
 
     /* 0000 */ Yakumono *mHead;
 };

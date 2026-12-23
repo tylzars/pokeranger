@@ -7,7 +7,7 @@ struct Unk02001af4;
 struct GameData;
 
 extern "C" void DC_FlushRange(const void *a, u32 b);
-s32 func_02001afc(Unk02001af4 *a);
+s32 GetCyanOutlineKeyMask(Unk02001af4 *a);
 u32 GetBit3KeyMask(Unk02001af4 *a);
 s32 GetRightKeyMask(Unk02001af4 *a);
 s32 GetLeftKeyMask(Unk02001af4 *a);

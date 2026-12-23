@@ -651,8 +651,8 @@ void DeleteControlClear(Unk02003260B *control);
 
 Character *DeleteCharacterClear(Character *character);
 s32 GetCharacterControlScriptId(Character *character);
-s32 func_02003d04(Character *character, u32 b, s32 force);
-void func_02003d4c(Character *character, s32 paused);
+s32 SetCharacterAnim(Character *character, u32 b, s32 force);
+void SetCharacterAnimPaused(Character *character, s32 paused);
 BOOL IsCharacterShownOnMap(Character *character);
 
 // callees without a header yet

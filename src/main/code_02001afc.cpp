@@ -371,7 +371,7 @@ u32 GetBit3KeyMask(Unk02001af4 *a) {
     return 8;
 }
 
-s32 func_02001afc(Unk02001af4 *a) {
+s32 GetCyanOutlineKeyMask(Unk02001af4 *a) {
     if (gGameData->mKeyLayout == 1) {
         return 0xc00;
     }
