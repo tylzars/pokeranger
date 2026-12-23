@@ -129,7 +129,7 @@ public:
 
     /* 034 */ DataFileCache mDataFileCache;
     /* 03c */ BgMgr mBgMgr;
-    /* 08c */ Unk020f4fd0 mFont;
+    /* 08c */ FontHolder mFont;
     /* 090 */ MessageTextMgr mMessages;
     /* 0c0 */ Unk020f4754B mWindowMgr;
     /* 12c */ TitleAnimation mAnimation;

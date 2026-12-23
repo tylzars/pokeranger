@@ -243,7 +243,7 @@ static Unk0210570cB data_ov013_02107c18[54] = {
     {0, 4, 0, 0},       {1, 4, 4096, 4096}, {0, 4, 0, 0},       {6, 0, 0, 0},
 };
 
-static UnkStruct_020e89dc data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static MenuFontRow data_ov013_0210718c[] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 
 static Unk0210570cB *data_ov013_02107260[] = {
     data_ov013_02107778, data_ov013_021078d4, data_ov013_02107c18,
@@ -261,32 +261,32 @@ static inline s32 func_ov013_02100398_inline2(CompressibleFile *f) {
     return (f->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline Unk020f4fd0 *func_ov013_02100398_inline() {
+static inline FontHolder *func_ov013_02100398_inline() {
     CompressibleFile f;
     u32 n;
     const char *s;
     const char *u;
-    Unk020f4fd0 *g;
-    UnkStruct_020e89dc *e;
-    UnkStruct_020e89dc *h;
+    FontHolder *g;
+    MenuFontRow *e;
+    MenuFontRow *h;
     s32 i;
     FontData *r;
-    g = data_020f4fd0;
-    if (g->mUnk_00 == 0) {
+    g = gFontHolder;
+    if (g->mFont == 0) {
         e = data_ov013_0210718c;
         for (i = 0; i < 1; i++) {
             h = &data_ov013_0210718c[i];
-            if (h->mUnk_00 == 0) {
+            if (h->mId == 0) {
                 e = h;
                 break;
             }
         }
         r = new FontData;
         if (r != 0) {
-            u8 b = e->mUnk_0d;
-            s = e->mUnk_08;
-            u = e->mUnk_04;
-            r->mCellWidth = e->mUnk_0c;
+            u8 b = e->mGlyphHeight;
+            s = e->mWidthFileName;
+            u = e->mGlyphFileName;
+            r->mCellWidth = e->mCellWidth;
             r->mGlyphHeight = b;
             InitAndOpenFile(&f, u);
             n = GetFileDataSize(&f);
@@ -302,7 +302,7 @@ static inline Unk020f4fd0 *func_ov013_02100398_inline() {
                 FS_CloseFile(&f);
             }
         }
-        g->mUnk_00 = r;
+        g->mFont = r;
     }
     return g;
 }
@@ -2843,7 +2843,7 @@ void ModeCommu::func_ov013_021019e4() {
 
 void ModeCommu::func_ov013_02101878(u32 a) {
     SetTextBuffer(&mUnk_61b8, 8, 2, mUnk_1238 + 0xd00);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2860,7 +2860,7 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
     } else {
         SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238 + 0xda0 + a * 800);
     }
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2875,7 +2875,7 @@ void ModeCommu::func_ov013_021016b4(u32 a, u16 *b, s32 c) {
 
 void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
     SetTextBuffer(&mUnk_61b8, 19, 2, mUnk_1238 + 0xda0 + a * 0x130);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 4, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2888,7 +2888,7 @@ void ModeCommu::func_ov013_0210153c(u32 a, u16 *b) {
 
 void ModeCommu::func_ov013_021013d0(u32 a) {
     SetTextBuffer(&mUnk_61b8, 10, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2901,7 +2901,7 @@ void ModeCommu::func_ov013_021013d0(u32 a) {
 
 void ModeCommu::func_ov013_02101260() {
     SetTextBuffer(&mUnk_61b8, 8, 4, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2914,7 +2914,7 @@ void ModeCommu::func_ov013_02101260() {
 
 void ModeCommu::func_ov013_02100f94() {
     SetTextBuffer(&mUnk_61b8, 14, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2925,7 +2925,7 @@ void ModeCommu::func_ov013_02100f94() {
                       mUnk_61b8.mPixelsSize);
     gMessageTextMgr->mNumber1 = mUnk_bd90;
     SetTextBuffer(&mUnk_61b8, 7, 2, mUnk_1238 + 0xe80);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     if (mUnk_bd90 < 100) {
         SetTextColors(&mUnk_61b8, 11, 14, 0);
     } else {
@@ -2942,7 +2942,7 @@ void ModeCommu::func_ov013_02100f94() {
 
 void ModeCommu::func_ov013_02100cc0() {
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xda0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2953,7 +2953,7 @@ void ModeCommu::func_ov013_02100cc0() {
                       mUnk_b540.mUnk_48[func_0208eac8(&mUnk_b540, 0x23)]->mUnk_0c24.mCharsVram->mBlock->mStart + 0x380,
                       mUnk_61b8.mPixelsSize);
     SetTextBuffer(&mUnk_61b8, 5, 2, mUnk_1238 + 0xdf0);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 0);
@@ -2971,7 +2971,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
     s32 i;
     if (mUnk_bc34 != 0) {
         SetTextBuffer(&mUnk_61b8, 20, 2, mUnk_1238 + 0xda0);
-        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
         SetTextColors(&mUnk_61b8, 5, 6, 0);
         mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mUnk_61b8, 3, 0);
@@ -2998,7 +2998,7 @@ void ModeCommu::func_ov013_02100b00(u16 *b) {
 void ModeCommu::func_ov013_021009ac(u16 *a) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 24, 8, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3013,7 +3013,7 @@ void ModeCommu::func_ov013_021009ac(u16 *a) {
 void ModeCommu::func_ov013_02100858(u16 *b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 22, 10, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 3);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 4);
@@ -3028,7 +3028,7 @@ void ModeCommu::func_ov013_02100858(u16 *b) {
 void ModeCommu::func_ov013_02100648(s32 b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 28, 6, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 5, 6, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 8, 0);
@@ -3054,7 +3054,7 @@ void ModeCommu::func_ov013_02100648(s32 b) {
 void ModeCommu::func_ov013_021004f0(u16 *b) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 12, 2, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 14, 10);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3069,7 +3069,7 @@ void ModeCommu::func_ov013_021004f0(u16 *b) {
 void ModeCommu::func_ov013_02100398(u16 *a) {
     u32 *q;
     SetTextBuffer(&mUnk_61b8, 25, 4, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 2, 3, 1);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 2, 0);
@@ -3086,7 +3086,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
     if (b >= 0 && b < DELIVERY_MISSION_COUNT) {
         n = b + DELIVERY_MISSION_FIRST_ID;
         SetTextBuffer(&mUnk_61b8, 23, 2, mUnk_1238);
-        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+        SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
         SetTextColors(&mUnk_61b8, 2, 3, 0);
         mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         SetTextStart(&mUnk_61b8, 0, 0);
@@ -3120,7 +3120,7 @@ void ModeCommu::func_ov013_021000f4(s32 b) {
 
 void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);
@@ -3142,7 +3142,7 @@ void ModeCommu::func_ov013_020fff18(s32 b, s32 c) {
 
 void ModeCommu::func_ov013_020ffc40(s32 b) {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);
@@ -3180,7 +3180,7 @@ void ModeCommu::func_ov013_020ffc40(s32 b) {
 
 void ModeCommu::func_ov013_020ffaec() {
     SetTextBuffer(&mUnk_61b8, 26, 3, mUnk_1238);
-    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mUnk_00);
+    SetTextFont(&mUnk_61b8, func_ov013_02100398_inline()->mFont);
     SetTextColors(&mUnk_61b8, 1, 2, 0);
     mUnk_61b8.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mUnk_61b8, 0, 4);

@@ -7306,7 +7306,7 @@ data_020e899c kind:data(any) addr:0x020e899c
 data_020e89ac kind:data(any) addr:0x020e89ac
 data_020e89bc kind:data(any) addr:0x020e89bc
 data_020e89d4 kind:data(any) addr:0x020e89d4
-data_020e89dc kind:data(any) addr:0x020e89dc
+gMenuFontTable kind:data(any) addr:0x020e89dc
 data_020e89ec kind:data(any) addr:0x020e89ec
 data_020e8a00 kind:data(any) addr:0x020e8a00
 data_020e8a14 kind:data(any) addr:0x020e8a14
@@ -8694,7 +8694,7 @@ gDemoPenDebugFrames kind:bss addr:0x020f4fc0 local
 gDemoPenScriptFrames kind:bss addr:0x020f4fc4 local
 gItemTable kind:bss addr:0x020f4fc8
 gMessageTextReader kind:bss addr:0x020f4fcc local
-data_020f4fd0 kind:bss addr:0x020f4fd0
+gFontHolder kind:bss addr:0x020f4fd0
 gVBlankCallback kind:bss addr:0x020f4fd4
 gCardBackup kind:bss addr:0x020f4fd8
 gSaveStore kind:bss addr:0x020f4fdc

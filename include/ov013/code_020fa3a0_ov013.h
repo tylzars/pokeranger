@@ -497,7 +497,7 @@ public:
     /* 1228 */ Unk020f1898B mUnk_1228;
     /* 1238 */ u32 mUnk_1238[0x13e0];
     /* 61b8 */ TextPrinter mUnk_61b8;
-    /* 61dc */ Unk020f4fd0 mUnk_61dc;
+    /* 61dc */ FontHolder mUnk_61dc;
     /* 61e0 */ MessageTextMgr mUnk_61e0;
     /* 6210 */ Unk020f4754B mUnk_6210;
     /* 627c */ MessageWindow *mUnk_627c;

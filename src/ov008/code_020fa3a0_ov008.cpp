@@ -45,7 +45,7 @@ static ModeStaffroll *gModeStaffroll;
 
 static char gStaffrollPtblDatName[] = "ptbl10x11.dat";
 static char gStaffrollFontDatName[] = "font10x11.dat";
-static UnkStruct_020e89dc gStaffrollFontTable[1] = {{0, gStaffrollFontDatName, gStaffrollPtblDatName, 10, 14}};
+static MenuFontRow gStaffrollFontTable[1] = {{0, gStaffrollFontDatName, gStaffrollPtblDatName, 10, 14}};
 // Frames of the staff roll at which each part begins
 #define STAFFROLL_SCROLL_FRAME 240
 #define STAFFROLL_BACK_FRAME 540
@@ -62,30 +62,30 @@ static inline s32 IsStaffrollFileOpen(CompressibleFile *file) {
     return (file->mStat & 0x10) != 0 ? 1 : 0;
 }
 
-static inline Unk020f4fd0 *LoadStaffrollFont() {
+static inline FontHolder *LoadStaffrollFont() {
     CompressibleFile file;
     u32 size;
     const char *widthName;
     const char *glyphName;
-    Unk020f4fd0 *holder;
-    UnkStruct_020e89dc *fontEntry;
+    FontHolder *holder;
+    MenuFontRow *fontEntry;
     s32 i;
     FontData *fontData;
-    holder = data_020f4fd0;
-    if (holder->mUnk_00 == 0) {
+    holder = gFontHolder;
+    if (holder->mFont == 0) {
         fontEntry = gStaffrollFontTable;
         for (i = 0; i < 1; i++) {
-            if (gStaffrollFontTable[i].mUnk_00 == 0) {
+            if (gStaffrollFontTable[i].mId == 0) {
                 fontEntry = &gStaffrollFontTable[i];
                 break;
             }
         }
         fontData = new FontData;
         if (fontData != 0) {
-            u8 b = fontEntry->mUnk_0d;
-            widthName = fontEntry->mUnk_08;
-            glyphName = fontEntry->mUnk_04;
-            fontData->mCellWidth = fontEntry->mUnk_0c;
+            u8 b = fontEntry->mGlyphHeight;
+            widthName = fontEntry->mWidthFileName;
+            glyphName = fontEntry->mGlyphFileName;
+            fontData->mCellWidth = fontEntry->mCellWidth;
             fontData->mGlyphHeight = b;
             InitAndOpenFile(&file, glyphName);
             size = GetFileDataSize(&file);
@@ -101,7 +101,7 @@ static inline Unk020f4fd0 *LoadStaffrollFont() {
                 FS_CloseFile(&file);
             }
         }
-        holder->mUnk_00 = fontData;
+        holder->mFont = fontData;
     }
     return holder;
 }
@@ -177,15 +177,15 @@ ModeStaffroll::ModeStaffroll() : mStaffrollFrames(0), mStaffrollEnd(0) {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0xe000;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
     data = (u32 *) AllocBlock(0x9880);
-    Unk020f4fd0 fontHolder;
+    FontHolder fontHolder;
     TextPrinter printer;
     DataFile dataFile;
     u32 glyphPixels[32];
     CompressibleFile frameFile;
     CompressibleFile framePlttFile;
     CompressibleFile nameFile;
-    Unk020f4fd0 *defaultFont = LoadStaffrollFont();
-    SetTextFont(&printer, defaultFont->mUnk_00);
+    FontHolder *defaultFont = LoadStaffrollFont();
+    SetTextFont(&printer, defaultFont->mFont);
     for (i = 0; i < 0x131; i++) {
         SetTextBuffer(&printer, 1, 2, data + i * 32);
         ClearTextBuffer(&printer);

@@ -19,7 +19,7 @@ struct SegmentChain;
 struct Unk0204fc00B;
 struct HitArea;
 struct EffectEmitter;
-struct Unk020f4734B;
+struct YakumonoRow;
 
 struct Yakumono;
 struct Unk02040018R;
@@ -234,7 +234,7 @@ struct Yakumono : public Character {
     /* 484 */ Yakumono *mPrev;
     /* 488 */ Yakumono *mNext;
     /* 48c */ s32 mYakumonoId;
-    /* 490 */ Unk020f4734B *mYakumonoData;
+    /* 490 */ YakumonoRow *mYakumonoData;
     /* 494 */ YakumonoListEntry *mListEntry;
     /* 498 */ YakumonoDrawDesc *mDrawDesc;
     /* 49c */ Shadow mShadow;

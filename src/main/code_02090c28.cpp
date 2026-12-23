@@ -38,7 +38,7 @@ YakumonoCsv *LoadYakumonoCsv(YakumonoCsv *tables) {
     if (kindMax != NULL) {
         tables->mKindMax = kindMax->mOffset;
     }
-    tables->mYakumono = (Unk020f4734B *) FindDataFileEntry(&dataFile, "yakumono");
+    tables->mYakumono = (YakumonoRow *) FindDataFileEntry(&dataFile, "yakumono");
     tables->mYakumonoList = (YakumonoListSlot *) FindDataFileEntry(&dataFile, "yakumonolist");
     tables->mAnimList = (YakumonoAnim *) FindDataFileEntry(&dataFile, "animlist");
     if (IsYakumonoFileOpen(&file) != 0) {

@@ -8,9 +8,9 @@
 #pragma push
 #pragma thumb off
 
-struct Unk020f4fd0;
+struct FontHolder;
 
-extern Unk020f4fd0 *data_020f4fd0;
+extern FontHolder *gFontHolder;
 
 struct InitializeParams;
 struct CallQueue;

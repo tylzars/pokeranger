@@ -102,7 +102,7 @@
 
 static const MessageColors gFileMenuHighlightColors = {3, 5, 15};
 static const MessageColors gFileMenuTextColors = {1, 5, 15};
-static UnkStruct_020e89dc gTitleFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
+static MenuFontRow gTitleFontTable[1] = {{0, "font10x11.dat", "ptbl10x11.dat", 0x0a, 0x0e}};
 static FileMenuItem gFileMenuNewCommu[4] = {
     {0, 4, FILE_CHOICE_NEW_GAME, 0, 0, 0},
     {0, 4, FILE_CHOICE_COMMU, 3, 0x28, 0x38},
@@ -933,32 +933,32 @@ static inline u32 func_020fa5ac_inline2(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline Unk020f4fd0 *func_020fa448_inline() {
+static inline FontHolder *func_020fa448_inline() {
     CompressibleFile file;
     u32 size;
     const char *widthFileName;
     const char *glyphFileName;
-    Unk020f4fd0 *holder;
-    UnkStruct_020e89dc *row;
-    UnkStruct_020e89dc *candidate;
+    FontHolder *holder;
+    MenuFontRow *row;
+    MenuFontRow *candidate;
     s32 i;
     FontData *font;
-    holder = data_020f4fd0;
-    if (holder->mUnk_00 == 0) {
+    holder = gFontHolder;
+    if (holder->mFont == 0) {
         row = gTitleFontTable;
         for (i = 0; i < 1; i++) {
             candidate = &gTitleFontTable[i];
-            if (candidate->mUnk_00 == 0) {
+            if (candidate->mId == 0) {
                 row = candidate;
                 break;
             }
         }
         font = (FontData *) ::operator new(12);
         if (font != NULL) {
-            u8 b = row->mUnk_0d;
-            widthFileName = row->mUnk_08;
-            glyphFileName = row->mUnk_04;
-            font->mCellWidth = row->mUnk_0c;
+            u8 b = row->mGlyphHeight;
+            widthFileName = row->mWidthFileName;
+            glyphFileName = row->mGlyphFileName;
+            font->mCellWidth = row->mCellWidth;
             font->mGlyphHeight = b;
             InitAndOpenFile(&file, glyphFileName);
             size = GetFileDataSize(&file);
@@ -974,7 +974,7 @@ static inline Unk020f4fd0 *func_020fa448_inline() {
                 FS_CloseFile(&file);
             }
         }
-        holder->mUnk_00 = font;
+        holder->mFont = font;
     }
     return holder;
 }
@@ -1219,11 +1219,11 @@ void MenuFileSelect::LoadIcons() {
 }
 
 void MenuFileSelect::PrintMenuHeader() {
-    Unk020f4fd0 *fontHolder;
+    FontHolder *fontHolder;
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 20, 3, &mTextPixels);
     fontHolder = func_020fa448_inline();
-    SetTextFont(&mTextPrinter, fontHolder->mUnk_00);
+    SetTextFont(&mTextPrinter, fontHolder->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 3);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 3);

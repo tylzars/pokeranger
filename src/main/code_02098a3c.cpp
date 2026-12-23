@@ -285,7 +285,7 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
     CompressibleFile f;
     MissionState *missionState;
     s32 i;
-    Unk020f4fd0 *fonts;
+    FontHolder *fonts;
     s32 fontId;
     MessageFontEntry *entry;
     FontData *font;
@@ -332,9 +332,9 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
         ((u8 *) mBlankChar)[i] = 0;
     }
     InitMessageBitmap(this, params->mWidth, params->mHeight, 0);
-    fonts = data_020f4fd0;
+    fonts = gFontHolder;
     fontId = params->mFontId;
-    if (fonts[fontId].mUnk_00 == NULL) {
+    if (fonts[fontId].mFont == NULL) {
         entry = gMessageFonts;
         for (i = 0; i < 1; i++) {
             if (fontId == gMessageFonts[i].mFontId) {
@@ -363,9 +363,9 @@ void MessageWindow::InitWindow(MessageWindowParams *params) {
                 FS_CloseFile(&f);
             }
         }
-        fonts[fontId].mUnk_00 = font;
+        fonts[fontId].mFont = font;
     }
-    mFont = fonts[fontId].mUnk_00;
+    mFont = fonts[fontId].mFont;
     SetMessageColors(this, params->mTextColors);
     Reset();
     ResetFlagsAndArgs();

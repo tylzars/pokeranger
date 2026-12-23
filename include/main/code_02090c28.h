@@ -3,13 +3,13 @@
 #include "types.h"
 #include "main/code_02095940.h"
 
-struct Unk020f4734B;
+struct YakumonoRow;
 struct YakumonoAnim;
 struct YakumonoListSlot;
 
 typedef struct YakumonoCsv {
     /* 00 */ s32 mKindMax;
-    /* 04 */ Unk020f4734B *mYakumono;
+    /* 04 */ YakumonoRow *mYakumono;
     /* 08 */ YakumonoListSlot *mYakumonoList;
     /* 0c */ YakumonoAnim *mAnimList;
     /* 10 */ void *mFile;

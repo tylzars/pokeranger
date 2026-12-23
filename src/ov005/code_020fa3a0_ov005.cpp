@@ -93,7 +93,7 @@ static u32 gNameselectLineTextIds[] = {0xce0006, 0xce0007, 0xce0008, 0xce0009, 0
 static CharVariantRange gFirstVariantRanges[] = {
     {139, 162, 2}, {164, 169, 2}, {175, 189, 3}, {235, 258, 2}, {260, 265, 2}, {271, 285, 3},
 };
-static UnkStruct_020e89dc gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
+static MenuFontRow gNameselectFontTable[] = {{0, "font10x11.dat", "ptbl10x11.dat", 10, 14}};
 static u32 gNameselectKeyTextIds[] = {0xce0010};
 static CharVariantRange gSecondVariantRanges[] = {{175, 189, 3}, {271, 285, 3}};
 // Not copied, as NameselectSetString.mPage stays 0.
@@ -758,12 +758,12 @@ void MenuNameselectBase::PrintLines() {
     u16 m = 1;
     CompressibleFile f;
     CompressibleFile f2;
-    Unk020f4fd0 *fontSlot;
-    Unk020f4fd0 *nameFontSlot;
-    UnkStruct_020e89dc *fontRow;
-    UnkStruct_020e89dc *row;
-    UnkStruct_020e89dc *nameFontRow;
-    UnkStruct_020e89dc *nameRow;
+    FontHolder *fontSlot;
+    FontHolder *nameFontSlot;
+    MenuFontRow *fontRow;
+    MenuFontRow *row;
+    MenuFontRow *nameFontRow;
+    MenuFontRow *nameRow;
     FontData *fontData;
     FontData *nameFontData;
     const char *widthPath;
@@ -775,22 +775,22 @@ void MenuNameselectBase::PrintLines() {
     u16 *lineText;
     for (i = 0; i < 8; i++) {
         SetTextBuffer(&mTextPrinter, 22, 2, mTextPixels);
-        fontSlot = data_020f4fd0;
-        if (fontSlot->mUnk_00 == NULL) {
+        fontSlot = gFontHolder;
+        if (fontSlot->mFont == NULL) {
             fontRow = gNameselectFontTable;
             for (j = a24; j < 1; j++) {
                 row = &gNameselectFontTable[j];
-                if (row->mUnk_00 == 0) {
+                if (row->mId == 0) {
                     fontRow = row;
                     break;
                 }
             }
             fontData = new FontData;
             if (fontData != NULL) {
-                u8 b = fontRow->mUnk_0d;
-                widthPath = fontRow->mUnk_08;
-                glyphPath = fontRow->mUnk_04;
-                fontData->mCellWidth = fontRow->mUnk_0c;
+                u8 b = fontRow->mGlyphHeight;
+                widthPath = fontRow->mWidthFileName;
+                glyphPath = fontRow->mGlyphFileName;
+                fontData->mCellWidth = fontRow->mCellWidth;
                 fontData->mGlyphHeight = b;
                 InitAndOpenFile(&f, glyphPath);
                 glyphSize = GetFileDataSize(&f);
@@ -806,9 +806,9 @@ void MenuNameselectBase::PrintLines() {
                     FS_CloseFile(&f);
                 }
             }
-            fontSlot->mUnk_00 = fontData;
+            fontSlot->mFont = fontData;
         }
-        SetTextFont(&mTextPrinter, fontSlot->mUnk_00);
+        SetTextFont(&mTextPrinter, fontSlot->mFont);
         SetTextColors(&mTextPrinter, a52, 2, a56);
         mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
         lineText = GetKindText(gMessageTextMgr, 21, gNameselectLineTextIds[i]);
@@ -822,22 +822,22 @@ void MenuNameselectBase::PrintLines() {
         m += 44;
     }
     SetTextBuffer(&mTextPrinter, 9, 2, mTextPixels);
-    nameFontSlot = data_020f4fd0;
-    if (nameFontSlot->mUnk_00 == NULL) {
+    nameFontSlot = gFontHolder;
+    if (nameFontSlot->mFont == NULL) {
         nameFontRow = gNameselectFontTable;
         for (j = 0; j < 1; j++) {
             nameRow = &gNameselectFontTable[j];
-            if (nameRow->mUnk_00 == 0) {
+            if (nameRow->mId == 0) {
                 nameFontRow = nameRow;
                 break;
             }
         }
         nameFontData = new FontData;
         if (nameFontData != NULL) {
-            u8 b = nameFontRow->mUnk_0d;
-            nameWidthPath = nameFontRow->mUnk_08;
-            glyphPath = nameFontRow->mUnk_04;
-            nameFontData->mCellWidth = nameFontRow->mUnk_0c;
+            u8 b = nameFontRow->mGlyphHeight;
+            nameWidthPath = nameFontRow->mWidthFileName;
+            glyphPath = nameFontRow->mGlyphFileName;
+            nameFontData->mCellWidth = nameFontRow->mCellWidth;
             nameFontData->mGlyphHeight = b;
             InitAndOpenFile(&f2, glyphPath);
             glyphSize = GetFileDataSize(&f2);
@@ -853,9 +853,9 @@ void MenuNameselectBase::PrintLines() {
                 FS_CloseFile(&f2);
             }
         }
-        nameFontSlot->mUnk_00 = nameFontData;
+        nameFontSlot->mFont = nameFontData;
     }
-    SetTextFont(&mTextPrinter, nameFontSlot->mUnk_00);
+    SetTextFont(&mTextPrinter, nameFontSlot->mFont);
     SetTextStart(&mTextPrinter, 2, 0);
     SetTextSpacing(&mTextPrinter, 0, 3);
     ClearTextBuffer(&mTextPrinter);

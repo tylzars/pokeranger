@@ -26,7 +26,7 @@
 #include "code_020c76dc.h"
 #include "code_020cbec0.h"
 
-Unk020f4fd0 *data_020f4fd0;
+FontHolder *gFontHolder;
 
 #pragma thumb on
 

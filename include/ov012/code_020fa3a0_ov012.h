@@ -32,7 +32,7 @@ public:
     /* 2640 */ SaveData mSaveData1;
     /* 5714 */ s32 mSaveResult;
     /* 5718 */ BgMgr mBgMgr;
-    /* 5768 */ Unk020f4fd0 mFont;
+    /* 5768 */ FontHolder mFont;
     /* 576c */ MessageTextMgr mMessages;
     /* 579c */ Unk020f4754B mWindowMgr;
     /* 5808 */ MessageWindow *mMessageWindow;

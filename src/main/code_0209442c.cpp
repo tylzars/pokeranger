@@ -120,7 +120,7 @@ static inline YakumonoListEntry *func_02094888_inline2(YakumonoCsv *csv, Unk0209
     return csv->mYakumonoList[index].mEntry;
 }
 
-static inline Unk020f4734B *func_02094888_inline3(YakumonoCsv *csv, Unk02094888A index) {
+static inline YakumonoRow *func_02094888_inline3(YakumonoCsv *csv, Unk02094888A index) {
     return &csv->mYakumono[index];
 }
 
@@ -163,8 +163,8 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     } else {
         mYakumonoData = 0;
     }
-    if (mYakumonoData != 0 && mYakumonoData->mUnk_10 != 0) {
-        mDrawDesc = mYakumonoData->mUnk_10;
+    if (mYakumonoData != 0 && mYakumonoData->mDrawDesc != 0) {
+        mDrawDesc = mYakumonoData->mDrawDesc;
     } else if (mListEntry != 0) {
         mDrawDesc = mListEntry->mDrawDesc;
     } else {
@@ -178,7 +178,7 @@ Yakumono::Yakumono(Unk02040018R *b, Map *c)
     if (i2 == 0) {
         d = 0;
     } else {
-        YakumonoDrawDesc *j = func_02094888_inline3(gYakumonoCsv, (Unk02094888A) i2->mYakumonoIndex)->mUnk_10;
+        YakumonoDrawDesc *j = func_02094888_inline3(gYakumonoCsv, (Unk02094888A) i2->mYakumonoIndex)->mDrawDesc;
         d = j != 0 ? j->mFileName : 0;
         if (d == 0) {
             j = i2->mDrawDesc;

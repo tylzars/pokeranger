@@ -115,10 +115,10 @@ ModeLetter::ModeLetter() {
     u16 *scrollText = (u16 *) ReadBufferedMessageText(&messageFiles, 0xd00006, 0xd0);
     CompressibleFile textureFile;
     CompressibleFile paletteFile;
-    Unk020f4fd0 font;
+    FontHolder font;
     TextPrinter printer;
     SetTextSpacing(&printer, 0, 0);
-    if (font.mUnk_00 == NULL) {
+    if (font.mFont == NULL) {
         FontTableRow *fontEntry = gLetterFontTable;
         FontData *fontData;
         for (i = 0; i < 1; i++) {
@@ -151,9 +151,9 @@ ModeLetter::ModeLetter() {
                 FS_CloseFile(&file);
             }
         }
-        font.mUnk_00 = fontData;
+        font.mFont = fontData;
     }
-    SetTextFont(&printer, font.mUnk_00);
+    SetTextFont(&printer, font.mFont);
     mLineCount = 1;
     for (i = 0; scrollText[i] != 0; i++) {
         if (scrollText[i] == 10) {

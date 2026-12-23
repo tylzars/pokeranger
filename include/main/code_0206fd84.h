@@ -31,18 +31,18 @@ void func_02070788(MenuMgr *a);
 void func_02070798(MenuMgr *a, s32 b);
 void func_020707c8(MenuMgr *a);
 
-typedef struct Unk020f4734B {
+typedef struct YakumonoRow {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ void **mUnk_08;
+    /* 08 */ void **mPictureFileName;
     /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ struct YakumonoDrawDesc *mUnk_10;
+    /* 10 */ struct YakumonoDrawDesc *mDrawDesc;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
     /* 18 */ AnimChannelCommand *mUnk_18;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ YakumonoRequirement mUnk_20[4];
-} Unk020f4734B;
+} YakumonoRow;
 
 extern YakumonoCsv *gYakumonoCsv;
 
@@ -124,11 +124,11 @@ void PrintDictionaryBody(MenuDictionary *a, u16 *b);
 void DeleteDictionaryArrows(MenuDictionary *a);
 void CreateDictionaryArrows(MenuDictionary *a);
 
-typedef struct Unk020f4fd0 {
-    Unk020f4fd0();
-    ~Unk020f4fd0();
-    /* 00 */ FontData *mUnk_00;
-} Unk020f4fd0;
+typedef struct FontHolder {
+    FontHolder();
+    ~FontHolder();
+    /* 00 */ FontData *mFont;
+} FontHolder;
 
 class MenuClearChecker;
 class MenuContest;
@@ -1025,12 +1025,12 @@ public:
 
 struct CallQueue;
 
-struct UnkStruct_020e89dc {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ const char *mUnk_04;
-    /* 08 */ const char *mUnk_08;
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d;
+struct MenuFontRow {
+    /* 00 */ s32 mId;
+    /* 04 */ const char *mGlyphFileName;
+    /* 08 */ const char *mWidthFileName;
+    /* 0c */ u8 mCellWidth;
+    /* 0d */ u8 mGlyphHeight;
     /* 0e */ u8 mUnk_0e[2];
 };
 

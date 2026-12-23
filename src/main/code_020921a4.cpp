@@ -370,7 +370,7 @@ YakumonoReaction *FindYakumonoEntryById(Yakumono *yakumono, s32 entryId) {
     s32 j;
     if (yakumono->mYakumonoData != NULL && yakumono->mListEntry != NULL) {
         for (i = 0; i < 4; i++) {
-            requirement = &(*(Unk020f4734B **) &yakumono->mYakumonoData)->mUnk_20[i];
+            requirement = &(*(YakumonoRow **) &yakumono->mYakumonoData)->mUnk_20[i];
             for (j = 0; j < 4; j++) {
                 if (entryId == requirement->mRequiredAmounts[j].mId) {
                     return &yakumono->mListEntry->mReactions[i];
@@ -390,7 +390,7 @@ s32 Yakumono::func_02002324(s32 entryId, u32 amount, s32 includeSingle) {
     if (entryId == 0) {
         return -1;
     }
-    Unk020f4734B *data = mYakumonoData;
+    YakumonoRow *data = mYakumonoData;
     if (data != NULL && mListEntry != NULL) {
         for (i = 0; i < 4; i++) {
             YakumonoRequirement *group = &data->mUnk_20[i];

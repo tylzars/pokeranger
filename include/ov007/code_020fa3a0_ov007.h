@@ -76,7 +76,7 @@ public:
     /* 009c */ HSN::FgmHandle mFgmHandle;
     /* 00ac */ SaveData mSaveData;
     /* 3180 */ BgMgr mBgMgr;
-    /* 31d0 */ Unk020f4fd0 mFont;
+    /* 31d0 */ FontHolder mFont;
     /* 31d4 */ ModeMessageArgs mUnk_31d4;
     /* 3200 */ MessageTextMgr mMessages;
     /* 3230 */ Unk020f4754B mWindowMgr;

@@ -150,7 +150,7 @@ public:
 
     /* 034 */ DataFileCache mDataFileCache;
     /* 03c */ BgMgr mBgMgr;
-    /* 08c */ Unk020f4fd0 mFont;
+    /* 08c */ FontHolder mFont;
     /* 090 */ ModeMessageArgs mMessageArgs;
     /* 0bc */ MessageTextMgr mMessageTextMgr;
     /* 0ec */ Unk020f4754B mMessageWindowMgr;

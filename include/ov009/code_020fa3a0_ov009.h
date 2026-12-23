@@ -37,7 +37,7 @@ public:
     /* 38 */ s32 mUnk_38;
     /* 3c */ GameData *mSaveBuffer;
     /* 40 */ u8 pad_40[0x4];
-    /* 44 */ Unk020f4fd0 mFont;
+    /* 44 */ FontHolder mFont;
     /* 48 */ MessageTextMgr mMessages;
     /* 78 */ MessageWindowMgr mWindowMgr;
     union {

@@ -96,18 +96,18 @@ static inline u32 GetIconBufferSize(CompressibleFile *file, s32 count) {
     return (((GetFileDataSize(file) >> 2) + 1) << 2) * count;
 }
 
-static inline Unk020f4fd0 *LoadDictionaryFont() {
+static inline FontHolder *LoadDictionaryFont() {
     CompressibleFile file;
     u32 size;
     const char *tableName;
     const char *fontName;
-    Unk020f4fd0 *font;
+    FontHolder *font;
     DictionaryFontRow *fontEntry;
     DictionaryFontRow *candidate;
     s32 i;
     FontData *fontData;
-    font = data_020f4fd0;
-    if (font->mUnk_00 == NULL) {
+    font = gFontHolder;
+    if (font->mFont == NULL) {
         fontEntry = gDictionaryFontTable;
         for (i = 0; i < 1; i++) {
             candidate = &gDictionaryFontTable[i];
@@ -137,7 +137,7 @@ static inline Unk020f4fd0 *LoadDictionaryFont() {
                 FS_CloseFile(&file);
             }
         }
-        font->mUnk_00 = fontData;
+        font->mFont = fontData;
     }
     return font;
 }
@@ -577,11 +577,11 @@ void ModeDictionary::LoadZitenObjs() {
 }
 
 void ModeDictionary::PrintTitle() {
-    Unk020f4fd0 *font;
+    FontHolder *font;
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 15, 3, &mTextPixels);
     font = LoadDictionaryFont();
-    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextFont(&mTextPrinter, font->mFont);
     SetTextColors(&mTextPrinter, 1, 3, 2);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 6);
@@ -608,8 +608,8 @@ void ModeDictionary::PrintBody(u16 *text) {
     s32 fontIndex2;
     const char *tableName;
     const char *tableName2;
-    Unk020f4fd0 *font;
-    Unk020f4fd0 *font2;
+    FontHolder *font;
+    FontHolder *font2;
     u32 size;
     u32 size2;
     const char *fontName;
@@ -627,8 +627,8 @@ void ModeDictionary::PrintBody(u16 *text) {
         if (length == DICTIONARY_BODY_LINE_CHARS || text[pos] == '\n' || text[pos] == 0) {
             lineText[length] = 0;
             SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
-            font = data_020f4fd0;
-            if (font->mUnk_00 == NULL) {
+            font = gFontHolder;
+            if (font->mFont == NULL) {
                 fontEntry = gDictionaryFontTable;
                 for (fontIndex = 0; fontIndex < 1; fontIndex++) {
                     candidate = &gDictionaryFontTable[fontIndex];
@@ -658,9 +658,9 @@ void ModeDictionary::PrintBody(u16 *text) {
                         FS_CloseFile(&file);
                     }
                 }
-                font->mUnk_00 = fontData;
+                font->mFont = fontData;
             }
-            SetTextFont(&mTextPrinter, font->mUnk_00);
+            SetTextFont(&mTextPrinter, font->mFont);
             if ((line & 1) != 0) {
                 SetTextColors(&mTextPrinter, 1, 4, 3);
             } else {
@@ -684,8 +684,8 @@ void ModeDictionary::PrintBody(u16 *text) {
     lineText[0] = 0;
     for (; line < DICTIONARY_BODY_LINE_COUNT; line++) {
         SetTextBuffer(&mTextPrinter, 25, 2, &mTextPixels);
-        font2 = data_020f4fd0;
-        if (font2->mUnk_00 == NULL) {
+        font2 = gFontHolder;
+        if (font2->mFont == NULL) {
             fontEntry2 = gDictionaryFontTable;
             for (fontIndex2 = 0; fontIndex2 < 1; fontIndex2++) {
                 candidate2 = &gDictionaryFontTable[fontIndex2];
@@ -715,9 +715,9 @@ void ModeDictionary::PrintBody(u16 *text) {
                     FS_CloseFile(&file2);
                 }
             }
-            font2->mUnk_00 = fontData2;
+            font2->mFont = fontData2;
         }
-        SetTextFont(&mTextPrinter, font2->mUnk_00);
+        SetTextFont(&mTextPrinter, font2->mFont);
         if ((line & 1) != 0) {
             SetTextColors(&mTextPrinter, 1, 4, 3);
         } else {
@@ -736,11 +736,11 @@ void ModeDictionary::PrintBody(u16 *text) {
 }
 
 void ModeDictionary::PrintSubScreenHeading(u16 *text) {
-    Unk020f4fd0 *font;
+    FontHolder *font;
     u32 *pixels;
     SetTextBuffer(&mTextPrinter, 23, 4, &mTextPixels);
     font = LoadDictionaryFont();
-    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextFont(&mTextPrinter, font->mFont);
     SetTextColors(&mTextPrinter, 1, 2, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 2, 3);
@@ -753,10 +753,10 @@ void ModeDictionary::PrintSubScreenHeading(u16 *text) {
 }
 
 void ModeDictionary::PrintBackLabel() {
-    Unk020f4fd0 *font;
+    FontHolder *font;
     SetTextBuffer(&mTextPrinter, 4, 2, &mBackLabelPixels);
     font = LoadDictionaryFont();
-    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextFont(&mTextPrinter, font->mFont);
     SetTextColors(&mTextPrinter, 2, 3, 0);
     mTextPrinter.mFlags &= ~TEXT_PRINTER_FIXED_WIDTH;
     SetTextStart(&mTextPrinter, 0, 2);
@@ -768,12 +768,12 @@ void ModeDictionary::PrintBackLabel() {
 }
 
 void ModeDictionary::PrintRowName(s32 row, u16 *name) {
-    Unk020f4fd0 *font;
+    FontHolder *font;
     s32 dest;
     s32 offset;
     SetTextBuffer(&mTextPrinter, 23, 2, &mRowTextPixels[row * 0x170]);
     font = LoadDictionaryFont();
-    SetTextFont(&mTextPrinter, font->mUnk_00);
+    SetTextFont(&mTextPrinter, font->mFont);
     if ((row & 1) != 0) {
         SetTextColors(&mTextPrinter, 1, 4, 3);
     } else {
