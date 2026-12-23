@@ -546,11 +546,17 @@ void UpdateScrollBar(ScrollBarBase *scrollBar, s32 touchX, s32 touchY);
 
 class MenuTitleIcon {
 public:
+// State of a menu title icon
+#define MENU_TITLE_ICON_STATE_OUT 0
+#define MENU_TITLE_ICON_STATE_IN 2
+#define MENU_TITLE_ICON_STATE_MOVE_IN 3
+#define MENU_TITLE_ICON_STATE_MOVE_OUT 4
+
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
     MenuTitleIcon() : mObj(0x20) {
-        mState = 0;
+        mState = MENU_TITLE_ICON_STATE_OUT;
         mMoveTimer = 0;
         mDelayTimer = 0;
         mTargetX = 24;
@@ -596,6 +602,12 @@ void ShowCapturePokemon(MenuCapture *owner, u16 pokemonId, u16 speciesNo, u8 ani
 
 class MenuCompeTimer {
 public:
+// State of the capture challenge timer: in place, sliding or out of view
+#define MENU_COMPE_TIMER_STATE_IN 0
+#define MENU_COMPE_TIMER_STATE_SLIDE_BACK 1
+#define MENU_COMPE_TIMER_STATE_OUT 2
+#define MENU_COMPE_TIMER_STATE_SLIDE_OUT 3
+
     MenuCompeTimer();
     virtual ~MenuCompeTimer();
     virtual void UpdateTimer();
@@ -703,6 +715,12 @@ public:
 
 class MenuMiniMapBase : public MenuBase {
 public:
+// State of the mini map menu
+#define MENU_MINI_MAP_STATE_INPUT 0
+#define MENU_MINI_MAP_STATE_TOWN_WAIT 1
+#define MENU_MINI_MAP_STATE_TOWN_INPUT 2
+#define MENU_MINI_MAP_STATE_PICKED 5
+
     MenuMiniMapBase(const MenuParams &params);
     virtual ~MenuMiniMapBase();
     virtual s32 UpdateMenu();
@@ -814,6 +832,19 @@ void UpdateMiniMap(MenuMiniMapBase *menu);
 
 class MenuPlayer : public MenuPlayerSub {
 public:
+// State of the player menu
+#define MENU_PLAYER_STATE_INIT 0
+#define MENU_PLAYER_STATE_FADE_IN 3
+#define MENU_PLAYER_STATE_INPUT 4
+#define MENU_PLAYER_STATE_PRESS 5
+#define MENU_PLAYER_STATE_CLOSE 6
+#define MENU_PLAYER_STATE_SAVE_MESSAGE 7
+#define MENU_PLAYER_STATE_SAVE_ASK 8
+#define MENU_PLAYER_STATE_SAVE_ACCEPT 9
+#define MENU_PLAYER_STATE_SAVING 10
+#define MENU_PLAYER_STATE_SAVE_CANCEL 11
+#define MENU_PLAYER_STATE_SAVE_DONE 12
+
     MenuPlayer(const MenuParams &params);
     virtual ~MenuPlayer();
     virtual s32 UpdateMenu();
@@ -865,6 +896,16 @@ void SetMenuIconPosition(MenuIcon *icon, s32 x, s32 y);
 
 class MenuIcon {
 public:
+// State of one menu icon button
+#define MENU_ICON_STATE_FREE 0
+#define MENU_ICON_STATE_OPENING 1
+#define MENU_ICON_STATE_OPEN 2
+#define MENU_ICON_STATE_FLY_UP 3
+#define MENU_ICON_STATE_RETURN 4
+#define MENU_ICON_STATE_RETURN_UNSCALED 5
+#define MENU_ICON_STATE_RETURN_RELEASE 6
+#define MENU_ICON_STATE_RELEASE_WAIT 7
+
     static void *operator new(unsigned long a) {
         return ::operator new(a);
     }
@@ -873,7 +914,7 @@ public:
         mShadowObj = 0;
         mSetIndex = 0;
         mKind = 0;
-        mState = 0;
+        mState = MENU_ICON_STATE_FREE;
         mUnk_0ca4 = 0;
         mMoveTimer = 0;
         mDelayTimer = 0;
@@ -893,7 +934,7 @@ public:
         mShadowObj = 0;
         mSetIndex = 0;
         mKind = 0;
-        mState = 0;
+        mState = MENU_ICON_STATE_FREE;
         mUnk_0ca4 = 0;
         mMoveTimer = 0;
         mDelayTimer = 0;
@@ -990,6 +1031,11 @@ struct MenuIconData {
 
 class MenuNote : public MenuNoteBase {
 public:
+// State of the note menu
+#define MENU_NOTE_STATE_FADE_IN 0
+#define MENU_NOTE_STATE_INPUT 2
+#define MENU_NOTE_STATE_CLOSE 3
+
     MenuNote(const MenuParams &params);
     virtual ~MenuNote();
     virtual s32 UpdateMenu();
@@ -1027,6 +1073,13 @@ public:
 
 class MenuMissionQuestBase : public MenuBase {
 public:
+// Page scroll of the mission menus; RIGHT and LEFT are the way the page moves
+#define MENU_MISSION_SCROLL_STATE_NONE 0
+#define MENU_MISSION_SCROLL_STATE_OUT_RIGHT 1
+#define MENU_MISSION_SCROLL_STATE_OUT_LEFT 2
+#define MENU_MISSION_SCROLL_STATE_IN_RIGHT 3
+#define MENU_MISSION_SCROLL_STATE_IN_LEFT 4
+
     MenuMissionQuestBase(const MenuParams &params);
     virtual ~MenuMissionQuestBase();
     virtual s32 UpdateMenu();
@@ -1081,6 +1134,15 @@ extern "C" void DC_FlushRange(const void *a, u32 b);
 
 class MenuMission : public MenuMissionQuestBase {
 public:
+// State of the mission menu
+#define MENU_MISSION_STATE_OPEN 0
+#define MENU_MISSION_STATE_INPUT 2
+#define MENU_MISSION_STATE_RESTART_PRESS 3
+#define MENU_MISSION_STATE_RESTART_MESSAGE 4
+#define MENU_MISSION_STATE_RESTART_ASK 5
+#define MENU_MISSION_STATE_RESTART 6
+#define MENU_MISSION_STATE_CLOSE 7
+
     MenuMission(const MenuParams &params);
     virtual ~MenuMission();
     virtual s32 GetMenuId() {
@@ -1209,6 +1271,16 @@ public:
 
 class MenuSetUpBase : public MenuPlayerSub {
 public:
+// State of the set-up menus
+#define MENU_SET_UP_STATE_INIT 0
+#define MENU_SET_UP_STATE_PRINT 3
+#define MENU_SET_UP_STATE_INPUT 4
+
+// Step of the set-up menus in the input state
+#define MENU_SET_UP_INPUT_STEP_CHOOSE 0
+#define MENU_SET_UP_INPUT_STEP_PRESS 1
+#define MENU_SET_UP_INPUT_STEP_CLOSE 2
+
     MenuSetUpBase(const MenuParams &params);
     virtual ~MenuSetUpBase();
     void PrintButtonLabels();
@@ -1335,6 +1407,18 @@ public:
 
 class MenuPokemon : public MenuPokemonBase {
 public:
+// Profile page scroll of the Pokemon menu
+#define MENU_POKEMON_SCROLL_STATE_NONE 0
+#define MENU_POKEMON_SCROLL_STATE_HIDDEN 1
+#define MENU_POKEMON_SCROLL_STATE_HIDE 2
+#define MENU_POKEMON_SCROLL_STATE_OUT 3
+#define MENU_POKEMON_SCROLL_STATE_IN 4
+
+// State of the Pokemon menu
+#define MENU_POKEMON_STATE_FADE_IN 0
+#define MENU_POKEMON_STATE_INPUT 1
+#define MENU_POKEMON_STATE_CLOSE 4
+
     MenuPokemon(const MenuParams &params, s32 menuId, s32 returnMenuId);
     virtual ~MenuPokemon();
     virtual void StartMenuClose();
@@ -1376,6 +1460,12 @@ public:
 
 class MenuPokemonTap : public MenuPokemonBase {
 public:
+// State of the tapped Pokemon menu
+#define MENU_POKEMON_TAP_STATE_IDLE 0
+#define MENU_POKEMON_TAP_STATE_CHOOSE 1
+#define MENU_POKEMON_TAP_STATE_CHOSEN 2
+#define MENU_POKEMON_TAP_STATE_CLOSE 3
+
     MenuPokemonTap(const MenuParams &params, s32 menuId);
     virtual ~MenuPokemonTap();
     virtual void StartMenuClose();
@@ -1473,6 +1563,40 @@ struct ZukanSortRow {
 
 class MenuFile : public MenuBase, public BgHandle {
 public:
+// State of the file menu
+#define MENU_FILE_STATE_INIT 0
+#define MENU_FILE_STATE_RUN 4
+
+// Page button animation of the file menu
+#define MENU_FILE_PAGE_STATE_NONE 0
+#define MENU_FILE_PAGE_STATE_SLIDE_IN 1
+#define MENU_FILE_PAGE_STATE_SLIDE_IN_WAIT 3
+#define MENU_FILE_PAGE_STATE_INPUT 4
+#define MENU_FILE_PAGE_STATE_PRESS_WAIT 5
+#define MENU_FILE_PAGE_STATE_GATHER 6
+#define MENU_FILE_PAGE_STATE_SETUP_NEXT 7
+#define MENU_FILE_PAGE_STATE_NEXT_WAIT 8
+#define MENU_FILE_PAGE_STATE_FOURTH_SLIDE 9
+#define MENU_FILE_PAGE_STATE_FOURTH_WAIT 10
+#define MENU_FILE_PAGE_STATE_RETURN 11
+#define MENU_FILE_PAGE_STATE_RETURN_WAIT 12
+#define MENU_FILE_PAGE_STATE_SLIDE_SIDEWAYS 13
+#define MENU_FILE_PAGE_STATE_SLIDE_OUT 14
+#define MENU_FILE_PAGE_STATE_SLIDE_OUT_WAIT 15
+
+// Slide of the file menu's detail screen
+#define MENU_FILE_DETAIL_SLIDE_STATE_NONE 0
+#define MENU_FILE_DETAIL_SLIDE_STATE_OUT 1
+#define MENU_FILE_DETAIL_SLIDE_STATE_IN 2
+#define MENU_FILE_DETAIL_SLIDE_STATE_SWAP 3
+#define MENU_FILE_DETAIL_SLIDE_STATE_HIDE 4
+#define MENU_FILE_DETAIL_SLIDE_STATE_HIDDEN 5
+
+// Sideways slide of the file menu's list
+#define MENU_FILE_LIST_SLIDE_STATE_NONE 0
+#define MENU_FILE_LIST_SLIDE_STATE_OUT 1
+#define MENU_FILE_LIST_SLIDE_STATE_IN 2
+
     void PrintFileYakumonoDetail(u16 entry);
     void PrintFilePokemonDetail(s32 entry);
     void ShowSelectedWazaIcons();
@@ -1646,6 +1770,16 @@ s32 GetPokemonTapIconInput(MenuPokemonTap *menu, s32 x, s32 y);
 
 class CaptureWinObj {
 public:
+// State of a capture window
+#define CAPTURE_WIN_STATE_IDLE 0
+#define CAPTURE_WIN_STATE_OPEN_WAIT 1
+#define CAPTURE_WIN_STATE_SLIDE_IN 2
+#define CAPTURE_WIN_STATE_OPEN_ANIM 3
+#define CAPTURE_WIN_STATE_SHOWN 4
+#define CAPTURE_WIN_STATE_CLOSE 5
+#define CAPTURE_WIN_STATE_CLOSE_ANIM 6
+#define CAPTURE_WIN_STATE_SLIDE_OUT 7
+
     CaptureWinObj();
     CaptureWinObj(s16 x, s16 y);
     virtual ~CaptureWinObj();
@@ -1745,6 +1879,20 @@ struct MapIconPosition {
 
 class MenuCapture : public MenuBase {
 public:
+// State of the capture menu
+#define MENU_CAPTURE_STATE_INIT 0
+#define MENU_CAPTURE_STATE_INPUT 1
+#define MENU_CAPTURE_STATE_CLOSE 2
+
+// State of the Pokemon picture in the capture menu
+#define MENU_CAPTURE_PICTURE_STATE_NONE 0
+#define MENU_CAPTURE_PICTURE_STATE_ENTER 1
+#define MENU_CAPTURE_PICTURE_STATE_HOP 2
+#define MENU_CAPTURE_PICTURE_STATE_TO_STAND 3
+#define MENU_CAPTURE_PICTURE_STATE_SHOWN 4
+#define MENU_CAPTURE_PICTURE_STATE_LEAVE 5
+#define MENU_CAPTURE_PICTURE_STATE_TO_WALK 6
+
     MenuCapture(const MenuParams &params);
     virtual ~MenuCapture();
     virtual s32 UpdateMenu();
@@ -1962,6 +2110,17 @@ struct InputMgr {
 
 class MenuClearChecker : public MenuPlayerSub, public BgHandle {
 public:
+// State of the clear checker menu
+#define MENU_CLEAR_CHECKER_STATE_INIT 0
+#define MENU_CLEAR_CHECKER_STATE_INPUT 2
+#define MENU_CLEAR_CHECKER_STATE_PRESS 3
+#define MENU_CLEAR_CHECKER_STATE_CLOSE 4
+
+// Row scroll of the clear checker menu
+#define MENU_CLEAR_CHECKER_SCROLL_STATE_NONE 0
+#define MENU_CLEAR_CHECKER_SCROLL_STATE_PREV 1
+#define MENU_CLEAR_CHECKER_SCROLL_STATE_NEXT 2
+
     MenuClearChecker(const MenuParams &params);
     virtual ~MenuClearChecker();
     virtual void vfunc_2();
@@ -2012,6 +2171,15 @@ void SetObjAnim(Obj *obj, int anim);
 
 class MenuDictionary : public MenuBase, public BgHandle {
 public:
+// State of the dictionary menu, in its list and in an entry
+#define MENU_DICTIONARY_STATE_INIT 0
+#define MENU_DICTIONARY_STATE_FADE_IN 1
+#define MENU_DICTIONARY_STATE_INPUT 2
+#define MENU_DICTIONARY_STATE_PRESS 3
+#define MENU_DICTIONARY_STATE_FADE_OUT 4
+#define MENU_DICTIONARY_STATE_CLOSE_PRESS 5
+#define MENU_DICTIONARY_STATE_CLOSE 6
+
     s32 UpdateDictionaryList(u16 touchX, u16 touchY);
     MenuDictionary(const MenuParams &params);
     virtual ~MenuDictionary();

@@ -7914,7 +7914,7 @@ void FieldPlayer::StartCapture() {
     ShowMenuHpGauge(mModeField->mMenuMgr);
     mModeField->mMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_BACK;
     if (mModeField->mMenuMgr->mCompeTimer.mShowMode != -1) {
-        mModeField->mMenuMgr->mCompeTimer.mState = 1;
+        mModeField->mMenuMgr->mCompeTimer.mState = MENU_COMPE_TIMER_STATE_SLIDE_BACK;
     }
     mModeField->SetupCaptureMenuButtons(mPlayerIndex);
     mCaptureMap->SetTimerEnabled(1);
@@ -10721,7 +10721,7 @@ void EncountWipe::Update() {
         map->mFgmFadeTimer = 20;
         gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_OUT;
         if (gMenuMgr->mCompeTimer.mShowMode != -1) {
-            gMenuMgr->mCompeTimer.mState = 3;
+            gMenuMgr->mCompeTimer.mState = MENU_COMPE_TIMER_STATE_SLIDE_OUT;
         }
     }
     if (mWipeFrames == 60) {

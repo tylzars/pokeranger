@@ -91,11 +91,13 @@ BOOL ConfirmPrompt::UpdateConfirmPrompt() {
         if ((icon == 14 && (pressed & 0x4000) != 0) || (pressed & 1) != 0) {
             mConfirmed = TRUE;
             mFgmHandle.Play(36);
-            CloseMenuIcons(&mPromptButtons, 14, 6, 6, 2, 10, 5);
+            CloseMenuIcons(&mPromptButtons, 14, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
+                           5);
         } else if ((icon == 15 && (pressed & 0x4000) != 0) || (pressed & 2) != 0) {
             mConfirmed = FALSE;
             mFgmHandle.Play(37);
-            CloseMenuIcons(&mPromptButtons, 15, 6, 6, 2, 10, 5);
+            CloseMenuIcons(&mPromptButtons, 15, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE, 2, 10,
+                           5);
         }
     }
     if (IsAnyMenuIconUsed(&mPromptButtons) == 0) {

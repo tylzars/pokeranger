@@ -780,7 +780,8 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (menuPick) {
                 case 14:
                     mMenuFgm.Play(36);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_YES_FADE;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -793,7 +794,8 @@ s32 MenuFileSelect::UpdateMenu() {
                     break;
                 case 15:
                     mMenuFgm.Play(37);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -847,7 +849,8 @@ s32 MenuFileSelect::UpdateMenu() {
             switch (menuPick) {
                 case 14:
                     mMenuFgm.Play(36);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_DISCARD;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {
@@ -860,7 +863,8 @@ s32 MenuFileSelect::UpdateMenu() {
                     break;
                 case 15:
                     mMenuFgm.Play(37);
-                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (s8) (u8) menuPick, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mState = FILE_SELECT_STATE_RESUME_ASK;
                     CloseMessageWindow(6);
                     if (IsMessageWindowAdded(gMessageWindowMgr, mMessageWindow) != 0) {

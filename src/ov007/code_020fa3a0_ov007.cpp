@@ -402,12 +402,14 @@ FactoryBase *ModeDistselect::UpdateMode() {
                     case 14:
                         mFgmHandle.Play(0x22);
                         mState = DISTSELECT_STATE_CONFIRM;
-                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
+                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
+                                       MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                     case 15:
                         mFgmHandle.Play(0x20);
                         mState = DISTSELECT_STATE_CANCEL;
-                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, 6, 6, 2, 10, 5);
+                        CloseMenuIcons(&mPromptButtons, (s8) (u8) choice, MENU_ICON_STATE_RETURN_RELEASE,
+                                       MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                         break;
                 }
             }

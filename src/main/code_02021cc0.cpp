@@ -2027,12 +2027,12 @@ void UpdateLineTouch(CaptureLine *line) {
     if (line->mHeadIndex >= 0) {
         gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_PART_OUT;
         if (gMenuMgr->mCompeTimer.mShowMode != -1) {
-            gMenuMgr->mCompeTimer.mState = 3;
+            gMenuMgr->mCompeTimer.mState = MENU_COMPE_TIMER_STATE_SLIDE_OUT;
         }
     } else {
         gMenuMgr->mHpGauge.mSlideState = HP_GAUGE_SLIDE_BACK;
         if (gMenuMgr->mCompeTimer.mShowMode != -1) {
-            gMenuMgr->mCompeTimer.mState = 1;
+            gMenuMgr->mCompeTimer.mState = MENU_COMPE_TIMER_STATE_SLIDE_BACK;
         }
     }
 }

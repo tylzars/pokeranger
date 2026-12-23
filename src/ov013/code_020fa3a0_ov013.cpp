@@ -3539,7 +3539,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                 HideTextWindow();
                 mStep = 4;
                 mTimer = 0;
-                mHaishinIcon->mState = 4;
+                mHaishinIcon->mState = MENU_TITLE_ICON_STATE_MOVE_OUT;
                 icon = mHaishinIcon;
                 icon->mMoveTimer = 8;
                 icon->mDelayTimer = 0;
@@ -3560,7 +3560,7 @@ FactoryBase *ModeCommu::UpdateDeliveryListState(s32 touchX, s32 touchY) {
                     mFgmHandle.Play(0x23);
                     PrintDeliveryDetail(mDeliveryIndices[mScroll + mEntryIndex]);
                     ShowCharacterObj(mDeliveryIndices[mScroll + mEntryIndex]);
-                    mHaishinIcon->mState = 3;
+                    mHaishinIcon->mState = MENU_TITLE_ICON_STATE_MOVE_IN;
                     icon = mHaishinIcon;
                     icon->mMoveTimer = 8;
                     icon->mDelayTimer = 0;
@@ -5029,7 +5029,8 @@ FactoryBase *ModeCommu::UpdatePeerConfirmState(s32 touchX, s32 touchY) {
                 if (HasReadyPeer() == 0) {
                     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffff1fff) | 0x4000;
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x1f, 0);
-                    CloseMenuIcons(&mPromptButtons, 0, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, 0, MENU_ICON_STATE_RETURN_RELEASE, MENU_ICON_STATE_RETURN_RELEASE,
+                                   2, 10, 5);
                     mMainScrollState = SCROLL_STATE_OUT;
                     mStep = 18;
                 } else {
@@ -5651,13 +5652,15 @@ BOOL ModeCommu::UpdatePrompt() {
             case 14:
             case 35:
                 mFgmHandle.Play(33);
-                CloseMenuIcons(&mPromptButtons, (u8) pressedButton, 6, 6, 2, 10, 5);
+                CloseMenuIcons(&mPromptButtons, (u8) pressedButton, MENU_ICON_STATE_RETURN_RELEASE,
+                               MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_YES;
                 return TRUE;
             case 15:
             case 36:
                 mFgmHandle.Play(32);
-                CloseMenuIcons(&mPromptButtons, (u8) pressedButton, 6, 6, 2, 10, 5);
+                CloseMenuIcons(&mPromptButtons, (u8) pressedButton, MENU_ICON_STATE_RETURN_RELEASE,
+                               MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                 mAnswer = PROMPT_ANSWER_NO;
                 return TRUE;
         }

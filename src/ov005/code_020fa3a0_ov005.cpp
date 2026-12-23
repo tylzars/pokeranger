@@ -1152,13 +1152,15 @@ s32 MenuNameselectConfirm::UpdateMenu() {
                 case 14:
                     mMenuFgm.Play(33);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
-                    CloseMenuIcons(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mNextMenuId = 34;
                     break;
                 case 15:
                     mMenuFgm.Play(32);
                     mState = NAMESELECT_CONFIRM_STATE_CHOSEN;
-                    CloseMenuIcons(&mPromptButtons, (u8) button, 6, 6, 2, 10, 5);
+                    CloseMenuIcons(&mPromptButtons, (u8) button, MENU_ICON_STATE_RETURN_RELEASE,
+                                   MENU_ICON_STATE_RETURN_RELEASE, 2, 10, 5);
                     mNextMenuId = 32;
                     break;
             }
