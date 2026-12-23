@@ -359,7 +359,7 @@ Pokemon::Pokemon(Unk02040018S *b, Unk02040018E *c)
             }
         }
     }
-    a->vfunc_74(&v);
+    a->vfunc_74(v);
     func_0200702c(&a->mUnk_08, &v);
     a->mUnk_5f4 = b->mUnk_18;
     a->mHomePosition.x = v.x;

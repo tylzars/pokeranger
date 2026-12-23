@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/code_020346f0.h"
 
-void GetFocusPosition(Vec3 *out, UnkStruct_020346f0 *object);
+Vec3 GetFocusPosition(UnkStruct_020346f0 *object);

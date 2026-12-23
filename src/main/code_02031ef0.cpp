@@ -476,7 +476,7 @@ void UnkStruct_020346f0::func_02032854(Vec3 *b) {
             }
             Unk02040018F c = func_020567c4(&mUnk_2f8, vfunc_76());
             if (c.mUnk_00 < 32 || c.mUnk_00 > 224 || c.mUnk_04 < 52 || c.mUnk_04 > 160) {
-                GetFocusPosition(&e, this);
+                e = GetFocusPosition(this);
                 f = e;
                 AddHeadingStep(b, 1000, GetPointHeading(&f));
             }

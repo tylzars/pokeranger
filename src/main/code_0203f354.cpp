@@ -11,9 +11,8 @@
 #pragma thumb on
 
 int UnkStruct_020346f0::TryPickRandomTarget() {
-    Vec3 targetPos;
     if (mState != 0x32) {
-        PickOffViewPoint(&targetPos, this);
+        const Vec3 &targetPos = PickOffViewPoint(this);
         mTargetX = targetPos.x;
         mTargetY = targetPos.y;
         mTargetZ = targetPos.z;

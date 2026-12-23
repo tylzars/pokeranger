@@ -43,9 +43,6 @@
 
 void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
     s32 k;
-    Vec3 w;
-    Vec3 v;
-    Vec3 u;
     UnkStruct_020346f0 *p;
     s32 i;
     s32 t;
@@ -66,15 +63,13 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
             break;
         case 2:
             if (mUnk_61c == 0) {
-                func_02040720(&v, this);
-                vfunc_74(&v);
+                vfunc_74(func_02040720(this));
                 for (i = 0; i < 2; i++) {
                     t = vfunc_4();
                     if (t == 142) {
                         t = 143;
                     }
-                    func_02040720(&u, this);
-                    *(Unk02040480A *) &w = *(Unk02040480A *) &u;
+                    Vec3 w = func_02040720(this);
                     p = func_02040140(this, t, &w, mHeading);
                     p->func_0203f858(this);
                 }
@@ -110,7 +105,6 @@ void UnkStruct_020346f0::func_0202f58c(Vec3 *b) {
 void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
     s32 k;
     Vec3 w;
-    Vec3 v;
     Vec3 t;
     s32 m;
     s32 e;
@@ -123,7 +117,7 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
             SetAnimation(8);
             func_020426a4();
             func_02042e7c();
-            func_02040720(&v, this);
+            const Vec3 &v = func_02040720(this);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
@@ -196,7 +190,6 @@ void UnkStruct_020346f0::func_0202f314(Vec3 *b) {
 
 void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
     s32 k;
-    Vec3 v;
     u16 *p;
     switch (mStep) {
         case 0:
@@ -208,7 +201,7 @@ void UnkStruct_020346f0::func_0202f1f4(Vec3 *b) {
             break;
         case 1:
             if (func_020020d4(&mUnk_2a8, mUnk_38) != 0) {
-                func_02040720(&v, this);
+                const Vec3 &v = func_02040720(this);
                 mTargetX = v.x;
                 mTargetY = v.y;
                 mTargetZ = v.z;
@@ -758,9 +751,8 @@ void UnkStruct_020346f0::func_0202e5cc(Vec3 *b) {
 void UnkStruct_020346f0::func_0202e480(Vec3 *b) {
     Vec3 v;
     Vec3 w;
-    Vec3 u;
     UnkStruct_020346f0 *p;
-    GetFocusPosition(&u, this);
+    const Vec3 &u = GetFocusPosition(this);
     s32 x = u.x;
     x = (s64) x;
     s32 z = u.z;

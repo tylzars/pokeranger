@@ -448,7 +448,6 @@ int UnkStruct_020346f0::func_02036684(Vec3 *b, s32 c) {
 }
 
 void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
-    Vec3 v;
     s32 d = (data_020f18ac->mUnk_7478 * 1000) >> 12;
     switch (mStep) {
         case 0:
@@ -481,7 +480,7 @@ void UnkStruct_020346f0::func_0203639c(Vec3 *b) {
                     mStep = 30;
                     break;
                 default:
-                    func_02040480(&v, this, 1);
+                    const Vec3 &v = func_02040480(this, 1);
                     mTargetX = v.x;
                     mTargetY = v.y;
                     mTargetZ = v.z;
@@ -636,7 +635,6 @@ void UnkStruct_020346f0::func_02036220(Vec3 *b) {
 }
 
 void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
-    Vec3 v;
     s32 d = (data_020f18ac->mUnk_7478 * 1000) >> 12;
     s32 f;
     switch (mStep) {
@@ -666,7 +664,7 @@ void UnkStruct_020346f0::func_02035f40(Vec3 *b) {
                     mStep = 20;
                     break;
                 default:
-                    func_02040480(&v, this, 1);
+                    const Vec3 &v = func_02040480(this, 1);
                     mTargetX = v.x;
                     mTargetY = v.y;
                     mTargetZ = v.z;

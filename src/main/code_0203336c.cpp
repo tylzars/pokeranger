@@ -43,15 +43,13 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
     s32 c = GetRunSpeed() * 2;
     Unk0206a318C t;
     Vec3 u;
-    Vec3 v;
-    Vec3 x;
     switch (mStep) {
         case 0:
             if (mKind == 1) {
                 mStep = 10;
             } else {
                 mUnk_2b6 = 2;
-                GetFocusPosition(&v, this);
+                const Vec3 &v = GetFocusPosition(this);
                 mTargetX = v.x;
                 mTargetY = v.y;
                 mTargetZ = v.z;
@@ -164,7 +162,7 @@ void UnkStruct_020346f0::func_0203431c(Vec3 *b) {
             break;
         case 20: {
             mUnk_2b6 = 2;
-            func_02040480(&x, this, 1);
+            const Vec3 &x = func_02040480(this, 1);
             mTargetX = x.x;
             mTargetY = x.y;
             mTargetZ = x.z;
@@ -223,12 +221,11 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
     s32 c = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
-            Vec3 v;
             mUnk_2b6 = 2;
             if (data_020f44bc->mUnk_6f2c != 0) {
                 data_020f44bc->mUnk_6f2c->vfunc_62(this);
             }
-            GetFocusPosition(&v, this);
+            const Vec3 &v = GetFocusPosition(this);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
@@ -291,9 +288,8 @@ void UnkStruct_020346f0::func_02033ff8(Vec3 *b) {
             }
             break;
         case 20: {
-            Vec3 v;
             mUnk_2b6 = 2;
-            func_02040480(&v, this, 1);
+            const Vec3 &v = func_02040480(this, 1);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
@@ -331,16 +327,15 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
     s32 c = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
-            Vec3 v;
             mUnk_2b6 = 2;
-            GetFocusPosition(&v, this);
+            const Vec3 &v = GetFocusPosition(this);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
             mHeading = GetTargetHeading();
             FaceHeading();
             if (mMoveKind == 10) {
-                vfunc_74((Vec3 *) &mTargetX);
+                vfunc_74(*(Vec3 *) &mTargetX);
                 SetAnimation(11);
                 mStep = 3;
             } else {
@@ -393,9 +388,8 @@ void UnkStruct_020346f0::func_02033c78(Vec3 *b) {
                 SetAnimation(5);
                 mStep = 23;
             } else {
-                Vec3 v;
                 mUnk_2b6 = 2;
-                func_02040480(&v, this, 1);
+                const Vec3 &v = func_02040480(this, 1);
                 mTargetX = v.x;
                 mTargetY = v.y;
                 mTargetZ = v.z;

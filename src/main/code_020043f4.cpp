@@ -104,11 +104,10 @@ s32 func_0200446c(Character *a) {
 }
 
 s32 Character::func_020043f4(Vec3 *a, s32 b) {
-    Vec3 v;
-    Vec3 p;
-    Vec3 q;
     if (UnkStruct_020e421c::mUnk_00 != 0) {
-        *(Unk02040480A *) &v = *(Unk02040480A *) a;
+        Vec3 v = *a;
+        Vec3 p;
+        Vec3 q;
         if (b > 0) {
             p.x = v.x + b;
             p.y = v.y;

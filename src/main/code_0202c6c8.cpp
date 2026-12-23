@@ -39,7 +39,7 @@ void Pokemon::func_0200465c() {
     VEC_Add(&next, &pokemon->mUnk_370, &next);
     pokemon->mUnk_370.x = pokemon->mUnk_370.y = pokemon->mUnk_370.z = 0;
     pokemon->mUnk_627 = func_01ffbab0(&pokemon->mUnk_2fc, &current, &next, &next);
-    pokemon->vfunc_74(&next);
+    pokemon->vfunc_74(next);
 }
 
 void UpdatePokemonList(PokemonList *list) {

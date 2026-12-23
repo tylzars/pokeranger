@@ -1974,7 +1974,7 @@ void func_0204e0a4(MapSnatch *a) {
             e.x += MUL_FIXED12_ROUNDED(g, o);
             e.z -= b[m2].mUnk_0a << 9;
             s32 q = b[m2].mUnk_06;
-            a->mUnk_1cbc[q].mUnk_00->vfunc_74(&e);
+            a->mUnk_1cbc[q].mUnk_00->vfunc_74(e);
             Vec3 *w = &a->mUnk_1cbc[q].mUnk_04;
             *w = e;
         }

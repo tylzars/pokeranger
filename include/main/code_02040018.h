@@ -232,4 +232,4 @@ int func_02040258(UnkStruct_020346f0 *a);
 int func_02040288(UnkStruct_020346f0 *a);
 int func_02040310(UnkStruct_020346f0 *a);
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d);
-void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a);
+Vec3 func_02040abc(UnkStruct_020346f0 *a);

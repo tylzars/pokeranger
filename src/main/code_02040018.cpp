@@ -19,18 +19,11 @@
 
 static inline s32 func_02040310_inline(UnkStruct_020346f0 *a);
 
-void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
+Vec3 func_02040abc(UnkStruct_020346f0 *a) {
     s32 d = a->mUnk_4b8->mUnk_08;
     d = d + d;
-    Vec3 p;
-    Vec3 t;
-    GetFocusPosition(&t, a);
-    *(Unk02040480A *) &p = *(Unk02040480A *) &t;
-    Vec3 w;
-    w.x = p.x;
-    w.y = p.y;
-    w.z = p.z;
-    s32 s = a->GetPointHeading(&w);
+    Vec3 p = GetFocusPosition(a);
+    s32 s = func_02035760_inline2(a, p);
     d = 0x80 - d;
     s32 c;
     if (s >= 0) {
@@ -44,7 +37,7 @@ void func_02040abc(Vec3 *o, UnkStruct_020346f0 *a) {
     }
     s32 k = data_020df688[(((s << 16) / 0x6488 & 0xffff) >> 4) * 2 + 1];
     p.z = p.z + d * -(k >> 3);
-    *(Unk02040480A *) o = *(Unk02040480A *) &p;
+    return p;
 }
 
 int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
@@ -152,7 +145,7 @@ int func_02040868(UnkStruct_020346f0 *a, Vec3 *b, s32 *c, s32 *d) {
     return 0;
 }
 
-void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
+Vec3 func_02040720(UnkStruct_020346f0 *a) {
     Vec3 r;
     if (a->mKind == 0) {
         Vec3 t = a->mHomePosition;
@@ -214,29 +207,20 @@ void func_02040720(Vec3 *o, UnkStruct_020346f0 *a) {
         r.y = g->y;
         r.z = g->z;
     }
-    *(Unk02040480A *) o = *(Unk02040480A *) &r;
+    return r;
 }
 
 void func_02040518(UnkStruct_020346f0 *a) {
     u32 v4;
     s32 i;
-    s32 v5;
     u32 r;
     s32 v6;
     s32 v7;
     Vec3 q;
-    Vec3 v1;
-    Vec3 v2;
-    Vec3 v3;
-    Vec3 w;
-    s32 v8;
-    s32 v9;
+    Vec3 v;
     s32 f;
     if (a->vfunc_7() == 0xd4 && a->mKind == 2 && a->mState == 11) {
-        func_02040abc(&v1, a);
-        v8 = v1.x;
-        v5 = v1.y;
-        v9 = v1.z;
+        v = func_02040abc(a);
     } else {
         a->func_02042be8(&v6, &v7);
         f = 0;
@@ -258,20 +242,11 @@ void func_02040518(UnkStruct_020346f0 *a) {
             }
         }
         if (f != 0) {
-            PickOffViewPoint(&v2, a);
-            v8 = v2.x;
-            v5 = v2.y;
-            v9 = v2.z;
+            v = PickOffViewPoint(a);
         } else {
             for (i = 0; i < 8; i++) {
-                func_02040720(&v3, a);
-                v8 = v3.x;
-                v5 = v3.y;
-                v9 = v3.z;
-                w.x = v8;
-                w.y = v5;
-                w.z = v9;
-                s32 t = a->GetPointDistance(&w);
+                v = func_02040720(a);
+                s32 t = func_02035760_inline(a, v);
                 if (t >= v6 && t <= v7) {
                     if (a->mUnk_623 != 0) {
                         break;
@@ -299,22 +274,22 @@ void func_02040518(UnkStruct_020346f0 *a) {
                 }
                 if (i == 7 && a->mKind == 0 && a->mKind == 2) {
                     Vec3 *g = &a->mHomePosition;
-                    v8 = g->x;
-                    v5 = g->y;
-                    v9 = g->z;
-                    v8 = v8 + (func_02044aa0(v6 >> 3) << 8);
-                    v9 = v9 + (func_02044aa0(v6 >> 3) << 8);
+                    v.x = g->x;
+                    v.y = g->y;
+                    v.z = g->z;
+                    v.x = v.x + (func_02044aa0(v6 >> 3) << 8);
+                    v.z = v.z + (func_02044aa0(v6 >> 3) << 8);
                     break;
                 }
             }
         }
     }
-    a->mTargetX = v8;
-    a->mTargetY = v5;
-    a->mTargetZ = v9;
+    a->mTargetX = v.x;
+    a->mTargetY = v.y;
+    a->mTargetZ = v.z;
 }
 
-void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b) {
+Vec3 func_02040480(UnkStruct_020346f0 *a, int b) {
     Vec3 p = *a->vfunc_76();
     Unk02040018F t = func_020567c4(&a->mUnk_2f8, &p);
     s32 e;
@@ -337,7 +312,7 @@ void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b) {
     } else if (t.mUnk_04 > 0xa0) {
         p.z = p.z + ((0xa0 - t.mUnk_04) << 9);
     }
-    *(Unk02040480A *) o = *(Unk02040480A *) &p;
+    return p;
 }
 
 int func_02040444(UnkStruct_020346f0 *a) {
@@ -414,8 +389,7 @@ s32 Map::vfunc_30() {
 static inline s32 func_02040310_inline(UnkStruct_020346f0 *a) {
     Vec3 w;
     {
-        Vec3 v;
-        GetFocusPosition(&v, a);
+        const Vec3 &v = GetFocusPosition(a);
         w.x = v.x;
         w.y = v.y;
         w.z = v.z;

@@ -21,11 +21,8 @@ int UnkStruct_020346f0::GetPointQuadrant(Vec3 *point) {
 }
 
 // Picks a point just outside the view around the focus position.
-void PickOffViewPoint(Vec3 *result, UnkStruct_020346f0 *actor) {
-    Vec3 point;
-    Vec3 focus;
-    GetFocusPosition(&focus, actor);
-    *(Unk02040480A *) &point = *(Unk02040480A *) &focus;
+Vec3 PickOffViewPoint(UnkStruct_020346f0 *actor) {
+    Vec3 point = GetFocusPosition(actor);
     point.z -= actor->vfunc_76()->y;
     s32 quadrant;
     if (actor->func_020043d8() != 0) {
@@ -73,5 +70,5 @@ void PickOffViewPoint(Vec3 *result, UnkStruct_020346f0 *actor) {
             }
             break;
     }
-    *(Unk02040480A *) result = *(Unk02040480A *) &point;
+    return point;
 }

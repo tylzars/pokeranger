@@ -1468,7 +1468,7 @@ UnkStruct_020346f0 *func_0205bfa4(Unk02040018E *a, Vec3 *b) {
         s.mUnk_2a = 0;
         r = (UnkStruct_020346f0 *) new (func_020038b0(data_020f1884)) Pokemon(&s, a);
     } else {
-        r->vfunc_74(b);
+        r->vfunc_74(*b);
     }
     r->mUnk_2fc = 1;
     r->mUnk_418 |= 0x80000;

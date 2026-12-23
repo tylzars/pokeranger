@@ -131,7 +131,7 @@ void UnkStruct_020346f0::func_02030120(Vec3 *b) {
                         FaceHeading();
                         if (func_02007818(&mUnk_608) != 0) {
                             Vec3 w = GetFacingPointPosition(GetFacing());
-                            (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_74(&w);
+                            (func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0)->vfunc_74(w);
                             Vec3 u;
                             q = (Vec3 *) &mTargetX;
                             u.x = q->x;
@@ -189,7 +189,7 @@ void UnkStruct_020346f0::func_0203007c(Vec3 *b) {
 void UnkStruct_020346f0::func_0202ffc4(Vec3 *b) {
     UnkStruct_020346f0 *p = func_02007818(&mUnk_608) != 0 ? mUnk_608 : 0;
     UnkStruct_020346f0 *q;
-    p->vfunc_74(vfunc_76());
+    p->vfunc_74(*vfunc_76());
     b->y += 0x400;
     if (func_020403d0(this) != 0) {
         mUnk_2be = 0;
@@ -492,13 +492,12 @@ void UnkStruct_020346f0::func_0202f714(Vec3 *b) {
     s32 j;
     s32 k;
     Vec3 v;
-    Vec3 w;
     switch (mStep) {
         case 0:
             func_02041584();
             func_020426a4();
             func_02042e7c();
-            func_02040720(&w, this);
+            const Vec3 &w = func_02040720(this);
             mTargetX = w.x;
             mTargetY = w.y;
             mTargetZ = w.z;

@@ -22,33 +22,7 @@
 
 #pragma thumb on
 
-struct Unk02035760A {
-    Vec3 m;
-};
-
-static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
-    Vec3 g;
-    g.x = b.x;
-    g.y = b.y;
-    g.z = b.z;
-    return a->GetPointHeading(&g);
-}
-
-static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
-    Vec3 g;
-    g.x = b.x;
-    g.y = b.y;
-    g.z = b.z;
-    return a->GetPointDistance(&g);
-}
-
 void UnkStruct_020346f0::func_02035760(Vec3 *b) {
-    Unk02035760A k;
-    Unk02035760A k2;
-    Unk02035760A k3;
-    Unk02035760A k4;
-    Unk02035760A l;
-    Vec3 f;
     int c;
     int d;
     int e;
@@ -118,11 +92,9 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 }
             } else {
                 int h = (data_020f18ac->mUnk_7478 * 500) >> 12;
-                q = &f;
-                GetFocusPosition(q, this);
-                k = *(Unk02035760A *) q;
-                c = func_02035760_inline2(this, k.m);
-                if (func_02035760_inline(this, k.m) > 0x2000) {
+                Vec3 k = GetFocusPosition(this);
+                c = func_02035760_inline2(this, k);
+                if (func_02035760_inline(this, k) > 0x2000) {
                     AddHeadingStep(b, 1000, c);
                 }
                 if (vfunc_76()->y > 0x2000) {
@@ -175,13 +147,13 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
             }
             break;
         case 20: {
-            k2 = *(Unk02035760A *) vfunc_76();
+            Vec3 k2 = *vfunc_76();
             if (mUnk_61c == 0) {
                 mVelocityY = mVelocityY - 0x199;
             }
-            k2.m.y = k2.m.y + mVelocityY;
-            if (k2.m.y <= 0) {
-                k2.m.y = 0;
+            k2.y = k2.y + mVelocityY;
+            if (k2.y <= 0) {
+                k2.y = 0;
                 mVelocityY = 0x1000;
                 mUnk_4fc[0].func_v2(60);
                 mUnk_65d = 0;
@@ -205,22 +177,22 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                     }
                 }
             }
-            vfunc_74(&k2.m);
+            vfunc_74(k2);
             break;
         }
         case 30: {
-            k3 = *(Unk02035760A *) vfunc_76();
+            Vec3 k3 = *vfunc_76();
             mVelocityY = mVelocityY - 0x199;
-            k3.m.y = k3.m.y + mVelocityY;
-            if (k3.m.y <= 0) {
-                k3.m.y = 0;
+            k3.y = k3.y + mVelocityY;
+            if (k3.y <= 0) {
+                k3.y = 0;
                 mStep = 35;
                 if (func_0203fdf4() != 0 && func_02044044() >= 100) {
                     SetAnimation(1);
                     mStep = 31;
                 }
             }
-            vfunc_74(&k3.m);
+            vfunc_74(k3);
             break;
         }
         case 31:
@@ -299,28 +271,27 @@ void UnkStruct_020346f0::func_02035760(Vec3 *b) {
                 }
                 mStep = 60;
             } else {
-                q = vfunc_76();
-                k4 = *(Unk02035760A *) q;
-                k4.m.y = k4.m.y + mVelocityY;
-                vfunc_74(&k4.m);
+                Vec3 k4 = *vfunc_76();
+                k4.y = k4.y + mVelocityY;
+                vfunc_74(k4);
                 if (vfunc_7() != 82) {
                     mUnk_65d = func_020043d8() == 0 ? 1 : 0;
                 }
             }
             break;
-        case 53:
+        case 53: {
             if (func_020043d8() == 0) {
                 mStep = 60;
                 break;
             }
-            q = vfunc_76();
-            l = *(Unk02035760A *) q;
-            l.m.z = l.m.z - mVelocityY;
+            Vec3 l = *vfunc_76();
+            l.z = l.z - mVelocityY;
             b->z = b->z - mVelocityY;
             func_0203db0c(b, mUnk_620 & 1);
             b->z = b->z + mVelocityY;
-            vfunc_74(&l.m);
+            vfunc_74(l);
             break;
+        }
         case 60:
             SetAnimation(0);
             d = vfunc_4();

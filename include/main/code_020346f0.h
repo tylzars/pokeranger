@@ -398,7 +398,7 @@ public:
     virtual void vfunc_71();
     virtual void vfunc_72();
     virtual void vfunc_73();
-    virtual void vfunc_74(Vec3 *a);
+    virtual void vfunc_74(const Vec3 &a);
     virtual void vfunc_75(s32 a, s32 b, s32 c);
     virtual Vec3 *vfunc_76();
     virtual void vfunc_77(s32 a);
@@ -1102,8 +1102,24 @@ public:
 extern UnkStruct_020f18c8 *data_020f18c8;
 extern s16 data_020df688[];
 
-void func_02040480(Vec3 *o, UnkStruct_020346f0 *a, int b);
-void func_02040720(Vec3 *o, UnkStruct_020346f0 *a);
+static inline int func_02035760_inline2(UnkStruct_020346f0 *a, const Vec3 &b) {
+    Vec3 g;
+    g.x = b.x;
+    g.y = b.y;
+    g.z = b.z;
+    return a->GetPointHeading(&g);
+}
+
+static inline int func_02035760_inline(UnkStruct_020346f0 *a, const Vec3 &b) {
+    Vec3 g;
+    g.x = b.x;
+    g.y = b.y;
+    g.z = b.z;
+    return a->GetPointDistance(&g);
+}
+
+Vec3 func_02040480(UnkStruct_020346f0 *a, int b);
+Vec3 func_02040720(UnkStruct_020346f0 *a);
 int func_020403d0(UnkStruct_020346f0 *a);
 int func_02040444(UnkStruct_020346f0 *a);
 void func_02040518(UnkStruct_020346f0 *a);

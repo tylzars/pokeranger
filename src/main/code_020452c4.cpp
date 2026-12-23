@@ -33,6 +33,6 @@ void PlaceSegmentsAlongTrail(Unk02044bd4 *chain) {
         Vec3 headPos;
         distance = chain->mUnk_60;
         SampleTrail(chain, &distance, &headPos, &headOctant);
-        chain->mUnk_04->vfunc_74(&headPos);
+        chain->mUnk_04->vfunc_74(headPos);
     }
 }

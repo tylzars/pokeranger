@@ -98,7 +98,7 @@ void UnkStruct_020346f0::func_0203515c(Vec3 *p) {
                 v.z = r->z;
                 v.x = mTargetX;
                 v.z = mTargetZ;
-                vfunc_74(&v);
+                vfunc_74(v);
                 SetAnimation(11);
                 mStep = 2;
             }
@@ -126,7 +126,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 v.z = r->z;
                 v.y = v.y + 0x4000;
                 v.x = v.x - 0x20000;
-                vfunc_74(&v);
+                vfunc_74(v);
                 r = func_02044934();
                 mTargetX = r->x;
                 mTargetY = r->y;
@@ -163,7 +163,7 @@ void UnkStruct_020346f0::func_02034f78(Vec3 *p) {
                 v.x = vfunc_76()->x;
                 v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(&v);
+                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
             }
             break;
     }
@@ -198,7 +198,7 @@ void UnkStruct_020346f0::func_02034de8(Vec3 *p) {
                 v.x = vfunc_76()->x;
                 v.y = vfunc_76()->y - 0x2000;
                 v.z = vfunc_76()->z + 1;
-                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(&v);
+                (func_02007818(&mUnk_608) ? mUnk_608 : 0)->vfunc_74(v);
             }
             break;
         case 2:
@@ -263,8 +263,7 @@ void UnkStruct_020346f0::func_02034bcc(Vec3 *p) {
             mMoveStarting = 0;
             mRetargetTimer = 0;
             mUnk_6d3 = 0;
-            Vec3 v;
-            func_02040720(&v, this);
+            const Vec3 &v = func_02040720(this);
             mTargetX = v.x;
             mTargetY = v.y;
             mTargetZ = v.z;
@@ -388,14 +387,11 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
     Unk0206a318C q;
     Vec3 m;
     Vec3 w;
-    Vec3 o1;
-    Vec3 o2;
-    Vec3 o3;
     int a = GetRunSpeed() * 2;
     switch (mStep) {
         case 0: {
             mUnk_2b6 = 2;
-            GetFocusPosition(&o1, this);
+            const Vec3 &o1 = GetFocusPosition(this);
             mTargetX = o1.x;
             mTargetY = o1.y;
             mTargetZ = o1.z;
@@ -424,10 +420,11 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
         case 10: {
             int k;
             mUnk_2b6 = 1;
-            GetFocusPosition(&o2, this);
+            const Vec3 &o2 = GetFocusPosition(this);
             s32 x = o2.x;
+            x = (s64) x;
             func_020b1468(&m, x, vfunc_76()->y, o2.z);
-            vfunc_74(&m);
+            vfunc_74(m);
             switch (mUnk_710) {
                 case 0:
                 case 1:
@@ -466,7 +463,7 @@ void UnkStruct_020346f0::func_020346f0(Vec3 *p) {
             break;
         case 20: {
             mUnk_2b6 = 2;
-            func_02040480(&o3, this, 1);
+            const Vec3 &o3 = func_02040480(this, 1);
             mTargetX = o3.x;
             mTargetY = o3.y;
             mTargetZ = o3.z;

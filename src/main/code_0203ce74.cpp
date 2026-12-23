@@ -281,7 +281,7 @@ int func_0203ce74(UnkStruct_020346f0 *a) {
             f = (s32) (f + e);
             f += g;
             if (func_02044678(&d, f) == 0) {
-                a->vfunc_74(&d);
+                a->vfunc_74(d);
                 func_0200702c(&a->mUnk_08, &d);
                 data_020f18ac->mUnk_60dc[b].func_02016048(c);
                 return 1;

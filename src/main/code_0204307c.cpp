@@ -133,21 +133,8 @@ int func_020446f0(int a, int b) {
     return FX_Sqrt((s32) ((c * c) >> 12) + (s32) ((d * d) >> 12));
 }
 
-static inline void func_02044678_inline(Vec3 *o) {
-    if (data_020f44bc->mUnk_6f2c != 0) {
-        *(Unk02040480A *) o = *(Unk02040480A *) &data_020f44bc->mUnk_6f2c->mUnk_19ec;
-    } else {
-        Vec3 u;
-        u.z = 0;
-        u.y = 0;
-        u.x = 0;
-        *(Unk02040480A *) o = *(Unk02040480A *) &u;
-    }
-}
-
 s32 func_02044678(Vec3 *a, s32 b) {
-    Vec3 v;
-    func_02044678_inline(&v);
+    const Vec3 &v = func_02024a4c_inline();
     s32 x = v.x;
     s32 z = v.z;
     if (a->x > x - b && a->x < x + b + 0x100 && a->z > z - b && a->z < z + b + 0xc0) {

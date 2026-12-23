@@ -29,7 +29,7 @@ void UnkStruct_020346f0::func_0203750c(Vec3 *b) {
 
     switch (mStep) {
         case 0:
-            GetFocusPosition(&c, this);
+            c = GetFocusPosition(this);
             d.x = c.x;
             d.y = c.y;
             d.z = c.z;
